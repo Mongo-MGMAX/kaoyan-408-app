@@ -1,0 +1,160 @@
+{
+  "figure": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "tcp",
+    "family": "timeline",
+    "model": {
+      "participants": [
+        "client",
+        "server"
+      ]
+    },
+    "alt": "丢包重传时首字节序号是多少？"
+  },
+  "animation": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "tcp",
+    "figureRef": {
+      "id": "tcp",
+      "revision": 1
+    },
+    "startStep": "s0",
+    "steps": [
+      {
+        "id": "s0",
+        "kidText": "寄出从 100 开始的十张卡。",
+        "formalText": "发送 seq=100，长度 10 字节。",
+        "ops": [
+          {
+            "op": "tcp.send",
+            "args": {
+              "packet": "p1",
+              "seq": 100,
+              "length": 10
+            }
+          }
+        ],
+        "next": "s1",
+        "awaitingInput": {
+          "prompt": "丢包重传时首字节序号是多少？",
+          "choices": [
+            "100",
+            "110"
+          ],
+          "answer": "100",
+          "onCorrect": {
+            "feedback": "答对了，继续观察。",
+            "next": "s1"
+          },
+          "onWrong": {
+            "feedback": "再观察一次变化。",
+            "next": "retry"
+          },
+          "scored": false,
+          "retries": "unlimited"
+        }
+      },
+      {
+        "id": "s1",
+        "kidText": "信封丢了。",
+        "formalText": "原报文段丢失。",
+        "ops": [
+          {
+            "op": "tcp.drop",
+            "args": {
+              "packet": "p1"
+            }
+          }
+        ],
+        "next": "s2",
+        "analogyBoundary": {
+          "limit": "真实发送方无法直接看见丢包。",
+          "formal": "原报文段丢失。"
+        }
+      },
+      {
+        "id": "s2",
+        "kidText": "等太久了，再寄同样的十张卡。",
+        "formalText": "超时重传相同字节范围。",
+        "ops": [
+          {
+            "op": "tcp.retry",
+            "args": {
+              "packet": "p1",
+              "as": "p2"
+            }
+          }
+        ],
+        "next": null,
+        "analogyBoundary": {
+          "limit": "真实发送方无法直接看见丢包。",
+          "formal": "超时重传相同字节范围。"
+        }
+      }
+    ]
+  },
+  "knowledge": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "tcp",
+    "title": "丢包重传时首字节序号是多少？",
+    "subject": "cn",
+    "prerequisiteIds": [],
+    "tags": [
+      "timeline"
+    ],
+    "lessonRefs": [
+      {
+        "id": "tcp",
+        "revision": 1
+      }
+    ],
+    "kidText": "寄出从 100 开始的十张卡。",
+    "formalText": "超时重传相同字节范围。",
+    "analogyLimit": "真实发送方无法直接看见丢包。",
+    "exercise": "丢包重传时首字节序号是多少？"
+  },
+  "question": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "tcp",
+    "scope": "personal",
+    "examYear": 2027,
+    "slot": 1,
+    "subject": "cn",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "own",
+    "sources": [],
+    "stemBlocks": [
+      {
+        "type": "text",
+        "value": "丢包重传时首字节序号是多少？"
+      }
+    ],
+    "knowledgeIds": [
+      "tcp"
+    ],
+    "explanation": "超时重传相同字节范围。",
+    "explanationOrigin": "original",
+    "figureRef": {
+      "id": "tcp",
+      "revision": 1
+    },
+    "kind": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "100"
+      },
+      {
+        "id": "B",
+        "text": "110"
+      }
+    ],
+    "correctOptionId": "A"
+  }
+}

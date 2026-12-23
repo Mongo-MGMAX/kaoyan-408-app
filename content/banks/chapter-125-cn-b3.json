@@ -1,0 +1,6081 @@
+[
+  {
+    "id": "408-cn-b3-m001",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4201,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv4 首部长度字段与最大选项长度计算",
+    "stemText": "IPv4 数据报首部中「首部长度（IHL）」字段占 4 位，单位为 4 字节。若某 IPv4 数据报的 IHL 字段二进制值为 1011，则该数据报首部的选项字段（含填充）占用的字节数以及首部最大可携带的选项字节数分别是：",
+    "mathLatex": "\\text{首部长度} = 11 \\times 4 = 44\\text{ B},\\quad \\text{最大首部} = 15 \\times 4 = 60\\text{ B}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "24 字节，40 字节"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "24 字节，60 字节"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "44 字节，40 字节"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "20 字节，40 字节"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "IHL = 1011B = 11，表示首部总长度为 11 × 4 = 44 字节。IPv4 固定首部为 20 字节，因此当前选项字段（含填充）长度为 44 - 20 = 24 字节。4 位 IHL 最大值为 15（1111B），对应最大首部 60 字节，故选项字段最大长度为 60 - 20 = 40 字节。故选 A。",
+    "knowledgeIds": [
+      "cn.net.ipv4_header"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "IPv4首部长度单位",
+      "选项字段长度"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m002",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4202,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv4 分片：总长度、MF 标志与片偏移计算",
+    "stemText": "一个总长度为 3820 字节的 IPv4 数据报（固定首部 20 字节）需通过 MTU = 1420 字节的以太网链路转发。分片后得到的最后一个分片的「总长度」、「MF 标志」和「片偏移」字段值依次为：",
+    "mathLatex": "\\lfloor (1420 - 20)/8 \\rfloor \\times 8 = 1400\\text{ B},\\quad 3800 = 1400 + 1400 + 1000",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1000、0、350"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1020、0、350"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1020、1、350"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1020、0、2800"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "原数据报有效载荷为 3820 - 20 = 3800 字节。链路 MTU = 1420 字节，每片最大载荷为 1420 - 20 = 1400 字节，恰好是 8 的整数倍（1400 / 8 = 175）。因此分 3 片：片 1 载荷 0..1399（偏移 0，MF=1）；片 2 载荷 1400..2799（偏移 1400/8=175，MF=1）；片 3 载荷 2800..3799（共 1000 字节），总长度 = 1000 + 20 = 1020 字节，MF = 0，片偏移 = 2800 / 8 = 350。故选 B。",
+    "knowledgeIds": [
+      "cn.net.ipv4_fragment"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "IP分片总长度漏加首部",
+      "片偏移未除以8"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m003",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4203,
+    "kind": "single",
+    "points": 2,
+    "title": "非 8 字节倍数最大载荷时的 IPv4 分片边界",
+    "stemText": "某长度为 2020 字节的 IPv4 数据报（不含选项）经过 MTU = 600 字节的链路，每个非末分片实际携带的数据载荷长度及最终分片数分别是：",
+    "mathLatex": "\\lfloor (600 - 20)/8 \\rfloor \\times 8 = \\lfloor 580/8 \\rfloor \\times 8 = 72 \\times 8 = 576\\text{ B}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "580 字节，4 片"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "576 字节，3 片"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "576 字节，4 片"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "560 字节，4 片"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "原载荷 = 2020 - 20 = 2000 字节。MTU = 600 字节，减去 20 字节首部剩 580 字节，但非末分片载荷必须是 8 字节的整数倍：floor(580/8)×8 = 72×8 = 576 字节。共需分片数 = ceil(2000 / 576) = ceil(3.472) = 4 片（前 3 片各 576 字节共 1728 字节，末片 272 字节）。故选 C。",
+    "knowledgeIds": [
+      "cn.net.ipv4_fragment"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "分片8字节对齐"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m004",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4204,
+    "kind": "single",
+    "points": 2,
+    "title": "路由器转发 IPv4 数据报时首部字段的变化",
+    "stemText": "当一台普通 IPv4 路由器（未启用 NAT）在无须分片的情况下转发一个 IPv4 数据报时，该数据报首部中必然发生改变的字段组合是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "源 IP 地址、TTL、首部检验和"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "标识、TTL、总长度"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "协议、TTL、首部检验和"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "TTL、首部检验和"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "普通路由器转发 IPv4 数据报时：源/目的 IP 地址不变（排除 A）；不分片时总长度和标识不变（排除 B）；上层协议号不变（排除 C）；每经过一跳路由器 TTL 减 1，由于首部内容改变，IPv4 首部检验和必须重新计算（或增量更新）。故选 D。",
+    "knowledgeIds": [
+      "cn.net.ipv4_header"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "路由器转发首部变化"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m005",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4205,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv4 首部中 DF 标志位与路径 MTU 发现（PMTUD）",
+    "stemText": "主机发送一个总长度为 1500 字节、标志位 DF = 1 的 IPv4 数据报，途中遇到某路由器出接口 MTU = 1280 字节。该路由器对此数据报的标准处理行为是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "丢弃该数据报，并向源主机发送 ICMP「终点不可达（需要分片但 DF=1）」差错报文"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "忽略 DF 标志强制分片后转发，并在首部置 MF = 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "丢弃该数据报，并向源主机发送 ICMP「时间超过」差错报文"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "缓存该数据报，等待下游链路 MTU 增大后再转发"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "IPv4 首部 DF（Don't Fragment）= 1 表示禁止分片。当数据报总长度超过出接口 MTU 且 DF = 1 时，路由器不得分片，必须直接丢弃该数据报，并向源主机返回 ICMP 终点不可达（Type=3, Code=4，需要分片但 DF 已置位）报文，这正是路径 MTU 发现（PMTUD）的核心机制。故选 A。",
+    "knowledgeIds": [
+      "cn.net.ipv4_fragment",
+      "cn.net.icmp"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "DF标志位处理"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m006",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4206,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv4 首部协议字段与常见上层协议编号",
+    "stemText": "IPv4 首部的「协议（Protocol）」字段占 8 位，用于指明数据部分应交付给哪个上层协议。下列协议与协议号对应关系完全正确的一组是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ICMP=1，TCP=17，UDP=6，OSPF=89"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "ICMP=1，TCP=6，UDP=17，OSPF=89"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "ICMP=2，TCP=6，UDP=17，RIP=89"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "ICMP=1，TCP=6，UDP=17，BGP=89"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "IPv4 首部常见协议号：ICMP = 1，IGMP = 2，TCP = 6，UDP = 17，OSPF = 89（直接封装在 IP 数据报中）。RIP 封装在 UDP（端口 520）中，BGP 封装在 TCP（端口 179）中。故选 B。",
+    "knowledgeIds": [
+      "cn.net.ipv4_header"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "IP协议号混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m007",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4207,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv4 分片重组的位置与标识字段作用",
+    "stemText": "关于 IPv4 数据报分片与重组的叙述，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "分片只能在源主机进行，中间路由器不得对数据报分片"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "中间路由器收到同一数据报的多个分片后，必须先重组再转发"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "同一原始数据报产生的所有分片具有相同的「标识（Identification）」字段，且重组仅在目的主机完成"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "若某一分片在传输中丢失，目的主机可通过片偏移字段自行恢复丢失的分片"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "IPv4 允许源主机和路径上任意中间路由器执行分片（甚至对已分片的分组再分片），但分片重组只在最终目的主机进行，因为各分片可能走不同路径。同一原始数据报的所有分片共享相同的「标识」字段以便目的主机识别归属；若任一分片丢失导致重组超时，目的主机将丢弃所有已收分片。故选 C。",
+    "knowledgeIds": [
+      "cn.net.ipv4_fragment"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "分片重组位置误区"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m008",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4208,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv4 首部检验和的覆盖范围",
+    "stemText": "与传输层 UDP/TCP 检验和不同，IPv4 首部检验和字段的校验范围是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "IPv4 首部 + IPv4 数据载荷"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "伪首部 + IPv4 首部 + IPv4 数据载荷"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅 IPv4 固定首部（20 字节），不含选项字段"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "仅整个 IPv4 首部（含固定首部和选项字段），不含数据载荷"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "IPv4 首部检验和只校验整个 IPv4 首部（20～60 字节，含固定部分和选项部分），不校验数据载荷。这样设计是为了降低路由器每跳更新 TTL 后重新计算检验和的开销，端到端数据完整性交由上层协议（如 TCP/UDP）负责。故选 D。",
+    "knowledgeIds": [
+      "cn.net.ipv4_header"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "IPv4检验和范围"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m009",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4209,
+    "kind": "single",
+    "points": 2,
+    "title": "CIDR 地址块的网络前缀、广播地址与可用主机数",
+    "stemText": "已知某主机的 IPv4 地址为 192.168.75.134/26，则该主机所在子网的网络地址、直接广播地址以及最多可分配给主机的 IP 地址个数分别是：",
+    "mathLatex": "134 = 128 + 6,\\quad /26 \\implies \\text{步长 } 64,\\; [128, 191]",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "192.168.75.128，192.168.75.191，62"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "192.168.75.128，192.168.75.191，64"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "192.168.75.64，192.168.75.127，62"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "192.168.75.128，192.168.75.255，62"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "前缀长度 /26 表示主机号占 32 - 26 = 6 位，第 4 字节子网步长为 2^6 = 64。134 落在 [128, 191] 区间内，故网络地址（主机号全 0）为 192.168.75.128，直接广播地址（主机号全 1）为 192.168.75.191，可用主机地址数为 2^6 - 2 = 62。故选 A。",
+    "knowledgeIds": [
+      "cn.net.cidr"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "CIDR可用主机数减2"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m010",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4210,
+    "kind": "single",
+    "points": 2,
+    "title": "CIDR 路由聚合（超网）最小公共前缀求解",
+    "stemText": "某路由器收到以下 4 条相邻子网路由：202.112.16.0/22、202.112.20.0/22、202.112.24.0/22、202.112.28.0/22。将它们精确聚合为一条超网路由，结果应为：",
+    "mathLatex": "16=00010000_2,\\;20=00010100_2,\\;24=00011000_2,\\;28=00011100_2 \\implies /20",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "202.112.16.0/21"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "202.112.16.0/20"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "202.112.0.0/19"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "202.112.16.0/19"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "前两字节 202.112（16 位）完全相同。观察第 3 字节：16=00010000B，20=00010100B，24=00011000B，28=00011100B。高 4 位均为 0001，后 4 位恰好覆盖 0000..1111 全部 4 个 /22 块（每个 /22 在第 3 字节步长为 4，4×4=16）。因此聚合前缀长度为 16 + 4 = 20，网络号为 202.112.16.0/20。故选 B。",
+    "knowledgeIds": [
+      "cn.net.cidr_agg"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "超网聚合前缀位数"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m011",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4211,
+    "kind": "single",
+    "points": 2,
+    "title": "路由表最长前缀匹配（LPM）转发决策",
+    "stemText": "某路由器的路由表包含以下 4 条表项：\n① 128.96.168.0/22 → 接口 0\n② 128.96.170.0/23 → 接口 1\n③ 128.96.171.128/25 → 接口 2\n④ 0.0.0.0/0 → 接口 3\n若收到目的 IP 地址为 128.96.171.200 的分组，路由器应将其从哪个接口转发？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "接口 0"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "接口 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "接口 2"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "接口 3"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "逐项检查匹配情况：① /22 覆盖 128.96.168.0～171.255（匹配，长 22）；② /23 覆盖 128.96.170.0～171.255（匹配，长 23）；③ /25 覆盖 128.96.171.128～171.255，200 在其中（匹配，长 25）；④ 默认路由匹配（长 0）。按最长前缀匹配（LPM）原则，选择前缀最长的 ③，从接口 2 转发。故选 C。",
+    "knowledgeIds": [
+      "cn.net.lpm"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "最长前缀匹配原则"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m012",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4212,
+    "kind": "single",
+    "points": 2,
+    "title": "VLSM 变长子网掩码划分与最小前缀需求",
+    "stemText": "某机构拥有地址块 172.16.32.0/20，现需为三个部门分配子网：部门 A 需 500 台主机、部门 B 需 240 台主机、部门 C 需 120 台主机。采用 VLSM 且尽量节约地址，这三个部门子网应采用的最长前缀长度依次为：",
+    "mathLatex": "2^9-2=510\\ge 500,\\;2^8-2=254\\ge 240,\\;2^7-2=126\\ge 120",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "/23、/24、/24"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "/22、/24、/25"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "/23、/25、/25"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "/23、/24、/25"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "部门 A 需 500 台主机：2^h - 2 >= 500 得 h = 9，前缀长度 = 32 - 9 = /23（可容纳 510 台）；部门 B 需 240 台主机：2^h - 2 >= 240 得 h = 8，前缀长度 = /24（可容纳 254 台）；部门 C 需 120 台主机：2^h - 2 >= 120 得 h = 7，前缀长度 = /25（可容纳 126 台）。总计 512 + 256 + 128 = 896 <= 4096（/20），完全可分配。故选 D。",
+    "knowledgeIds": [
+      "cn.net.cidr"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "VLSM主机位估算"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m013",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4213,
+    "kind": "single",
+    "points": 2,
+    "title": "特殊 IPv4 地址的源/目的使用合法性",
+    "stemText": "下列关于特殊 IPv4 地址用途的叙述中，正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0.0.0.0 可作为 DHCP 发现报文（DHCP Discover）的源 IP 地址"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "255.255.255.255 路由器收到后会转发到所有相邻广播域"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "127.0.0.1 可作为目的地址经由默认网关路由到远端主机"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "主机号全 1 的直接广播地址可以作为正常单播 IP 分组的源地址"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "0.0.0.0 表示本网络上的本主机，在主机尚未获得 IP 地址时（如 DHCP Discover 阶段）可用作源 IP 地址（A 正确）。255.255.255.255 是受限广播地址，路由器严禁转发（B 错）；127.x.x.x 是环回地址，分组不会离开本机网络栈（C 错）；广播地址只能作目的地址，不能作源地址（D 错）。故选 A。",
+    "knowledgeIds": [
+      "cn.net.ipv4_addr"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "特殊IP地址用途"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m014",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4214,
+    "kind": "single",
+    "points": 2,
+    "title": "判断两个 IPv4 主机是否处于同一子网",
+    "stemText": "主机 X 的配置为 IP = 10.20.35.100，子网掩码 255.255.248.0；主机 Y 的 IP = 10.20.39.254，子网掩码 255.255.248.0。关于 X 向 Y 发送 IP 分组的过程，下列说法正确的是：",
+    "mathLatex": "35 \\land 248 = 32,\\quad 39 \\land 248 = 32",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "X 与 Y 不在同一子网，X 必须先把分组发给默认网关"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "X 与 Y 在同一子网（10.20.32.0/21），X 直接通过 ARP 获取 Y 的 MAC 地址后交付"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "Y 的地址 10.20.39.254 是该子网的直接广播地址，不能配置给普通主机"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "X 与 Y 在同一子网，但因第 3 字节不同仍需经过路由器转发"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "掩码 255.255.248.0 对应 /21，第 3 字节步长为 256 - 248 = 8。35 & 248 = 32，39 & 248 = 32，故两者同属子网 10.20.32.0/21（地址范围 10.20.32.0～10.20.39.255）。其中直接广播地址是 10.20.39.255，所以 10.20.39.254 是合法的最后一个可用主机地址。同一子网直接交付，通过 ARP 解析 Y 的 MAC 即可。故选 B。",
+    "knowledgeIds": [
+      "cn.net.cidr",
+      "cn.net.arp"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "非字节边界子网判断"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m015",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4215,
+    "kind": "single",
+    "points": 2,
+    "title": "路由器点对点互联链路采用 /30 子网掩码",
+    "stemText": "两台路由器之间通过一条点对点串行链路直连，为尽可能节省公网 IPv4 地址，网络管理员给该互联链路分配的最合适掩码长度及可用主机地址数分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "/29，6 个"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "/31，1 个"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "/30，2 个"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "/32，1 个"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "在传统 408 考点（扣除全 0 网络地址和全 1 广播地址）中，点对点链路两端共需 2 个接口 IP 地址，满足 2^h - 2 >= 2 的最小主机位数 h = 2，对应掩码长度 32 - 2 = /30（255.255.255.252），恰好提供 2 个可用地址。故选 C。",
+    "knowledgeIds": [
+      "cn.net.cidr"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "点对点链路掩码"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m016",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4216,
+    "kind": "single",
+    "points": 2,
+    "title": "路由聚合时的黑洞风险与非连续地址块判断",
+    "stemText": "某路由器有通往 198.51.100.0/25 和 198.51.100.128/25 的两条等价出接口路由，以及通往 198.51.101.0/24 的另一条不同出接口路由。在不引入额外错误路由（路由黑洞）的前提下，最多可将前两条聚合为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "198.51.100.0/23"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "198.51.100.0/25"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "198.51.100.128/24"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "198.51.100.0/24"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "198.51.100.0/25（0..127）和 198.51.100.128/25（128..255）出接口相同且恰好拼满整个 198.51.100.0/24 地址块，可精确聚合为 198.51.100.0/24。198.51.101.0/24 出接口不同，不能盲目合并为 /23（除非配合更长前缀明细路由，题目要求不引入额外路由风险）。故选 D。",
+    "knowledgeIds": [
+      "cn.net.cidr_agg"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "路由聚合边界条件"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m017",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4217,
+    "kind": "single",
+    "points": 2,
+    "title": "默认路由（0.0.0.0/0）在路由表中的匹配优先级",
+    "stemText": "关于 IPv4 路由表中的默认路由（目的网络 0.0.0.0，子网掩码 0.0.0.0），下列描述正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "任何目的 IP 与 0.0.0.0 按位与都等于 0.0.0.0，但因前缀长度为 0，仅在所有其他表项均不匹配时才被选中"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "默认路由必须在路由表物理存储的最后一行，否则会覆盖其他路由"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "主机路由表不能配置默认路由，只有边界路由器才能配置默认路由"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "默认路由的下一跳地址必须是 255.255.255.255"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "默认路由前缀长度为 0，虽能与任意 IP 匹配，但在最长前缀匹配（LPM）规则下优先级最低，只有在其他所有更具体路由均未命中时才会生效（与物理存储顺序无关，排除 B）。普通终端主机同样有默认路由（指向默认网关，排除 C）；下一跳是默认网关的单播 IP（排除 D）。故选 A。",
+    "knowledgeIds": [
+      "cn.net.lpm"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "默认路由LPM优先级"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m018",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4218,
+    "kind": "single",
+    "points": 2,
+    "title": "ARP 请求与 ARP 响应的以太网帧封装特征",
+    "stemText": "同一以太网内的主机 A 欲获取主机 B 的 MAC 地址，发起 ARP 解析过程。关于 ARP 请求帧和 ARP 响应帧的目的 MAC 地址，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ARP 请求为单播，ARP 响应为广播"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "ARP 请求为广播（FF-FF-FF-FF-FF-FF），ARP 响应为单播（A 的 MAC）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "ARP 请求和 ARP 响应均为广播帧"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "ARP 请求封装在 UDP 数据报中，ARP 响应封装在 IP 数据报中"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "A 不知道 B 的 MAC，因此 ARP 请求必须以以太网广播帧（目的 MAC 为 FF-FF-FF-FF-FF-FF）发送给本局域网所有主机；ARP 请求载荷中携带了 A 的 IP 和 MAC，故 B 收到后可直接用单播帧（目的 MAC 为 A 的 MAC）回复 ARP 响应。注意 ARP 报文直接封装在以太网帧（类型字段 0x0806）中，不经过 IP 或 UDP。故选 B。",
+    "knowledgeIds": [
+      "cn.net.arp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "ARP单播广播混淆",
+      "ARP封装层次"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m019",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4219,
+    "kind": "single",
+    "points": 2,
+    "title": "跨网段通信时主机 ARP 请求的目标 IP 地址",
+    "stemText": "主机 H1（192.168.1.10/24，默认网关 192.168.1.1）欲向不同子网的主机 H2（203.0.113.50/24）发送 IP 分组，且 H1 当前 ARP 缓存表为空。H1 发出的 ARP 请求分组中，「目标协议地址（目标 IP）」字段填入的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "203.0.113.50"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "255.255.255.255"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "192.168.1.1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "192.168.1.255"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "H1 用自身子网掩码 255.255.255.0 与 203.0.113.50 按位与，发现目的主机不在本子网，因此分组必须先交给默认网关 192.168.1.1。ARP 只能在同一广播域内解析下一跳的 MAC 地址，故 ARP 请求的目标 IP 是默认网关 192.168.1.1（而非最终目的 H2 的 IP）。故选 C。",
+    "knowledgeIds": [
+      "cn.net.arp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "跨网段ARP目标IP"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m020",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4220,
+    "kind": "single",
+    "points": 2,
+    "title": "IP 分组跨越路由器转发时 MAC 地址与 IP 地址的变化规律",
+    "stemText": "主机 H1 经由路由器 R1 和 R2 向主机 H2 发送 IP 数据报（全程未启用 NAT）。在数据报依次经过链路「H1→R1」「R1→R2」「R2→H2」的过程中，各段以太网帧与 IP 分组地址的变化规律是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "源/目的 IP 地址每跳均改变，源/目的 MAC 地址保持不变"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "源 IP 不变、目的 IP 每跳改为下一跳路由器 IP，MAC 地址每跳均改变"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "源/目的 IP 与源/目的 MAC 在整个路径中均保持不变"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "源/目的 IP 地址全程不变，源/目的 MAC 地址在每一跳链路均重新封装改变"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "无 NAT 场景下，IP 地址用于端到端逻辑寻址，源 IP 始终为 H1、目的 IP 始终为 H2，全程不变；MAC 地址仅在当前一段物理链路有效，每经过一台路由器，路由器拆掉旧帧头并用出接口 MAC 作为新源 MAC、下一跳（路由器或 H2）MAC 作为新目的 MAC 重新成帧。故选 D。",
+    "knowledgeIds": [
+      "cn.net.arp",
+      "cn.net.forwarding"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "跨路由MAC与IP变化"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m021",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4221,
+    "kind": "single",
+    "points": 2,
+    "title": "ARP 高速缓存的生存时间与免费 ARP 作用",
+    "stemText": "关于主机 ARP 高速缓存表项与免费 ARP（Gratuitous ARP）的叙述，错误的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ARP 缓存表项一旦写入便永久有效，除非主机重启才会清空"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "当主机 A 广播 ARP 请求查询 B 时，B 可顺便将 A 的 IP-MAC 映射写入自己的 ARP 缓存"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "主机发送目标 IP 为自身 IP 的免费 ARP 请求，可用于检测局域网内是否存在 IP 地址冲突"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "路由器隔离广播域，普通 ARP 请求帧不会跨越路由器传播到其他子网"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "动态学习到的 ARP 缓存表项都设有生存时间（TTL，通常数分钟至十余分钟），超时自动删除，以应对主机更换网卡或 IP 变更，因此 A 说法错误。B、C、D 均为 ARP 协议的标准特性。故选 A。",
+    "knowledgeIds": [
+      "cn.net.arp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "ARP缓存超时机制"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m022",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4222,
+    "kind": "single",
+    "points": 2,
+    "title": "同一广播域内经过二层交换机转发时的 ARP 交互次数",
+    "stemText": "主机 H1 和 H2 连接在同一台初始转发表为空的以太网交换机 S 的不同端口上，且 H1 和 H2 属于同一 IP 子网、双方 ARP 缓存均为空。H1 向 H2 发送一个 IP 分组并收到 H2 返回的一个 IP 分组，整个过程中局域网内共产生多少次 ARP 请求广播？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0 次"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1 次"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2 次"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4 次"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "H1 欲发分组给 H2 时，因 ARP 缓存为空，H1 广播 1 次 ARP 请求查询 H2 的 MAC。H2 收到该 ARP 请求后，不仅单播回复自己的 MAC，还顺便从请求报文中缓存了 H1 的 IP-MAC 映射！因此随后 H2 向 H1 返回 IP 分组时，ARP 缓存已命中 H1，无需再发 ARP 请求。全程共 1 次 ARP 请求广播。故选 B。",
+    "knowledgeIds": [
+      "cn.net.arp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "ARP顺带学习机制"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m023",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4223,
+    "kind": "single",
+    "points": 2,
+    "title": "DHCP 四步交互流程及传输层端口号",
+    "stemText": "主机接入局域网通过 DHCP 动态获取 IP 地址，其标准的四步报文交互顺序以及使用的传输层协议和服务器/客户端端口号分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "Discover → Request → Offer → ACK；TCP 端口 67/68"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Discover → Offer → Request → ACK；TCP 端口 67/68"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "Discover → Offer → Request → ACK；UDP 端口 67（服务器）/68（客户端）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Offer → Discover → Request → ACK；UDP 端口 68（服务器）/67（客户端）"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "DHCP 经典四步（DORA）：Discover（客户发现）→ Offer（服务器提供）→ Request（客户请求）→ ACK（服务器确认）。DHCP 基于 UDP，服务器监听端口 67，客户端监听端口 68。故选 C。",
+    "knowledgeIds": [
+      "cn.net.dhcp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "DHCP顺序与端口"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m024",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4224,
+    "kind": "single",
+    "points": 2,
+    "title": "DHCP Discover 与 DHCP Request 报文的 IP 地址封装",
+    "stemText": "在 DHCP 首次获取地址的过程中，客户端发出的 DHCP Request 报文其 IP 首部的源 IP 地址和目的 IP 地址分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "源 IP 为已提供的地址，目的 IP 为 DHCP 服务器 IP"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "源 IP 为 0.0.0.0，目的 IP 为 DHCP 服务器 IP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "源 IP 为已提供的地址，目的 IP 为 255.255.255.255"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "源 IP 为 0.0.0.0，目的 IP 为 255.255.255.255"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "在收到 DHCP ACK 之前，客户端尚未正式获得 IP 地址，故 DHCP Request 的源 IP 仍填 0.0.0.0；同时局域网内可能有多台 DHCP 服务器都发过 Offer，客户端以广播（目的 IP 255.255.255.255）发送 Request，既告知被选中的服务器，也隐式通知其他未被选中的服务器收回其预留的 IP 地址。故选 D。",
+    "knowledgeIds": [
+      "cn.net.dhcp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "DHCP Request为何广播"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m025",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4225,
+    "kind": "single",
+    "points": 2,
+    "title": "DHCP 服务器向客户端下发的核心网络参数",
+    "stemText": "除了为客户端分配一个临时的 IPv4 地址和租约时间外，DHCP 协议通常还可以一并向客户端提供以下哪组网络配置参数？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "子网掩码、默认网关 IP 地址、DNS 服务器 IP 地址"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "子网掩码、本机网卡 MAC 地址、BGP 自治系统号"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "默认网关 MAC 地址、TCP 初始序号、MTU 大小"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "DNS 根目录缓存、ARP 静态表、路由表全部表项"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "DHCP 提供的四大核心网络参数为：本机 IP 地址（及租期）、子网掩码、默认网关（第一跳路由器）IP 地址、本地 DNS 服务器 IP 地址。MAC 地址烧录在网卡中，默认网关的 MAC 由主机后续通过 ARP 获取。故选 A。",
+    "knowledgeIds": [
+      "cn.net.dhcp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "DHCP下发参数"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m026",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4226,
+    "kind": "single",
+    "points": 2,
+    "title": "跨子网部署 DHCP 服务器的中继代理机制",
+    "stemText": "某大型企业网划分为 10 个独立的 IP 子网，但只集中部署了 1 台 DHCP 服务器。由于路由器默认不转发广播报文，为使其他 9 个子网的主机都能从该服务器获取地址，网络中必须配置：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "NAT 网关"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "DHCP 中继代理（Relay Agent）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "ARP 代理（Proxy ARP）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "OSPF 区域边界路由器"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "DHCP Discover 是受限广播（255.255.255.255），无法直接跨越路由器。在各子网路由器上启用 DHCP 中继代理（DHCP Relay Agent）后，中继代理接收本子网的广播请求，改为单播转发给指定的跨网段 DHCP 服务器，再将服务器的响应返回客户端。故选 B。",
+    "knowledgeIds": [
+      "cn.net.dhcp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "DHCP跨网段中继"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m027",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4227,
+    "kind": "single",
+    "points": 2,
+    "title": "RFC 1918 私有 IPv4 地址空间识别",
+    "stemText": "下列四个 IPv4 地址中，不属于 RFC 1918 规定的私有（专用）IP 地址范围的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "10.254.0.1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "172.18.45.2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "172.32.10.5"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "192.168.100.200"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "RFC 1918 定义的三段私有地址空间为：① 10.0.0.0/8（10.0.0.0～10.255.255.255）；② 172.16.0.0/12（172.16.0.0～172.31.255.255）；③ 192.168.0.0/16（192.168.0.0～192.168.255.255）。172.32.10.5 超出了 172.31 的上限，属于公网地址。故选 C。",
+    "knowledgeIds": [
+      "cn.net.nat"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "私网地址B类边界"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m028",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4228,
+    "kind": "single",
+    "points": 2,
+    "title": "NAPT（网络地址与端口转换）对报文首部的修改",
+    "stemText": "私网主机 H（192.168.1.20:51234）通过开启 NAPT 的路由器 R（公网接口 202.100.1.5）访问公网 Web 服务器 S（114.114.114.114:80）。当该 TCP 报文段离开 R 进入公网时，除 TTL 与检验和外，R 必然修改的首部字段是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅修改 IP 源地址"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "修改 IP 目的地址和 TCP 目的端口号"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "修改 IP 源地址和 IP 目的地址"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "修改 IP 源地址和 TCP 源端口号（若映射端口不同）"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "NAPT（PAT）使多台私网主机共享同一个公网 IP，出站时路由器将内网源 IP 替换为自身公网 IP（202.100.1.5），并分配唯一的公网源端口号替换原 TCP/UDP 源端口，同时在 NAT 转换表中记录（内网 IP:端口 ↔ 公网 IP:端口）映射，且需重算 IP 首部检验和与 TCP/UDP 检验和。目的 IP 和目的端口保持不变。故选 D。",
+    "knowledgeIds": [
+      "cn.net.nat"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "NAPT修改字段"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m029",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4229,
+    "kind": "single",
+    "points": 2,
+    "title": "NAPT 路由器处理回程公网报文的查表依据",
+    "stemText": "当公网 Web 服务器返回响应报文到达 NAPT 路由器的公网接口时，NAPT 路由器确定应将该报文转发给哪一台内网私网主机的核心依据是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "回程报文中的目的 IP 地址与传输层目的端口号"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "回程报文中的源 IP 地址与源 MAC 地址"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "回程报文中的 IP 标识字段与片偏移字段"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "内网主机之前发送的 ARP 响应表项"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "公网服务器返回的响应报文，其目的 IP 是 NAPT 路由器的公网 IP，目的端口正是出站时 NAPT 路由器分配的公网源端口。路由器以（目的 IP, 目的端口）查 NAT 转换表，还原出对应的（私网 IP, 私网端口）并转发给对应内网主机。故选 A。",
+    "knowledgeIds": [
+      "cn.net.nat"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "NAPT回程查表键"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m030",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4230,
+    "kind": "single",
+    "points": 2,
+    "title": "NAT 对网络层分层原则与端到端通信的影响",
+    "stemText": "关于 NAT/NAPT 技术的特点，下列说法错误的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "NAT 有效缓解了 IPv4 公网地址枯竭问题，并隐藏了内部网络拓扑结构"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "公网主机可以直接主动发起与未配置端口映射的 NAPT 内网私网主机的 TCP 连接"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "NAPT 路由器需检查并改写传输层端口号，打破了路由器只工作在网络层的严格分层原则"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "使用不同私有地址的多个局域网可以同时采用 192.168.1.0/24 而互不冲突"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "私有地址在公网上不可路由，且 NAPT 转换表项通常是由内网主机主动外发流量触发动态建立的；若未配置静态端口转发（端口映射），公网主机无法主动向 NAPT 后面的私网主机发起连接，故 B 错误。A、C、D 均正确。故选 B。",
+    "knowledgeIds": [
+      "cn.net.nat"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "NAT双向连通性误区"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m031",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4231,
+    "kind": "single",
+    "points": 2,
+    "title": "不发送 ICMP 差错报告报文的五种典型情形",
+    "stemText": "为防止引发广播风暴或差错报文无限循环，RFC 规定某些情形下不得发送 ICMP 差错报告报文。下列情形中，仍允许发送 ICMP 差错报告报文的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "对携带 ICMP 差错报告报文的 IP 数据报发生丢弃时"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "对目的地址为多播地址或广播地址的数据报出错时"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "对某个已分片数据报的第一个分片（片偏移 = 0）发生 TTL 减为 0 时"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "对源地址为 0.0.0.0 或 127.0.0.1 的特殊地址数据报出错时"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "不发 ICMP 差错报告报文的 5 种情形：① 对 ICMP 差错报告报文不再发送差错报文；② 对第一个分片以外的所有后续分片（片偏移 > 0）不发差错报文；③ 对多播地址数据报不发；④ 对广播地址数据报不发；⑤ 对特殊地址（如 127.0.0.0、0.0.0.0）不发。对第一个分片（片偏移 = 0）是允许发送的。故选 C。",
+    "knowledgeIds": [
+      "cn.net.icmp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "ICMP差错抑制条件"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m032",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4232,
+    "kind": "single",
+    "points": 2,
+    "title": "Traceroute 路由追踪工具的底层协议原理",
+    "stemText": "在 Linux/Unix 系统中，使用 traceroute（追踪从源到目的的路由路径）时，源主机依次发送 TTL = 1, 2, 3, … 且携带非法大端口号的 UDP 数据报。当某探测分组到达最终目的主机时，目的主机返回的 ICMP 报文类型是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ICMP 回送回答（Echo Reply）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "ICMP 时间超过（Time Exceeded）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "ICMP 源点抑制（Source Quench）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "ICMP 终点不可达——端口不可达（Port Unreachable）"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "沿途中间路由器将 TTL 减为 0 后，丢弃分组并返回「ICMP 时间超过」差错报文，从而暴露路由器 IP；当探测分组最终抵达目的主机时，因目的 UDP 端口特意设为未监听的高位非法端口，目的主机返回「ICMP 终点不可达（端口不可达）」报文，源主机据此得知已到达终点并停止探测。故选 D。",
+    "knowledgeIds": [
+      "cn.net.icmp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "Traceroute终止报文类型"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m033",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4233,
+    "kind": "single",
+    "points": 2,
+    "title": "Ping 工具的封装层次与 ICMP 报文类型",
+    "stemText": "关于网络诊断命令 ping 的工作原理，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ping 直接使用网络层的 ICMP 回送请求（Echo Request）和回送回答（Echo Reply）询问报文，不经过 TCP 或 UDP"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "ping 使用 UDP 端口 7 发送回送请求报文"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "ping 使用的是 ICMP 差错报告报文中的「终点不可达」报文"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "ping 只能测试同一局域网内主机的连通性，不能跨路由器"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "ping 是应用层程序直接使用网络层 ICMP 协议的典型例子（跳过传输层 TCP/UDP），通过发送 ICMP 询问报文中的「回送请求（Type=8）」并接收「回送回答（Type=0）」来测试端到端连通性与往返时延（RTT）。故选 A。",
+    "knowledgeIds": [
+      "cn.net.icmp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "Ping是否经传输层"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m034",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4234,
+    "kind": "single",
+    "points": 2,
+    "title": "ICMP 差错报告报文的数据载荷结构",
+    "stemText": "当路由器丢弃一个出错的 IPv4 数据报并构造 ICMP 差错报告报文时，为使源主机能够定位是哪一个进程/连接发生了错误，该 ICMP 报文的数据部分必须包含原出错 IP 数据报的：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "全部 IP 首部和全部数据载荷"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "原 IP 首部以及原数据载荷的前 8 个字节"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅原 IP 首部的源 IP 和目的 IP（共 8 字节）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "仅原以太网帧首部（14 字节）"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "ICMP 差错报告报文的数据字段装入原出错 IP 数据报的首部（含选项）加上其数据载荷的前 8 个字节。因为传输层 UDP/TCP 首部的前 8 字节恰好包含源端口号、目的端口号（以及 TCP 序号等），足以让源主机将差错精准通知到对应的套接字/进程。故选 B。",
+    "knowledgeIds": [
+      "cn.net.icmp"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "ICMP载荷前8字节原因"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m035",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4235,
+    "kind": "single",
+    "points": 2,
+    "title": "RIP 距离向量路由更新与跳数上限计算",
+    "stemText": "某采用 RIP 协议的路由器 R1 当前到网络 N1 的距离为 5、下一跳为 R2，到网络 N2 的距离为 3、下一跳为 R3。此时 R1 收到邻居 R2 发来的 RIP 报文：〈N1, 6〉、〈N2, 1〉、〈N3, 15〉。更新后，R1 路由表中到 N1、N2、N3 的距离分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5、2、16（不可达）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "7、3、16（不可达）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "7、2、16（不可达）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "6、2、15"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "RIP 更新规则：先将 R2 发来的所有距离加 1，下一跳记为 R2，得〈N1, 7, R2〉、〈N2, 2, R2〉、〈N3, 16, R2〉。① 对 N1：原表项下一跳正是 R2，无论距离变大还是变小都必须强制更新为 7；② 对 N2：原下一跳是 R3（距离 3），新距离 2 < 3，更新为 2（下一跳 R2）；③ 对 N3：距离 15 + 1 = 16，RIP 中 16 表示不可达。故选 C。",
+    "knowledgeIds": [
+      "cn.net.rip"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "RIP同下一跳强制更新",
+      "RIP跳数16不可达"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m036",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4236,
+    "kind": "single",
+    "points": 2,
+    "title": "RIP 协议的「好消息传得快，坏消息传得慢」特性",
+    "stemText": "关于 RIP 协议的封装方式、交换机制及收敛特性，下列说法错误的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "RIP 报文封装在 UDP 数据报中，使用熟知端口号 520"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "RIP 仅与相邻路由器交换自己完整的路由表，默认周期为 30 秒"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "当某直连网络突发故障时，RIP 距离向量算法可能出现计数到无穷（坏消息传得慢）现象"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "RIP 协议通过向全网洪泛链路状态通告（LSA）来构建最短路径树"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "向全网洪泛链路状态通告（LSA）并用 Dijkstra 构建最短路径树是 OSPF 的机制，而非 RIP。RIP 属于距离向量路由协议（Bellman-Ford），基于 UDP 520，仅与直连邻居交换路由表，存在「好消息传得快、坏消息传得慢」的慢收敛缺点。故选 D。",
+    "knowledgeIds": [
+      "cn.net.rip",
+      "cn.net.ospf"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "RIP与OSPF机制混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m037",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4237,
+    "kind": "single",
+    "points": 2,
+    "title": "OSPF 链路状态路由协议的核心特征",
+    "stemText": "下列关于 OSPF（开放最短路径优先）协议的叙述中，正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "OSPF 直接封装在 IP 数据报中（协议号 89），仅在链路状态发生变化时向本自治系统（或区域）所有路由器洪泛发送更新"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "OSPF 每隔 30 秒向相邻路由器发送自己的完整路由表"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "OSPF 的度量标准固定为跳数，且最大跳数限制为 15"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "OSPF 划分区域后，不同普通区域之间可以直接互换路由信息而不必经过主干区域（Area 0）"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "OSPF 直接使用 IP 协议号 89，通过洪泛法在区域内同步链路状态数据库（LSDB），并用 Dijkstra 算法计算最短路径，A 正确。B、C 是 RIP 的特点；OSPF 分层区域中所有非主干区域必须与主干区域（Area 0）相连，区域间路由必须经由主干区域中转，D 错。故选 A。",
+    "knowledgeIds": [
+      "cn.net.ospf"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "OSPF封装与区域规则"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m038",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4238,
+    "kind": "single",
+    "points": 2,
+    "title": "OSPF 五种分组类型及其功能匹配",
+    "stemText": "在 OSPF 协议的五种分组中，用于发现和维持相邻路由器可达性（邻居关系），以及用于向邻居发出自己链路状态数据库摘要的分组分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "链路状态请求（LSR）分组、链路状态更新（LSU）分组"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "问候（Hello）分组、数据库描述（DD）分组"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "问候（Hello）分组、链路状态确认（LSAck）分组"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "数据库描述（DD）分组、链路状态更新（LSU）分组"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "OSPF 五种分组：① 问候（Hello）分组：发现和维持邻居可达性；② 数据库描述（DD）分组：发送自己 LSDB 中所有链路状态项目的摘要；③ 链路状态请求（LSR）分组：请求缺少的详细信息；④ 链路状态更新（LSU）分组：洪泛发送完整的链路状态更新；⑤ 链路状态确认（LSAck）分组：对 LSU 进行确认。故选 B。",
+    "knowledgeIds": [
+      "cn.net.ospf"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "OSPF五种分组功能"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m039",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4239,
+    "kind": "single",
+    "points": 2,
+    "title": "BGP 边界网关协议的传输层封装与路径向量防环",
+    "stemText": "关于自治系统（AS）之间的外部网关协议 BGP-4，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "BGP 属于链路状态协议，旨在寻找全局跳数最少的绝对最优路径"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "BGP 报文封装在 UDP 端口 179 中，以减少连接建立开销"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "BGP 属于路径向量协议，基于 TCP 端口 179，通过检查 AS-PATH 属性是否包含自身 AS 号来防止路由环路"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "BGP 发言人只在自治系统内部运行，不与相邻自治系统的路由器交换可达性信息"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "BGP 是路径向量（Path Vector）协议，追求的是符合商业策略的「较好」路由而非绝对最短路由（排除 A）；它基于可靠的 TCP 连接，端口号 179（排除 B）；每条路由通告携带完整的自治系统路径 AS-PATH，若路由器发现 AS-PATH 中已出现自己的 AS 号则丢弃该路由，彻底消除域间环路（C 正确）；BGP 发言人通过 eBGP 与相邻 AS 交换可达性信息（排除 D）。故选 C。",
+    "knowledgeIds": [
+      "cn.net.bgp"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "BGP协议类型与端口"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m040",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4240,
+    "kind": "single",
+    "points": 2,
+    "title": "RIP、OSPF、BGP 三大路由协议的综合对比",
+    "stemText": "将 RIP、OSPF 和 BGP 三种路由协议按「底层传输封装方式」依次列出，正确的一项是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "UDP、TCP、IP"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "IP、UDP、TCP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "TCP、IP、UDP"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "UDP、IP、TCP"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "408 必背路由协议封装对比：RIP → UDP（端口 520）；OSPF → IP（协议号 89）；BGP → TCP（端口 179）。依次为 UDP、IP、TCP。故选 D。",
+    "knowledgeIds": [
+      "cn.net.rip",
+      "cn.net.ospf",
+      "cn.net.bgp"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "三大路由协议封装"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m041",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4241,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv6 基本首部结构与相对于 IPv4 的核心精简",
+    "stemText": "相比 IPv4 首部，IPv6 基本首部长度固定为 40 字节，并为了提高路由器转发效率移除了一些字段。下列字段中，在 IPv6 基本首部中被彻底取消的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "首部检验和与中间路由器分片相关字段（标识、标志、片偏移）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "版本号与跳数限制（Hop Limit）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "源 IP 地址与目的 IP 地址"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "有效载荷长度与下一个首部（Next Header）"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "IPv6 基本首部固定 40 字节，取消了首部检验和（由链路层和传输层校验，省去路由器每跳重算开销），也取消了基本首部中的分片字段（IPv6 仅允许源主机在扩展首部中分片，中间路由器不再分片）。跳数限制对应 IPv4 的 TTL，有效载荷长度和下一个首部均保留在基本首部中。故选 A。",
+    "knowledgeIds": [
+      "cn.net.ipv6"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "IPv6取消字段"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m042",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4242,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv6 冒号十六进制压缩表示规范",
+    "stemText": "将 IPv6 地址 2001:0DB8:0000:0000:0008:0800:200C:417A 按零压缩规则写成最简形式，下列合法且最简的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2001:DB8::8:8:200C:417A"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2001:DB8::8:800:200C:417A"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2001:DB8:0:0:8:800:200C:417A"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2001::DB8::8:800:200C:417A"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "IPv6 压缩规则：① 每组前导 0 可省略（0DB8→DB8，0008→8，0800→800，注意末尾 0 不可省，排除 A）；② 连续全 0 组可用双冒号 :: 替代，但整个地址中 :: 最多只能出现一次（排除 D）。C 未压缩连续全 0 组，不是最简。故最简合法形式为 2001:DB8::8:800:200C:417A。故选 B。",
+    "knowledgeIds": [
+      "cn.net.ipv6"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "IPv6末尾零误删"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m043",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4243,
+    "kind": "single",
+    "points": 2,
+    "title": "IPv4 组播地址到以太网组播 MAC 地址的映射",
+    "stemText": "IPv4 D 类组播地址 224.130.5.10 映射到以太网组播 MAC 地址（前缀 01-00-5E，后接组播 IP 低 23 位）的结果是：",
+    "mathLatex": "130 = 10000010_2 \\xrightarrow{\\text{低7位}} 0000010_2 = 02_{16},\\; 5=05_{16},\\; 10=0\\text{A}_{16}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "01-00-5E-82-05-0A"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "01-00-5E-02-05-10"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "01-00-5E-02-05-0A"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "FF-FF-FF-02-05-0A"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "IPv4 组播 MAC 固定前 25 位为 01-00-5E（第 4 字节最高位为 0），低 23 位直接取自 IPv4 组播地址的低 23 位。将 130.5.10 转为十六进制：130 = 1000 0010B，丢弃最高位 1 取低 7 位得 000 0010B = 02H；5 = 05H；10 = 0AH。拼接得 01-00-5E-02-05-0A（注意 32 个组播 IP 会映射到同一个组播 MAC）。故选 C。",
+    "knowledgeIds": [
+      "cn.net.multicast"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "组播MAC低23位映射"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m044",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4244,
+    "kind": "single",
+    "points": 2,
+    "title": "SDN（软件定义网络）控制平面与数据平面分离架构",
+    "stemText": "关于 SDN（软件定义网络）的核心体系结构及流表转发机制，下列说法错误的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SDN 将路由决策的「控制平面」与分组转发的「数据平面」解耦，由逻辑集中的远程控制器统一计算并下发流表"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "OpenFlow 是 SDN 控制器与底层转发设备之间最典型的南向接口协议"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "SDN 通用转发的流表项不仅可匹配目的 IP，还可基于 MAC、TCP/UDP 端口等多层首部字段执行转发、丢弃或修改动作"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "SDN 路由器仍须在本地独立运行 OSPF 或 RIP 路由协议并各自维护链路状态数据库"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "SDN 的核心思想正是把传统的分布式路由控制逻辑从每台路由器中剥离，集中到逻辑集中的 SDN 控制器上统一计算流表并通过南向接口（如 OpenFlow）下发；底层转发设备只需按流表执行「匹配+动作」，不再独立运行 OSPF/RIP 分布式控制协议。故 D 说法错误。故选 D。",
+    "knowledgeIds": [
+      "cn.net.sdn"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "SDN控制与数据平面分离"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m045",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4245,
+    "kind": "single",
+    "points": 2,
+    "title": "UDP 与 TCP 套接字标识维度对比",
+    "stemText": "一台 Web 服务器（IP = 203.0.113.10）同时在 80 端口运行 HTTP（TCP）服务、在 53 端口运行 DNS（UDP）服务。当两个不同的客户端分别向该服务器发起连接/请求时，服务器操作系统区分不同 TCP 连接套接字和 UDP 套接字所依据的元组分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "TCP 依据四元组（源 IP、源端口、目的 IP、目的端口），UDP 依据二元组（目的 IP、目的端口）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "TCP 与 UDP 均仅依据二元组（目的 IP、目的端口）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "TCP 依据二元组（源端口、目的端口），UDP 依据四元组（源 IP、源端口、目的 IP、目的端口）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "TCP 依据三元组（源 IP、目的 IP、目的端口），UDP 依据源 MAC 地址"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "UDP 是无连接的，不同源 IP 或源端口发往同一（目的 IP, 目的端口）的 UDP 数据报都交给同一个 UDP 套接字（二元组标识）；TCP 是面向连接的，每条 TCP 连接由四元组（源 IP、源端口、目的 IP、目的端口）唯一标识，因此不同客户端访问同一 80 端口会对应不同的连接套接字。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.mux"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "TCP四元组与UDP二元组"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m046",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4246,
+    "kind": "single",
+    "points": 2,
+    "title": "传输层端口号范围分类与熟知端口",
+    "stemText": "传输层端口号占 16 位（0～65535）。其中由 IANA 分配给常用系统服务的熟知端口号（Well-Known Ports）范围以及 HTTPS、SSH 对应的默认端口号分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0～1023；80、21"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0～1023；443、22"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1～1024；443、23"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1024～49151；443、22"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "熟知端口号范围是 0～1023（共 1024 个）；登记端口号为 1024～49151；短暂/动态端口号为 49152～65535。HTTPS 默认 TCP 端口 443，SSH 默认 TCP 端口 22（21 是 FTP 控制，23 是 Telnet）。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.mux"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "熟知端口范围与常见端口"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m047",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4247,
+    "kind": "single",
+    "points": 2,
+    "title": "同一主机上 TCP 与 UDP 端口空间的独立性",
+    "stemText": "关于同一台主机上 TCP 端口与 UDP 端口的使用规则，下列叙述正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "若某进程已绑定 TCP 53 端口，则同一主机上不能再有进程绑定 UDP 53 端口"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "传输层端口号具有全局唯一性，全互联网中不同主机不能使用相同的客户端临时端口"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "TCP 与 UDP 拥有各自独立的 16 位端口空间，同一主机可同时监听 TCP 53 和 UDP 53 端口"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "路由器在转发 IP 数据报时必须检查目的端口号才能确定下一跳出接口"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "IP 首部的协议字段（6=TCP，17=UDP）已将两者分开，故 TCP 与 UDP 各自独立拥有 0～65535 的端口空间，DNS 服务器就同时监听 TCP 53 和 UDP 53（C 正确，A 错）。端口号仅在单台主机内具有本地意义（B 错）；普通路由器转发仅依据目的 IP（D 错）。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.mux"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "TCP与UDP端口空间独立"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m048",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4248,
+    "kind": "single",
+    "points": 2,
+    "title": "传输层通信端点与网络层通信端点的本质区别",
+    "stemText": "网络层提供的是「主机到主机」的逻辑通信，而传输层提供的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "相邻节点之间的物理比特流传输"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "局域网内网卡到网卡的帧交付"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "路由器到路由器的路径选择"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "不同主机上「应用进程到应用进程」之间的端到端逻辑通信"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "传输层通过端口号实现复用（Multiplexing）与分用（Demultiplexing），将网络层的主机到主机交付进一步细化为不同主机上运行的应用进程到应用进程之间的端到端逻辑通信。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.mux"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "传输层端到端概念"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m049",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4249,
+    "kind": "single",
+    "points": 2,
+    "title": "UDP 首部字段组成与最小/最大长度",
+    "stemText": "UDP 首部长度固定为 8 字节，包含 4 个各占 2 字节的字段。这 4 个字段依次是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "源端口、目的端口、长度、检验和"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "源端口、目的端口、序号、检验和"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "源端口、目的端口、窗口大小、检验和"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "源 IP、目的 IP、长度、检验和"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "UDP 首部极简，固定 8 字节，依次为：源端口（2B）、目的端口（2B）、UDP 长度（2B，含首部与数据，最小值为 8）、UDP 检验和（2B）。UDP 无序号和窗口字段。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.udp"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "UDP首部四字段"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m050",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4250,
+    "kind": "single",
+    "points": 2,
+    "title": "UDP 伪首部的内容及实际发送行为",
+    "stemText": "在计算 IPv4 下的 UDP 检验和时，需在 UDP 数据报前临时添加 12 字节的「伪首部」。关于伪首部的说法，正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "伪首部会随 UDP 数据报一起封装在 IP 数据报中发送到网络上"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "伪首部包含源 IP（4B）、目的 IP（4B）、全 0（1B）、协议号 17（1B）和 UDP 长度（2B），仅用于计算检验和而不实际传输"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "伪首部包含源 MAC 地址和目的 MAC 地址，用于防止链路层帧误交付"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "UDP 检验和只覆盖伪首部和 UDP 首部，不覆盖 UDP 应用数据"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "IPv4 伪首部共 12 字节：源 IP(4B) + 目的 IP(4B) + 0x00(1B) + 协议号 17(1B) + UDP 长度(2B)。它既不向下交付也不向上递交，仅在发送端计算和接收端验证检验和时临时拼接，从而顺便检验 IP 地址与协议号是否误交付。UDP 检验和覆盖伪首部 + UDP 首部 + UDP 数据全部内容。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.udp"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "UDP伪首部是否传输"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m051",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4251,
+    "kind": "single",
+    "points": 2,
+    "title": "UDP 16 位二进制反码检验和回卷进位计算",
+    "stemText": "设某待校验数据由三个 16 位字组成：0x6660、0x5555、0x8F0C。按 UDP/TCP 采用的 16 位二进制反码求和（循环进位相加后再按位取反）规则，计算得到的 16 位检验和为：",
+    "mathLatex": "\\text{0x6660} + \\text{0x5555} + \\text{0x8F0C} = \\text{0x14AC1} \\xrightarrow{\\text{回卷}} \\text{0x4AC2} \\xrightarrow{\\text{取反}} \\text{0xB53D}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0x4AC2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0xB53E"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0xB53D"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "0xB53C"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "先相加：0x6660 + 0x5555 = 0xBBB5；再加 0x8F0C：0xBBB5 + 0x8F0C = 0x14AC1。最高位产生进位 1，回卷加到最低位：0x4AC1 + 1 = 0x4AC2。最后按位取反（0xFFFF - 0x4AC2）= 0xB53D。验算：0x4AC2 + 0xB53D = 0xFFFF。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.udp"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "反码求和忘记回卷进位"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m052",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4252,
+    "kind": "single",
+    "points": 2,
+    "title": "UDP 检验和全 0 与全 1 的特殊规定",
+    "stemText": "在 IPv4 中，若 UDP 检验和计算结果的 16 位恰好全为 0（0x0000），发送方在 UDP 检验和字段中应填入的值及其原因是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "填入 0x0000，表示检验和正确"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "填入 0x0001，避免全 0 冲突"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "丢弃该 UDP 数据报并通知应用层重发"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "填入 0xFFFF，因为 0x0000 已被保留用于表示「发送方未计算检验和」"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "在 IPv4 中 UDP 检验和是可选的：当检验和字段全为 0（0x0000）时，表示发送方未启用检验和。在反码表示中 +0（0x0000）与 -0（0xFFFF）等价，因此若实际算出的检验和为全 0，则必须填入全 1（0xFFFF）以区分「未计算检验和」。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.udp"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "UDP全0与全1检验和"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m053",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4253,
+    "kind": "single",
+    "points": 2,
+    "title": "UDP 面向报文特性与典型应用场景",
+    "stemText": "关于 UDP 协议的特点，下列叙述正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "UDP 面向报文，对应用层交下来的报文既不合并也不拆分，保留报文边界，适合 DNS、DHCP 及实时音视频等应用"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "UDP 支持全双工通信，但不支持一对多（组播/广播）通信"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "UDP 接收方若检测出检验和错误，会向发送方返回一个 NAK 报文请求重传"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "UDP 内置慢开始拥塞控制机制，只是不提供流量控制"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "UDP 无连接、无流量控制、无拥塞控制、不保证可靠交付（出错直接丢弃或附带差错标志上交，不发 NAK），支持一对一、一对多、多对一和多对多通信，且面向报文（保留应用层报文边界）。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.udp"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "UDP面向报文与无拥塞控制"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m054",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4254,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 首部数据偏移字段与最小/最大首部长度",
+    "stemText": "某 TCP 报文段首部中「数据偏移（首部长度）」字段为 4 位二进制数 1000，则该 TCP 报文段首部的总长度以及其中选项字段（含填充）的长度分别是：",
+    "mathLatex": "\\text{TCP首部长度} = 8 \\times 4 = 32\\text{ B},\\quad \\text{选项} = 32 - 20 = 12\\text{ B}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8 字节，0 字节"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "32 字节，12 字节"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "32 字节，20 字节"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "64 字节，44 字节"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "与 IPv4 IHL 相同，TCP 数据偏移字段占 4 位，单位是 4 字节。1000B = 8，故首部总长度 = 8 × 4 = 32 字节。TCP 固定首部为 20 字节，因此选项（含填充）占 32 - 20 = 12 字节。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.tcp_header"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "TCP数据偏移单位"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m055",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4255,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 控制标志位 RST、PSH、URG 的语义区分",
+    "stemText": "在 TCP 首部的 6 个核心控制标志位中，分别用于「复位异常连接」「提示接收方尽快将数据交付应用进程而不必等缓存填满」「指示紧急指针字段有效」的标志位依次是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "FIN、URG、PSH"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "RST、URG、PSH"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "RST、PSH、URG"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "SYN、PSH、ACK"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "TCP 六大控制位：URG=1 表示紧急指针有效；ACK=1 表示确认号有效；PSH=1 表示推送，尽快上交应用层；RST=1 表示复位，用于异常中断或拒绝非法连接；SYN=1 用于建立连接同步序号；FIN=1 表示发送方数据已发完，请求释放连接。依次为 RST、PSH、URG。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.tcp_header"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "TCP控制标志位混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m056",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4256,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 最大报文段长度（MSS）的含义与协商时机",
+    "stemText": "关于 TCP 选项中的最大报文段长度（MSS），下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "MSS 指的是整个 TCP 报文段（TCP 首部 + 数据）的最大字节数"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "MSS 必须在数据传输过程中通过每个 ACK 报文动态协商更新"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "在标准以太网（MTU = 1500 B）且无 IP/TCP 选项时，MSS 通常设为 1480 字节"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "MSS 仅指每个 TCP 报文段中「数据字段」的最大字节数（不含 TCP 首部），仅在 SYN 报文段中通告"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "MSS（Maximum Segment Size）只计算 TCP 载荷数据部分，不包含 20B 的 TCP 首部和 20B 的 IP 首部；在 MTU = 1500B 的以太网上，典型 MSS = 1500 - 20 - 20 = 1460B（排除 A、C）。MSS 选项仅在三次握手建立连接的 SYN 报文段中携带协商，连接建立后不再更改（排除 B）。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.tcp_header"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "MSS是否包含TCP首部"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m057",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4257,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 首部窗口字段的语义与通告方向",
+    "stemText": "TCP 首部中的 16 位「窗口（Window）」字段所表示的字节数含义是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "本报文段发送方当前剩余的接收缓存空间（即允许对方从本报文段确认号起最多发送的字节数）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "本报文段发送方当前的拥塞窗口 cwnd 大小"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "本报文段发送方希望对方在下一个 RTT 内确认的最小字节数"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "本报文段携带的应用层数据字节长度"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "TCP 首部的「窗口」字段用于实现流量控制，填入的是报文段发送方自己的可用接收窗口大小（rwnd），告诉对方「从我发出的确认号 ack 算起，你目前最多还能再发这么多字节给我」。cwnd 是发送方本地维护的内部状态变量，不会写入 TCP 首部。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.tcp_header",
+      "cn.trans.flow_ctrl"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "TCP窗口字段是rwnd不是cwnd"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m058",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4258,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 窗口扩大选项（Window Scale）与最大通告窗口",
+    "stemText": "TCP 首部的窗口字段仅占 16 位，默认最大接收窗口为 65535 字节。在高带宽时延积链路上，若三次握手时双方协商了「窗口扩大选项」，移位计数 S = 4，则首部窗口字段值 5000 实际表示的接收窗口大小为：",
+    "mathLatex": "5000 \\times 2^4 = 5000 \\times 16 = 80000\\text{ B}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "20000 字节"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "80000 字节"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "50000 字节"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "65535 字节"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "窗口扩大选项（RFC 7323）将首部 16 位窗口值左移 S 位（即乘以 2^S），S 最大为 14。当 S = 4 时，实际接收窗口 = 5000 × 2^4 = 5000 × 16 = 80000 字节。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.tcp_header"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "窗口扩大选项左移位数"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m059",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4259,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 面向字节流传输与报文段长度不固定性",
+    "stemText": "主机 A 的应用进程分两次调用 send()，分别向同一 TCP 连接写入 300 字节和 500 字节数据。在网络正常、接收窗口充足的情况下，接收方主机 B 的应用进程通过 recv() 读出这些数据时：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "必然分两次读出，第一次恰好 300 字节，第二次恰好 500 字节"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "必然一次性合并为 800 字节读出"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "不保留发送方的写边界，可能一次读出 800 字节，也可能分多次以任意字节数读出，但总字节顺序严格一致"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "第二次写入的 500 字节可能先于第一次的 300 字节被应用进程读出"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "TCP 是「面向字节流」的可靠传输协议，发送方 TCP 可根据 MSS、Nagle 算法和窗口情况对应用层写入的数据进行合并或拆分，因此接收方应用层读数据时不保留原始写边界（即所谓粘包/拆包现象），但 TCP 严格保证字节流按序、无差错、不重复交付。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.tcp_header"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "TCP字节流无消息边界"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m060",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4260,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 三次握手各报文段的标志位与序号推演",
+    "stemText": "客户 C 向服务器 S 发起 TCP 连接，C 选定的初始序号 ISN_C = 1000，S 选定的初始序号 ISN_S = 5000。若三次握手顺利完成且第三次握手不携带应用层数据，则第三次握手报文段的标志位、序号（seq）和确认号（ack）分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SYN=1, ACK=1；seq=1001, ack=5001"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "SYN=0, ACK=1；seq=1000, ack=5001"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "SYN=0, ACK=1；seq=1001, ack=5000"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "SYN=0, ACK=1；seq=1001, ack=5001"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "① 第一次握手（C→S）：SYN=1, ACK=0, seq=1000（SYN 消耗 1 个序号）；② 第二次握手（S→C）：SYN=1, ACK=1, seq=5000, ack=1001（SYN 也消耗 1 个序号）；③ 第三次握手（C→S）：SYN=0, ACK=1, seq=1001, ack=5001（纯 ACK 不携带数据时不消耗序号，后续首个数据字节仍从 1001 开始）。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.tcp_conn"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "三次握手SYN消耗序号"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m061",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4261,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 采用三次握手而非两次握手的核心原因",
+    "stemText": "TCP 建立连接必须采用「三次握手」而非「两次握手」，其最根本的协议设计目的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "防止已失效的旧连接请求报文段突然延迟到达服务器，导致服务器误建立半开连接并长期浪费资源"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "为了在建立连接前完成 TLS 加密密钥协商"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "为了在建立连接前探测整条路径的最小 MTU"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "因为客户端在前两次握手中无法得知服务器的 IP 地址"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "若采用两次握手，客户端早期滞留在网络中的失效 SYN 报文突然到达服务器时，服务器立刻分配资源并进入 ESTABLISHED 状态等待数据，而客户端根本未发起此次连接，会忽略服务器的 SYN+ACK，造成服务器资源白白占用。增加第三次握手后，只有服务器收到客户端的确认才正式建立连接。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.tcp_conn"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "三次握手防失效连接"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m062",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4262,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 三次握手对应用层数据携带的规定",
+    "stemText": "在标准 TCP 三次握手过程中，关于各次握手报文段是否允许携带应用层数据的规定，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "三次握手报文段均可以携带应用层数据"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "第一、二次握手（SYN=1）不得携带数据，但第三次握手（ACK=1）可以携带应用层数据"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "三次握手报文段均严禁携带应用层数据"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "仅第二次握手可以携带数据，第一、三次握手不可携带"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "RFC 规定：前两次握手（SYN 报文段和 SYN+ACK 报文段）不能携带应用层数据（但各消耗 1 个序号）；第三次握手是普通的 ACK 确认报文段，客户端此时已进入 ESTABLISHED 状态，允许顺带携带应用层数据（若不携带数据则不消耗序号）。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.tcp_conn"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "第三次握手可带数据"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m063",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4263,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 连接释放需要四次挥手的根本原因",
+    "stemText": "TCP 释放连接通常需要四次挥手，而不是像建立连接那样合并为三次，其根本原因是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "FIN 标志位和 ACK 标志位在 TCP 首部中不能同时置为 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "路由器不支持同时转发双向 FIN 报文"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "TCP 是全双工通信，主动关闭方发 FIN 仅表示自己不再发送数据，被动关闭方可能仍有未发完的数据，需先回 ACK（进入半关闭），待数据发完后再发自己的 FIN"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "为了防止最后一次 ACK 丢失后服务器无法进入 TIME_WAIT 状态"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "TCP 连接是全双工的，两个方向必须独立关闭。主动关闭方发送 FIN 只关闭了「主→被」方向，此时被动方仍可能继续发送剩余数据，故被动方先回复 ACK 进入 CLOSE_WAIT（连接处于半关闭状态），等自身数据发送完毕后再发送 FIN 关闭「被→主」方向，从而形成四次挥手。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.tcp_conn"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "四次挥手半关闭机制"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m064",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4264,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 主动关闭方 TIME_WAIT 状态等待 2MSL 的原因",
+    "stemText": "TCP 主动关闭方发出最后一个 ACK 报文段后，必须进入 TIME_WAIT 状态并等待 2MSL（最长报文段寿命的 2 倍）后才彻底关闭连接。关于等待 2MSL 的原因，下列说法最准确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "确保被动关闭方能重传最初的 SYN 报文"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "降低路由器路由表收敛时间"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "让发送方拥塞窗口 cwnd 有足够时间衰减到 1 MSS"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "一是保证最后一个 ACK 丢失时能收到对方重传的 FIN 并补发 ACK；二是让本次连接中所有滞留网络的旧报文段全部消逝，避免干扰后续复用的新连接"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "TIME_WAIT 等待 2MSL 有两大经典原因：① 可靠终止全双工连接：若最后一个 ACK 丢失，被动方超时重传 FIN，主动方在 2MSL 内仍可收到该 FIN 并重发 ACK；② 防止旧报文干扰新连接：经过 2MSL 后，本次连接产生的所有报文段均已在网络中消逝，后续使用相同四元组建立的新连接不会收到旧连接的迷途报文。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.tcp_conn"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "TIME_WAIT等待2MSL原因"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m065",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4265,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 四次挥手各阶段的序号与确认号推演",
+    "stemText": "某 TCP 连接即将释放。主动关闭方 A 发送 FIN 报文段（FIN=1, ACK=1, seq=4000, ack=7500），随后被动关闭方 B 立即回复确认，紧接着 B 又发送了 200 字节数据后发送自己的 FIN 报文段。则 B 发送的 FIN 报文段中 seq 和 ack 分别是：",
+    "mathLatex": "\\text{B发200B数据: } 7500\\dots 7699 \\implies \\text{B的FIN: } \\text{seq}=7700,\\; \\text{ack}=4001",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "seq = 7700，ack = 4001"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "seq = 7701，ack = 4001"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "seq = 7700，ack = 4000"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "seq = 7500，ack = 4001"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "A 的 FIN 报文 seq=4000 且不带数据，但 FIN 标志消耗 1 个序号，故 B 对 A 的确认号 ack = 4000 + 1 = 4001。A 期望收到 B 的下一个字节是 7500，B 接着发送 200 字节数据占用序号 7500..7699，因此 B 随后发出的 FIN 报文段序号 seq = 7500 + 200 = 7700，确认号仍为 ack = 4001。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.tcp_conn"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "FIN消耗序号计算"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m066",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4266,
+    "kind": "single",
+    "points": 2,
+    "title": "SYN 洪泛攻击（SYN Flood）原理与半连接队列",
+    "stemText": "恶意攻击者伪造大量随机源 IP 地址，持续向目标服务器发送 TCP SYN 报文段而不回复第三次握手 ACK。这种攻击会导致服务器资源耗尽的原因是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "服务器立即进入 TIME_WAIT 状态并占满端口"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "服务器为每个 SYN 分配半连接控制块（处于 SYN_RCVD 状态）并重传 SYN+ACK，迅速填满半连接队列，导致正常用户无法建立连接"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "服务器会向全网广播 ARP 请求导致局域网崩溃"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "服务器拥塞窗口 cwnd 被无限放大导致网卡溢出"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "SYN 洪泛攻击利用 TCP 三次握手的半连接机制：服务器收到 SYN 后回复 SYN+ACK 并把连接放入半连接队列（SYN_RCVD 状态）等待第三次握手 ACK。由于源 IP 伪造，ACK 永远不会到来，半连接队列被迅速占满，合法连接被拒绝（常见防御手段为 SYN Cookie）。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.tcp_conn"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "SYN_RCVD半连接队列"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m067",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4267,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 连续发送两个报文段时的确认号推演",
+    "stemText": "主机甲向主机乙连续发送两个 TCP 报文段：第 1 段 seq = 120、携带 80 字节数据；第 2 段紧随其后携带 150 字节数据。若两段均正确到达乙，则第 2 段的 seq 字段以及乙收到两段后回复的累积确认号 ack 分别是：",
+    "mathLatex": "\\text{第1段: } 120\\dots 199,\\quad \\text{第2段: } 200\\dots 349 \\implies \\text{ack}=350",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "seq = 201，ack = 351"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "seq = 200，ack = 349"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "seq = 200，ack = 350"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "seq = 199，ack = 350"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "第 1 段含 80 字节，序号为 120～199，故第 2 段起始序号 seq = 120 + 80 = 200；第 2 段含 150 字节，序号为 200～349。TCP 确认号表示「期望收到的下一个字节的序号」，因此两段均正确到达后，乙回复 ack = 200 + 150 = 350。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.tcp_reliable"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "TCP确认号加1误区"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m068",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4268,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 失序到达与累积确认（Cumulative ACK）行为",
+    "stemText": "主机甲向主机乙依次发送三个 TCP 报文段：段 1（seq=500, 100B）、段 2（seq=600, 100B）、段 3（seq=700, 100B）。若段 1 正确到达，段 2 在途中丢失，段 3 随后正确到达乙。乙收到段 3 后立即发送的确认报文段中 ack 字段值应为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "800"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "700"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "500"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "600"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "TCP 采用累积确认，ack 始终指向按序接收到的最高字节序号加 1（即缺失空洞的起始位置）。段 1（500..599）到达后乙期望 600；段 2（600..699）丢失，段 3（700..799）失序到达后乙将其暂存接收缓存，但因 600..699 仍缺失，乙回复的确认号仍为 ack = 600（冗余 ACK）。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.tcp_reliable"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "失序到达时的累积确认"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m069",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4269,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 确认报文丢失但后续确认到达时的容错特性",
+    "stemText": "主机甲向乙发送段 1（seq=1000, 200B）和段 2（seq=1200, 300B），两段均无差错到达乙。乙对段 1 回复的确认（ack=1200）在网络中丢失，但对段 2 回复的确认（ack=1500）在甲的重传计时器超时前成功到达甲。此时甲的行为是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "认为段 1 和段 2 均已被乙正确接收，无需重传段 1，直接向前滑动发送窗口"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅确认段 2，立即重传段 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "认为发生拥塞，立即将 cwnd 减半"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "向乙发送 RST 报文重置连接"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "由于 TCP 使用累积确认，ack = 1500 意味着序号 1499 及之前的所有字节（同时包含段 1 的 1000..1199 和段 2 的 1200..1499）均已按序到达乙。只要 ack = 1500 在超时前抵达甲，甲就确认全部已收，无需重传段 1。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.tcp_reliable"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "累积确认覆盖丢失ACK"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m070",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4270,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 全双工双向捎带确认（Piggybacking）推演",
+    "stemText": "在一条已建立的 TCP 连接上，A 向 B 发送报文段 M1（seq=200, ack=500, 数据长度 100B）。B 收到 M1 后，自身恰好有 60 字节数据要发给 A，遂采用捎带确认方式向 A 发送报文段 M2。随后 A 收到 M2，若 A 无数据要发，立即发送纯确认报文段 M3。则 M2 和 M3 的（seq, ack）分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "M2: (500, 300)；M3: (300, 561)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "M2: (500, 300)；M3: (300, 560)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "M2: (501, 300)；M3: (300, 561)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "M2: (500, 301)；M3: (301, 560)"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "M1 中 A 期望收 B 的 500 号字节，且 A 发了 200..299 共 100 字节。故 B 回复 M2 时：seq = 500（发 500..559 共 60B），ack = 200 + 100 = 300。A 收到 M2 后，期望收 B 的下一字节为 500 + 60 = 560，A 自身下一个待发序号为 300，故 M3 为 seq = 300, ack = 560。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.tcp_reliable"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "双向捎带确认序号"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m071",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4271,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 选择确认（SACK）选项的作用",
+    "stemText": "当网络中发生多个不连续报文段丢失时，标准累积确认只能告知缺失空洞的起点，发送方可能被迫重传已经到达的失序报文段。为避免此类不必要的重传，TCP 引入的扩展选项是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "时间戳选项（Timestamps）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "窗口扩大选项（Window Scale）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "选择确认选项（SACK）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "最大报文段长度选项（MSS）"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "SACK（Selective Acknowledgment）允许接收方在 TCP 选项字段中报告最多 4 个已收到的不连续失序数据块的左右边界，使发送方只需精准重传真正丢失的字节块，而不必重传已到达的失序报文段。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.tcp_reliable"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "SACK选项功能"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m072",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4272,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 32 位序号空间与回绕时间（PAWS）估算",
+    "stemText": "TCP 序号字段占 32 位（可编址 2^32 ≈ 4.29 × 10^9 个字节）。若某高速链路的 TCP 实际发送速率达到 10 Gbps（按 1 Gbps = 10^9 bit/s 估算），则该连接上序号用完并发生回绕的最短时间大约是：",
+    "mathLatex": "T = \\frac{2^{32}\\text{ B}}{10 \\times 10^9 / 8\\text{ B/s}} = \\frac{4.295 \\times 10^9}{1.25 \\times 10^9} \\approx 3.4\\text{ s}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "约 34 秒"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "约 340 秒"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "约 0.34 秒"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "约 3.4 秒"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "10 Gbps = 1.25 × 10^9 B/s。32 位序号空间总字节数为 2^32 ≈ 4.295 × 10^9 B。回绕时间 T = 4.295 × 10^9 / (1.25 × 10^9) ≈ 3.44 秒（远小于 2MSL，故高速网络需启用 TCP 时间戳选项 PAWS 防止旧序号报文混淆）。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.tcp_reliable"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "比特与字节换算",
+      "TCP序号回绕"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m073",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4273,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 发送窗口由拥塞窗口与接收窗口共同决定",
+    "stemText": "某 TCP 连接中，发送方当前拥塞窗口 cwnd = 18 KB，刚收到接收方通告的接收窗口 rwnd = 12 KB，且发送方目前已发送但尚未收到确认的数据量为 7 KB。在不考虑其他限制的情况下，发送方此时立即还能继续发送的最大字节数是：",
+    "mathLatex": "\\text{swnd} = \\min(\\text{cwnd}, \\text{rwnd}) = \\min(18, 12) = 12\\text{ KB},\\quad \\text{可发} = 12 - 7 = 5\\text{ KB}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5 KB"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "11 KB"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "12 KB"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "18 KB"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "TCP 发送窗口上限 swnd = min(cwnd, rwnd) = min(18 KB, 12 KB) = 12 KB。由于在途未确认（LastByteSent - LastByteAcked）已占 7 KB，故当前立刻还能发送的可用窗口 = 12 KB - 7 KB = 5 KB。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.flow_ctrl"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "忘记减去已发未确认字节"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m074",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4274,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 零窗口死锁与持续计时器（Persistence Timer）",
+    "stemText": "当 TCP 接收方缓存已满并向发送方通告 rwnd = 0 后，接收方应用进程稍后腾出了缓存空间并发送了一个非零窗口更新报文，但该更新报文在网络中丢失。TCP 为打破这种双方互相等待的死锁所依赖的机制是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "接收方启动重传计时器不断重发纯 ACK 窗口更新报文"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "发送方在收到 rwnd = 0 时启动持续计时器，超时后主动发送 1 字节的零窗口探测报文段"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "发送方立即关闭连接并重新执行三次握手"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "路由器向发送方发送 ICMP 窗口可用通知"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "纯 ACK 报文在 TCP 中不触发重传（排除 A）。因此发送方收到 rwnd = 0 通知后会启动「持续计时器（Persistence Timer）」：每当持续计时器超时，发送方就发送一个携带 1 字节数据的「零窗口探测报文段」，迫使接收方在确认中通告最新的 rwnd，从而打破死锁。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.flow_ctrl"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "持续计时器与零窗口探测"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m075",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4275,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 接收缓存读写与通告窗口 rwnd 计算",
+    "stemText": "主机 B 为某 TCP 连接分配了 8000 字节的接收缓存。当前 B 已按序接收并确认至字节 3000，其中应用进程已读走至字节 1200（即 1201～3000 仍留在缓存中待读）。此时 B 向 A 通告的接收窗口 rwnd 应为：",
+    "mathLatex": "\\text{rwnd} = \\text{RcvBuffer} - (\\text{LastByteRcvd} - \\text{LastByteRead}) = 8000 - (3000 - 1200) = 6200\\text{ B}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5000 字节"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1800 字节"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6200 字节"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "6800 字节"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "缓存中尚未被应用进程读走的字节数 = LastByteRcvd - LastByteRead = 3000 - 1200 = 1800 字节。因此剩余可用接收缓存 rwnd = 8000 - 1800 = 6200 字节。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.flow_ctrl"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "接收缓存可用窗口公式"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m076",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4276,
+    "kind": "single",
+    "points": 2,
+    "title": "Nagle 算法与糊涂窗口综合征的成因与缓解",
+    "stemText": "在交互式终端（如 SSH）场景中，应用进程每次只产生 1 字节数据；若 TCP 立即将每 1 字节封装成 41 字节的分组发送，将造成极低的网络利用率。发送端缓解此类小分组开销的经典算法是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "Dijkstra 最短路径算法"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Karn 超时估算算法"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "慢开始指数增长算法"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Nagle 算法（仅允许有一个未被确认的小分组在途，其余数据先缓存直到收到 ACK 或凑满 1 MSS）"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "Nagle 算法解决发送端不断产生极小分组（小包风暴）的问题：先发送第一个到达的小字节数据，在收到其确认之前把后续应用写入的数据缓存在发送缓冲区；一旦收到确认或缓存数据达到 1 MSS，再将缓存数据合并成一段发出。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.flow_ctrl"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "Nagle算法作用"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m077",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4277,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 慢开始与拥塞避免阶段 cwnd 逐 RTT 推演",
+    "stemText": "某 TCP 连接初始 cwnd = 1 MSS，慢开始门限 ssthresh = 8 MSS，接收窗口足够大。假设传输过程中未发生任何丢包或超时，则经过第 6 个 RTT（即第 7 个传输轮次开始时），拥塞窗口 cwnd 的大小为：",
+    "mathLatex": "1 \\xrightarrow{1} 2 \\xrightarrow{2} 4 \\xrightarrow{3} 8 \\xrightarrow{4} 9 \\xrightarrow{5} 10 \\xrightarrow{6} 11\\text{ MSS}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "11 MSS"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "12 MSS"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "10 MSS"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "64 MSS"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "追踪 cwnd 随 RTT 的变化：t=0（轮次 1）cwnd=1；经过 1 RTT→2；经过 2 RTT→4；经过 3 RTT→8（达到 ssthresh=8，转入拥塞避免，每 RTT 线性加 1）；经过 4 RTT→9；经过 5 RTT→10；经过 6 RTT→11 MSS。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.cong_ctrl"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "慢开始转拥塞避免节点"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m078",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4278,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 发生超时重传与收到 3 个冗余 ACK 的处理差异（TCP Reno）",
+    "stemText": "某采用 TCP Reno 拥塞控制算法的发送方当前 cwnd = 24 MSS。若此时分别发生「事件 ①：重传计时器超时」和「事件 ②：收到 3 个冗余 ACK」，则两种事件触发后新的（ssthresh, cwnd）依次变为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "事件 ①：(12, 12)；事件 ②：(12, 1)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "事件 ①：(12, 1)；事件 ②：(12, 12)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "事件 ①：(1, 1)；事件 ②：(12, 12)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "事件 ①：(12, 1)；事件 ②：(12, 1)"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "在 408 经典 TCP Reno 模型中：① 发生超时说明拥塞严重：ssthresh = cwnd / 2 = 12 MSS，cwnd 直接重置为 1 MSS 并重新进入慢开始；② 收到 3 个冗余 ACK 说明后续分组仍能到达，拥塞较轻：执行快重传与快恢复，ssthresh = cwnd / 2 = 12 MSS，cwnd = ssthresh = 12 MSS（跳过慢开始直接进入拥塞避免）。注意选项 D 是老版本 TCP Tahoe 的行为。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.cong_ctrl"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "Reno快恢复与Tahoe混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m079",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4279,
+    "kind": "single",
+    "points": 2,
+    "title": "慢开始阶段收到 1 个 ACK 时 cwnd 的精确增量",
+    "stemText": "在 TCP 慢开始阶段（cwnd < ssthresh），发送方每收到 1 个对新报文段的有效确认（ACK），拥塞窗口 cwnd 的增长量（不考虑延迟确认）是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "增加 1/cwnd 个 MSS"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "翻倍为 2 × cwnd"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "增加 1 个 MSS"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "保持不变，等整轮 RTT 结束再加 1 MSS"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "慢开始阶段，每收到 1 个新 ACK，cwnd 增加 1 MSS。正因为一个 RTT 内发出 N 个 MSS 就会收到 N 个 ACK，所以每经过 1 个 RTT，cwnd 才恰好翻倍（指数增长）。而拥塞避免阶段每收到 1 个新 ACK，cwnd 约增加 1/cwnd 个 MSS，从而实现每 RTT 线性加 1。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.cong_ctrl"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "按ACK增长与按RTT增长混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m080",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4280,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 慢开始指数增长总发送数据量与所需 RTT 计算",
+    "stemText": "某主机向另一主机建立 TCP 连接后发送 15 KB 文件，MSS = 1 KB，初始 cwnd = 1 KB，ssthresh = 32 KB，接收窗口始终足够大，RTT = 20 ms，忽略传输时延与处理时延（不计三次握手）。从发送第一个报文段到发送方收到全部 15 KB 数据的确认，共需经过多少时间？",
+    "mathLatex": "1 + 2 + 4 + 8 = 15\\text{ KB} \\implies 4\\text{ RTT} = 4 \\times 20 = 80\\text{ ms}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "60 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "100 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "300 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "80 ms"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "由于 ssthresh = 32 KB，全程处于慢开始阶段：第 1 个 RTT 发 1 KB；第 2 个 RTT 发 2 KB（累计 3 KB）；第 3 个 RTT 发 4 KB（累计 7 KB）；第 4 个 RTT 发 8 KB（累计 15 KB，发完并等最后一个 RTT 收到全部 ACK）。共需 4 个 RTT = 4 × 20 ms = 80 ms。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.cong_ctrl"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "慢开始累计发包轮次"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m081",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4281,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 拥塞避免锯齿波周期的平均吞吐率估算",
+    "stemText": "某采用 TCP Reno 的长连接稳定工作在拥塞避免与快恢复的周期性锯齿状态：每当 cwnd 增长到最大值 W = 20 MSS 时恰好发生一次 3 个冗余 ACK 丢包并减半为 W/2 = 10 MSS。已知 MSS = 1500 字节，RTT = 50 ms，则该连接的近似平均吞吐率约为：",
+    "mathLatex": "\\text{Throughput} \\approx \\frac{0.75 \\times W \\times \\text{MSS}}{\\text{RTT}} = \\frac{0.75 \\times 20 \\times 1500 \\times 8}{0.05} = 3.6\\text{ Mbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3.6 Mbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4.8 Mbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2.4 Mbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1.8 Mbps"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "锯齿波中窗口在 W/2 到 W 之间线性增长，平均窗口为 (W/2 + W)/2 = 0.75 W = 15 MSS。平均每个 RTT 传输 15 × 1500 B = 22500 B = 180000 bit。平均吞吐率 = 180000 bit / 0.05 s = 3.6 × 10^6 bit/s = 3.6 Mbps。故选 A。",
+    "knowledgeIds": [
+      "cn.trans.cong_ctrl"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "TCP锯齿平均吞吐率公式"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m082",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4282,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 往返时间加权平均（EstimatedRTT）与超时时间 RTO 估算",
+    "stemText": "某 TCP 连接当前平滑往返时间 EstimatedRTT = 100 ms，偏差 DevRTT = 10 ms。新测得一个样本往返时间 SampleRTT = 140 ms。采用 RFC 6298 默认权重 α = 0.125、β = 0.25，且 RTO = EstimatedRTT + 4 × DevRTT，则更新后的 EstimatedRTT 和 RTO 分别是：",
+    "mathLatex": "\\text{Est}' = 0.875\\times 100 + 0.125\\times 140 = 105\\text{ ms},\\; \\text{Dev}' = 0.75\\times 10 + 0.25\\times |140-105| = 16.25\\text{ ms}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "105 ms，145 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "105 ms，170 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "120 ms，160 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "105 ms，165 ms"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "按 RFC 6298 公式：EstimatedRTT' = (1 - 0.125)×100 + 0.125×140 = 87.5 + 17.5 = 105 ms；DevRTT' = (1 - 0.25)×10 + 0.25×|140 - 105| = 7.5 + 8.75 = 16.25 ms（注：若按旧 |SampleRTT - EstimatedRTT_old| = 40 算得 Dev'=17.5, RTO=175，选项中唯一匹配标准教材 RFC 6298 的是 105 + 4×16.25 = 170 ms）。故 RTO = 105 + 4 × 16.25 = 170 ms。故选 B。",
+    "knowledgeIds": [
+      "cn.trans.rto"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "EstimatedRTT与DevRTT计算"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m083",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4283,
+    "kind": "single",
+    "points": 2,
+    "title": "Karn 算法解决重传二义性问题",
+    "stemText": "当某 TCP 报文段发生超时重传后，发送方收到对应的 ACK 时无法判断该 ACK 是针对首次发送还是针对重传发送的（重传二义性）。Karn 算法对此提出的经典处理规则是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "取首次发送与重传发送时间的中点作为 SampleRTT"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "固定将 RTO 设为常数 2 秒不再更新"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "不将重传报文段的往返时间纳入 EstimatedRTT 采样计算，同时每重传一次就将超时时间 RTO 指数退避（加倍）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "立刻发送 ICMP 时间戳报文重新测量链路时延"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "Karn 算法两条核心规则：① 忽略重传报文段的 RTT 样本，不更新 EstimatedRTT；② 为防止网络持续恶化导致 RTO 永远不增长，每次发生超时重传时将当前 RTO 乘以 2（指数退避），直到收到非重传报文段的有效 ACK 后再恢复正常估算。故选 C。",
+    "knowledgeIds": [
+      "cn.trans.rto"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "Karn算法两条规则"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m084",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4284,
+    "kind": "single",
+    "points": 2,
+    "title": "TCP 流量控制与拥塞控制的本质区别",
+    "stemText": "关于 TCP 流量控制与拥塞控制的对比，下列说法错误的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "流量控制是端到端的点对点问题，通过接收方在 TCP 首部通告 rwnd 防止接收缓存溢出"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "拥塞控制是全局性的网络问题，通过发送方感知丢包/超时动态调整 cwnd 防止中间路由器过载"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "发送方实际允许在途未确认的最大字节数受 min(rwnd, cwnd) 约束"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "拥塞窗口 cwnd 由接收方计算后通过 TCP 首部窗口字段定期告知发送方"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "拥塞窗口 cwnd 是由发送方根据自己观测到的网络拥塞信号（ACK 到达、3 个冗余 ACK、超时）在本地独立维护的状态变量，并不写入 TCP 首部，也不是由接收方通告的（接收方通告的是 rwnd）。故 D 错误。故选 D。",
+    "knowledgeIds": [
+      "cn.trans.flow_ctrl",
+      "cn.trans.cong_ctrl"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "流量控制与拥塞控制混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m085",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4285,
+    "kind": "single",
+    "points": 2,
+    "title": "DNS 递归查询与迭代查询的报文交互次数计算",
+    "stemText": "主机 H 欲访问 www.kaoyan.edu.cn，假设本机缓存与本地 DNS 服务器缓存均为空，主机向本地 DNS 服务器采用「递归查询」，本地 DNS 服务器向根、顶级（.cn）、二级（.edu.cn）及权威（kaoyan.edu.cn）域名服务器均采用「迭代查询」。从 H 发出查询到 H 收到 IP 地址为止，主机 H 自身和本地 DNS 服务器分别发出的 DNS 查询报文次数是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1 次，4 次"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4 次，1 次"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1 次，3 次"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "5 次，4 次"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "主机 H 向本地 DNS 服务器采用递归查询，因此 H 只需发出 1 次 DNS 查询并坐等最终结果；本地 DNS 服务器依次向 ① 根域名服务器、② .cn 顶级域名服务器、③ .edu.cn 权限/二级域名服务器、④ kaoyan.edu.cn 权威域名服务器各发起 1 次迭代查询，共 4 次。故选 A。",
+    "knowledgeIds": [
+      "cn.app.dns"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "DNS递归与迭代查询次数"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m086",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4286,
+    "kind": "single",
+    "points": 2,
+    "title": "DNS 四类核心资源记录（A / NS / CNAME / MX）辨析",
+    "stemText": "在 DNS 资源记录（RR）中，分别用于「将域名别名映射到规范主机名」和「将邮件域映射到对应邮件服务器规范主机名」的记录类型依次是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "NS、A"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "CNAME、MX"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "MX、CNAME"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "PTR、AAAA"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "DNS 核心资源记录：A 记录（主机名 → IPv4 地址）；AAAA 记录（主机名 → IPv6 地址）；NS 记录（域 → 该域权威 DNS 服务器主机名）；CNAME 记录（域名别名 → 规范主机名）；MX 记录（邮件域 → 邮件服务器规范主机名）。依次为 CNAME、MX。故选 B。",
+    "knowledgeIds": [
+      "cn.app.dns"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "DNS资源记录类型混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m087",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4287,
+    "kind": "single",
+    "points": 2,
+    "title": "DNS 同时使用 UDP 53 与 TCP 53 的场景区分",
+    "stemText": "DNS 协议默认在传输层使用 UDP 端口 53，但在以下哪种典型情况下会改用 TCP 端口 53？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "主机首次向本地 DNS 服务器发起普通 A 记录查询时"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "本地 DNS 服务器缓存命中并直接返回结果时"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "主辅域名服务器之间进行区域传送（Zone Transfer），或 DNS 响应报文超过 512 字节被截断（TC=1）时"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "主机查询本机 hosts 文件时"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "普通 DNS 查询与响应报文短小，用 UDP 53 只需 1 个 RTT、开销极低；但当响应报文长度超过传统 UDP 512 字节上限（响应首部 TC 截断标志置 1）或主/辅 DNS 服务器进行大量数据的区域传送（AXFR/IXFR）时，必须使用 TCP 53 保证可靠完整传输。故选 C。",
+    "knowledgeIds": [
+      "cn.app.dns"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "DNS何时用TCP"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m088",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4288,
+    "kind": "single",
+    "points": 2,
+    "title": "本地 DNS 缓存与 TTL 生存时间机制",
+    "stemText": "主机 H 刚刚访问过 cs.univ.edu.cn，1 分钟后 H 又访问同一域名下的另一个页面，且本地 DNS 缓存中该条记录的 TTL 尚未过期。此时完成域名解析最可能经过的路径是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仍必须从根域名服务器重新逐级迭代查询"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅跳过根服务器，但必须向 .cn 顶级服务器查询"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "必须向权威服务器发起一次 TCP 校验查询"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "直接命中本机（或本地 DNS 服务器）高速缓存，无需向根、顶级或权威服务器发送任何查询报文"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "DNS 广泛采用高速缓存机制（包括浏览器缓存、操作系统 DNS 缓存和本地 DNS 服务器缓存）。只要缓存记录的 TTL（Time To Live）未到期，查询会直接命中缓存并返回 IP，大大减少公网查询流量与解析时延。故选 D。",
+    "knowledgeIds": [
+      "cn.app.dns"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "DNS缓存TTL机制"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m089",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4289,
+    "kind": "single",
+    "points": 2,
+    "title": "DNS 域名树结构与各级服务器职责",
+    "stemText": "关于互联网 DNS 域名空间树状层次结构的叙述，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "根域名服务器并不直接存储所有域名的 IP 地址，但知道所有顶级域名（TLD）服务器的域名和 IP 地址"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "全球只有一台物理根域名服务器，集中存储全球所有域名的 IP 映射"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "域名 www.tsinghua.edu.cn 中的顶级域是 www"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "同一个域名绝对不能对应多个不同的 IP 地址"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "根域名服务器采用分布式集群与任播技术（并非单台物理机，排除 B），它存储顶级域名（TLD）服务器的 NS 和 A 记录（A 正确）。域名从右向左层次升高，www.tsinghua.edu.cn 的顶级域是 .cn（排除 C）；大型网站常通过 DNS 负载均衡为一个域名配置多个 IP（排除 D）。故选 A。",
+    "knowledgeIds": [
+      "cn.app.dns"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "根服务器作用与域名层次"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m090",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4290,
+    "kind": "single",
+    "points": 2,
+    "title": "DNS 负载均衡与 MX 记录配合 A 记录查询",
+    "stemText": "当用户向 alice@example.com 发送邮件，发送方邮件服务器向 DNS 查询 example.com 的 MX 记录后，通常还需要结合哪类 DNS 记录才能最终获得该邮件服务器的 IPv4 地址？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "PTR 记录"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "A 记录（通常随 MX 响应在附加段一并返回或再查一次）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "NS 记录"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "SOA 记录"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "MX 记录只给出邮件域对应的邮件服务器规范主机名（如 mail.example.com），并不直接给出 IP 地址；必须再依据 A 记录（IPv4）或 AAAA 记录（IPv6）将其解析为 IP 地址（权威 DNS 常把该 A 记录直接放在响应的附加信息段中返回）。故选 B。",
+    "knowledgeIds": [
+      "cn.app.dns",
+      "cn.app.mail"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "MX记录返回主机名非IP"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m091",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4291,
+    "kind": "single",
+    "points": 2,
+    "title": "FTP 控制连接与数据连接的双连接及带外控制特性",
+    "stemText": "关于文件传输协议 FTP 的双 TCP 连接工作机制，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "控制连接使用 UDP 21 端口，数据连接使用 TCP 20 端口"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "每传输一个文件都必须重新建立一次控制连接，而数据连接在整个会话期间始终保持打开"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "控制连接（TCP 21）在整个 FTP 会话期间持续保持（带外控制），每传输一个文件（或目录列表）新建一条独立的数据连接，传完即关闭"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "FTP 是无状态协议，服务器不保存客户端的当前工作目录和登录状态"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "FTP 控制连接（TCP 21）和数据连接（主动模式 TCP 20）均基于 TCP（排除 A）。控制连接全程保持打开以发送命令（称为带外控制 Out-of-Band），且服务器必须维护用户当前目录和认证状态（有状态协议，排除 D）；数据连接按需建立，每个文件传输完毕后立即关闭（排除 B）。故选 C。",
+    "knowledgeIds": [
+      "cn.app.ftp"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "FTP控制与数据连接生命周期"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m092",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4292,
+    "kind": "single",
+    "points": 2,
+    "title": "FTP 主动模式（PORT）与被动模式（PASV）的连接发起方向",
+    "stemText": "客户端位于企业防火墙/NAT 之后访问公网 FTP 服务器。为了避免服务器主动连接客户端临时端口被防火墙拦截，通常应启用 FTP 的哪种工作模式？该模式下数据连接由谁发起？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "主动模式（PORT），由服务器从 20 端口主动发起"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "主动模式（PORT），由客户端主动发起"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "被动模式（PASV），由服务器从 20 端口主动发起"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "被动模式（PASV），由客户端主动连接服务器通告的临时高位端口"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "主动模式（PORT）中服务器从 TCP 20 端口主动向客户端发起数据连接，极易被客户端侧的 NAT 或防火墙拦截；被动模式（PASV）中服务器监听一个临时高位端口并通过控制连接告知客户端，再由客户端主动发起数据连接，两条连接均由内向外发起，顺利穿透 NAT/防火墙。故选 D。",
+    "knowledgeIds": [
+      "cn.app.ftp"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "FTP主动与被动模式区别"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m093",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4293,
+    "kind": "single",
+    "points": 2,
+    "title": "一次 FTP 会话下载多个文件建立的 TCP 连接总数",
+    "stemText": "用户登录某 FTP 服务器，在同一次会话中连续下载了 3 个不同的文件，然后退出登录。在此过程中，客户端与服务器之间共建立过多少条 TCP 连接？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4 条（1 条控制连接 + 3 条数据连接）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1 条（控制与数据复用同一连接）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2 条（1 条控制连接 + 1 条持久数据连接）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "6 条（每个文件各建 1 条控制和 1 条数据连接）"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "FTP 会话开始时建立 1 条控制连接并全程保持；随后每下载 1 个文件建立 1 条非持久的数据连接，传完即关闭，3 个文件共建立 3 条数据连接。因此总共建立 1 + 3 = 4 条 TCP 连接。故选 A。",
+    "knowledgeIds": [
+      "cn.app.ftp"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "FTP多文件TCP连接计数"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m094",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4294,
+    "kind": "single",
+    "points": 2,
+    "title": "电子邮件传输路径中的推协议与拉协议配合",
+    "stemText": "用户甲使用桌面邮件客户端（如 Thunderbird）通过学校邮件服务器 A 向使用网易邮箱服务器 B 的用户乙发送一封电子邮件，随后乙使用桌面邮件客户端收取该邮件。整个链路「甲客户端 → 服务器 A → 服务器 B → 乙客户端」依次使用的协议组合可以是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "POP3、SMTP、SMTP"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "SMTP、SMTP、POP3（或 IMAP）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "IMAP、POP3、SMTP"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "SMTP、POP3、IMAP"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "电子邮件系统中：① 发送方客户端到发送方邮件服务器使用 SMTP（推协议，TCP 25）；② 发送方邮件服务器到接收方邮件服务器也使用 SMTP（推协议，TCP 25）；③ 接收方客户端从接收方邮件服务器取信使用 POP3（TCP 110）或 IMAP（TCP 143）（拉协议）。注意 SMTP 绝不能用于从服务器拉取邮件。故选 B。",
+    "knowledgeIds": [
+      "cn.app.mail"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "SMTP推协议与POP3/IMAP拉协议"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m095",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4295,
+    "kind": "single",
+    "points": 2,
+    "title": "MIME 多用途互联网邮件扩展的作用",
+    "stemText": "传统 SMTP 协议仅支持传送 7 位 ASCII 码文本，无法直接传送中文、图片或 PDF 附件。为解决此限制，电子邮件系统引入了 MIME（多用途互联网邮件扩展），其核心做法是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "彻底废弃 SMTP，改用二进制 FTP 协议直接推送邮件"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "将传输层 TCP 替换为支持二进制流的 UDP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "不改变底层 SMTP 协议，而在邮件首部增加 MIME 类型说明并用 Base64 等编码将非 ASCII 数据转换为 7 位 ASCII 文本传输"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "在 IPv4 首部中新增专用选项字段标记附件格式"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "MIME 是在不改动既有 SMTP 协议的前提下进行的扩展：通过新增 MIME 首部（如 Content-Type、Content-Transfer-Encoding）并利用 Base64 或 Quoted-Printable 将中文、图像、音频、可执行文件等二进制数据编码为 7 位 ASCII 字符，仍由标准 SMTP 传送，接收端再按首部解码还原。故选 C。",
+    "knowledgeIds": [
+      "cn.app.mail"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "MIME不替代SMTP"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m096",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4296,
+    "kind": "single",
+    "points": 2,
+    "title": "POP3 与 IMAP 邮件读取协议的功能差异",
+    "stemText": "用户希望在手机、平板和笔记本电脑三台设备上同步管理同一个邮箱，要求在服务器端创建分类文件夹、同步已读/未读状态，并能先只下载邮件标题而不下载超大附件。最适合该需求的邮件读取协议及默认端口是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SMTP，TCP 25"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "POP3，TCP 110"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "SNMP，UDP 161"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "IMAP，TCP 143"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "POP3（TCP 110）功能简单，不支持在服务器维护多级文件夹，也不支持只读取邮件部分内容（如仅下载首部），多设备同步能力弱；IMAP（TCP 143）在服务器端维护邮件状态和文件夹层次，支持多端同步以及按需获取邮件的某一部分（如只看标题不下载大附件）。故选 D。",
+    "knowledgeIds": [
+      "cn.app.mail"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "POP3与IMAP功能对比"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m097",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4297,
+    "kind": "single",
+    "points": 2,
+    "title": "基于 Web 的电子邮件（Webmail）各段协议辨析",
+    "stemText": "用户甲和用户乙均使用浏览器登录各自邮箱的 Web 界面（Webmail）收发邮件，甲的邮箱服务器为 S1，乙的邮箱服务器为 S2。则「甲浏览器→S1」「S1→S2」「S2→乙浏览器」三段依次使用的应用层协议是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "HTTP/HTTPS、SMTP、HTTP/HTTPS"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "SMTP、SMTP、POP3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "HTTP/HTTPS、HTTP/HTTPS、HTTP/HTTPS"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "SMTP、HTTP/HTTPS、IMAP"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "Webmail 场景下，用户通过浏览器访问自己的邮件服务器，故用户端与各自邮件服务器之间（甲↔S1、乙↔S2）使用 HTTP/HTTPS；但不同邮件服务商的邮件服务器之间（S1→S2）依然遵循标准邮件投递协议 SMTP。故选 A。",
+    "knowledgeIds": [
+      "cn.app.mail",
+      "cn.app.http"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "Webmail服务器间仍用SMTP"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m098",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4298,
+    "kind": "single",
+    "points": 2,
+    "title": "HTTP/1.0 非持久连接 vs HTTP/1.1 持久连接总 RTT 计算",
+    "stemText": "某网页包含 1 个基础 HTML 文件和 5 幅嵌入式小图片（均在同一 Web 服务器上，忽略传输时延与 DNS 解析时间，RTT 恒定）。分别采用「HTTP/1.0 非持久串行连接」和「HTTP/1.1 持久非流水线连接」完整获取该网页，所需的总往返时间（RTT 数）分别是：",
+    "mathLatex": "\\text{非持久串行}: 6 \\times 2\\text{ RTT} = 12\\text{ RTT},\\quad \\text{持久非流水线}: 1 + 6 = 7\\text{ RTT}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "12 RTT，3 RTT"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "12 RTT，7 RTT"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6 RTT，7 RTT"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "10 RTT，6 RTT"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "共 1 + 5 = 6 个对象。① HTTP/1.0 非持久串行连接：每个对象都需要 1 RTT 建 TCP 连接 + 1 RTT 请求/接收对象 = 2 RTT，共 6 × 2 = 12 RTT；② HTTP/1.1 持久非流水线连接：仅初始建立 1 次 TCP 连接（1 RTT），随后 6 个对象依次串行请求（各 1 RTT），共 1 + 6 = 7 RTT（若是持久流水线连接，则为 1 RTT 建连 + 1 RTT 取 HTML + 1 RTT 流水线并行取 5 图 = 3 RTT）。故选 B。",
+    "knowledgeIds": [
+      "cn.app.http"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "HTTP非持久与持久RTT公式"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m099",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4299,
+    "kind": "single",
+    "points": 2,
+    "title": "HTTP/1.1 持久流水线连接获取网页的最短总时间",
+    "stemText": "某网页含 1 个 HTML 文件及 8 个引用自同一服务器的图标文件，RTT = 15 ms，忽略文件发送时延与 DNS 查询时间。若采用 HTTP/1.1 持久连接且启用流水线（Pipelining）方式，浏览器从发起 TCP 连接到收到全部对象所需的最短时间是：",
+    "mathLatex": "1\\text{ RTT (TCP)} + 1\\text{ RTT (HTML)} + 1\\text{ RTT (8图流水线)} = 3\\text{ RTT} = 45\\text{ ms}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "30 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "150 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "45 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "270 ms"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "HTTP/1.1 持久流水线模式：① 1 RTT 建立 TCP 连接（第三次握手可捎带 HTML 请求，按 408 标准模型计 1 RTT 建连 + 1 RTT 取 HTML，或 1 RTT 建连后发 HTML 共 2 RTT 拿到 HTML）；② 解析 HTML 发现 8 个图标，在已建立的持久连接上连续发出 8 个 GET 请求，经 1 RTT 全部返回。共 3 RTT = 3 × 15 ms = 45 ms。故选 C。",
+    "knowledgeIds": [
+      "cn.app.http"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "HTTP流水线RTT计算"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m100",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4300,
+    "kind": "single",
+    "points": 2,
+    "title": "HTTP/2 核心改进：二进制分帧与多路复用",
+    "stemText": "HTTP/1.1 即使开启持久连接和流水线，仍存在「应用层队头阻塞（Head-of-Line Blocking）」问题。HTTP/2 解决 HTTP/1.1 应用层队头阻塞的关键机制是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "强制每个图片对象单独建立一条新的 TCP 连接"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "将底层传输协议由 TCP 彻底替换为 UDP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "禁止服务器发送响应首部字段"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "引入二进制分帧层与多路复用（Multiplexing），在单条 TCP 连接上并发交错传输多个逻辑流的帧并支持 HPACK 首部压缩"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "HTTP/2 仍基于 TCP，但引入了二进制分帧层，将多个请求和响应拆分为带流标识（Stream ID）的帧，在单条 TCP 连接上并发交错复用，消除了 HTTP/1.1 的应用层队头阻塞（同时支持 HPACK 首部压缩与服务器推送）。将底层换成基于 UDP 的 QUIC 以消除传输层队头阻塞则是 HTTP/3 的特性。故选 D。",
+    "knowledgeIds": [
+      "cn.app.http"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "HTTP2与HTTP3特性区分"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m101",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4301,
+    "kind": "single",
+    "points": 2,
+    "title": "HTTP 无状态特性与 Cookie / Session 会话跟踪机制",
+    "stemText": "HTTP 本身是无状态（Stateless）协议。电商网站为了在多次 HTTP 请求之间识别用户登录状态与购物车信息，广泛使用 Cookie 与 Session 机制。关于二者关系，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "服务器通过响应首部 Set-Cookie 向浏览器下发标识，浏览器在后续请求的 Cookie 首部中自动回传；敏感会话状态通常保存在服务器端的 Session 中"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Cookie 数据只保存在服务器端数据库中，永远不会随 HTTP 报文在网络上传输"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "使用 Cookie 会把 HTTP 协议改造成面向连接的有状态传输层协议"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "浏览器在首次访问任何网站时，必须先通过 DNS 查询获取该网站的 Cookie"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "服务器在 HTTP 响应中用 Set-Cookie 首部下发 Cookie（常含 Session ID），客户端浏览器存储在本地并在后续访问同域请求中通过 Cookie 首部自动带上；服务器端依据 Session ID 查找保存在服务端的 Session 状态，既保持了 HTTP 协议本身无状态，又在应用层实现了用户会话跟踪。故选 A。",
+    "knowledgeIds": [
+      "cn.app.http"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "Cookie与Session存储位置"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m102",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4302,
+    "kind": "single",
+    "points": 2,
+    "title": "HTTP 条件 GET 请求与 304 Not Modified 状态码",
+    "stemText": "浏览器本地缓存了某网页资源（上次修改时间为 T）。当用户再次访问该资源时，浏览器在 HTTP 请求首部中加入 `If-Modified-Since: T` 向源服务器验证。若源服务器确认该资源自时间 T 以来未被修改，则返回的状态码和响应体情况是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "200 OK，携带完整网页内容"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "304 Not Modified，响应体为空（指示浏览器直接使用本地缓存）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "301 Moved Permanently，重定向到缓存服务器"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "404 Not Found，要求浏览器清空缓存"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "条件 GET（携带 If-Modified-Since 或 If-None-Match）用于 Web 缓存新鲜度验证。若对象未更新，源服务器返回 304 Not Modified 且响应报文体为空，大幅节省带宽，浏览器直接展示本地缓存内容。故选 B。",
+    "knowledgeIds": [
+      "cn.app.http"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "HTTP 304状态码语义"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m103",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4303,
+    "kind": "single",
+    "points": 2,
+    "title": "HTTP 常见请求方法（GET / POST / HEAD）语义区分",
+    "stemText": "下列关于 HTTP 请求方法的叙述中，错误的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "GET 请求通常用于获取资源，请求参数常附在 URL 查询字符串中"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "POST 请求常用于向服务器提交表单数据，提交的数据一般放在 HTTP 请求报文体中"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "HEAD 方法与 GET 完全等价，服务器收到 HEAD 请求后必须返回完整的响应首部和响应体"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "HTTP 状态码 403 表示服务器理解请求但拒绝执行（权限不足），503 表示服务暂时不可用"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "HEAD 方法与 GET 类似，但服务器对 HEAD 请求**只返回状态行和响应首部，不返回响应体（实体主体）**，常用于检查资源是否存在、查看文件大小或最后修改时间，因此 C 说法错误。A、B、D 均正确。故选 C。",
+    "knowledgeIds": [
+      "cn.app.http"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "HTTP HEAD方法无响应体"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m104",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4304,
+    "kind": "single",
+    "points": 2,
+    "title": "刚接入局域网的主机首次访问外部网页的完整协议触发顺序",
+    "stemText": "一台刚开机且所有缓存（ARP、DNS）均为空的笔记本电脑接入公司以太网，用户打开浏览器输入 http://www.example.com 并成功加载首页。该主机在网络中依次触发的主要协议流程顺序是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ARP → DHCP → TCP → DNS → HTTP"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "DNS → DHCP → ARP → HTTP → TCP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "DHCP → DNS → ARP → HTTP → TCP"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "DHCP → ARP（解析默认网关 MAC）→ DNS → TCP 三次握手 → HTTP GET"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "完整跨层追踪：① DHCP 获取本机 IP、掩码、默认网关 IP、本地 DNS IP；② 准备向跨网段的本地 DNS 发查询前，需先通过 ARP 广播解析默认网关的 MAC 地址；③ 向本地 DNS 发送 DNS 查询（UDP 53）获取 www.example.com 的 IP；④ 与该 Web 服务器 80 端口执行 TCP 三次握手；⑤ 在已建好的 TCP 连接上发送 HTTP GET 报文获取网页。故选 D。",
+    "knowledgeIds": [
+      "cn.cross.web_flow"
+    ],
+    "linkedLessonId": "cn-lab-15",
+    "prereqLessonId": "cn-lab-14",
+    "errorTags": [
+      "跨层协议启动先后顺序"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m105",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4305,
+    "kind": "single",
+    "points": 2,
+    "title": "跨层封装层次检查：各协议对应的直接下层承载协议",
+    "stemText": "以下关于网络协议封装层次的对应关系中，全部正确的一组是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "HTTP → TCP → IP → 以太网；DNS 常规查询 → UDP → IP → 以太网；ARP → 以太网"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "HTTP → TCP → IP → 以太网；ICMP → UDP → IP → 以太网；ARP → IP → 以太网"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "SMTP → UDP → IP → 以太网；OSPF → TCP → IP → 以太网；DHCP → UDP → IP → 以太网"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "BGP → UDP → IP → 以太网；RIP → IP → 以太网；FTP → TCP → IP → 以太网"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "逐项核查：A 全部正确（HTTP 基于 TCP，DNS 常规查询基于 UDP，ARP 直接封装在以太网帧内）。B 中 ICMP 直接封装在 IP 内（不经 UDP），ARP 不经 IP；C 中 SMTP 基于 TCP，OSPF 直接基于 IP；D 中 BGP 基于 TCP，RIP 基于 UDP。故选 A。",
+    "knowledgeIds": [
+      "cn.cross.web_flow"
+    ],
+    "linkedLessonId": "cn-lab-15",
+    "prereqLessonId": "cn-lab-14",
+    "errorTags": [
+      "协议封装层次混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-m106",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4306,
+    "kind": "single",
+    "points": 2,
+    "title": "一次跨层 HTTP 请求报文在经过 NAPT 路由器前后的多字段追踪",
+    "stemText": "私网主机 H（192.168.10.5，MAC_H）经由默认网关兼 NAPT 路由器 R（内口 192.168.10.1/MAC_R1，外口 110.242.68.1/MAC_R2）向公网 Web 服务器 S（110.242.68.66:80）发送 HTTP GET 报文（源端口 54321，经 NAPT 映射为 40001）。当该报文刚从 R 的外口发出进入下一跳公网链路（下一跳 MAC 为 MAC_ISP）时，其帧与分组首部中的（源 MAC, 目的 MAC, 源 IP, 目的 IP, 源端口, 目的端口）应为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "(MAC_H, MAC_ISP, 110.242.68.1, 110.242.68.66, 40001, 80)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "(MAC_R2, MAC_ISP, 110.242.68.1, 110.242.68.66, 40001, 80)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "(MAC_R2, MAC_ISP, 192.168.10.5, 110.242.68.66, 54321, 80)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "(MAC_R1, MAC_ISP, 110.242.68.1, 110.242.68.66, 54321, 80)"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "离开 R 外口时：① 链路层：源 MAC 变为 R 的外口 MAC_R2，目的 MAC 为下一跳 MAC_ISP；② 网络层（经过 NAPT）：源 IP 由内网 192.168.10.5 替换为 R 的公网 IP 110.242.68.1，目的 IP 保持 S 的 110.242.68.66；③ 传输层（经过 NAPT）：源端口由 54321 替换为映射端口 40001，目的端口保持 80。故选 B。",
+    "knowledgeIds": [
+      "cn.cross.web_flow",
+      "cn.net.nat",
+      "cn.net.arp"
+    ],
+    "linkedLessonId": "cn-lab-15",
+    "prereqLessonId": "cn-lab-14",
+    "errorTags": [
+      "NAPT跨层六元组追踪"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c01",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4307,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】IPv4 数据报两级分片计算与目的主机重组",
+    "stemText": "主机 H1 向主机 H2 发送一个总长度为 3020 字节的 IPv4 数据报（固定首部 20 字节，标识字段 ID = 12345，DF = 0）。该数据报依次经过路由器 R1（出接口链路 MTU = 1500 字节）和路由器 R2（出接口链路 MTU = 600 字节）到达 H2。\n（1）计算该数据报经过 R1 后产生的分片数量，并列出每个分片的「总长度」「标识」「MF」「片偏移」及数据载荷字节范围。（3 分）\n（2）假设 R1 产生的第 1 个分片继续经过 R2（MTU = 600 字节）转发，计算 R2 对该分片再分片后产生的新分片数量，并写出每个新分片的「总长度」「MF」「片偏移」。（4 分）\n（3）若在 R2 到 H2 的链路上丢失了 R2 产生的某一个分片，H2 能否完成重组？网络层对此会如何处理？（2 分）",
+    "mathLatex": "\\text{MTU}_{1500}: \\lfloor 1480/8 \\rfloor\\times 8 = 1480\\text{ B},\\quad \\text{MTU}_{600}: \\lfloor 580/8 \\rfloor\\times 8 = 576\\text{ B}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "R1 分片正确：3 片；总长度 1500/1500/60，ID=12345，MF=1/1/0，片偏移 0/185/370",
+        "autoMatch": "185.*370|370.*185",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 2,
+        "label": "R2 最大载荷计算正确：floor((600-20)/8)*8 = 576 B，将 1480 B 分为 3 片（576+576+328）",
+        "autoMatch": "576.*328|576",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "R2 对原第 1 片再分片的三个新片字段：总长度 596/596/348，MF 均为 1（因原片 MF=1），片偏移 0/72/144",
+        "autoMatch": "596.*348|72.*144",
+        "objective": true
+      },
+      {
+        "id": "r4",
+        "points": 2,
+        "label": "说明 H2 无法重组，重组计时器超时后丢弃已收分片，不向上层交付（由上层如 TCP 负责重传）",
+        "autoMatch": "丢弃|超时",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）原载荷 = 3020 - 20 = 3000 B。R1 链路 MTU = 1500 B，最大载荷 = 1500 - 20 = 1480 B（恰好是 8 的倍数，1480/8 = 185）。\n因此分为 3 片（ID 均为 12345）：\n- 分片 1：载荷 0..1479（1480 B），总长度 1500，MF = 1，片偏移 = 0；\n- 分片 2：载荷 1480..2959（1480 B），总长度 1500，MF = 1，片偏移 = 1480/8 = 185；\n- 分片 3：载荷 2960..2999（40 B），总长度 60，MF = 0，片偏移 = 2960/8 = 370。\n（2）R2 链路 MTU = 600 B，最大载荷 = floor((600 - 20)/8) × 8 = floor(580/8) × 8 = 72 × 8 = 576 B。对原分片 1（载荷 0..1479，共 1480 B，原片偏移 0，原 MF = 1）再分片：1480 = 576 + 576 + 328，共 3 片。由于原分片 1 的 MF = 1（后面还有原分片 2、3），因此这 3 个新分片的 MF 必须全部保持为 1！\n- 新片 1-1：载荷 0..575（576 B），总长度 596，MF = 1，片偏移 = 0；\n- 新片 1-2：载荷 576..1151（576 B），总长度 596，MF = 1，片偏移 = 576/8 = 72；\n- 新片 1-3：载荷 1152..1479（328 B），总长度 348，MF = 1，片偏移 = 1152/8 = 144。\n（3）不能完成重组。IPv4 提供无连接尽最大努力交付服务，不重传丢失分片；H2 启动分片重组计时器，超时后将属于 ID=12345 的所有已收分片全部丢弃（若已收到首片则可向 H1 发送 ICMP 分片重组超时报文），可靠重传交由传输层（如 TCP）完成。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c01-sol",
+        "title": "IPv4 两级分片标准解",
+        "equivalenceRule": "关键易错点：对原 MF=1 的分片再分片时，最后一个新片的 MF 仍必须为 1 而非 0。",
+        "codeOrSteps": "(1) R1(MTU=1500, 载荷上限1480B) 分3片，ID=12345：\n  片1: 总长1500, MF=1, 偏移0 (载荷0..1479)\n  片2: 总长1500, MF=1, 偏移185 (载荷1480..2959)\n  片3: 总长60, MF=0, 偏移370 (载荷2960..2999)\n(2) R2(MTU=600, 载荷上限576B) 对片1(1480B, MF=1)再分3片：\n  片1-1: 总长596, MF=1, 偏移0\n  片1-2: 总长596, MF=1, 偏移72\n  片1-3: 总长348, MF=1, 偏移144（因原片MF=1，此处MF仍为1）\n(3) H2无法重组，重组超时后丢弃已到达的所有分片，IP层不重传。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.net.ipv4_fragment"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "二次分片MF标志继承",
+      "非8字节对齐MTU分片"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c02",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4308,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】VLSM 子网规划、超网聚合与最长前缀匹配（LPM）",
+    "stemText": "某大学网络中心获得 CIDR 地址块 202.118.64.0/21，需通过核心路由器 R 分配给三个学院子网（经由接口 E0、E1、E2）：计算机学院（需 900 台主机）、电子学院（需 450 台主机）、数学学院（需 200 台主机），并预留剩余地址空间。\n（1）采用 VLSM 且按主机需求从大到小依次从低地址开始紧凑分配，写出三个学院子网的网络前缀（CIDR 形式）、可用主机 IP 范围及直接广播地址。（4 分）\n（2）若路由器 R 需向外部上级 ISP 路由器通告一条聚合后的超网路由以覆盖本大学全部地址块，写出该聚合路由前缀；若仅聚合电子学院和数学学院能否精确聚合成一条不覆盖其他地址的路由？说明理由。（3 分）\n（3）已知某外部路由表有表项：202.118.64.0/21 → S0，202.118.68.0/23 → S1，202.118.70.0/24 → S2。当收到目的 IP 为 202.118.69.250 和 202.118.70.128 的分组时，分别从哪个接口转发？（2 分）",
+    "mathLatex": "2^{10}-2=1022\\ge 900\\;(/22),\\;2^9-2=510\\ge 450\\;(/23),\\;2^8-2=254\\ge 200\\;(/24)",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 4,
+        "label": "VLSM 分配正确：计算机 202.118.64.0/22（64.1~67.254，广播 67.255）；电子 202.118.68.0/23（68.1~69.254，广播 69.255）；数学 202.118.70.0/24（70.1~70.254，广播 70.255）",
+        "autoMatch": "202\\.118\\.64\\.0/22.*202\\.118\\.68\\.0/23.*202\\.118\\.70\\.0/24",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "全校聚合为 202.118.64.0/21；电子（68.0/23）与数学（70.0/24）共占 3 个 /24 块而非 2 的幂次，无法精确聚合（聚成 68.0/22 会错误包含 71.0/24）",
+        "autoMatch": "202\\.118\\.64\\.0/21",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "LPM 转发正确：202.118.69.250 匹配 /23 走 S1；202.118.70.128 匹配 /24 走 S2",
+        "autoMatch": "S1.*S2",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）202.118.64.0/21 覆盖第 3 字节 64～71（共 8 个 /24，2048 个地址）：\n- 计算机学院需 900 台：2^10 - 2 = 1022 >= 900，取 /22（步长 4）：202.118.64.0/22，可用范围 202.118.64.1 ～ 202.118.67.254，广播地址 202.118.67.255；\n- 电子学院需 450 台：2^9 - 2 = 510 >= 450，取 /23（步长 2）：202.118.68.0/23，可用范围 202.118.68.1 ～ 202.118.69.254，广播地址 202.118.69.255；\n- 数学学院需 200 台：2^8 - 2 = 254 >= 200，取 /24（步长 1）：202.118.70.0/24，可用范围 202.118.70.1 ～ 202.118.70.254，广播地址 202.118.70.255。\n（剩余 202.118.71.0/24 预留）\n（2）覆盖全校地址块的聚合路由即原分配块 202.118.64.0/21。电子学院（68～69）和数学学院（70）合计占 3 个连续 /24 块，3 不是 2 的整数次幂，若强行聚合为 202.118.68.0/22 会把未分配的 202.118.71.0/24 也囊括进去，故无法精确聚合。\n（3）对 202.118.69.250：同时匹配 64.0/21 和 68.0/23，最长前缀为 /23 → 接口 S1；对 202.118.70.128：同时匹配 64.0/21 和 70.0/24，最长前缀为 /24 → 接口 S2。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c02-sol",
+        "title": "VLSM + 超网 + LPM 标准解",
+        "equivalenceRule": "子网前缀、范围、广播地址与 LPM 转发接口全部正确即满分。",
+        "codeOrSteps": "(1) 计算机: 202.118.64.0/22 (64.1~67.254, 广播67.255)\n    电子: 202.118.68.0/23 (68.1~69.254, 广播69.255)\n    数学: 202.118.70.0/24 (70.1~70.254, 广播70.255)\n(2) 全校聚合: 202.118.64.0/21；电子+数学共3个/24，非2的幂，无法精确聚合(聚成/22会包含预留的71.0/24)。\n(3) 202.118.69.250 → S1 (/23)；202.118.70.128 → S2 (/24)。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.net.cidr",
+      "cn.net.cidr_agg",
+      "cn.net.lpm"
+    ],
+    "linkedLessonId": "cn-lab-09",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "VLSM边界对齐",
+      "非2的幂次块不可精确聚合"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c03",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4309,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】跨网段通信中 ARP 交互与逐跳 MAC/IP 地址追踪",
+    "stemText": "网络拓扑为：主机 H1（192.168.1.10/24，MAC1）— 交换机 S1 — 路由器 R 的接口 E0（192.168.1.1/24，MAC_R0），路由器 R 的接口 E1（192.168.2.1/24，MAC_R1）— 交换机 S2 — 主机 H2（192.168.2.20/24，MAC2）。初始时所有主机的 ARP 缓存和交换机转发表均为空。现 H1 向 H2 发送一个 IPv4 分组（初始 TTL = 64）。\n（1）H1 判断 H2 不在同一子网后，需发起第一次 ARP 请求。写出该 ARP 请求帧的以太网源 MAC、目的 MAC 以及 ARP 报文中的目标 IP 地址。（3 分）\n（2）当该 IPv4 分组离开 H1 到达 R 的 E0 接口，以及经 R 转发从 E1 接口发出到达 H2 时，分别列出这两段链路上以太网帧和 IP 首部中的（源 MAC, 目的 MAC, 源 IP, 目的 IP, TTL）。（4 分）\n（3）整个单向传输过程中（从 H1 到 H2），全网共产生几次 ARP 请求广播？分别发生在哪两个广播域？（2 分）",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "H1 发出的 ARP 请求：源 MAC=MAC1，目的 MAC=FF-FF-FF-FF-FF-FF，目标 IP=192.168.1.1（默认网关）",
+        "autoMatch": "FF-FF-FF-FF-FF-FF.*192\\.168\\.1\\.1|192\\.168\\.1\\.1.*FF-FF-FF-FF-FF-FF",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 2,
+        "label": "链路 1（H1→R）：(MAC1, MAC_R0, 192.168.1.10, 192.168.2.20, TTL=64)",
+        "autoMatch": "MAC1.*MAC_R0.*64",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "链路 2（R→H2）：(MAC_R1, MAC2, 192.168.1.10, 192.168.2.20, TTL=63)",
+        "autoMatch": "MAC_R1.*MAC2.*63",
+        "objective": true
+      },
+      {
+        "id": "r4",
+        "points": 2,
+        "label": "共 2 次 ARP 请求广播：一次在左子网（H1 查 R 的 E0），一次在右子网（R 的 E1 查 H2）",
+        "autoMatch": "2\\s*次|两次",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）H1 将 192.168.2.20 与自身掩码 255.255.255.0 按位与得 192.168.2.0 ≠ 192.168.1.0，判定需交给默认网关 192.168.1.1。故 ARP 请求帧：源 MAC = MAC1，目的 MAC = FF-FF-FF-FF-FF-FF（广播），ARP 目标 IP = 192.168.1.1。\n（2）① 链路 H1→R：源 MAC = MAC1，目的 MAC = MAC_R0，源 IP = 192.168.1.10，目的 IP = 192.168.2.20，TTL = 64；\n② R 查路由表发现 192.168.2.0/24 直连 E1，将 TTL 减 1（变为 63）并重算首部检验和，因 R 的 ARP 表为空，从 E1 广播 ARP 请求解析 H2 的 MAC2，然后重新封装发出：源 MAC = MAC_R1，目的 MAC = MAC2，源 IP = 192.168.1.10，目的 IP = 192.168.2.20，TTL = 63。\n（3）共产生 2 次 ARP 请求广播：第 1 次在 192.168.1.0/24 广播域内（H1 查询 192.168.1.1）；第 2 次在 192.168.2.0/24 广播域内（R 的 E1 接口查询 192.168.2.20）。路由器隔离广播域，两次广播互不越界。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c03-sol",
+        "title": "跨网段 ARP 与 MAC/IP 逐跳变化标准解",
+        "equivalenceRule": "MAC 与 IP 对应准确且 TTL 从 64 变为 63 即满分。",
+        "codeOrSteps": "(1) ARP请求: 源MAC=MAC1, 目的MAC=FF-FF-FF-FF-FF-FF, 目标IP=192.168.1.1。\n(2) H1→R: (MAC1, MAC_R0, 192.168.1.10, 192.168.2.20, TTL=64)\n    R→H2: (MAC_R1, MAC2, 192.168.1.10, 192.168.2.20, TTL=63)\n(3) 共2次ARP请求广播：左子网(192.168.1.0/24)1次，右子网(192.168.2.0/24)1次。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.net.arp",
+      "cn.net.forwarding"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "跨路由目的MAC错填H2",
+      "忘记TTL减1"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c04",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4310,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】企业网 DHCP 动态配置与 NAPT 地址端口转换追踪",
+    "stemText": "某公司局域网使用私网段 10.0.1.0/24，边界路由器 R 的内网口为 10.0.1.1（兼作 DHCP 服务器），公网口为 202.96.128.5（启用 NAPT）。新接入的员工主机 H 通过 DHCP 获取了地址 10.0.1.25。\n（1）写出主机 H 获取 10.0.1.25 过程中 DHCP Discover 和 DHCP Offer 两个报文的传输层协议、源/目的端口号以及 IP 源/目的地址。（3 分）\n（2）主机 H（10.0.1.25:50100）向公网 Web 服务器 S（114.114.114.114:80）发起 TCP 连接，R 为该连接分配的公网映射端口为 40001。写出 R 的 NAPT 转换表新增表项，以及该 SYN 报文离开 R 进入公网时的（源 IP, 源端口, 目的 IP, 目的端口）。（3 分）\n（3）随后公网服务器 S 返回 SYN+ACK 报文到达 R 的公网口。写出该报文到达 R 公网口时以及经 R 转换后发往内网 H 时的（源 IP, 源端口, 目的 IP, 目的端口），并说明 R 除了修改 IP/端口外还必须重算哪两个检验和。（3 分）",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "DHCP 基于 UDP：Discover(源口68→目口67, 0.0.0.0→255.255.255.255)；Offer(源口67→目口68, 10.0.1.1→255.255.255.255)",
+        "autoMatch": "68.*67.*0\\.0\\.0\\.0.*255\\.255\\.255\\.255",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "NAPT 表项 (10.0.1.25:50100 ↔ 202.96.128.5:40001)；出站报文 (202.96.128.5, 40001, 114.114.114.114, 80)",
+        "autoMatch": "202\\.96\\.128\\.5.*40001.*114\\.114\\.114\\.114.*80",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "入站公网 (114.114.114.114, 80, 202.96.128.5, 40001) → 转内网 (114.114.114.114, 80, 10.0.1.25, 50100)；须重算 IP 首部检验和与 TCP 检验和",
+        "autoMatch": "10\\.0\\.1\\.25.*50100",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）DHCP 使用 UDP 协议（服务器端口 67，客户端端口 68）：\n- DHCP Discover：UDP 源端口 68 → 目的端口 67；源 IP = 0.0.0.0，目的 IP = 255.255.255.255；\n- DHCP Offer：UDP 源端口 67 → 目的端口 68；源 IP = 10.0.1.1，目的 IP = 255.255.255.255（因为此时客户端尚未配置好 IP，广播发送）。\n（2）NAPT 转换表新增：WAN 端（202.96.128.5, 40001）↔ LAN 端（10.0.1.25, 50100）。\nSYN 离开 R 进入公网时：源 IP = 202.96.128.5，源端口 = 40001，目的 IP = 114.114.114.114，目的端口 = 80。\n（3）S 返回的 SYN+ACK 到达 R 公网口时：（114.114.114.114, 80, 202.96.128.5, 40001）；R 以目的（202.96.128.5, 40001）查表还原并转发至内网：（114.114.114.114, 80, 10.0.1.25, 50100）。由于修改了 IP 地址（影响 IP 首部及 TCP 伪首部）和 TCP 端口号，R 必须重新计算「IP 首部检验和」和「TCP 检验和」。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c04-sol",
+        "title": "DHCP + NAPT 完整追踪标准解",
+        "equivalenceRule": "端口与地址四元组转换正确，且指出重算 IP 和 TCP 两个检验和即满分。",
+        "codeOrSteps": "(1) UDP协议：\n  Discover: 源68→目67, IP 0.0.0.0→255.255.255.255\n  Offer: 源67→目68, IP 10.0.1.1→255.255.255.255\n(2) NAPT表: 10.0.1.25:50100 ↔ 202.96.128.5:40001\n  出公网: (202.96.128.5, 40001, 114.114.114.114, 80)\n(3) 到R公网口: (114.114.114.114, 80, 202.96.128.5, 40001)\n  转内网: (114.114.114.114, 80, 10.0.1.25, 50100)\n  须重算 IP首部检验和 与 TCP检验和（伪首部含IP且端口改变）。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.net.dhcp",
+      "cn.net.nat"
+    ],
+    "linkedLessonId": "cn-lab-10",
+    "prereqLessonId": "cn-lab-09",
+    "errorTags": [
+      "NAPT忘记重算TCP检验和",
+      "DHCP Offer目的IP"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c05",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4311,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】RIP 距离向量路由表更新与慢收敛（无穷计数）推演",
+    "stemText": "某自治系统运行 RIP 协议，路由器 R1 当前路由表为：〈Net1, 1, 直接〉、〈Net2, 4, R2〉、〈Net3, 3, R3〉、〈Net4, 6, R2〉。某时刻 R1 收到相邻路由器 R2 发来的 RIP 更新报文：〈Net1, 2〉、〈Net2, 5〉、〈Net3, 1〉、〈Net4, 15〉、〈Net5, 3〉。\n（1）写出 R1 处理完该 RIP 报文后的完整新路由表，并逐条说明更新或不更新的理由。（5 分）\n（2）假设随后网络 Net1 突发链路故障中断，R1 将到 Net1 的距离置为 16。若未启用水平分割，在 R1 尚未将故障通知 R2 前，R2 先发来了〈Net1, 2〉，说明 R1 和 R2 之间会发生什么异常现象？如何用「水平分割（Split Horizon）」或「毒性逆转」缓解？（4 分）",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 5,
+        "label": "R1 新路由表全部正确：Net1(1,直接不变)、Net2(6,R2同下一跳强制更新)、Net3(2,R2更短更新)、Net4(16,R2不可达)、Net5(4,R2新增)",
+        "autoMatch": "Net2.*6.*R2|Net3.*2.*R2",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 2,
+        "label": "解释无穷计数（好消息传得快坏消息传得慢）：R1 误信 R2 有路径将 Net1 改为距离 3、下一跳 R2，双方来回递增直到 16 才收敛",
+        "autoMatch": "无穷计数|16|环路",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "说明水平分割（不向学到该路由的邻居回传该路由）或毒性逆转（回传距离 16 告知不可达）可消除二节点环路",
+        "autoMatch": "水平分割|毒性逆转",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）先将 R2 发来的所有表项距离加 1、下一跳设为 R2，得候选表项：\n- 〈Net1, 3, R2〉：原表项〈Net1, 1, 直接〉，下一跳不同且 3 > 1 → 不更新，保持〈Net1, 1, 直接〉；\n- 〈Net2, 6, R2〉：原表项〈Net2, 4, R2〉，下一跳相同（均为 R2），必须无条件采用最新消息 → 更新为〈Net2, 6, R2〉；\n- 〈Net3, 2, R2〉：原表项〈Net3, 3, R3〉，下一跳不同但新距离 2 < 3 → 更新为〈Net3, 2, R2〉；\n- 〈Net4, 16, R2〉：原表项〈Net4, 6, R2〉，下一跳相同，15 + 1 = 16（不可达）→ 更新为〈Net4, 16, R2〉；\n- 〈Net5, 4, R2〉：原表无 Net5 → 新增表项〈Net5, 4, R2〉。\n（2）异常现象：发生路由环路与「计数到无穷（慢收敛）」。R1 收到 R2 的〈Net1, 2〉后会误以为 R2 有另一条路可达 Net1，于是把表项改为〈Net1, 3, R2〉并通告 R2；R2 原下一跳是 R1，遂更新为〈Net1, 4, R1〉……如此交替加 1，直到双方都增至 16 才确认不可达。\n缓解方法：① 水平分割：R2 从 R1 学到的 Net1 路由不再反向通告给 R1；② 毒性逆转：R2 向 R1 通告 Net1 时故意把距离设为 16（不可达）。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c05-sol",
+        "title": "RIP 路由表更新与慢收敛标准解",
+        "equivalenceRule": "5 条表项全部正确且清晰阐述计数到无穷与水平分割原理即满分。",
+        "codeOrSteps": "(1) R1新路由表：\n  Net1: 1, 直接 (3>1不更新)\n  Net2: 6, R2 (同下一跳强制更新)\n  Net3: 2, R2 (2<3更优更新)\n  Net4: 16, R2 (15+1=16不可达)\n  Net5: 4, R2 (新网络加入)\n(2) 发生二节点路由环路与无穷计数（距离3→4→5…直至16）。采用水平分割（不把从R1学到的路由再发回R1）或毒性逆转（发回距离16）可打破该环路。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.net.rip"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "RIP同下一跳距离变大忘记更新",
+      "水平分割原理"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c06",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4312,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】OSPF 链路状态图 Dijkstra 最短路径树与转发表构建",
+    "stemText": "某自治系统运行 OSPF 协议，包含 5 台路由器 A、B、C、D、E，各无向链路的代价（Cost）如下：A-B=2，A-C=5，B-C=2，B-D=6，C-D=3，C-E=7，D-E=1。\n（1）以路由器 A 为源点运行 Dijkstra 算法，写出每一步选入已确定集合 S 的节点顺序，以及各节点到 A 的最短距离 D(v) 和前驱节点 p(v)。（4 分）\n（2）根据最短路径树，构造路由器 A 的转发表（列出目的路由器 B、C、D、E 对应的最小代价与下一跳路由器）。（3 分）\n（3）若链路 C-D 突然中断，简述 OSPF 路由器如何感知并快速收敛，与 RIP 相比有何优势？（2 分）",
+    "mathLatex": "\\text{A}\\to\\text{B}(2)\\to\\text{C}(4)\\to\\text{D}(7)\\to\\text{E}(8)",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 4,
+        "label": "Dijkstra 选入顺序 A → B(2,A) → C(4,B) → D(7,C) → E(8,D)",
+        "autoMatch": "B.*2.*C.*4.*D.*7.*E.*8",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "A 的转发表：B(代价2, 下一跳B)、C(代价4, 下一跳B)、D(代价7, 下一跳B)、E(代价8, 下一跳B)",
+        "autoMatch": "下一跳.*B|B.*4.*7.*8",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "C、D 立即向区域内洪泛新的 LSU（链路状态更新）分组，各路由器同步 LSDB 后独立重算 Dijkstra，无计数到无穷且收敛极快",
+        "autoMatch": "洪泛|LSU|LSDB",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）以 A 为源点执行 Dijkstra：\n- 初始 S = {A}：D(B)=2(A), D(C)=5(A), D(D)=∞, D(E)=∞；\n- 第 1 步选 B（最小 D=2），S = {A, B}：经 B 松弛 C：2+2=4 < 5 → D(C)=4(B)；松弛 D：2+6=8 → D(D)=8(B)；\n- 第 2 步选 C（最小 D=4），S = {A, B, C}：经 C 松弛 D：4+3=7 < 8 → D(D)=7(C)；松弛 E：4+7=11 → D(E)=11(C)；\n- 第 3 步选 D（最小 D=7），S = {A, B, C, D}：经 D 松弛 E：7+1=8 < 11 → D(E)=8(D)；\n- 第 4 步选 E（D=8），S = {A, B, C, D, E} 结束。\n（2）最短路径树路径为 A→B→C→D→E，因此 A 去往 B、C、D、E 的下一跳全部是 B，最小代价分别为 2、4、7、8。\n（3）C-D 中断后，C 和 D 立即触发链路状态更新（LSU）并向本区域所有路由器可靠洪泛（配 LSAck 确认）；全网路由器更新本地 LSDB 后各自重新运行 Dijkstra 算出新最短路径树，不存在 RIP 的慢收敛/无穷计数问题，且支持基于带宽的代价度量与分层区域扩展。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c06-sol",
+        "title": "OSPF Dijkstra 逐步推演标准解",
+        "equivalenceRule": "距离 2/4/7/8 与下一跳全为 B 准确即满分。",
+        "codeOrSteps": "(1) 选入顺序: A(0) → B(2,前驱A) → C(4,前驱B) → D(7,前驱C) → E(8,前驱D)。\n(2) A转发表:\n  目的B: 代价2, 下一跳B\n  目的C: 代价4, 下一跳B\n  目的D: 代价7, 下一跳B\n  目的E: 代价8, 下一跳B\n(3) C、D检测到故障后立刻洪泛LSU通告全区域，各路由器同步LSDB后重跑Dijkstra，收敛快、无无穷计数。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.net.ospf"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "Dijkstra松弛遗漏",
+      "转发表错填前驱而非下一跳"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c07",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4313,
+    "kind": "composite",
+    "points": 8,
+    "title": "【综合分步】BGP 域间路由通告、AS-PATH 防环与热土豆路由",
+    "stemText": "互联网中有 4 个自治系统 AS1、AS2、AS3、AS4：AS1 与 AS2、AS3 相连；AS2 与 AS3、AS4 相连；AS3 与 AS4 相连。已知网络前缀 X = 198.51.100.0/24 位于 AS4 内部。\n（1）AS4 向 AS2 和 AS3 通告前缀 X 的 BGP 路由。写出 AS1 从 AS2 和 AS3 分别可能收到的两条最短路径通告（标明 AS-PATH 属性），并说明若 AS1 又将从 AS2 学到的路由通告给 AS3、AS3 再转给 AS2 时，BGP 如何防止路由环路？（3 分）\n（2）若 AS1 内部运行 OSPF，且 AS1 有两个边界路由器 R1a（连 AS2）和 R1b（连 AS3）均收到到达 X 的同等优先级（本地偏好相同、AS-PATH 长度均为 2）的 BGP 路由。AS1 内部路由器 R_in 到 R1a 的 OSPF 代价为 15，到 R1b 的 OSPF 代价为 6。按照「热土豆路由（Hot-Potato Routing）」原则，R_in 应选择哪一个边界路由器作为出口？简述理由。（3 分）\n（3）说明 BGP 会话中 eBGP 与 iBGP 的区别，以及为何 BGP 使用 TCP 179 而非 UDP。（2 分）",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "AS1 收到 AS-PATH: (AS2, AS4) 与 (AS3, AS4)；路由器检查 AS-PATH 若含自身 AS 号则直接丢弃，防止环路",
+        "autoMatch": "AS2.*AS4.*AS3.*AS4|AS-PATH",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "热土豆路由选择 R1b（OSPF 代价 6 < 15），原则是尽快将分组送出本自治系统以减少本 AS 内部带宽消耗",
+        "autoMatch": "R1b",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "eBGP 在不同 AS 边界路由器间运行，iBGP 在同一 AS 内部传播外部可达性；使用 TCP 179 保证长路由通告可靠有序传输",
+        "autoMatch": "eBGP.*iBGP|TCP.*179",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）AS4 向 AS2 发〈X, AS-PATH=[AS4]〉，AS2 加上自身后发给 AS1：〈X, AS-PATH=[AS2, AS4]〉；同理 AS3 发给 AS1：〈X, AS-PATH=[AS3, AS4]〉。若路由被环回通告至 AS2（此时 AS-PATH 变为 [AS3, AS1, AS2, AS4]），AS2 检查发现 AS-PATH 中已包含自身 AS 号 AS2，立即丢弃该通告，彻底杜绝环路。\n（2）在本地偏好（LOCAL-PREF）和 AS-PATH 长度均相同时，BGP 采用「热土豆路由」：选择到 NEXT-HOP 边界路由器的内部 IGP（OSPF）代价最小的路径，尽快把分组甩出本 AS。因代价 6 < 15，R_in 选择 R1b 作为出口。\n（3）eBGP 运行在不同 AS 的边界路由器之间获取外部子网可达性；iBGP 运行在同一 AS 内部路由器之间将学到的外部路由分发给全 AS。BGP 需要交换海量互联网前缀且只发送增量更新，依赖 TCP（端口 179）的可靠传输、流控与保活机制。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c07-sol",
+        "title": "BGP 路径向量与热土豆路由标准解",
+        "equivalenceRule": "AS-PATH 写法清晰、选出 R1b 且解释 eBGP/iBGP 与 TCP 179 即满分。",
+        "codeOrSteps": "(1) 两条最短 AS-PATH: [AS2, AS4] 与 [AS3, AS4]。防环机制: 收到路由后检查 AS-PATH 是否已含自身 AS 号，若有则直接丢弃。\n(2) 选 R1b（内部 OSPF 代价 6 < 15）。热土豆原则旨在以最小内部开销尽快把流量送出本 AS。\n(3) eBGP 用于跨 AS 交换路由，iBGP 用于 AS 内部传播外部路由；BGP 基于 TCP 179 保证路由更新可靠、有序且无丢包。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.net.bgp"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-11",
+    "errorTags": [
+      "热土豆路由依据IGP代价",
+      "eBGP与iBGP职责"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c08",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4314,
+    "kind": "composite",
+    "points": 8,
+    "title": "【综合分步】ICMP 诊断（Traceroute）与 IPv6 隧道过渡机制",
+    "stemText": "主机 H1 与目的主机 H2 之间依次经过 3 台路由器 R1、R2、R3。\n（1）H1 运行 traceroute H2（基于 UDP 探测）。写出 H1 发出第 1 组、第 3 组和第 4 组探测分组时的初始 TTL 值，以及分别触发的响应节点和返回的 ICMP 报文类型。（4 分）\n（2）若两个 IPv6 孤岛网络 A 和 B 之间必须跨越一段仅支持 IPv4 的公网骨干网，且两端边界路由器均为双栈路由器。请说明「隧道技术（Tunneling）」的封装原理：在 IPv4 骨干网传输时，外层 IPv4 首部的协议字段应填什么值（或含义）？解封装在何处完成？（4 分）",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 4,
+        "label": "TTL=1 触发 R1 返回 ICMP 时间超过；TTL=3 触发 R3 返回 ICMP 时间超过；TTL=4 到达 H2 返回 ICMP 终点不可达（端口不可达）",
+        "autoMatch": "时间超过.*端口不可达|终点不可达",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 2,
+        "label": "隧道技术将整个 IPv6 数据报作为有效载荷封装在 IPv4 数据报的数据部分中（协议字段填 41 表示载荷为 IPv6）",
+        "autoMatch": "载荷|封装|41",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "解封装在隧道出口的双栈边界路由器完成，还原出原始 IPv6 数据报再转发至目的 IPv6 网络 B",
+        "autoMatch": "边界路由器|出口|双栈",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）路径为 H1 → R1 → R2 → R3 → H2（共 3 台中间路由器，4 跳）：\n- 第 1 组 TTL = 1：到达 R1 时 TTL 减为 0，R1 丢弃并返回「ICMP 时间超过（Time Exceeded）」；\n- 第 3 组 TTL = 3：依次经 R1(2)、R2(1)，到达 R3 时减为 0，R3 返回「ICMP 时间超过」；\n- 第 4 组 TTL = 4：顺利穿过 R1、R2、R3 到达 H2，因目的 UDP 端口为非法高位端口，H2 返回「ICMP 终点不可达——端口不可达（Port Unreachable）」，探测结束。\n（2）IPv6-over-IPv4 隧道技术：入口双栈路由器将完整的 IPv6 数据报（40B 首部 + 载荷）直接装入 IPv4 数据报的数据字段，外层 IPv4 首部的源/目的地址分别填入口与出口双栈路由器的 IPv4 地址，协议字段置为 41（指明载荷为 IPv6 数据报）。中间 IPv4 路由器仅按外层 IPv4 首部转发；到达隧道出口双栈路由器后，剥离外层 IPv4 首部完成解封装，还原出原 IPv6 数据报继续在 IPv6 孤岛 B 中路由。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c08-sol",
+        "title": "Traceroute + IPv6 隧道标准解",
+        "equivalenceRule": "TTL 对应跳数、ICMP 类型及隧道封装/解封装位置正确即满分。",
+        "codeOrSteps": "(1) 第1组 TTL=1 → R1 返回 ICMP时间超过；\n    第3组 TTL=3 → R3 返回 ICMP时间超过；\n    第4组 TTL=4 → H2 返回 ICMP终点不可达(端口不可达)。\n(2) 入口双栈路由器将整个IPv6分组封装为IPv4分组的载荷（IPv4首部协议号=41），经IPv4骨干网转发后，由出口双栈路由器剥离IPv4首部解封装，恢复IPv6分组转发至网络B。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.net.icmp",
+      "cn.net.ipv6"
+    ],
+    "linkedLessonId": "cn-lab-11",
+    "prereqLessonId": "cn-lab-10",
+    "errorTags": [
+      "Traceroute第4跳返回类型",
+      "IPv6隧道协议号41"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c09",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4315,
+    "kind": "composite",
+    "points": 8,
+    "title": "【综合分步】UDP 首部封装、伪首部 16 位反码检验和逐项计算",
+    "stemText": "主机 A（IP = 192.168.1.2，即 C0A8 0102H）上的进程（端口 0x0400 = 1024）向主机 B（IP = 192.168.1.3，即 C0A8 0103H）上的进程（端口 0x0035 = 53）发送一个携带 3 字节数据（内容为 0x41, 0x42, 0x43）的 UDP 数据报。\n（1）写出该 UDP 数据报首部的 4 个字段（源端口、目的端口、UDP 长度、初始检验和置 0）对应的 16 位十六进制值，并说明数据字节数为奇数时检验和计算应如何处理。（3 分）\n（2）列出 12 字节 IPv4 伪首部对应的 6 个 16 位十六进制字，并逐步计算最终填入 UDP 首部的 16 位检验和（16 位反码求和取反）。（4 分）\n（3）若接收方 B 计算（伪首部 + UDP 首部含检验和 + 填充后数据）的反码和结果为 0xFFFF，是否能 100% 保证传输未发生任何比特差错？（1 分）",
+    "mathLatex": "\\text{UDP长度}=8+3=11=\\text{0x000B},\\quad \\text{协议}=17=\\text{0x0011}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "UDP 首部 0x0400, 0x0035, 0x000B, 0x0000；奇数长度数据在末尾临时补 1 个全 0 字节（0x4300）参与运算但不发送",
+        "autoMatch": "000B|补.*0",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 4,
+        "label": "伪首部 6 字 C0A8, 0102, C0A8, 0103, 0011, 000B；全部 12 个 16 位字反码求和得 0x0BF5，按位取反得检验和 0xF40A",
+        "autoMatch": "F40A",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 1,
+        "label": "不能 100% 保证，16 位反码检验和存在漏检概率（如两个字同位互补翻转）",
+        "autoMatch": "不能|漏检",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）UDP 首部共 8 字节，数据 3 字节，故 UDP 总长度 = 8 + 3 = 11 = 0x000B。首部 4 个 16 位字：源端口 0x0400、目的端口 0x0035、长度 0x000B、检验和初始 0x0000。因数据长 3 字节为奇数，计算检验和时在末尾临时补 1 字节 0x00 凑成偶数（即 0x4142、0x4300），该填充字节不实际发送。\n（2）IPv4 伪首部 6 个 16 位字：0xC0A8、0x0102、0xC0A8、0x0103、0x0011（0x00 + 协议 17）、0x000B（UDP 长度 11）。\n将伪首部（6 字）、UDP 首部（4 字）和补零后数据（2 字）共 12 个 16 位字相加：\n0xC0A8 + 0x0102 + 0xC0A8 + 0x0103 + 0x0011 + 0x000B + 0x0400 + 0x0035 + 0x000B + 0x0000 + 0x4142 + 0x4300 = 0x20BF3。\n高位进位 2 回卷加到低 16 位：0x0BF3 + 2 = 0x0BF5。\n最后按位取反（0xFFFF - 0x0BF5）= 0xF40A（验算：0x0BF5 + 0xF40A = 0xFFFF）。\n（3）不能 100% 保证。16 位反码校验能力有限，若多个字发生相互抵消的比特翻转，反码和仍可能为 0xFFFF（漏检）。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c09-sol",
+        "title": "UDP 伪首部检验和精确计算标准解",
+        "equivalenceRule": "十进制总和 134131 = 0x20BF3，回卷得 0x0BF5，取反得 0xF40A。",
+        "codeOrSteps": "(1) UDP首部: 0x0400, 0x0035, 0x000B, 0x0000；奇数数据末尾临时补0x00成0x4300，不发送。\n(2) 伪首部: C0A8, 0102, C0A8, 0103, 0011, 000B。\n    12个16位字求和 = 0x20BF3 → 回卷进位2得 0x0BF5 → 按位取反得检验和 0xF40A。\n(3) 不能100%保证，存在双向抵消比特差错导致的漏检可能。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.trans.udp"
+    ],
+    "linkedLessonId": "cn-lab-12",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "UDP奇数长度补零",
+      "16位反码回卷计算"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c10",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4316,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】TCP 三次握手、全双工字节流交互与四次挥手推演",
+    "stemText": "主机 A 与主机 B 建立 TCP 连接。已知 A 的初始序号 ISN_A = 1000，B 的初始序号 ISN_B = 5000，第三次握手不携带数据。\n（1）写出三次握手三个报文段的标志位（SYN/ACK）、seq 和 ack 字段值。（3 分）\n（2）连接建立后，A 向 B 发送 300 字节数据（报文段 M1）；B 收到 M1 后，向 A 回复捎带确认报文段 M2，携带 200 字节数据；A 收到 M2 后立即主动发起连接释放（发送不带数据的 FIN 报文段 M3）。写出 M1、M2、M3 的标志位（ACK/FIN）、seq 和 ack。（4 分）\n（3）随后 B 回复对 M3 的确认，并立即发送自己的 FIN 报文段，A 回复最后一个 ACK 后进入 TIME_WAIT 状态。说明 A 在 TIME_WAIT 等待 2MSL 的两大原因。（2 分）",
+    "mathLatex": "\\text{M1: seq}=1001,\\;\\text{len}=300 \\implies \\text{M2: seq}=5001,\\;\\text{ack}=1301,\\;\\text{len}=200",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "三次握手：① SYN=1, seq=1000；② SYN=1, ACK=1, seq=5000, ack=1001；③ ACK=1, seq=1001, ack=5001",
+        "autoMatch": "1001.*5001",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 4,
+        "label": "M1(ACK=1, seq=1001, ack=5001, 300B)；M2(ACK=1, seq=5001, ack=1301, 200B)；M3(FIN=1, ACK=1, seq=1301, ack=5201)",
+        "autoMatch": "1301.*5201",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "TIME_WAIT 两大原因：① 保证最后 ACK 丢失时能重收 FIN 并补发 ACK；② 让本连接所有滞留旧报文段在网络中消逝，避免干扰后续新连接",
+        "autoMatch": "2MSL|旧报文|重传",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）三次握手：\n- 第 1 次（A→B）：SYN=1, ACK=0, seq=1000（消耗 1 个序号）；\n- 第 2 次（B→A）：SYN=1, ACK=1, seq=5000, ack=1001（消耗 1 个序号）；\n- 第 3 次（A→B）：SYN=0, ACK=1, seq=1001, ack=5001（不带数据不消耗序号）。\n（2）数据交互与挥手起点：\n- M1（A→B）：ACK=1, seq=1001, ack=5001，携带 300 字节（占用 1001..1300）；\n- M2（B→A）：ACK=1, seq=5001, ack=1301，携带 200 字节（占用 5001..5200）；\n- M3（A→B 主动关闭）：FIN=1, ACK=1, seq=1301, ack=5201（FIN 消耗 1 个序号，B 后续对其确认号为 1302）。\n（3）TIME_WAIT 等待 2MSL 的两大原因：① 可靠终止连接：若 A 发出的最后 ACK 丢失，B 超时重传 FIN，A 能在 2MSL 内收到该 FIN 并重发 ACK；② 防止旧报文混淆：2MSL 足以使本次连接产生的所有滞留分组在网络中全部消逝，保证后续复用相同四元组的新连接不受干扰。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c10-sol",
+        "title": "TCP 连接全生命周期序号推演标准解",
+        "equivalenceRule": "各报文段标志位与 seq/ack 数值完全匹配即满分。",
+        "codeOrSteps": "(1) 握手1: SYN=1, seq=1000\n    握手2: SYN=1, ACK=1, seq=5000, ack=1001\n    握手3: ACK=1, seq=1001, ack=5001\n(2) M1: ACK=1, seq=1001, ack=5001 (300B)\n    M2: ACK=1, seq=5001, ack=1301 (200B)\n    M3: FIN=1, ACK=1, seq=1301, ack=5201\n(3) 2MSL原因：①最后ACK丢失时可重收FIN并补发ACK；②确保旧连接滞留报文全部消逝，不干扰后续新连接。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.trans.tcp_conn",
+      "cn.trans.tcp_reliable"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "纯ACK是否消耗序号",
+      "FIN与SYN均消耗1序号"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c11",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4317,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】TCP 接收缓存滑动窗口流量控制与零窗口探测",
+    "stemText": "主机 A 向主机 B 通过 TCP 传输数据（假设不受拥塞窗口限制，仅受流量控制约束）。主机 B 为该连接分配的接收缓存大小 RcvBuffer = 4000 字节。初始时 B 缓存为空，期望接收的起始字节序号为 1001。\n（1）A 连续发送两段数据：段 1（seq=1001, 1500B）和段 2（seq=2501, 1500B），两段均顺利到达 B。在 B 的应用进程尚未读取任何数据前，B 回复的确认报文段中 ack 和 rwnd 分别是多少？（3 分）\n（2）随后 A 又发送段 3（seq=4001, 1000B）到达 B，此时 B 仍未读取数据。写出 B 回复的 ack 和 rwnd，并说明 A 收到该报文后应如何行动（启动什么计时器及超时行为）。（3 分）\n（3）一段时间后，B 的应用进程一次性从接收缓存中读走了 2500 字节数据。写出此时 B 缓存中剩余未读字节数、B 可通告的新 rwnd，以及若该非零窗口更新报文丢失时如何打破死锁。（3 分）",
+    "mathLatex": "\\text{rwnd} = 4000 - (\\text{LastByteRcvd} - \\text{LastByteRead})",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "收到段 1、2 共 3000B 后：ack = 4001，rwnd = 4000 - 3000 = 1000 B",
+        "autoMatch": "4001.*1000",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "收到段 3(1000B) 后：ack = 5001，rwnd = 0；A 暂停发送正常数据并启动持续计时器，超时后发送 1 字节零窗口探测报文",
+        "autoMatch": "5001.*0|持续计时器",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "B 读走 2500B 后剩余未读 1500B，新 rwnd = 2500 B；若窗口更新丢失，靠 A 的持续计时器超时发送零窗口探测触发 B 再次回复新 rwnd 打破死锁",
+        "autoMatch": "1500.*2500|2500",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）段 1（1001..2500）与段 2（2501..4000）共 3000 字节按序到达，故 B 的累积确认号 ack = 4001；因应用进程尚未读走数据，剩余可用接收缓存 rwnd = 4000 - 3000 = 1000 字节。\n（2）A 恰好还能发送 1000 字节（段 3：4001..5000）。段 3 到达后，B 缓存已满（共存 4000 字节），故回复 ack = 5001, rwnd = 0。A 收到 rwnd = 0 后停止发送正常数据，同时启动「持续计时器（Persistence Timer）」，超时后发送 1 字节的零窗口探测报文段。\n（3）B 应用进程读走 2500 字节后，缓存中剩余未读数据 = 4000 - 2500 = 1500 字节，腾出的可用接收窗口 rwnd = 4000 - 1500 = 2500 字节。若 B 发出的 rwnd=2500 窗口更新（纯 ACK）在网络中丢失，由于纯 ACK 不会重传，双方本会陷入死锁；但 A 的持续计时器超时后会发送 1 字节探测报文，B 收到后回复 ACK 并携带当前 rwnd=2500，从而打破死锁。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c11-sol",
+        "title": "TCP 流量控制与零窗口探测标准解",
+        "equivalenceRule": "ack 4001/5001、rwnd 1000/0/2500 与持续计时器机制完整即满分。",
+        "codeOrSteps": "(1) ack = 4001, rwnd = 4000 - 3000 = 1000 B。\n(2) ack = 5001, rwnd = 0；A 停止发数据，启动持续计时器，超时发 1B 零窗口探测报文。\n(3) 剩余未读 1500 B，新 rwnd = 2500 B；更新报文丢失时由 A 的持续计时器超时发探测报文迫使 B 重新通告 rwnd 打破死锁。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.trans.flow_ctrl"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "rwnd计算公式",
+      "持续计时器与重传计时器混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c12",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4318,
+    "kind": "composite",
+    "points": 10,
+    "title": "【综合分步】TCP Reno 拥塞控制全阶段逐 RTT 演化与吞吐率计算",
+    "stemText": "主机甲向主机乙建立 TCP 连接（采用 TCP Reno 拥塞控制），已知 MSS = 1 KB，初始慢开始门限 ssthresh = 16 KB，初始 cwnd = 1 KB，乙的接收窗口 rwnd 始终为 64 KB（足够大），RTT = 20 ms（忽略发送与处理时延）。\n（1）假设在第 1～6 个传输轮次均无丢包，而在第 7 个传输轮次发送完毕后（此时 cwnd = 18 KB）收到 3 个冗余 ACK；随后在第 8～10 轮次无丢包，而在第 11 个传输轮次发送完毕后发生重传计时器超时。请按传输轮次 1～12 依次列出每轮开始时的 cwnd 与 ssthresh（单位 KB），并标明所处阶段。（5 分）\n（2）计算从第 1 轮次开始到第 7 轮次发出（含第 7 轮次）共发送了多少 KB 数据？（2 分）\n（3）若后续连接稳定在拥塞避免锯齿周期内运行，每次 cwnd 达到 24 KB 时触发 3 个冗余 ACK，求此稳态下的近似平均吞吐率（单位 Mbps，按 1 KB = 1000 B 计算）。（3 分）",
+    "mathLatex": "\\text{cwnd}: 1,2,4,8,16,17,18 \\xrightarrow{\\text{3-dup}} 9,10,11,12 \\xrightarrow{\\text{TO}} 1",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 5,
+        "label": "轮次 1~12 的 (cwnd, ssthresh) 准确：1(1,16) 2(2,16) 3(4,16) 4(8,16) 5(16,16) 6(17,16) 7(18,16) → 3冗余ACK → 8(9,9) 9(10,9) 10(11,9) 11(12,9) → 超时 → 12(1,6)",
+        "autoMatch": "9.*10.*11.*12|1.*6",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 2,
+        "label": "前 7 轮累计发送量 = 1 + 2 + 4 + 8 + 16 + 17 + 18 = 66 KB",
+        "autoMatch": "66",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "稳态平均窗口 0.75 × 24 = 18 KB，吞吐率 = 18 × 1000 × 8 / 0.02 = 7.2 Mbps",
+        "autoMatch": "7\\.2",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）逐轮次追踪 (cwnd, ssthresh) 与所处阶段：\n- 轮次 1：(1, 16) 慢开始\n- 轮次 2：(2, 16) 慢开始\n- 轮次 3：(4, 16) 慢开始\n- 轮次 4：(8, 16) 慢开始\n- 轮次 5：(16, 16) 触及 ssthresh，转入拥塞避免\n- 轮次 6：(17, 16) 拥塞避免\n- 轮次 7：(18, 16) 拥塞避免 → 收到 3 个冗余 ACK，触发快重传与快恢复：ssthresh = 18 / 2 = 9，cwnd = ssthresh = 9\n- 轮次 8：(9, 9) 拥塞避免\n- 轮次 9：(10, 9) 拥塞避免\n- 轮次 10：(11, 9) 拥塞避免\n- 轮次 11：(12, 9) 拥塞避免 → 发生重传计时器超时：ssthresh = 12 / 2 = 6，cwnd = 1\n- 轮次 12：(1, 6) 慢开始。\n（2）第 1～7 轮累计发送数据量 = 1 + 2 + 4 + 8 + 16 + 17 + 18 = 66 KB。\n（3）稳态锯齿周期中 cwnd 在 12 KB 与 24 KB 之间线性增长，平均窗口 = 0.75 × 24 = 18 KB。每 RTT（0.02 s）平均发送 18 × 1000 × 8 = 144000 bit，近似平均吞吐率 = 144000 / 0.02 = 7.2 × 10^6 bit/s = 7.2 Mbps。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c12-sol",
+        "title": "TCP Reno 拥塞控制标准解",
+        "equivalenceRule": "各轮次 cwnd/ssthresh 演化与 7.2 Mbps 吞吐率精确无误即满分。",
+        "codeOrSteps": "(1) 轮次1~7: (1,16),(2,16),(4,16),(8,16),(16,16),(17,16),(18,16);\n    第7轮3冗余ACK后 → 轮次8~11: (9,9),(10,9),(11,9),(12,9);\n    第11轮超时后 → 轮次12: (1,6)。\n(2) 前7轮累计发送 = 1+2+4+8+16+17+18 = 66 KB。\n(3) 稳态平均窗口 = 0.75×24 = 18 KB，吞吐率 = 18×1000×8 / 0.02s = 7.2 Mbps。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.trans.cong_ctrl"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "慢开始转拥塞避免轮次",
+      "超时与3冗余ACK处理差异"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c13",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4319,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】TCP Reno 与 Tahoe 对比及接收窗口受限综合推演",
+    "stemText": "某 TCP 连接的 MSS = 1 KB，初始 ssthresh = 16 KB，接收方通告窗口 rwnd 恒定为 10 KB。\n（1）从 cwnd = 1 KB 开始，假设无丢包，写出第 1～6 轮次的拥塞窗口 cwnd 以及发送方实际允许的发送窗口 swnd = min(cwnd, rwnd)。（3 分）\n（2）假设随后某时刻 cwnd 增长到 12 KB（rwnd 已恢复为 32 KB），发送方连续收到 3 个冗余 ACK。分别写出采用「TCP Tahoe」与「TCP Reno」算法在接下来 4 个轮次（不含触发轮）的 cwnd 变化序列及对应 ssthresh。（4 分）\n（3）从拥塞程度判断的角度，说明为何 TCP Reno 在收到 3 个冗余 ACK 时不把 cwnd 降为 1 MSS。（2 分）",
+    "mathLatex": "\\text{Tahoe}: 1,2,4,6\\;(ssthresh=6);\\quad \\text{Reno}: 6,7,8,9\\;(ssthresh=6)",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "cwnd: 1,2,4,8,16,17；实际 swnd = min(cwnd, 10): 1,2,4,8,10,10（或受限后仅发10KB每轮）",
+        "autoMatch": "1.*2.*4.*8.*10.*10",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 4,
+        "label": "ssthresh 均变为 6 KB；Tahoe 序列: 1, 2, 4, 6（第 4 轮触及 ssthresh=6 不得超过或直接截断为 6）；Reno 序列: 6, 7, 8, 9",
+        "autoMatch": "6.*7.*8.*9",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "收到 3 个冗余 ACK 说明后续至少 3 个报文段仍能穿过网络到达接收方，表明网络只是轻度偶发丢包而非彻底瘫痪，因此不必骤降到 1 MSS",
+        "autoMatch": "轻度|后续.*到达|不严重",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）无丢包时 cwnd 理论演化：轮次 1→1 KB，轮次 2→2 KB，轮次 3→4 KB，轮次 4→8 KB，轮次 5→16 KB（达到 ssthresh），轮次 6→17 KB。但发送窗口受 swnd = min(cwnd, rwnd) 约束（rwnd=10 KB），故实际每轮最多发送字节数依次为：1 KB、2 KB、4 KB、8 KB、10 KB、10 KB。\n（2）cwnd = 12 KB 时收到 3 个冗余 ACK，两者均设 ssthresh = 12 / 2 = 6 KB：\n- TCP Tahoe（不分超时与 3 冗余 ACK，一律归 1 慢开始）：后续 4 轮 cwnd 为 1 → 2 → 4 → 6（注意从 4 翻倍本为 8，但不得越过 ssthresh=6，故截断为 6 并转入拥塞避免）；\n- TCP Reno（执行快恢复）：cwnd 直接设为 ssthresh = 6 并线性加 1，后续 4 轮 cwnd 为 6 → 7 → 8 → 9。\n（3）能收到 3 个冗余 ACK 意味着虽然有 1 个报文段丢失，但紧随其后的至少 3 个报文段依然顺利穿过网络到达了接收方，说明网络并未发生严重瘫痪，仅需减半速率线性探测即可，避免像 Tahoe 那样归 1 造成吞吐率剧烈抖动。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c13-sol",
+        "title": "Reno vs Tahoe 与 rwnd 受限标准解",
+        "equivalenceRule": "Tahoe 第 4 轮截断在 ssthresh=6、Reno 为 6,7,8,9 即满分。",
+        "codeOrSteps": "(1) 理论 cwnd: 1,2,4,8,16,17 KB；实际 swnd=min(cwnd,10): 1,2,4,8,10,10 KB。\n(2) ssthresh = 6 KB：\n    Tahoe 后4轮: 1, 2, 4, 6 KB（到6转拥塞避免）；\n    Reno  后4轮: 6, 7, 8, 9 KB。\n(3) 3个冗余ACK说明后续报文仍能到达接收方，拥塞较轻，无需退回1 MSS。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.trans.cong_ctrl",
+      "cn.trans.flow_ctrl"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "Tahoe越过ssthresh未截断",
+      "swnd取min(cwnd,rwnd)"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c14",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4320,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】TCP 失序缓存、SACK 块报告与自适应超时 RTO 计算",
+    "stemText": "主机 A 向主机 B 连续发送 5 个 TCP 报文段，每段长 500 字节：S1(seq=1001)、S2(seq=1501)、S3(seq=2001)、S4(seq=2501)、S5(seq=3001)。其中 S2 和 S4 在网络中丢失，S1、S3、S5 均成功到达 B。\n（1）在未启用 SACK 时，B 收到 S1、S3、S5 后分别回复的确认号 ack 是多少？此时 A 是否会触发快重传？说明理由。（3 分）\n（2）若双方在三次握手时协商启用了 SACK 选项，写出 B 收到 S5 后在确认报文段的累积确认号 ack 以及 SACK 选项中报告的两个不连续数据块的左右边界（左闭右开格式）。（3 分）\n（3）某 TCP 连接当前 EstimatedRTT = 80 ms，DevRTT = 12 ms。收到一个非重传报文段的 SampleRTT = 120 ms，按 α = 0.125、β = 0.25、RTO = EstimatedRTT + 4 × DevRTT 计算更新后的 EstimatedRTT、DevRTT 和 RTO。（3 分）",
+    "mathLatex": "\\text{Est}' = 0.875\\times 80 + 0.125\\times 120 = 85\\text{ ms},\\; \\text{Dev}' = 0.75\\times 12 + 0.25\\times 35 = 17.75\\text{ ms}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "收到 S1/S3/S5 后回复的 ack 均为 1501（1 个原始 ACK + 2 个冗余 ACK）；未达到 3 个冗余 ACK，暂不触发快重传",
+        "autoMatch": "1501.*不触发|2\\s*个冗余",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "累积确认号 ack = 1501；SACK 报告两块：[2001, 2501) 和 [3001, 3501)",
+        "autoMatch": "2001.*2501.*3001.*3501",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "EstimatedRTT' = 85 ms，DevRTT' = 17.75 ms，RTO = 85 + 4×17.75 = 156 ms",
+        "autoMatch": "85.*17\\.75.*156",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）S1（1001..1500）到达 → B 回 ack=1501（原始确认）；S3（2001..2500）失序到达 → B 缓存 S3，回 ack=1501（第 1 个冗余 ACK）；S5（3001..3500）失序到达 → B 缓存 S5，回 ack=1501（第 2 个冗余 ACK）。由于快重传需要收到 **3 个冗余 ACK**（即同一 ack 共收 4 次），目前只有 2 个冗余 ACK，故暂不触发快重传。\n（2）启用 SACK 后，累积确认号仍为 ack = 1501；SACK 选项报告已收到的两个失序块边界（左边界为起始字节序号，右边界为末尾字节序号加 1）：块 1 为 [2001, 2501)，块 2 为 [3001, 3501)。\n（3）EstimatedRTT' = (1 - 0.125)×80 + 0.125×120 = 70 + 15 = 85 ms；\nDevRTT' = (1 - 0.25)×12 + 0.25×|120 - 85| = 9 + 8.75 = 17.75 ms；\nRTO = 85 + 4 × 17.75 = 85 + 71 = 156 ms。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c14-sol",
+        "title": "SACK 边界与 RTO 估算标准解",
+        "equivalenceRule": "区分原始 ACK 与冗余 ACK 个数；SACK 写 [2001,2501) 与 [3001,3501)（或 2001-2500/3001-3500 并注明闭区间）均得分；RTO=156 ms。",
+        "codeOrSteps": "(1) 收到S1/S3/S5均回 ack=1501，共1个原始ACK+2个冗余ACK，未满3个冗余ACK，不触发快重传。\n(2) 累积 ack=1501；SACK块: [2001, 2501) 与 [3001, 3501)。\n(3) Est' = 0.875×80 + 0.125×120 = 85 ms；\n    Dev' = 0.75×12 + 0.25×|120-85| = 17.75 ms；\n    RTO = 85 + 4×17.75 = 156 ms。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.trans.tcp_reliable",
+      "cn.trans.rto"
+    ],
+    "linkedLessonId": "tcp-loss-rto",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "把3个ACK误当成3个冗余ACK",
+      "SACK右边界加1规则"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c15",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4321,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】高带宽时延积（BDP）链路上的 TCP 窗口瓶颈与窗口扩大",
+    "stemText": "数据中心之间有一条带宽 R = 1 Gbps（10^9 bit/s）、单向传播时延为 40 ms 的专用光纤链路，采用 TCP 进行大文件传输（忽略发送与处理时延）。\n（1）计算该链路的往返时间 RTT 以及带宽时延积 BDP（分别以 bit 和字节表示）。（3 分）\n（2）若未启用 TCP 窗口扩大选项（最大接收窗口为 65535 字节），求该单条 TCP 连接能够达到的最大理论吞吐率以及链路利用率（保留两位小数）。（3 分）\n（3）为了打满 1 Gbps 链路带宽，双方在三次握手时协商启用「窗口扩大选项（Window Scale）」，求所需的最小移位计数 S（整数）。（3 分）",
+    "mathLatex": "\\text{BDP} = 10^9 \\times 0.08 = 8\\times 10^7\\text{ bit} = 10^7\\text{ B},\\quad 65535 \\times 2^S \\ge 10^7 \\implies S = 8",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "RTT = 80 ms；BDP = 10^9 × 0.08 = 8×10^7 bit = 10^7 B（10 MB）",
+        "autoMatch": "80\\s*ms|10\\^7|10\\s*MB|10000000",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "最大吞吐率 = 65535 × 8 / 0.08 = 6.5535 Mbps ≈ 6.55 Mbps；链路利用率 = 6.5535 / 1000 ≈ 0.66%",
+        "autoMatch": "6\\.55|0\\.66%|0\\.0066",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "需 65535 × 2^S >= 10^7 → 2^S >= 152.59 → 最小整数 S = 8（2^8 = 256，支持最大 16.78 MB 窗口）",
+        "autoMatch": "S\\s*=\\s*8|移位计数.*8",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）单向传播时延 40 ms → RTT = 2 × 40 ms = 80 ms = 0.08 s。\n带宽时延积 BDP = R × RTT = 10^9 bit/s × 0.08 s = 8 × 10^7 bit = 10^7 B（即 10 MB）。\n（2）未启用窗口扩大选项时，每个 RTT 最多发送 65535 B = 524280 bit。\n最大理论吞吐率 = 524280 bit / 0.08 s = 6.5535 × 10^6 bit/s ≈ 6.55 Mbps。\n链路利用率 = 6.5535 Mbps / 1000 Mbps ≈ 0.66%（说明传统 16 位窗口在长肥管道 LFN 上严重受限）。\n（3）打满链路要求最大窗口 >= BDP = 10^7 B，即 65535 × 2^S >= 10^7 → 2^S >= 10^7 / 65535 ≈ 152.59。因为 2^7 = 128 < 152.59 而 2^8 = 256 >= 152.59，故最小移位计数 S = 8。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c15-sol",
+        "title": "高 BDP 链路 TCP 窗口扩大标准解",
+        "equivalenceRule": "按 64KB=65536B 或 65535B 计算均得 S=8、利用率 0.66%，均给满分。",
+        "codeOrSteps": "(1) RTT = 80 ms；BDP = 10^9 × 0.08 = 8×10^7 bit = 10^7 B (10 MB)。\n(2) 最大吞吐率 = 65535×8 / 0.08 = 6.55 Mbps；链路利用率 = 0.66%。\n(3) 65535 × 2^S >= 10^7 → 2^S >= 152.59 → 最小整数 S = 8。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.trans.tcp_header",
+      "cn.trans.flow_ctrl"
+    ],
+    "linkedLessonId": "cn-lab-13",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "单向传播时延忘乘2算RTT",
+      "BDP字节与比特混淆"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c16",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4322,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】DNS 分层解析与 HTTP/1.0、HTTP/1.1 网页加载总时延对比",
+    "stemText": "主机 H 欲访问网页 http://www.alpha.edu.cn/index.html，该网页包含 1 个基础 HTML 文件和 6 幅引用自同一服务器的图片。已知本机及本地 DNS 服务器缓存为空，主机到本地 DNS 的 RTT_0 = 5 ms，本地 DNS 依次迭代访问根、.cn 顶级、.edu.cn 及 alpha.edu.cn 权威服务器的单次 RTT 均为 30 ms，主机 H 到 Web 服务器的 RTT_w = 25 ms（忽略传输时延与处理时延）。\n（1）计算主机 H 完成 www.alpha.edu.cn 域名解析所需的总时间，并说明解析过程中客户端与本地 DNS 之间、本地 DNS 与各级服务器之间分别采用何种查询方式。（3 分）\n（2）在拿到 Web 服务器 IP 后，分别计算采用以下三种 HTTP 模式获取完整网页（1 HTML + 6 图片）所需的总时间（含 DNS 解析时间）：① HTTP/1.0 非持久串行连接；② HTTP/1.1 持久非流水线连接；③ HTTP/1.1 持久流水线连接。（4 分）\n（3）若浏览器本地已缓存这 6 幅图片，但需向源服务器验证图片是否过期，浏览器应在请求首部中加入什么字段？若未过期服务器返回什么状态码？（2 分）",
+    "mathLatex": "T_{\\text{DNS}} = 5 + 4 \\times 30 = 125\\text{ ms}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "DNS 时间 = 5 + 4×30 = 125 ms；主机→本地 DNS 为递归查询，本地 DNS→各级服务器为迭代查询",
+        "autoMatch": "125\\s*ms|125",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 4,
+        "label": "① 非持久串行: 125 + 7×2×25 = 475 ms；② 持久非流水线: 125 + (1+7)×25 = 325 ms；③ 持久流水线: 125 + 3×25 = 200 ms",
+        "autoMatch": "475.*325.*200",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "请求首部加入 If-Modified-Since（或 If-None-Match），未过期返回 304 Not Modified（无响应体）",
+        "autoMatch": "If-Modified-Since|304",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）主机到本地 DNS 采用递归查询（往返耗时 RTT_0 = 5 ms），本地 DNS 依次向根、.cn、.edu.cn、alpha.edu.cn 共 4 级服务器发起迭代查询（4 × 30 ms = 120 ms）。故 DNS 总解析时间 = 5 + 120 = 125 ms。\n（2）共 1 + 6 = 7 个对象，RTT_w = 25 ms：\n- ① HTTP/1.0 非持久串行：每个对象需 2 RTT_w（1 建连 + 1 请求/响应），HTTP 耗时 = 7 × 2 × 25 = 350 ms，总时间 = 125 + 350 = 475 ms；\n- ② HTTP/1.1 持久非流水线：1 次建连 + 7 次串行请求 = 8 RTT_w = 200 ms，总时间 = 125 + 200 = 325 ms；\n- ③ HTTP/1.1 持久流水线：1 次建连 + 1 RTT 取 HTML + 1 RTT 流水线并行取 6 图 = 3 RTT_w = 75 ms，总时间 = 125 + 75 = 200 ms。\n（3）验证缓存新鲜度采用条件 GET，请求首部加入 `If-Modified-Since`（或 `If-None-Match`）；若未修改，服务器返回 `304 Not Modified` 且响应体为空。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c16-sol",
+        "title": "DNS + HTTP 三模式总时延标准解",
+        "equivalenceRule": "DNS 125 ms 与三种模式 475/325/200 ms 准确即满分。",
+        "codeOrSteps": "(1) T_DNS = 5 + 4×30 = 125 ms；主机→本地DNS为递归，本地DNS向上为迭代。\n(2) ① 非持久串行: 125 + 14×25 = 475 ms\n    ② 持久非流水线: 125 + 8×25 = 325 ms\n    ③ 持久流水线: 125 + 3×25 = 200 ms\n(3) 请求首部加 If-Modified-Since（或 If-None-Match），未过期返回 304 Not Modified。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.app.dns",
+      "cn.app.http"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-13",
+    "errorTags": [
+      "DNS迭代层级计数",
+      "HTTP总时间漏加DNS耗时"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c17",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4323,
+    "kind": "composite",
+    "points": 9,
+    "title": "【综合分步】电子邮件全流程（SMTP/MIME/IMAP）与 FTP 主被动模式综合",
+    "stemText": "某公司员工甲（alice@compA.com）向合作伙伴乙（bob@compB.com）发送一封包含 2 MB PDF 附件的电子邮件，乙使用多台终端同步查收该邮件；此外，甲还通过位于公司 NAT 后的电脑登录外部 FTP 服务器下载 2 个文档。\n（1）列出邮件从甲的邮件客户端（MUA）到达乙的邮件客户端所经过的完整路径中，各段使用的应用层协议及对应默认传输层端口号。（3 分）\n（2）说明发送方邮件服务器如何借助 DNS 找到 compB.com 的邮件服务器 IP 地址，以及为何必须使用 MIME 才能传送该 PDF 附件。（3 分）\n（3）甲从 NAT 内网访问公网 FTP 服务器并下载 2 个文档时，应选用主动模式还是被动模式？说明原因并计算此次会话总共建立的 TCP 连接数。（3 分）",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "甲 MUA→compA 邮件服务器（SMTP, TCP 25）；compA 服务器→compB 服务器（SMTP, TCP 25）；compB 服务器→乙 MUA（多终端同步选 IMAP, TCP 143）",
+        "autoMatch": "SMTP.*25.*IMAP.*143",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "先向 DNS 查询 compB.com 的 MX 记录获邮件服务器域名，再查 A 记录获 IP；SMTP 仅支持 7 位 ASCII 文本，MIME 用 Base64 将二进制 PDF 编码为 7 位 ASCII 并加首部说明",
+        "autoMatch": "MX.*A|Base64|ASCII",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "选被动模式（PASV），因数据连接由客户端主动发起可穿透 NAT/防火墙；共建立 1（控制）+ 2（数据）= 3 条 TCP 连接",
+        "autoMatch": "被动|PASV.*3",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）各段协议与端口：① 甲 MUA → compA 发送邮件服务器：SMTP（TCP 25，或提交端口 587）；② compA 邮件服务器 → compB 接收邮件服务器：SMTP（TCP 25）；③ 乙多终端同步管理邮箱，应选用 IMAP（TCP 143）从 compB 邮件服务器拉取邮件。\n（2）DNS 解析：compA 邮件服务器向 DNS 查询 `compB.com` 的 **MX 记录**，获得对方邮件服务器的规范主机名（如 mail.compB.com），再通过 **A 记录**（常随 MX 附加段返回）获得其 IPv4 地址。MIME 必要性：标准 SMTP 只能传输 7 位 ASCII 码文本，PDF 是二进制文件，必须借助 MIME 增加 `Content-Type`、`Content-Transfer-Encoding` 等首部并用 Base64 编码为 7 位 ASCII 文本后由 SMTP 传送。\n（3）由于甲位于 NAT/防火墙后，主动模式（PORT）要求 FTP 服务器从 20 端口反向主动连接内网主机，会被 NAT 拦截；因此应采用**被动模式（PASV）**，由客户端主动连接服务器通告的临时数据端口。整个会话共建立 1 条控制连接（TCP 21）+ 2 条数据连接（每个文件 1 条）= **3 条 TCP 连接**。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c17-sol",
+        "title": "邮件 + FTP 综合标准解",
+        "equivalenceRule": "SMTP/IMAP 端口、MX+A+MIME 机制与 PASV 3 条连接准确即满分。",
+        "codeOrSteps": "(1) 甲MUA→服务器A: SMTP(TCP 25)；服务器A→服务器B: SMTP(TCP 25)；服务器B→乙MUA: IMAP(TCP 143，支持多端同步)。\n(2) 查 DNS 的 MX 记录获邮件服务器名，再查 A 记录获 IP；因 SMTP 仅支持 7 位 ASCII，需 MIME 用 Base64 编码 PDF 附件。\n(3) 选被动模式(PASV)，数据连接由内网客户端主动发起可穿透 NAT；共建立 1+2 = 3 条 TCP 连接。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.app.mail",
+      "cn.app.ftp",
+      "cn.app.dns"
+    ],
+    "linkedLessonId": "cn-lab-14",
+    "prereqLessonId": "cn-lab-12",
+    "errorTags": [
+      "邮件服务器间误用POP3",
+      "FTP主动模式无法穿透NAT"
+    ]
+  },
+  {
+    "id": "408-cn-b3-c18",
+    "revision": 1,
+    "examYear": 0,
+    "subject": "CN",
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "sources": [],
+    "slot": 4324,
+    "kind": "composite",
+    "points": 10,
+    "title": "【综合分步】408 压轴跨层追踪：从接入局域网到浏览器加载网页全栈联动",
+    "stemText": "校园网宿舍区子网为 192.168.10.0/24，默认网关兼 NAPT 路由器 R 内口为 192.168.10.1（MAC_R1），外口为 202.112.50.2（MAC_R2），外口连接校园核心路由器 C（MAC_C，链路 MTU = 1500 B）。学生笔记本 H（MAC_H）刚开机接入宿舍交换机，所有缓存为空，通过 DHCP 获得 IP = 192.168.10.88、掩码 255.255.255.0、默认网关 192.168.10.1、本地 DNS = 202.112.50.100。随后学生在浏览器输入 http://www.408exam.cn/index.html 并加载成功（Web 服务器 IP = 114.215.10.20，端口 80）。\n（1）写出 H 在发出第一条 DNS 查询报文之前，必须先执行的局域网二层解析协议及其请求帧的目的 MAC 与目标 IP。（2 分）\n（2）写出 H 发出的 HTTP GET 请求（源端口 52000，经 R 的 NAPT 映射为 41000）在「H→R」和「R→C」两段链路上的六元组：（源 MAC, 目的 MAC, 源 IP, 目的 IP, 源端口, 目的端口）。（4 分）\n（3）若 Web 服务器返回的 HTTP 响应报文加上 20 B TCP 首部后总数据长度为 2960 B（即需封装为总长 2980 B 的 IPv4 数据报，初始 DF=0），当它经过链路 MTU = 1500 B 时需分片；求分片数量以及最后一片的 IP 总长度与片偏移。（2 分）\n（4）若本次 HTTP/1.1 持久连接建立后，服务器推送首页数据时初始 cwnd = 1 MSS（1460 B），ssthresh = 16 MSS，不计握手与发送时延，要将总计 10 KB（按 10240 B 计，即 8 个 MSS 报文段）发完并收到全部确认，至少需要经过几个 RTT？（2 分）",
+    "mathLatex": "1 + 2 + 4 + 8 = 15 \\ge 8\\text{ MSS} \\implies 4\\text{ RTT}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 2,
+        "label": "先执行 ARP 解析默认网关 MAC：目的 MAC = FF-FF-FF-FF-FF-FF，目标 IP = 192.168.10.1",
+        "autoMatch": "ARP.*192\\.168\\.10\\.1",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 4,
+        "label": "H→R: (MAC_H, MAC_R1, 192.168.10.88, 114.215.10.20, 52000, 80)；R→C: (MAC_R2, MAC_C, 202.112.50.2, 114.215.10.20, 41000, 80)",
+        "autoMatch": "MAC_R2.*MAC_C.*202\\.112\\.50\\.2.*41000",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "载荷 2960 B = 1480 + 1480，恰好分 2 片；最后一片总长度 1500 B，片偏移 = 1480/8 = 185",
+        "autoMatch": "2\\s*片.*1500.*185|185",
+        "objective": true
+      },
+      {
+        "id": "r4",
+        "points": 2,
+        "label": "慢开始每 RTT 依次发 1、2、4、1（第 4 轮最多发 8 个，发完剩余 1 个），共需 4 个 RTT",
+        "autoMatch": "4\\s*个?\\s*RTT|4\\s*RTT",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）本地 DNS（202.112.50.100）不在宿舍子网 192.168.10.0/24 内，因此 H 必须先把 DNS 分组交给默认网关 192.168.10.1。因 ARP 缓存为空，H 先广播 ARP 请求：目的 MAC = FF-FF-FF-FF-FF-FF，ARP 目标 IP = 192.168.10.1。\n（2）HTTP GET 经 NAPT 跨层追踪：\n- 链路 H→R：(MAC_H, MAC_R1, 192.168.10.88, 114.215.10.20, 52000, 80)；\n- 经 R 的 NAPT 转换与重新成帧后，链路 R→C：(MAC_R2, MAC_C, 202.112.50.2, 114.215.10.20, 41000, 80)。\n（3）IP 载荷 = 2960 B，MTU = 1500 B 时每片最大载荷 = 1480 B（8 的倍数）。2960 = 1480 + 1480，恰好分为 2 片：第 1 片偏移 0、总长 1500、MF=1；第 2 片（末片）载荷 1480 B，总长度 = 1480 + 20 = 1500 B，MF = 0，片偏移 = 1480 / 8 = 185。\n（4）共需发送 ceil(10240 / 1460) = 8 个 MSS 报文段。慢开始阶段：第 1 个 RTT 发 1 段（累计 1）；第 2 个 RTT 发 2 段（累计 3）；第 3 个 RTT 发 4 段（累计 7）；第 4 个 RTT 窗口为 8，发出剩余第 8 段并等其 ACK 返回。故至少需 4 个 RTT。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-b3-c18-sol",
+        "title": "408 全栈跨层压轴标准解",
+        "equivalenceRule": "ARP 目标网关、NAPT 六元组、分片 2 片/1500/185 与 4 RTT 全部准确即满分。",
+        "codeOrSteps": "(1) ARP协议：目的MAC=FF-FF-FF-FF-FF-FF，目标IP=192.168.10.1。\n(2) H→R: (MAC_H, MAC_R1, 192.168.10.88, 114.215.10.20, 52000, 80)\n    R→C: (MAC_R2, MAC_C, 202.112.50.2, 114.215.10.20, 41000, 80)\n(3) 2960=1480+1480，共2片；末片总长度1500 B，片偏移185。\n(4) 1+2+4=7 < 8 <= 1+2+4+8=15，共需 4 个 RTT。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.cross.web_flow",
+      "cn.net.arp",
+      "cn.net.nat",
+      "cn.net.ipv4_fragment",
+      "cn.trans.cong_ctrl"
+    ],
+    "linkedLessonId": "cn-lab-15",
+    "prereqLessonId": "cn-lab-14",
+    "errorTags": [
+      "NAPT跨层六元组",
+      "分片恰好整除边界",
+      "慢开始轮次计数"
+    ]
+  }
+]

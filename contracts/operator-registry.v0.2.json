@@ -1,0 +1,199 @@
+{
+  "version": "0.2",
+  "families": {
+    "tree": {
+      "invariants": [
+        "Connected BST, unique keys, single parent, AVL balance at finish"
+      ],
+      "operators": {
+        "removeLeaf": {
+          "type": "object",
+          "properties": {
+            "node": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "node"
+          ],
+          "additionalProperties": false
+        },
+        "rotateLeft": {
+          "type": "object",
+          "properties": {
+            "pivot": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "pivot"
+          ],
+          "additionalProperties": false
+        },
+        "rotateRight": {
+          "type": "object",
+          "properties": {
+            "pivot": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "pivot"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "graph": {
+      "invariants": [
+        "Existing endpoints and selected edge IDs"
+      ],
+      "operators": {
+        "select": {
+          "type": "object",
+          "properties": {
+            "edge": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "edge"
+          ],
+          "additionalProperties": false
+        },
+        "clear": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    "tcp": {
+      "invariants": [
+        "Unique sends, only lost ranges retransmit, never deliver lost packets"
+      ],
+      "operators": {
+        "send": {
+          "type": "object",
+          "properties": {
+            "packet": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "length": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "packet",
+            "seq",
+            "length"
+          ],
+          "additionalProperties": false
+        },
+        "drop": {
+          "type": "object",
+          "properties": {
+            "packet": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "packet"
+          ],
+          "additionalProperties": false
+        },
+        "retry": {
+          "type": "object",
+          "properties": {
+            "packet": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            "as": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "packet",
+            "as"
+          ],
+          "additionalProperties": false
+        },
+        "receive": {
+          "type": "object",
+          "properties": {
+            "packet": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            }
+          },
+          "required": [
+            "packet"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "datapath-highlight": {
+      "invariants": [
+        "Only declared SVG anchors"
+      ],
+      "operators": {
+        "highlight": {
+          "type": "object",
+          "properties": {
+            "anchor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$"
+            }
+          },
+          "required": [
+            "anchor"
+          ],
+          "additionalProperties": false
+        },
+        "clear": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,210 @@
+.unit-bar,
+.unit-nums,
+.trace-controls,
+.trace-heading,
+.trace-split,
+.trace-cells,
+.trace-var {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.unit-bar {
+  padding: 6px 16px;
+  flex-wrap: wrap;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+}
+.unit-nums {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+.unit-bar button,
+.trace-pane button,
+.trace-controls select {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 30px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 4px 9px;
+}
+.unit-nums button {
+  min-width: 33px;
+  background: transparent;
+  border-color: transparent;
+  padding: 3px 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.unit-bar small,
+.trace-pane small {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.unit-bar strong {
+  margin-left: 4px;
+  font-size: 14px;
+}
+.unit-bar .unit-demo {
+  margin-left: auto;
+  color: var(--subj-ds);
+  background: var(--subj-ds-soft);
+  border-color: var(--subj-ds-border);
+  font-weight: 600;
+}
+.unit-nums sup {
+  color: var(--success);
+}
+.unit-bar button:hover,
+.trace-pane button:hover {
+  border-color: var(--subj-ds);
+}
+.unit-bar button[aria-pressed="true"],
+.trace-pane .trace-auto {
+  color: white;
+  background: #195acb;
+}
+.unit-nums button[aria-pressed="true"] sup {
+  color: white;
+}
+.unit-bar button:active,
+.trace-pane button:active {
+  filter: brightness(0.9);
+}
+.unit-bar button:focus-visible,
+.trace-pane button:focus-visible {
+  outline: 2px solid var(--subj-ds);
+  outline-offset: 1px;
+}
+.unit-bar button:disabled,
+.trace-pane button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.trace-split {
+  flex: 1;
+  align-items: stretch;
+  min-height: 180px;
+  min-width: 0;
+  gap: 0;
+}
+.trace-split:has(.trace-pane) {
+  min-height: 300px;
+}
+.trace-split .ide-editor-host {
+  min-width: 0;
+}
+.ide-editor-host .cm-line.demo-current {
+  box-shadow: inset 4px 0 #ea9411;
+  background: rgba(245, 175, 27, 0.22);
+}
+.trace-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 clamp(320px, 35%, 455px);
+  padding: 12px 14px;
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  font-size: 14px;
+  line-height: 1.54;
+  min-width: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.trace-heading {
+  justify-content: space-between;
+  color: var(--subj-ds);
+}
+.trace-controls {
+  margin: 10px 0;
+  gap: 5px;
+}
+.trace-controls > * {
+  flex: 1;
+  white-space: nowrap;
+  padding: 4px 6px !important;
+}
+.trace-pane input {
+  accent-color: var(--subj-ds);
+  width: 100%;
+  margin: 2px 0 12px;
+  cursor: pointer;
+}
+.trace-body {
+  overflow-y: auto;
+  min-height: 120px;
+}
+.trace-body pre,
+.trace-var {
+  margin: 6px 0;
+  border: 1px solid var(--border-subtle);
+  padding: 6px 9px;
+  background: var(--bg-surface);
+  white-space: pre-wrap;
+  border-radius: 7px;
+}
+.trace-body p {
+  margin: 6px 0 10px;
+  font-size: 13px;
+}
+.trace-var,
+.trace-cells {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.trace-var b {
+  margin-right: 6px;
+  font: 600 14px var(--font-mono);
+}
+.trace-var del {
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+.trace-var[data-changed="true"] {
+  border-color: var(--subj-ds-border);
+  background: var(--subj-ds-soft);
+}
+.trace-cells code {
+  background: var(--bg-surface);
+  border-radius: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--border-strong);
+}
+.trace-cells code[data-new="true"] {
+  background: #195acb;
+  color: white;
+}
+.trace-split:has(.trace-pane) + .ide-bottom-panel {
+  height: clamp(94px, 15vh, 155px);
+}
+@container (max-width:660px) {
+  .trace-split:has(.trace-pane) {
+    flex-direction: column;
+    min-height: 510px;
+  }
+  .trace-pane {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    flex-basis: 285px;
+  }
+  .unit-bar {
+    padding: 6px 9px;
+  }
+  .unit-bar strong {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+}

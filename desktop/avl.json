@@ -1,0 +1,168 @@
+{
+  "figure": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "avl",
+    "family": "tree",
+    "model": {
+      "root": "n4",
+      "nodes": [
+        {
+          "id": "n4",
+          "key": 4,
+          "left": "n2",
+          "right": "n5"
+        },
+        {
+          "id": "n2",
+          "key": 2,
+          "left": "n1",
+          "right": "n3"
+        },
+        {
+          "id": "n1",
+          "key": 1,
+          "left": null,
+          "right": null
+        },
+        {
+          "id": "n3",
+          "key": 3,
+          "left": null,
+          "right": null
+        },
+        {
+          "id": "n5",
+          "key": 5,
+          "left": null,
+          "right": null
+        }
+      ]
+    },
+    "alt": "删除 5 后谁成为新根？"
+  },
+  "animation": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "avl",
+    "figureRef": {
+      "id": "avl",
+      "revision": 1
+    },
+    "startStep": "s0",
+    "steps": [
+      {
+        "id": "s0",
+        "kidText": "拿走最右边的 5，哪边更高？",
+        "formalText": "删除叶子 5，根的平衡因子变为 2。",
+        "ops": [
+          {
+            "op": "tree.removeLeaf",
+            "args": {
+              "node": "n5"
+            }
+          }
+        ],
+        "next": "s1",
+        "awaitingInput": {
+          "prompt": "删除 5 后谁成为新根？",
+          "choices": [
+            "2",
+            "4"
+          ],
+          "answer": "2",
+          "onCorrect": {
+            "feedback": "答对了，继续观察。",
+            "next": "s1"
+          },
+          "onWrong": {
+            "feedback": "再观察一次变化。",
+            "next": "retry"
+          },
+          "scored": false,
+          "retries": "unlimited"
+        }
+      },
+      {
+        "id": "s1",
+        "kidText": "2 上楼，3 搬到 4 左边。",
+        "formalText": "以 4 为支点右旋，保持中序有序。",
+        "ops": [
+          {
+            "op": "tree.rotateRight",
+            "args": {
+              "pivot": "n4"
+            }
+          }
+        ],
+        "next": null,
+        "analogyBoundary": {
+          "limit": "高度取最长路径，不按积木总数算。",
+          "formal": "以 4 为支点右旋，保持中序有序。"
+        }
+      }
+    ]
+  },
+  "knowledge": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "avl",
+    "title": "删除 5 后谁成为新根？",
+    "subject": "ds",
+    "prerequisiteIds": [],
+    "tags": [
+      "tree"
+    ],
+    "lessonRefs": [
+      {
+        "id": "avl",
+        "revision": 1
+      }
+    ],
+    "kidText": "拿走最右边的 5，哪边更高？",
+    "formalText": "以 4 为支点右旋，保持中序有序。",
+    "analogyLimit": "高度取最长路径，不按积木总数算。",
+    "exercise": "删除 5 后谁成为新根？"
+  },
+  "question": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "avl",
+    "scope": "personal",
+    "examYear": 2027,
+    "slot": 1,
+    "subject": "ds",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "own",
+    "sources": [],
+    "stemBlocks": [
+      {
+        "type": "text",
+        "value": "删除 5 后谁成为新根？"
+      }
+    ],
+    "knowledgeIds": [
+      "avl"
+    ],
+    "explanation": "以 4 为支点右旋，保持中序有序。",
+    "explanationOrigin": "original",
+    "figureRef": {
+      "id": "avl",
+      "revision": 1
+    },
+    "kind": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "A"
+  }
+}

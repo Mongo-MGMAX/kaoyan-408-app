@@ -1,0 +1,184 @@
+/* ==========================================================================
+   408 理科图鉴 · 交互实验台 — Semantic Design Tokens (v0.2)
+   Aesthetic: Illustrated CS Atlas × Tactile Engineering Workbench
+   WCAG AA+ (≥ 4.5:1 body text), Light & Dark themes, Color + Shape coding
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  /* Core Surfaces */
+  --bg-app: #f4f7fb;
+  --bg-chrome: #eaf0f7;
+  --bg-rail: #eef3f9;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f8fafd;
+  --bg-stage: #fbfdff;
+  --bg-stage-grid: rgba(27, 95, 214, 0.055);
+  --bg-code: #f1f5fa;
+  --bg-hover: rgba(20, 34, 56, 0.05);
+  --bg-active: rgba(27, 95, 214, 0.1);
+
+  /* Borders & Hairlines */
+  --border-subtle: #dde5f0;
+  --border-strong: #bcc9dc;
+  --border-focus: #1b5fd6;
+
+  /* Ink & Typography */
+  --ink-primary: #132238;
+  --ink-secondary: #435670;
+  --ink-muted: #647892;
+  --ink-inverse: #ffffff;
+
+  /* Four-Subject Semantic Palette (Always paired with geometric icons) */
+  --subj-ds: #1b5fd6;
+  --subj-ds-soft: #e9f2ff;
+  --subj-ds-border: #b6d2ff;
+
+  --subj-co: #b55b09;
+  --subj-co-soft: #fff3e4;
+  --subj-co-border: #f5cda0;
+
+  --subj-os: #0d7a58;
+  --subj-os-soft: #e6f7f1;
+  --subj-os-border: #a7e0cc;
+
+  --subj-cn: #5f3dc4;
+  --subj-cn-soft: #f2edff;
+  --subj-cn-border: #cec0f7;
+
+  /* Status & Pedagogical Signals */
+  --status-verified: #0f766e;
+  --status-verified-soft: #e6f7f5;
+
+  --status-pending: #a16207;
+  --status-pending-soft: #fef6e4;
+
+  --status-disputed: #c2410c;
+  --status-disputed-soft: #fff1e8;
+
+  --status-withdrawn: #57657a;
+  --status-withdrawn-soft: #eef1f6;
+
+  --boundary-signal: #b8253a;
+  --boundary-soft: #fff0f2;
+  --boundary-border: #f3b4be;
+
+  --kid-accent: #d97706;
+  --kid-soft: #fff8eb;
+  --kid-border: #f6d38f;
+
+  --formal-accent: #1b5fd6;
+  --formal-soft: #ebf3ff;
+  --formal-border: #b6d2ff;
+
+  --success: #0d7a58;
+  --success-soft: #e6f7f1;
+  --danger: #b8253a;
+  --danger-soft: #fff0f2;
+
+  /* Shadows — disciplined, hairline-first */
+  --shadow-sm: 0 1px 2px rgba(19, 34, 56, 0.06);
+  --shadow-md: 0 6px 20px rgba(19, 34, 56, 0.09);
+  --shadow-drawer: -8px 0 28px rgba(19, 34, 56, 0.14);
+
+  /* Typography */
+  --font-sans: 'Noto Sans SC', 'Microsoft YaHei UI', 'PingFang SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-med: 320ms;
+  --dur-stage: 520ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  --bg-app: #0d1522;
+  --bg-chrome: #111c2d;
+  --bg-rail: #121e30;
+  --bg-surface: #162235;
+  --bg-surface-subtle: #1b2940;
+  --bg-stage: #111b2b;
+  --bg-stage-grid: rgba(120, 170, 255, 0.06);
+  --bg-code: #0e1726;
+  --bg-hover: rgba(226, 237, 252, 0.06);
+  --bg-active: rgba(96, 165, 250, 0.16);
+
+  --border-subtle: #25354f;
+  --border-strong: #374e72;
+  --border-focus: #60a5fa;
+
+  --ink-primary: #edf3fb;
+  --ink-secondary: #b5c6dc;
+  --ink-muted: #849bb8;
+  --ink-inverse: #0d1522;
+
+  --subj-ds: #6ba5ff;
+  --subj-ds-soft: rgba(59, 130, 246, 0.16);
+  --subj-ds-border: rgba(107, 165, 255, 0.4);
+
+  --subj-co: #f5a647;
+  --subj-co-soft: rgba(245, 158, 11, 0.16);
+  --subj-co-border: rgba(245, 166, 71, 0.4);
+
+  --subj-os: #3dd3a1;
+  --subj-os-soft: rgba(16, 185, 129, 0.16);
+  --subj-os-border: rgba(61, 211, 161, 0.4);
+
+  --subj-cn: #b197fc;
+  --subj-cn-soft: rgba(139, 92, 246, 0.18);
+  --subj-cn-border: rgba(177, 151, 252, 0.42);
+
+  --status-verified: #3dd3a1;
+  --status-verified-soft: rgba(16, 185, 129, 0.16);
+
+  --status-pending: #fbbf24;
+  --status-pending-soft: rgba(245, 158, 11, 0.16);
+
+  --status-disputed: #fb923c;
+  --status-disputed-soft: rgba(249, 115, 22, 0.18);
+
+  --status-withdrawn: #94a3b8;
+  --status-withdrawn-soft: rgba(148, 163, 184, 0.15);
+
+  --boundary-signal: #ff7086;
+  --boundary-soft: rgba(244, 63, 94, 0.16);
+  --boundary-border: rgba(255, 112, 134, 0.45);
+
+  --kid-accent: #fbbf24;
+  --kid-soft: rgba(245, 158, 11, 0.15);
+  --kid-border: rgba(251, 191, 36, 0.4);
+
+  --formal-accent: #6ba5ff;
+  --formal-soft: rgba(59, 130, 246, 0.16);
+  --formal-border: rgba(107, 165, 255, 0.42);
+
+  --success: #3dd3a1;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --danger: #ff7086;
+  --danger-soft: rgba(244, 63, 94, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-drawer: -10px 0 32px rgba(0, 0, 0, 0.55);
+}
+
+[data-motion='reduced'] {
+  --dur-fast: 0ms;
+  --dur-med: 0ms;
+  --dur-stage: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+    --dur-stage: 0ms;
+  }
+}

@@ -1,0 +1,1242 @@
+[
+  {
+    "id": "408-mds-01",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 101,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "时间复杂度阶的大小排序（多项式、指数与阶乘）",
+    "stemText": "下列渐近时间复杂度按从低到高（增长速度由慢到快）排序，完全正确的是：",
+    "mathLatex": "O(1) < O(\\log n) < O(\\sqrt{n}) < O(n) < O(n\\log n) < O(n^2) < O(2^n) < O(n!)",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "O(log n) < O(sqrt(n)) < O(n log n) < O(n^2) < O(2^n) < O(n!)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "O(sqrt(n)) < O(log n) < O(n log n) < O(n^2) < O(n!) < O(2^n)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "O(log n) < O(n log n) < O(sqrt(n)) < O(2^n) < O(n^2) < O(n!)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "O(log n) < O(sqrt(n)) < O(n^2) < O(n log n) < O(2^n) < O(n!)"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "牢记口诀「常对幂指阶」：常数 O(1) < 对数 O(log n) < 根号 O(n^0.5) < 线性 O(n) < 线性对数 O(n log n) < 平方 O(n^2) < 指数 O(2^n) < 阶乘 O(n!)。",
+    "knowledgeIds": [
+      "ds.complexity.order"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-02",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 102,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "递归算法空间复杂度与递归深度关系",
+    "stemText": "采用标准递归方式求解斐波那契数列 F(n) = F(n-1) + F(n-2)（不带记忆化缓存），其时间复杂度和递归调用栈的空间复杂度分别为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "时间 O(2^n)，空间 O(2^n)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "时间 O(2^n)，空间 O(n)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "时间 O(n^2)，空间 O(n)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "时间 O(n)，空间 O(1)"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "经典 408 陷阱！虽然递归树结点总数是指数级 O(2^n)，但任意时刻同时压在调用栈上的栈帧不会超过树的最大深度 n，返回时会释放栈帧，故空间复杂度是 O(n) 而非 O(2^n)！",
+    "knowledgeIds": [
+      "ds.complexity.space"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-03",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 103,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "带头结点的循环双链表判空条件",
+    "stemText": "设带头结点的循环双链表头指针为 L，结点含 prior 和 next 两个指针域，则判断该循环双链表为空表的充要条件是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "L->next == L && L->prior == L"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "L == NULL"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "L->next == NULL && L->prior == NULL"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "L->next == L->prior && L->next != L"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "带头结点的循环双链表为空时，头结点的前驱 prior 和后继 next 都指向头结点自身 L；注意只有一个数据结点时也满足 L->next == L->prior（都指向该唯一结点），故 D 错误。",
+    "knowledgeIds": [
+      "ds.linear.dlist"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-04",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 104,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "双向链表在指针 p 之前插入新结点 s 的指针修改顺序",
+    "stemText": "在带头结点的双向链表中，已知指针 p 指向某数据结点，现将新结点 s 插入到 p 的前面（成为 p 的直接前驱），下列指针修改序列中不会断链的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "p->prior->next = s; p->prior = s; s->prior = p->prior; s->next = p;"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "p->prior = s; p->prior->next = s; s->next = p; s->prior = p->prior;"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "s->prior = p->prior; s->next = p; p->prior->next = s; p->prior = s;"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "s->next = p->next; p->next = s; s->prior = p; p->prior = s;"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "铁律：先给新结点 s 的两条指针赋值（接住旧前驱 p->prior 和 p），再改旧前驱的后继 p->prior->next = s，最后才能覆盖 p->prior = s！提前覆盖 p->prior 会直接丢失原前驱地址。",
+    "knowledgeIds": [
+      "ds.linear.dlist"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-05",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 105,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "共享顺序栈判满与出栈指针方向",
+    "stemText": "两个顺序栈共享一维数组 S[0..N-1]，栈 0 栈底在 0 处（初始 top0 = -1，向高端增长），栈 1 栈底在 N-1 处（初始 top1 = N，向低端增长）。则两个共享栈已满的条件是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "top0 + top1 == N"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "top0 == top1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "top0 - 1 == top1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "top0 + 1 == top1"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "栈 0 的下一个入栈位置是 top0 + 1，栈 1 当前栈顶在 top1，两者紧邻即 top0 + 1 == top1 时数组已无空槽，发生上溢。",
+    "knowledgeIds": [
+      "ds.stack.shared"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-06",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 106,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "Catalan 数：n 个元素合法出栈序列总数",
+    "stemText": "4 个互异元素 1, 2, 3, 4 按顺序依次入栈（允许中途随时出栈），共能得到多少种不同的合法出栈序列？",
+    "mathLatex": "C_n = \\frac{1}{n+1}\\binom{2n}{n},\\quad C_4 = \\frac{1}{5}\\binom{8}{4} = 14",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "14"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "12"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "16"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "24"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "卡特兰数前几项必背：C1=1, C2=2, C3=5, C4=14, C5=42。它同时也是 n 个结点能构成的不同形态二叉树总数！",
+    "knowledgeIds": [
+      "ds.stack.catalan"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-07",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 107,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "输入受限与输出受限双端队列的合法输出判定",
+    "stemText": "若输入序列为 1, 2, 3, 4，采用「输出受限的双端队列」（两端均可入队，仅允许一端出队），则下列输出序列中不可能得到的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4, 3, 1, 2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4, 2, 3, 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "4, 2, 1, 3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1, 4, 2, 3"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "设仅允许从左端出队。当 4 首个出队时，1、2、3 必已全部在队中且 4 从左端入队。由于 1 最先入队，2 和 3 只能依次从两端插入，因此 1、2、3 在队内的合法相对次序仅有 4 种：[1,2,3]、[3,1,2]、[2,1,3]、[3,2,1]（3 绝不可能夹在 2 与 1 之间）。依次在最左端放入 4 可得 4,3,1,2（A）与 4,2,1,3（C）；而 D 可由「1 左入即出，2 入队，3 右入，4 左入」得到 [4,2,3]。只有 B（4, 2, 3, 1）不可能得到。",
+    "knowledgeIds": [
+      "ds.queue.deque"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-08",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 108,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "三对角矩阵按行优先压缩到一维数组的下标公式",
+    "stemText": "设 n 阶三对角矩阵 A（下标从 1 开始，仅主对角线及其上下相邻两条次对角线非零，即 |i - j| ≤ 1）按行优先压缩存入一维数组 B[0..3n-3] 中，则元素 a_{i,j}（|i-j| ≤ 1）在 B 中的下标 k 为：",
+    "mathLatex": "k = 2i + j - 3",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3i + j - 4"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2i + j - 3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2i + j - 2"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "i + 2j - 3"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "用特值法秒杀 408 矩阵压缩题！验证 3 个点：a_{1,1} 对应 k=0（2+1-3=0）；a_{1,2} 对应 k=1（2+2-3=1）；a_{2,1} 对应 k=2（4+1-3=2）；a_{2,2} 对应 k=3（4+2-3=3），完全吻合 2i + j - 3！",
+    "knowledgeIds": [
+      "ds.array.matrix"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-09",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 109,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "先序、中序、后序组合唯一确定二叉树判定",
+    "stemText": "已知一棵二叉树中所有结点的关键字互不相同，下列哪组遍历序列的组合「不能」唯一确定这棵二叉树的形态？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "先序遍历序列 + 中序遍历序列"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "后序遍历序列 + 中序遍历序列"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "先序遍历序列 + 后序遍历序列"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "层序遍历序列 + 中序遍历序列"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "必须有「中序遍历」才能切分左右子树！仅有先序+后序时，当某结点只有一个孩子，无法分辨它是左孩子还是右孩子（除非题目额外限定为真二叉树/正则二叉树）。",
+    "knowledgeIds": [
+      "ds.tree.traversal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-10",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 110,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "树/森林的先根、后根遍历与对应二叉树的遍历映射",
+    "stemText": "将一片森林 F 按「左孩子右兄弟」规则转换为唯一对应的二叉树 B。则森林 F 的「后序遍历（依次对每棵树后根遍历）」与二叉树 B 的哪种遍历序列完全相同？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "二叉树 B 的先序遍历"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "二叉树 B 的层序遍历"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "二叉树 B 的后序遍历"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "二叉树 B 的中序遍历"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "408 高频记忆对照：树/森林的「先根遍历」= 对应二叉树的「先序遍历」；树/森林的「后根（中序）遍历」= 对应二叉树的「中序遍历」！注意不是后序！",
+    "knowledgeIds": [
+      "ds.tree.forest-binary"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-11",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 111,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "非空 k 叉正则树（每个非叶结点恰有 k 个孩子）叶结点公式",
+    "stemText": "一棵 4 叉树中只有度为 0 和度为 4 的结点，已知度为 4 的结点共有 12 个，则该 4 叉树的叶结点（度为 0）个数为：",
+    "mathLatex": "n_0 = 1 + (k - 1)n_k = 1 + 3 \\times 12 = 37",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "37"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "36"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "48"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "49"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "由总结点数 = 总分支数 + 1：n0 + n4 = 4*n4 + 1，得 n0 = 3*n4 + 1 = 3×12 + 1 = 37。通用公式：n0 = 1 + n2 + 2*n3 + 3*n4 + ...。",
+    "knowledgeIds": [
+      "ds.tree.k-ary"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-12",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 112,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "BST 删除有两个孩子的结点的标准替代法",
+    "stemText": "在二叉搜索树（BST）中删除一个同时拥有左子树和右子树的结点 p 时，为保持 BST 性质，应选择哪个结点来替换 p 的关键字再删除该替代结点？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "p 的左孩子直接替换并丢弃其右子树"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "p 的直接中序前驱（左子树最大结点）或直接中序后继（右子树最小结点）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "整棵 BST 的根结点"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "p 的任意一个叶结点后代"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "p 的中序前驱（左子树最右）或中序后继（右子树最左）至多只有一棵子树，用其关键字覆盖 p 后，删除该前驱/后继退化为简单的 0 度或 1 度结点删除。",
+    "knowledgeIds": [
+      "ds.tree.bst"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-13",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 113,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "AVL 树插入序列的 LR 双旋过程",
+    "stemText": "向一棵空 AVL 树依次插入关键字 30, 10, 20 后，为恢复平衡需要执行的旋转类型以及调整后的树根分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "RL 型（先右旋后左旋），新根为 20"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "LL 型（单右旋），新根为 10"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "LR 型（先左旋后右旋），新根为 20"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "RR 型（单左旋），新根为 30"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "插入 30、10（左）、20（10 的右）后，30 处 BF=+2 且插入在左孩子的右子树（LR 型）：先对 10 左旋变成 30-20-10，再对 30 右旋，最终新根为 20，左 10 右 30。",
+    "knowledgeIds": [
+      "ds.tree.avl-delete"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-14",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 114,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "红黑树插入新结点默认涂红的原因及黑高范围",
+    "stemText": "向非空红黑树插入一个新结点时，新结点默认初始化为「红色」的主要原因是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "涂黑会破坏二叉搜索树的有序性"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "涂红保证永远不需要任何旋转操作"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "红黑树不允许叶结点附近出现黑色结点"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "涂红不会破坏任意路径「黑高相等」性质，仅在父结点也为红时才需局部调整"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "若新结点涂黑，所在路径黑高直接 +1，必然违背所有路径黑高相等的全局硬约束；涂红则可能直接合法（父为黑时零调整），仅在父为红（红红相邻）时按叔结点颜色做染色或至多 2 次旋转。",
+    "knowledgeIds": [
+      "ds.tree.rbtree"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-15",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 115,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "B 树插入满结点分裂与中间关键字上移",
+    "stemText": "在一棵 3 阶 B 树（每结点最多 2 个关键字）中，某叶结点原有关键字 [15, 25]，现插入关键字 20 引发分裂。则上移到父结点的关键字以及分裂后的两个结点关键字分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "20 上移，分裂为 [15] 和 [25]"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "15 上移，分裂为 [20] 和 [25]"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "25 上移，分裂为 [15] 和 [20]"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "20 上移，分裂为 [15, 20] 和 [25]"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "B 树满结点有 m 个关键字 [15, 20, 25] 时，把第 ceil(m/2) = 第 2 个关键字 20 严格上移到父结点（不在原叶中保留副本！注意 B+ 树才保留副本），左右分别保留 [15] 和 [25]。",
+    "knowledgeIds": [
+      "ds.search.btree"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-16",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 116,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "散列表拉链法与线性探测法查找失败 ASL 区别",
+    "stemText": "采用线性探测开放定址法解决冲突的散列表中，删除一个已存入的关键字时，为什么不能直接将其槽位清空置 NULL？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "直接置空会截断同义词的后续探测链，导致排在其后的冲突关键字无法查找到"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "C 语言数组元素不允许赋值为 0"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "直接置空会导致散列函数计算结果变化"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "开放定址法支持直接置空，拉链法才需要懒删除标记"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "开放定址法查找遇到空位即宣告失败，直接清空中间槽位会“挖断桥”，必须做逻辑删除标记（Tombstone）；查找时遇到删除标记继续往后探，插入时可复用该槽位。",
+    "knowledgeIds": [
+      "ds.search.hash"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-17",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 117,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "邻接矩阵高次幂 A^k[i][j] 的图论含义",
+    "stemText": "设无权有向图 G 的邻接矩阵为 A（元素为 0 或 1），则矩阵乘方 A^3 中第 i 行第 j 列元素 A^3[i][j] 的值为 4，表示：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "从顶点 i 到顶点 j 长度恰好为 3 的路径共有 4 条"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "从顶点 i 到顶点 j 的最短路径长度为 4"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "从顶点 i 到顶点 j 长度不超过 3 的路径共有 4 条"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "顶点 i 的出度为 3、顶点 j 的入度为 4"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "离散数学与 408 经典结论：A^k[i][j] 精确等于从顶点 i 到顶点 j 长度「恰好为 k」的有向路径条数（允许重复经过顶点或边）。",
+    "knowledgeIds": [
+      "ds.graph.storage"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-18",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 118,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "Floyd 算法求所有顶点对最短路径（允许负权无负环）",
+    "stemText": "下列关于求解所有顶点对之间最短路径的 Floyd-Warshall 算法的叙述中，正确的是：",
+    "mathLatex": "D^{(k)}[i][j] = \\min(D^{(k-1)}[i][j],\\; D^{(k-1)}[i][k] + D^{(k-1)}[k][j])",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "和 Dijkstra 一样，绝对不能处理任何负权边"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "时间复杂度 O(|V|^3)，允许图含负权边但不能包含负权回路"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "只能用于无向无权图"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "最外层循环 k 必须放在最内层才能得到正确结果"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "Floyd 基于动态规划，最外层循环枚举中转顶点 k，时间 O(|V|^3)、空间 O(|V|^2)，可处理含负权边但无负权环的有向/无向图。",
+    "knowledgeIds": [
+      "ds.graph.floyd"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-19",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 119,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "有向无环图（DAG）邻接矩阵为上三角与拓扑序的关系",
+    "stemText": "若一个有向图 G 的全部顶点已按某一拓扑排序序列编号为 1..n，则该有向图的邻接矩阵必然具有什么形态？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "对角矩阵"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "对称矩阵"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "严格上三角矩阵（所有非零元素均位于主对角线右上方，即仅当 i < j 时可能有边）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "严格下三角矩阵"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "按拓扑序列编号后，所有有向边 <u, v> 均满足 u 排在 v 前面，即行号 i < 列号 j，故全部非零项落在主对角线右上方（上三角）。反之，邻接矩阵可化为严格上三角的图必为 DAG！",
+    "knowledgeIds": [
+      "ds.graph.toposort"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-20",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 120,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "DFS 逆后序输出拓扑序列的原理",
+    "stemText": "对有向无环图（DAG）执行深度优先搜索（DFS），在每个顶点递归退出（所有出边邻居都已访问完）时将其打印，则得到的序列的逆序必然是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "该图的广度优先层序序列"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "该图的最小生成树序列"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "按顶点入度降序排列的序列"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "该 DAG 的一个合法拓扑排序序列"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "对任意有向边 u→v，在 DAG 中 v 一定先于 u 结束 DFS 递归，因此退出次序（后序）中 v 在 u 前，反过来（逆后序）u 必在 v 前，正是合法拓扑序！",
+    "knowledgeIds": [
+      "ds.graph.toposort"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-21",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 121,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "直接插入排序与冒泡排序对基本有序序列的适应性",
+    "stemText": "若待排序序列已经基本有序（只有极少数相邻元素逆序），下列排序算法中执行效率最高、时间复杂度接近 O(n) 的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "直接插入排序"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "简单选择排序"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "快速排序（选首元素作枢轴）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "堆排序"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "基本有序时直接插入排序（及带哨兵提前退出的冒泡排序）只需 O(n) 次比较；而简单选择排序恒为 O(n^2)，首元素快排在有序时反而退化到最坏 O(n^2)！",
+    "knowledgeIds": [
+      "ds.sort.compare"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-22",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 122,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "每趟排序都能确定至少一个元素最终位置的算法识别",
+    "stemText": "下列内部排序算法中，「不能」保证每经过一趟排序至少将一个元素放到其最终有序位置的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "冒泡排序"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "直接插入排序"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "快速排序"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "简单选择排序"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "冒泡、简单选择、堆排序每趟确定最值最终位置，快排每趟确定枢轴最终位置；而直接插入排序、希尔排序、归并排序在最后一趟结束前，已排子序列中的元素仍可能被后面的更小元素挤动！",
+    "knowledgeIds": [
+      "ds.sort.compare"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-23",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 123,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "基数排序（LSD）复杂度与非比较排序突破下界",
+    "stemText": "采用最低位优先（LSD）基数排序对 n 个 d 位十进制正整数进行排序（基数 r = 10），其时间复杂度和稳定性分别是：",
+    "mathLatex": "T(n) = O(d(n + r)),\\quad S(n) = O(r)",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "O(d·n·r)，稳定排序"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "O(n log n)，不稳定排序"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "O(d(n + r))，稳定排序"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "O(n + r)，不稳定排序"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "基数排序不依赖关键字两两比较，共执行 d 趟「分配 O(n) + 收集 O(r)」，故时间复杂度 O(d(n + r))，辅助队列空间 O(r)，并且每一趟必须稳定（先进先出队列）才能保证高位排完后低位顺序不乱。",
+    "knowledgeIds": [
+      "ds.sort.radix"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-24",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 124,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "置换-选择排序生成不等长初始归并段平均长度",
+    "stemText": "在外部排序中使用工作区容量为 w 条记录的置换-选择排序（Replacement Selection）生成初始归并段，对于随机输入文件，所生成的初始归并段平均长度约为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "w log2 w"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "w"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "w / 2"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2w"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "置换-选择排序利用最小堆不断吐出不小于上一次输出值的最小记录，生成的初始归并段长度不再受限于内存工作区大小 w，随机数据下平均可达 2w，直接减半归并段数！",
+    "knowledgeIds": [
+      "ds.sort.external"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-25",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 125,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "最佳归并树补充虚段数量公式（严格 k 叉哈夫曼树）",
+    "stemText": "外部排序中已有 9 个初始归并段，现要进行 4 路平衡归并（k = 4）构造最佳归并树。为使根结点及每个内部归并结点都恰好有 4 个分支，需要补充多少个长度为 0 的虚段？",
+    "mathLatex": "(n_0 - 1) \\bmod (k - 1) = (9 - 1) \\bmod 3 = 2 \\implies \\text{补 } (3 - 2) = 1\\text{ 个虚段}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1 个"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0 个"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2 个"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3 个"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "严格 k 叉树要求 (总叶数 - 1) 能被 (k - 1) 整除。这里 (9 - 1) % (4 - 1) = 8 % 3 = 2 ≠ 0，需补充 (k - 1) - 2 = 1 个虚段（变成 10 个叶，(10-1)%3 == 0），且虚段优先参与最底层合并。",
+    "knowledgeIds": [
+      "ds.sort.external"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-26",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 126,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "堆排序建初始堆的时间复杂度（O(n) 非 O(n log n)）",
+    "stemText": "对含有 n 个元素的无序数组采用自底向上筛选法（Floyd 建堆）构造大根堆，以及随后向已建好的大根堆中插入 1 个新元素，两者的时间复杂度分别为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "O(n log n)，O(log n)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "O(n)，O(log n)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "O(n)，O(1)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "O(n log n)，O(n)"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "408 经典必考结论：自底向上建堆时，绝大多数结点都在底层、下坠步数极短，级数求和严格收敛于 O(n)；单个新元素放末尾向上调整（sift-up）最坏沿树高走到底为 O(log n)。",
+    "knowledgeIds": [
+      "ds.sort.heap"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-27",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 127,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "从海量数据中找 Top-K 最大值的最佳堆选型",
+    "stemText": "现有 100 万个无序整数，要求找出其中最大的 10 个数（Top-10），最省时间与空间的做法是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "对 100 万个数执行冒泡排序后取最后 10 个"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "维护一个大小为 10 的「大根堆」，扫描其余元素若大于堆顶则替换堆顶"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "维护一个大小为 10 的「小根堆」，扫描其余元素若大于堆顶则替换堆顶并下滤"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "构造含 100 万个结点的平衡二叉树"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "找最大 K 个用「小根堆」（堆顶是当前前 K 名的守门员/门槛值，只有比守门员大才有资格挤进来！），时间 O(n log K)、空间仅 O(K)！",
+    "knowledgeIds": [
+      "ds.sort.heap"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-28",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 128,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "单链表快慢双指针找倒数第 k 个结点与环入口",
+    "stemText": "要在仅遍历一次单链表的前提下找出链表的中间结点（或倒数第 k 个结点），最经典的高效方法是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "必须至少完整遍历链表两次才可能实现"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "先将全部链表复制到辅助数组再折半查找"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "把单链表排序后再取首尾均值"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "设置快慢双指针（找中点快指针走 2 步、慢指针走 1 步；找倒数第 k 个先让快指针领先 k 步再同速前进）"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "快慢双指针是 408 第 41 题（如 2009、2019 真题）常胜套路：时间严格 O(n)、额外空间 O(1)，单趟扫描即可定位中点、倒数第 k 结点或判环。",
+    "knowledgeIds": [
+      "ds.linear.two-pointers"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-29",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 129,
+    "subject": "DS",
+    "kind": "composite",
+    "points": 13,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "单链表原地重排（L0→Ln→L1→Ln-1…，408 经典 41 题模型）",
+    "stemText": "设带头结点的单链表存储序列 (a1, a2, ..., an)，请设计时间和空间复杂度尽可能高效的 C 算法，将链表原地重排为 (a1, an, a2, an-1, a3, an-2, ...)，不允许开辟辅助数组，给出思路、核心代码及复杂度。",
+    "mathLatex": "T(n) = O(n),\\quad S(n) = O(1)",
+    "acceptedSolutions": [
+      {
+        "id": "sol-mds-29",
+        "title": "三步组合拳：快慢指针找中点 → 原地反转后半段 → 交替归并",
+        "equivalenceRule": "必须严格 O(1) 辅助空间，三步逻辑清晰且不产生环链",
+        "codeOrSteps": "1. 快慢指针定位中点 mid，断开前后两段；\n2. 头插法（或三指针法）原地反转后半段链表；\n3. 设 p 指向前半段首结点、q 指向反转后的后半段首结点，交替将 q 结点插入 p 之后。\n时间复杂度 O(n)，空间复杂度 O(1)。"
+      }
+    ],
+    "analysisMd": "这是 408 链表算法大题的标杆范式：把难题拆成三个极其基础的子操作（快慢指针找中点 + 原地反转单链表 + 交替拼接），每步都是 O(n) 时间与 O(1) 空间，代码简短不易出错。",
+    "knowledgeIds": [
+      "ds.linear.two-pointers"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-mds-30",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 130,
+    "subject": "DS",
+    "kind": "composite",
+    "points": 13,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "二叉树带权路径长度 WPL 递归求解（408 高频树大题）",
+    "stemText": "设二叉树以二叉链表存储，结点包含 weight（非负整数权值）、left 和 right 指针。请设计算法求该二叉树所有叶结点的带权路径长度 WPL = Σ(叶权值 × 根到该叶的路径长度)，并分析时间与空间复杂度。",
+    "mathLatex": "\\text{WPL} = \\sum_{v \\in \\text{Leaves}} v.\\text{weight} \\times \\text{depth}(v)",
+    "codeSnippet": "int wplDfs(BiNode* root, int depth) {\n    if (!root) return 0;\n    if (!root->left && !root->right) return root->weight * depth;\n    return wplDfs(root->left, depth + 1) + wplDfs(root->right, depth + 1);\n}",
+    "acceptedSolutions": [
+      {
+        "id": "sol-mds-30",
+        "title": "先序递归携带 depth 参数（根 depth=0）或层序 BFS 累加",
+        "equivalenceRule": "根结点深度必须为 0（边数而非层数），仅累加叶结点 weight * depth，时间 O(n)、空间 O(h)",
+        "codeOrSteps": "调用 wplDfs(root, 0)：若当前为空返回 0；若左右孩子皆空（叶结点）返回 weight * depth；否则返回左右子树递归之和。时间 O(n)，递归栈空间 O(h)。"
+      }
+    ],
+    "analysisMd": "注意 408 中路径长度按「边数」计，因此根结点 depth 从 0 开始传参！递归仅需 4 行代码即可拿满 13 分；也可用队列层序遍历按层累加深度的非递归解法。",
+    "knowledgeIds": [
+      "ds.tree.huffman"
+    ],
+    "sources": []
+  }
+]

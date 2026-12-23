@@ -1,0 +1,6163 @@
+[
+  {
+    "id": "408-cn-b2-m001",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4001,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "OSI 七层模型与 TCP/IP 四层模型的对应关系",
+    "stemText": "在 OSI 参考模型与 TCP/IP 体系结构的对应关系中，OSI 模型中的会话层和表示层的功能在 TCP/IP 四层模型中归属于：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "应用层"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "传输层"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "网际层"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "网络接口层"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "TCP/IP 四层模型自顶向下分为应用层、传输层、网际层和网络接口层。它将 OSI 的应用层、表示层和会话层合并为应用层，并将物理层与数据链路层合并为网络接口层。故选 A。",
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "OSI与TCP/IP层次映射"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m002",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4002,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "协议、服务与服务访问点（SAP）的概念辨析",
+    "stemText": "关于计算机网络分层体系结构中的协议、服务与接口（SAP），下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "协议是垂直的，服务是水平的"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "协议是水平的，下层通过 SAP 向上层提供服务，服务是垂直的"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "只要上层协议不变，下层服务实现改变会导致上层协议必须重写"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "同一节点的相邻两层之间通过协议进行通信"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "协议（Protocol）是控制两个对等实体进行通信的规则集合，因此协议是“水平的”；服务（Service）是下层通过接口（SAP）向上层提供的功能，因此服务是“垂直的”。分层结构的一个核心优势是封装与解耦：只要层间接口和服务定义不变，下层实现改变不影响上层协议。相邻两层之间通过接口交互而非协议。故选 B。",
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "协议与服务方向混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m003",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4003,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "各层协议数据单元（PDU）的标准名称",
+    "stemText": "在五层协议体系结构（物理层、数据链路层、网络层、传输层、应用层）中，自上而下各层的协议数据单元（PDU）依次通常称为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "报文段、报文、分组、帧、比特"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "报文、分组、报文段、帧、比特"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "报文、报文段、分组、帧、比特"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "报文、帧、分组、报文段、比特"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "应用层的 PDU 称为报文（Message），传输层的 PDU 称为报文段（Segment，UDP 也可称用户数据报），网络层的 PDU 称为分组或 IP 数据报（Packet/Datagram），数据链路层的 PDU 称为帧（Frame），物理层的 PDU 称为比特（Bit）。故选 C。",
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "各层PDU名称混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m004",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4004,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "数据封装与解封装过程中的首部/尾部添加",
+    "stemText": "在五层网络体系结构中，当一台主机发送应用层数据时，各层依次进行封装。以下哪一层在常规封装时既添加首部（Header）又添加尾部（Trailer）？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "应用层"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "传输层"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "网络层"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "数据链路层"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "在五层体系结构中，应用层、传输层（TCP/UDP）和网络层（IP）通常仅在数据前面添加首部；唯独数据链路层（如以太网帧、PPP 帧）既添加帧首部，又在帧尾添加帧检验序列（FCS）等尾部信息，以便在接收端进行差错检测。故选 D。",
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "封装首尾部层次"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m005",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4005,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "OSI 参考模型中各层核心功能定位",
+    "stemText": "在 OSI 七层参考模型中，负责端到端进程间可靠传输与流量控制，以及负责路由选择与分组转发的层次分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "传输层、网络层"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "网络层、数据链路层"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "会话层、网络层"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "传输层、数据链路层"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "在 OSI 模型中，传输层提供主机中端到端应用进程之间的逻辑通信（含端到端流量控制、差错恢复与复用分用）；网络层负责在互连网络中进行路由选择和分组转发；数据链路层仅负责相邻节点间（点对点或局域网内）的帧传输。故选 A。",
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "端到端与点到点功能混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m006",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4006,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "面向连接服务与可靠传输服务的区别",
+    "stemText": "关于网络通信中的“面向连接”与“可靠传输”，下列叙述正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "面向连接的服务一定是可靠传输服务"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "无连接的服务也可以通过上层或确认重传机制提供可靠传输，且面向连接不必然可靠"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "TCP 既不是面向连接的，也不是可靠的"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "虚电路网络属于无连接服务，但能保证分组按序到达"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "“面向连接”与“可靠传输”是两个独立概念：例如 ATM 虚电路或帧中继是面向连接但不保证端到端可靠交付的；相反，某些无连接协议（如无线 802.11 链路层确认或应用层基于 UDP 的 QUIC）可以实现可靠传输。TCP 是面向连接且可靠的，虚电路是面向连接的。故选 B。",
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "面向连接与可靠性混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m007",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4007,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "典型协议与分层归属判别",
+    "stemText": "下列各组网络协议中，全部属于 TCP/IP 体系结构中“应用层”协议的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "HTTP、FTP、ARP、DNS"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "SMTP、DNS、ICMP、DHCP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "DNS、HTTP、SMTP、DHCP"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "TCP、UDP、HTTP、SNMP"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "ARP 和 ICMP 属于网络层（网际层）协议；TCP 和 UDP 属于传输层协议；DNS、HTTP、SMTP、DHCP、FTP、SNMP 均属于应用层协议。因此全部属于应用层的是 C。故选 C。",
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "协议所属层次混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m008",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4008,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "数据封装开销与总传输字节计算",
+    "stemText": "主机 A 向主机 B 发送一个长度为 1000 B 的应用层报文。假设传输层 TCP 首部 20 B、网络层 IP 首部 20 B、以太网 MAC 帧首部 14 B 且尾部 FCS 4 B（不计前导码）。该报文封装成单个以太网帧后的总长度及应用层有效载荷占比最接近：",
+    "mathLatex": "\\eta = \\frac{1000}{1000 + 20 + 20 + 14 + 4} = \\frac{1000}{1058} \\approx 94.5\\%",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1040 B，96.2%"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1054 B，94.9%"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1066 B，93.8%"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1058 B，94.5%"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "总封装开销 = TCP 首部 20 B + IP 首部 20 B + 以太网帧首部 14 B + FCS 尾部 4 B = 58 B。以太网帧总长 = 1000 + 58 = 1058 B。应用层有效载荷占比 = 1000 / 1058 ≈ 94.52%。故选 D。",
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "封装总长度漏计尾部"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m009",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4009,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "数据速率单位与字节换算陷阱",
+    "stemText": "一条标称带宽为 100 Mbps 的以太网链路，理论上连续发送一个大小为 10 MB（按 1 MB = 2^20 B 计算，忽略协议开销）的文件，所需的最小发送时延约为：",
+    "mathLatex": "t_{\\text{trans}} = \\frac{10 \\times 2^{20} \\times 8\\text{ bit}}{100 \\times 10^6\\text{ bit/s}} \\approx 0.839\\text{ s}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0.839 s"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0.800 s"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0.105 s"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "8.389 s"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "网络速率中 100 Mbps = 100 × 10^6 bit/s（十进制前缀），而文件大小 10 MB = 10 × 2^20 B = 10 × 1048576 × 8 bit = 83,886,080 bit。发送时延 = 83,886,080 / 10^8 ≈ 0.839 s。选项 B 误用 10^6 算 MB，选项 C 漏乘 8，选项 D 小数点错位。故选 A。",
+    "knowledgeIds": [
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "速率十进制与容量二进制混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m010",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4010,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "发送时延与传播时延的本质区别",
+    "stemText": "将一条长度固定的光纤链路的传输速率从 100 Mbps 升级到 1 Gbps，在发送相同长度的数据帧时，关于发送时延和传播时延的变化，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "发送时延和传播时延都变为原来的 1/10"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "发送时延变为原来的 1/10，传播时延不变"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "发送时延不变，传播时延变为原来的 1/10"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "发送时延变为原来的 10 倍，传播时延不变"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "发送时延 = 帧长 / 链路带宽，带宽增大为 10 倍，发送时延减为原来的 1/10。传播时延 = 信道长度 / 电磁波在介质中的传播速率，只取决于物理距离和介质折射率，与链路带宽无关，因此保持不变。故选 B。",
+    "knowledgeIds": [
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "发送时延与传播时延混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m011",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4011,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "卫星链路的传播时延与往返时间（RTT）",
+    "stemText": "某同步卫星距离地面 36,000 km，无线电波在自由空间传播速率为 3×10^8 m/s。地面站 A 经由该卫星向地面站 B 发送一个极短的控制分组，地面站 B 收到后立即经同一卫星回送极短确认分组（忽略发送、处理和排队时延），则地面站 A 测得的往返时间 RTT 约为：",
+    "mathLatex": "\\text{单程} = \\frac{2 \\times 3.6 \\times 10^7}{3 \\times 10^8} = 0.24\\text{ s},\\quad \\text{RTT} = 2 \\times 0.24 = 0.48\\text{ s}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "120 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "240 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "480 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "960 ms"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "地面站 A 到卫星再到地面站 B 的单程距离为 2 × 36,000 km = 72,000 km = 7.2×10^7 m，单程传播时延 = 7.2×10^7 / (3×10^8) = 0.24 s = 240 ms。往返时间 RTT 需再经卫星返回地面站 A，共 4 段 36,000 km，故 RTT = 2 × 240 ms = 480 ms。故选 C。",
+    "knowledgeIds": [
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "卫星上下行段数漏算"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m012",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4012,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "时延带宽积的物理意义与计算",
+    "stemText": "一条长 1000 km 的光纤链路，信号传播速率为 2×10^8 m/s，链路带宽为 1 Gbps。该链路的单向时延带宽积为：",
+    "mathLatex": "\\tau = \\frac{10^6\\text{ m}}{2 \\times 10^8\\text{ m/s}} = 5\\text{ ms},\\quad \\text{BDP} = 5 \\times 10^{-3} \\times 10^9 = 5 \\times 10^6\\text{ bit}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5×10^5 bit"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1×10^6 bit"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2.5×10^6 bit"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "5×10^6 bit"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "单向传播时延 τ = 1000×10^3 / (2×10^8) = 5×10^-3 s = 5 ms。时延带宽积 = 传播时延 × 带宽 = 5×10^-3 s × 10^9 bit/s = 5×10^6 bit，物理意义是当发送端连续发送且第 1 个比特刚到达接收端时，链路上正在传播的比特总数。故选 D。",
+    "knowledgeIds": [
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "时延带宽积单位换算"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m013",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4013,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "串联多段链路的端到端吞吐量瓶颈",
+    "stemText": "主机 A 经由两台路由器 R1、R2 向主机 B 传输大文件，三段串联链路的可用带宽分别为 R_1 = 50 Mbps、R_2 = 10 Mbps、R_3 = 100 Mbps，且此时网络中无其他竞争流量。该路径上的端到端稳态吞吐量上限为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "10 Mbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "50 Mbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "53.3 Mbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "100 Mbps"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "在串联路径中，端到端吞吐量受限于路径上带宽最小的瓶颈链路（Bottleneck Link），即 min(R_1, R_2, R_3) = min(50, 10, 100) = 10 Mbps。故选 A。",
+    "knowledgeIds": [
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "吞吐量瓶颈链路识别"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m014",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4014,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "排队时延与流量强度（Traffic Intensity）的关系",
+    "stemText": "设某路由器输出链路的带宽为 R，分组平均长度为 L，分组平均到达率为 a（个/秒），流量强度定义为 I = La/R。关于路由器排队时延的说法，正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "只要 I < 1，排队时延一定恒等于 0"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "当 I 趋近于 1 时，平均排队时延急剧增大趋于无穷"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "当 I > 1 时，平均排队时延稳定为一个较小的常数"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "排队时延只取决于链路传播距离，与流量强度 I 无关"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "由排队论可知，即使 I < 1，由于分组到达具有随机突发性，排队时延也不为 0；当流量强度 I 趋近于 1 时，平均排队时延呈非线性急剧增长（按 1/(1-I) 趋势趋于无穷）；当 I > 1 时，到达率超过服务率，队列无限增长导致严重丢包。故选 B。",
+    "knowledgeIds": [
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "排队时延非线性特性"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m015",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4015,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "利用总时延反推链路长度或带宽",
+    "stemText": "主机 A 通过一条 2 Mbps 的点对点链路向主机 B 发送一个 1000 B 的分组。已知信号传播速率为 2×10^8 m/s，不计处理和排队时延，测得从发送第 1 比特到接收最后 1 比特的总时延为 9 ms。则该链路的长度为：",
+    "mathLatex": "t_{\\text{trans}} = \\frac{8000}{2 \\times 10^6} = 4\\text{ ms},\\quad t_{\\text{prop}} = 9 - 4 = 5\\text{ ms} \\implies d = 1000\\text{ km}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "400 km"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "800 km"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1000 km"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1800 km"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "发送时延 t_trans = (1000 × 8 bit) / (2 × 10^6 bit/s) = 4 ms。单向总时延 = 发送时延 + 传播时延 = 9 ms，故传播时延 t_prop = 9 - 4 = 5 ms = 5×10^-3 s。链路长度 d = 2×10^8 m/s × 5×10^-3 s = 10^6 m = 1000 km。故选 C。",
+    "knowledgeIds": [
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "总时延拆分求距离"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m016",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4016,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "高带宽时延积链路上的有效数据率",
+    "stemText": "主机 A 向主机 B 发送一个 2 KB（2048 B）的数据块，链路带宽为 100 Mbps，单向传播时延为 20 ms。若采用“发完一个数据块后必须等待 B 发回一个极短确认（忽略确认发送时延）才能发下一个”的方式，该传输的有效数据率最接近：",
+    "mathLatex": "T_{\\text{cycle}} = \\frac{2048 \\times 8}{10^8} + 2 \\times 0.02 \\approx 0.040164\\text{ s},\\quad R_{\\text{eff}} \\approx \\frac{16384}{0.040164} \\approx 408\\text{ kbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "100 Mbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "819 kbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "204 kbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "408 kbps"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "每发送 2048 B = 16,384 bit，发送时延 = 16384 / 10^8 = 0.16384 ms，往返传播时延 2τ = 40 ms，总周期 T = 40.16384 ms ≈ 0.040164 s。有效数据率 = 16384 bit / 0.040164 s ≈ 407.9 kbps ≈ 408 kbps。可见高带宽时延积链路上停等模式利用率极低。故选 D。",
+    "knowledgeIds": [
+      "cn.arch.perf",
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "往返传播时延漏乘2"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m017",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4017,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "带宽、吞吐量与信道利用率的区别",
+    "stemText": "关于网络性能指标中的带宽、吞吐量与信道利用率，下列说法错误的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "信道利用率越高越好，最好长期维持在 100% 以避免资源浪费"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "吞吐量表示单位时间内实际通过某个网络或接口的数据量，受限于瓶颈链路"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "链路带宽在数字通信中表示信道所能传送的最高数据率，单位为 bit/s"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "网络利用率过高会导致排队时延急剧上升，实际设计中通常控制在 50% 以下"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "根据排队论公式 D = D_0 / (1 - U)，当信道利用率 U 趋近 100% 时，网络时延 D 趋于无穷大，导致严重拥塞与丢包。因此信道利用率并非越高越好，一般建议网络利用率不超过 50%。选项 A 错误。故选 A。",
+    "knowledgeIds": [
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "利用率与时延关系误区"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m018",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4018,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "电路交换、报文交换与分组交换的核心对比",
+    "stemText": "若需要连续传送海量实时语音/视频流且传输时间远大于连接建立时间，三种交换方式中时延最小且无排队抖动的是；若传输大量突发性的短数据，信道利用率最高的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "分组交换；电路交换"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "电路交换；分组交换"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "报文交换；分组交换"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "电路交换；报文交换"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "电路交换在建立连接后独占物理通路，没有存储转发时延和排队抖动，适合连续大流量实时通信；分组交换按需动态分配链路带宽，以较小分组进行存储转发流水线传输，特别适合突发性短数据，信道利用率最高。故选 B。",
+    "knowledgeIds": [
+      "cn.arch.switching"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "三种交换方式适用场景"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m019",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4019,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "分组交换多跳存储转发流水线总时延计算",
+    "stemText": "主机 A 经由 3 台路由器（共 4 段链路）向主机 B 发送一个总长 10,000 bit 的报文。每段链路带宽均为 10 Mbps，不计传播时延、处理时延、排队时延和分组首部开销。若将报文等分为 10 个分组（每个 1000 bit）采用分组交换传输，则从 A 开始发送至 B 收到全部报文的总耗时为：",
+    "mathLatex": "T = (P + K - 1) \\times \\frac{L}{R} = (10 + 4 - 1) \\times \\frac{1000}{10^7} = 13 \\times 0.1\\text{ ms} = 1.3\\text{ ms}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1.0 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1.2 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1.3 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4.0 ms"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "共有 P = 10 个分组，经过 K = 4 段等速率链路（3 台路由器）。单个分组在每段链路的发送时延 t = 1000 bit / 10^7 bit/s = 0.1 ms。第 1 个分组到达 B 需 4t = 0.4 ms，随后其余 9 个分组流水线式紧随到达，每 0.1 ms 到达 1 个，共需 (10 + 4 - 1) × 0.1 ms = 1.3 ms。若用报文交换则需 4 × 1 ms = 4.0 ms。故选 C。",
+    "knowledgeIds": [
+      "cn.arch.switching",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "分组交换跳数与路由器数混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m020",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4020,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "考虑分组首部开销的多跳分组交换总耗时",
+    "stemText": "主机 A 经 2 台路由器（3 段带宽均为 1 Mbps 的链路）向主机 B 发送 6000 bit 数据。现将数据切分为若干等长分组，每个分组需额外附加 200 bit 首部（忽略传播与排队时延）。若切分为 3 个分组，则总传输时延为：",
+    "mathLatex": "L_{\\text{pkt}} = 2000 + 200 = 2200\\text{ bit},\\quad T = (3 + 3 - 1) \\times 2.2\\text{ ms} = 11.0\\text{ ms}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "6.6 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "8.8 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "10.0 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "11.0 ms"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "切分为 3 个分组时，每个分组携带数据 6000 / 3 = 2000 bit，加上 200 bit 首部后总长 2200 bit。单跳发送时延 t = 2200 bit / 10^6 bit/s = 2.2 ms。经过 3 段链路（2 台路由器），总耗时 T = (3 + 3 - 1) × 2.2 ms = 5 × 2.2 ms = 11.0 ms。故选 D。",
+    "knowledgeIds": [
+      "cn.arch.switching",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "分组首部开销漏计"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m021",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4021,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "异构带宽串联链路的分组交换总时延",
+    "stemText": "主机 A 经一台路由器 R 向主机 B 发送 4 个长度均为 1000 B 的分组。A 到 R 的链路带宽为 8 Mbps，R 到 B 的链路带宽为 4 Mbps，忽略传播、处理与排队时延。则从 A 开始发送第 1 个分组到 B 收完第 4 个分组的最短总时间为：",
+    "mathLatex": "t_1 = \\frac{8000}{8\\text{M}} = 1\\text{ ms},\\; t_2 = \\frac{8000}{4\\text{M}} = 2\\text{ ms},\\; T = t_1 + 4 t_2 = 9\\text{ ms}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "9 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "5 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "10 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "12 ms"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "每个分组 1000 B = 8000 bit。在第一段链路上发送时延 t_1 = 8000 / 8×10^6 = 1 ms；在第二段瓶颈链路上发送时延 t_2 = 8000 / 4×10^6 = 2 ms。第 1 个分组在 t = 1 ms 到达 R，随后 R 立即以每 2 ms 一个的节奏连续发送全部 4 个分组（后续分组在 R 处均已提前到达，无空闲等待），故总耗时 = t_1 + 4 × t_2 = 1 + 8 = 9 ms。故选 A。",
+    "knowledgeIds": [
+      "cn.arch.switching",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "异构链路瓶颈主导公式"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m022",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4022,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "数据报网络与虚电路网络的对比",
+    "stemText": "关于分组交换中的数据报服务与虚电路服务，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "数据报服务必须先建立连接，才能转发分组"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "虚电路服务中同一条虚电路的所有分组沿相同路径按序到达，且分组只需携带虚电路号"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "数据报服务中每个路由器必须为每条通信连接保存状态信息"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "虚电路服务中若路径上某台路由器故障，通信不受任何影响"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "数据报服务无连接，路由器不保存连接状态，每个分组携带完整目的地址并独立选路；虚电路服务面向连接，需先建立逻辑通路并在沿途路由器保存虚电路表，所有分组携带短的虚电路号沿固定路径按序传输，但若路径上某路由器故障则该虚电路中断。故选 B。",
+    "knowledgeIds": [
+      "cn.arch.switching"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "数据报与虚电路特性混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m023",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4023,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "电路交换与分组交换的总耗时临界对比",
+    "stemText": "主机 A 与主机 B 之间隔着 3 台路由器（4 段 10 Mbps 链路，每段传播时延 1 ms）。若传输一个 100 KB（按 10^5 B 计）的报文：采用电路交换需 20 ms 建链时间；采用分组交换（每分组 1000 B，忽略首部开销）。两种方式的总耗时分别是：",
+    "mathLatex": "T_{\\text{circuit}} = 20 + 4 + 80 = 104\\text{ ms},\\quad T_{\\text{pkt}} = 4 + (100+4-1)\\times 0.8 = 86.4\\text{ ms}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "电路交换 100 ms，分组交换 82.4 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "电路交换 104 ms，分组交换 82.4 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "电路交换 104 ms，分组交换 86.4 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "电路交换 84 ms，分组交换 86.4 ms"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "4 段链路总传播时延 = 4 × 1 ms = 4 ms。报文总比特数 = 10^5 × 8 = 8×10^5 bit。电路交换：建链 20 ms + 总发送 8×10^5 / 10^7 = 80 ms + 传播 4 ms = 104 ms。分组交换：共 100 个分组，单组发送时延 = 8000 / 10^7 = 0.8 ms，总耗时 = 传播 4 ms + (100 + 4 - 1) × 0.8 ms = 4 + 82.4 = 86.4 ms。故选 C。",
+    "knowledgeIds": [
+      "cn.arch.switching",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "电路交换传播时延漏算"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m024",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4024,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "分组长度划分过小或过大的影响",
+    "stemText": "在多跳存储转发的分组交换网络中，将一个大报文划分为更小的分组（每个分组需附加固定长度的首部），下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "分组越小，端到端传输总时延一定越小"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "分组越大，流水线并行度越高，首部开销越大"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "分组越小，每个分组携带的首部占比越小"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "分组过小会导致首部总开销激增，反而使端到端总时延增大"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "设报文总长 M、每分组载荷 x、首部 h、经过 K 段等速链路，总发送比特等效量为 (M/x + K - 1)(x + h) = M + (K-1)x + Mh/x + (K-1)h。当 x 过小时，Mh/x（首部总开销）急剧增大，反而增加总时延；当 x 过大时，(K-1)x（存储转发等待）增大。存在使总时延最小的最优载荷长度 x = sqrt(Mh/(K-1))。故选 D。",
+    "knowledgeIds": [
+      "cn.arch.switching"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "最优分组长度权衡"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m025",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4025,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "物理层接口的四大特性",
+    "stemText": "物理层规程中，规定“接口所用接线器的形状、尺寸、引脚数目和排列”以及规定“某条线上出现的某一电平电压表示何种意义”的特性分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "机械特性、功能特性"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "电气特性、功能特性"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "机械特性、电气特性"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "功能特性、规程特性"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "物理层四大特性：机械特性（形状、尺寸、引脚数与排列）、电气特性（接口电缆各线上的电压范围）、功能特性（某条线上某一电平的电压表示何种意义）、规程特性（不同功能的各种可能事件的出现顺序）。故选 A。",
+    "knowledgeIds": [
+      "cn.phy.media"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "电气特性与功能特性混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m026",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4026,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "单工、半双工与全双工通信方式",
+    "stemText": "传统的对讲机通信（按键说话、松键收听）与现代千兆以太网（1000BASE-T 双绞线）通常分别采用的数据通信方式是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "单工通信、半双工通信"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "半双工通信、全双工通信"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "单工通信、全双工通信"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "全双工通信、半双工通信"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "对讲机双方都能收发，但同一时刻只能由一方发送，属于半双工通信；现代千兆以太网（1000BASE-T）通过四对双绞线同时双向传输，属于全双工通信。广播电视属于单工通信。故选 B。",
+    "knowledgeIds": [
+      "cn.phy.media"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "单工与半双工混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m027",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4027,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "基带传输与频带（宽带）传输的区别",
+    "stemText": "关于基带信号与频带（宽带）传输，下列叙述正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "基带信号必须经过载波调制才能在任何有线介质上传输"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "频带传输直接用高低电平脉冲在信道上传输数字比特"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "基带传输直接传输未经载波调制的数字信号，频带传输则将基带信号调制到模拟载波上传输"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "无线信道通常采用基带传输以节省频谱资源"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "基带传输直接将数字基带信号（经曼彻斯特、NRZ 等线路编码后）送上近距离有线信道（如传统以太网）；频带传输通过 ASK/FSK/PSK/QAM 等调制技术将基带信号搬移到高频模拟载波频段，适合长距离和无线信道传输。故选 C。",
+    "knowledgeIds": [
+      "cn.phy.encoding",
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "编码与调制概念混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m028",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4028,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "码元、波特率与比特率的换算",
+    "stemText": "某通信系统采用 16 种离散相位和振幅组合表示不同码元，若该系统的码元传输速率为 2400 Baud，则其对应的比特率为：",
+    "mathLatex": "R_b = B \\log_2 V = 2400 \\times \\log_2 16 = 9600\\text{ bit/s}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2400 bit/s"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4800 bit/s"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "19200 bit/s"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "9600 bit/s"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "16 种离散状态对应每个码元携带 log2(16) = 4 bit 信息。比特率 = 波特率 × log2(V) = 2400 Baud × 4 bit/Baud = 9600 bit/s。故选 D。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "波特率与比特率混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m029",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4029,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "信号失真与码间串扰（ISI）的成因",
+    "stemText": "在理想低通信道中，当码元传输速率超过奈奎斯特极限速率 2W Baud 时，接收端将不可避免地出现：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "码间串扰（ISI），导致相邻码元波形混叠而无法正确判决"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "信道高斯白噪声功率无限增大"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "电磁波传播速率大幅下降"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "物理层自动切换为模拟信号放大模式"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "奈奎斯特定理指出，带宽为 W Hz 的理想低通信道最高码元传输速率为 2W Baud。一旦超过 2W Baud，受限于信道带宽，脉冲波形展宽会相互重叠，产生严重的码间串扰（ISI），使接收端无法正确识别码元。故选 A。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "码间串扰成因"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m030",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4030,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "奈奎斯特定理基本计算（无噪信道）",
+    "stemText": "一个无噪声的理想低通信道带宽为 4 kHz，采用 8 电平数字调制（每个码元有 8 种离散状态），该信道能达到的最高数据传输速率为：",
+    "mathLatex": "C = 2W \\log_2 V = 2 \\times 4000 \\times \\log_2 8 = 24\\text{ kbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "12 kbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "24 kbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "32 kbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "64 kbps"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "由奈奎斯特定理，理想无噪低通信道的最高码元速率为 2W = 2 × 4000 = 8000 Baud，每个码元携带 log2(8) = 3 bit，因此最高数据速率 C = 8000 × 3 = 24,000 bit/s = 24 kbps。故选 B。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "奈奎斯特公式漏乘2"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m031",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4031,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "香农定理与分贝（dB）信噪比换算",
+    "stemText": "某受高斯白噪声干扰的信道带宽为 3 kHz，测得信噪比为 30 dB。根据香农定理，该信道的极限信息传输速率约为：",
+    "mathLatex": "10\\log_{10}(S/N) = 30 \\implies S/N = 1000,\\quad C = 3000 \\log_2(1001) \\approx 30\\text{ kbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "9 kbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "15 kbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "30 kbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "90 kbps"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "信噪比 30 dB 满足 10·log10(S/N) = 30，故 S/N = 10^3 = 1000。代入香农公式：C = W·log2(1 + S/N) = 3000 × log2(1001) ≈ 3000 × 9.967 ≈ 29.9 kbps ≈ 30 kbps。注意不能直接把 30 当作 S/N 代入。故选 C。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "dB未换算直接代入香农公式"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m032",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4032,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "奈奎斯特定理与香农定理联合求信道极限",
+    "stemText": "某信道带宽为 4 kHz，信噪比 S/N = 15，采用 16 电平调制信号传输数据。综合考虑奈奎斯特定理与香农定理，该信道实际可达到的最高数据传输速率为：",
+    "mathLatex": "C_{\\text{Nyq}} = 2\\times 4\\text{k}\\times 4 = 32\\text{ kbps},\\; C_{\\text{Sha}} = 4\\text{k}\\log_2(16) = 16\\text{ kbps} \\implies 16\\text{ kbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "32 kbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "24 kbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "20 kbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "16 kbps"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "奈奎斯特极限 C_Nyq = 2 × 4000 × log2(16) = 32 kbps；香农极限 C_Sha = 4000 × log2(1 + 15) = 4000 × 4 = 16 kbps。实际通信必须同时满足两定理限制，取二者较小值 min(32, 16) = 16 kbps。故选 D。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "联合极限误取较大值"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m033",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4033,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "利用香农定理反求所需最小信噪比",
+    "stemText": "要在带宽为 20 kHz 的有噪信道上实现 120 kbps 的无差错数据传输，信道所需的最小信噪比 S/N（无量纲比值）为：",
+    "mathLatex": "20\\text{k} \\cdot \\log_2(1 + S/N) \\ge 120\\text{k} \\implies 1 + S/N \\ge 2^6 = 64 \\implies S/N \\ge 63",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "63"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "64"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "31"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "18"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "由香农定理 20,000 × log2(1 + S/N) ≥ 120,000，得 log2(1 + S/N) ≥ 6，即 1 + S/N ≥ 2^6 = 64，故最小信噪比 S/N = 63（约 18 dB）。注意题目问的是无量纲比值而非 dB，且要减 1。故选 A。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "香农公式漏减1"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m034",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4034,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "给定速率与带宽求最小离散电平数",
+    "stemText": "一个无噪理想低通信道的带宽为 6 kHz，若要达到 48 kbps 的数据传输速率，每个码元至少需要具备多少种离散状态（信号电平数）？",
+    "mathLatex": "2 \\times 6000 \\times \\log_2 V \\ge 48000 \\implies \\log_2 V \\ge 4 \\implies V \\ge 16",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "16"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "32"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "由奈奎斯特定理 C = 2W·log2(V)，代入得 2 × 6000 × log2(V) ≥ 48000，即 log2(V) ≥ 4，因此至少需要 V = 2^4 = 16 种离散状态。故选 B。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "对数与指数反解失误"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m035",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4035,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "香农定理的物理极限推论",
+    "stemText": "根据香农定理 C = W·log2(1 + S/N)，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "只要无限增加每个码元的电平数 V，即使存在高斯白噪声，也能无限提高信道容量"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "若信道信号功率与噪声功率相等（S = N，即 0 dB），则信道容量为 0"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "只要信息传输速率低于信道容量 C，理论上总存在某种编码方式实现任意低误码率的传输"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "增大信道带宽 W 一定会使信道容量无限线性增长，即使白噪声功率谱密度恒定"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "香农定理指出：只要速率 R < C，理论上存在编码方法实现无差错传输（C 正确）。噪声存在时，增加电平数 V 无法突破香农极限（A 错）；当 S = N 时，C = W·log2(2) = W ≠ 0（B 错）；白噪声功率 N = N_0·W 随带宽增加而增加，当 W→∞ 时 C 趋于极限 1.44·S/N_0 而非无穷大（D 错）。故选 C。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "香农定理概念误区"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m036",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4036,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "已知噪声功率谱密度与信号功率求香农容量",
+    "stemText": "某信道带宽 W = 1 MHz，接收端信号功率 S = 3.1×10^-11 W，信道加性高斯白噪声单边功率谱密度 N_0 = 1×10^-18 W/Hz（总噪声功率 N = N_0·W）。该信道的香农极限容量为：",
+    "mathLatex": "N = 10^{-18} \\times 10^6 = 10^{-12}\\text{ W},\\; S/N = 31,\\; C = 1\\text{M} \\cdot \\log_2(32) = 5\\text{ Mbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3.1 Mbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4 Mbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6 Mbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "5 Mbps"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "总噪声功率 N = N_0 × W = 10^-18 × 10^6 = 10^-12 W。信噪比 S/N = (3.1×10^-11) / 10^-12 = 31。代入香农公式 C = 10^6 × log2(1 + 31) = 10^6 × log2(32) = 5 Mbps。故选 D。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "白噪声总功率计算"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m037",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4037,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "有噪信道中最大有意义电平数的确定",
+    "stemText": "已知某信道带宽 W = 3 kHz，信噪比 S/N = 63。若按奈奎斯特最高码元速率 2W 发送数据，为了充分利用信道容量且不浪费多余电平，最合理的离散信号电平数 V 为：",
+    "mathLatex": "C_{\\text{Sha}} = 3\\text{k} \\log_2(64) = 18\\text{ kbps} = 2\\times 3\\text{k} \\log_2 V \\implies V = 2^3 = 8",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "16"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "32"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "64"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "香农极限容量 C = 3000 × log2(1 + 63) = 3000 × 6 = 18 kbps。按奈奎斯特最高码元速率 2W = 6000 Baud 传输时，每个码元最多只需携带 18000 / 6000 = 3 bit，故合理电平数 V = 2^3 = 8。故选 A。",
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "联合定理求合理电平数"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m038",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4038,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "曼彻斯特编码的自同步与带宽代价",
+    "stemText": "10BASE-T 传统以太网采用曼彻斯特编码。若数据传输速率为 10 Mbps，则该编码的调制速率（波特率）以及其最显著优点分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "10 MBaud，带宽利用率最高"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "20 MBaud，自带时钟同步信息且无直流分量"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "5 MBaud，抗噪能力最强"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "20 MBaud，实现简单且不增加信道带宽需求"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "曼彻斯特编码在每个比特周期的中间都有一次电平跳变（如高→低表示 1，低→高表示 0），因此每个比特需要 2 个码元状态，波特率是比特率的 2 倍（10 Mbps 对应 20 MBaud），代价是所需频带宽度加倍，但换来了极佳的自同步能力和无直流分量特性。故选 B。",
+    "knowledgeIds": [
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "曼彻斯特编码波特率翻倍"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m039",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4039,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "差分曼彻斯特编码的波形跳变规则",
+    "stemText": "在差分曼彻斯特编码中，每个比特周期的中间必然发生电平跳变用于时钟同步，而比特的数值“0”或“1”是由什么决定的？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "比特周期中间跳变的方向（上升沿为 1，下降沿为 0）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "整个比特周期内维持高电平还是低电平"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "比特周期开始边界处是否发生电平跳变（有跳变为 0，无跳变为 1）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "连续两个比特周期内电平跳变的总次数"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "差分曼彻斯特编码的核心规则是：每个比特中间固定跳变仅作时钟同步；比特边界（起始处）有跳变表示“0”，无跳变表示“1”。由于它只依赖相对跳变而非绝对极性，抗线路极性反转和噪声干扰能力比普通曼彻斯特编码更强。故选 C。",
+    "knowledgeIds": [
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "普通与差分曼彻斯特混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m040",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4040,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "给定曼彻斯特编码电平序列解码原比特串",
+    "stemText": "采用 IEEE 802.3 曼彻斯特编码约定（比特周期内“低→高”跳变表示 1，“高→低”跳变表示 0）。若接收端在连续 4 个比特周期内采样到的半周期电平序列依次为：低、高、高、低、低、高、低、高，则对应的 4 位二进制数据是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0100"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1001"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0110"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1011"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "将 8 个半周期电平两两分组：(低,高) → 1；(高,低) → 0；(低,高) → 1；(低,高) → 1。因此解码得到的 4 位二进制数据为 1011。注意题目已明确给出 802.3 约定（低→高为 1，高→低为 0）。故选 D。",
+    "knowledgeIds": [
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "曼彻斯特编码极性约定"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m041",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4041,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "差分曼彻斯特编码实例推演",
+    "stemText": "某链路采用差分曼彻斯特编码（边界有跳变为 0，无跳变为 1），已知传输前线路初始电平为高电平。若发送比特串 `1011`，则 4 个比特周期内前半周期与后半周期的 8 段电平依次为（H 表示高，L 表示低）：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "HL、HL、LH、HL"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "LH、HL、LH、LH"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "HL、LH、HL、LH"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "LH、LH、HL、HL"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "初始电平 H。第 1 位 `1`：边界无跳变→前半 H，中间必跳→后半 L（HL）；第 2 位 `0`：边界有跳变（L→H）→前半 H，中间必跳→后半 L（HL）；第 3 位 `1`：边界无跳变（保持 L）→前半 L，中间必跳→后半 H（LH）；第 4 位 `1`：边界无跳变（保持 H）→前半 H，中间必跳→后半 L（HL）。合起来为 HL、HL、LH、HL。故选 A。",
+    "knowledgeIds": [
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "差分曼彻斯特逐位递推失误"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m042",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4042,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "NRZ 与 NRZI 编码的同步特性比较",
+    "stemText": "与不归零码（NRZ）相比，反向不归零码（NRZI，遇 1 翻转、遇 0 不变）在时钟同步方面的特点是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "遇连续 0 或连续 1 都能保持完全自同步"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "能有效解决连续 1 导致的失步问题，但遇长串连续 0 仍可能失步"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "能有效解决连续 0 导致的失步问题，但遇长串连续 1 仍可能失步"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "带宽效率仅为 NRZ 的一半"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "NRZI 遇 1 电平翻转、遇 0 保持不变，因此连续 1 会产生密集跳变便于时钟恢复，但长串连续 0 没有跳变仍会失步（USB 协议通过 6 个连续 1 后插 0 或其他方式配合，而 100BASE-FX 先用 4B/5B 编码消除长串 0 再用 NRZI）。NRZI 每比特仅占 1 个码元，带宽效率与 NRZ 相同。故选 B。",
+    "knowledgeIds": [
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "NRZI同步缺陷判断"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m043",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4043,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "4B/5B 编码与 NRZI 组合的编码效率",
+    "stemText": "100BASE-TX 快速以太网在物理层先进行 4B/5B 编码（每 4 bit 数据映射为 5 bit 码字），再采用 MLT-3/NRZI 线路编码。单就 4B/5B 阶段而言，为了提供 100 Mbps 的有效数据率，编码后的符号速率需要达到：",
+    "mathLatex": "R_{\\text{code}} = 100\\text{ Mbps} \\times \\frac{5}{4} = 125\\text{ Mbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "80 Mbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "100 Mbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "125 Mbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "200 Mbps"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "4B/5B 编码效率为 4/5 = 80%，相比曼彻斯特编码（50%）大幅节省了带宽。为承载 100 Mbps 净荷速率，编码后的传输速率需为 100 × (5/4) = 125 Mbps（125 MBaud）。故选 C。",
+    "knowledgeIds": [
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "4B/5B编码速率换算"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m044",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4044,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "PCM 脉冲编码调制（采样定理与量化速率）",
+    "stemText": "传统电话语音频带上限为 4 kHz。按奈奎斯特采样定理取最低采样频率，且每个采样点采用 256 级均匀量化（8 bit 表示），则一路标准 PCM 数字化语音的数据速率为：",
+    "mathLatex": "f_s = 2 \\times 4\\text{ kHz} = 8000\\text{ Hz},\\quad R = 8000 \\times \\log_2 256 = 64\\text{ kbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "32 kbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "128 kbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "16 kbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "64 kbps"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "采样频率 f_s = 2 × f_max = 2 × 4000 = 8000 次/秒。256 级量化需要 log2(256) = 8 bit/采样点。因此一路 PCM 语音的数据速率 = 8000 × 8 = 64 kbps。故选 D。",
+    "knowledgeIds": [
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "PCM采样频率漏乘2"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m045",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4045,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "基本数字调制方式（ASK/FSK/PSK）的抗干扰对比",
+    "stemText": "在调幅（ASK）、调频（FSK）和调相（PSK）三种基本数字带通调制方式中，对信道振幅衰减和加性噪声最敏感、抗干扰能力最差的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "调幅（ASK）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "调频（FSK）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "调相（PSK）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "三者抗干扰能力完全相同"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "ASK 通过载波振幅变化携带信息，信道衰减和噪声叠加直接改变信号幅度，因此抗干扰能力最差；FSK 和 PSK 分别利用频率和相位携带信息，抗幅度干扰能力显著优于 ASK。故选 A。",
+    "knowledgeIds": [
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "基本调制方式抗噪性能"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m046",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4046,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "正交振幅调制（QAM）星座图与比特率",
+    "stemText": "某调制解调器采用 64-QAM 调制技术（结合振幅与相位调制，星座图共 64 个信号点），若符号传输速率为 1500 Baud，则其比特率为：",
+    "mathLatex": "R_b = 1500 \\times \\log_2 64 = 1500 \\times 6 = 9000\\text{ bit/s}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "6000 bit/s"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "9000 bit/s"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "12000 bit/s"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "96000 bit/s"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "64-QAM 每个码元对应 64 种振幅-相位组合，携带 log2(64) = 6 bit 信息。比特率 = 1500 Baud × 6 bit/Baud = 9000 bit/s。故选 B。",
+    "knowledgeIds": [
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "QAM每码元比特数计算"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m047",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4047,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "多相位多振幅组合的码元状态计数",
+    "stemText": "某数字调制方案规定：载波有 4 种不同的相位，且每种相位对应 2 种不同的振幅。若该方案的波特率为 4000 Baud，则对应的比特率为：",
+    "mathLatex": "V = 4 \\times 2 = 8,\\quad R_b = 4000 \\times \\log_2 8 = 12\\text{ kbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8 kbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "16 kbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "12 kbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "32 kbps"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "4 种相位 × 每种相位 2 种振幅 = 8 种可区分的码元状态（注意不是 4+2=6）。每个码元携带 log2(8) = 3 bit，故比特率 = 4000 × 3 = 12 kbps。故选 C。",
+    "knowledgeIds": [
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "相位振幅组合误用加法"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m048",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4048,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "FDM、TDM、STDM 与 WDM 多路复用辨析",
+    "stemText": "关于频分复用（FDM）、同步时分复用（TDM）、统计时分复用（STDM）和波分复用（WDM），下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "TDM 按需动态分配时隙，适合突发性强的数据业务"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "STDM 的总链路带宽必须严格等于所有支路峰值速率之和"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "WDM 是光通信领域的时分复用技术"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "STDM 又称异步时分复用，通过给分组加地址标记按需分配时隙，显著提高信道利用率"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "同步 TDM 固定分配时隙，用户无数据时时隙空闲浪费；STDM（统计/异步时分复用）按需动态分配时隙并附加用户地址标记，链路总速率可小于各支路峰值之和（A、B 错，D 对）。WDM 本质上是光的频分复用（C 错）。故选 D。",
+    "knowledgeIds": [
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "TDM与STDM及WDM混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m049",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4049,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CDMA 码分多址正交解码计算",
+    "stemText": "在 CDMA 系统中，站点 A 的码片序列为 (-1, -1, -1, +1, +1, -1, +1, +1)。现收到叠加后的复合码片序列为 (-1, +1, -3, +1, -1, -3, +1, +1)，则站点 A 在该码元周期内发送的数据是：",
+    "mathLatex": "S \\cdot A / 8 = (1 - 1 + 3 + 1 - 1 + 3 + 1 + 1) / 8 = +8 / 8 = +1",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "发送了比特 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "发送了比特 0"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "没有发送数据"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "发生严重码片碰撞，无法判断"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "将接收序列 S 与站点 A 的码片序列作规格化内积：((-1)(-1) + (1)(-1) + (-3)(-1) + (1)(1) + (-1)(1) + (-3)(-1) + (1)(1) + (1)(1)) / 8 = (1 - 1 + 3 + 1 - 1 + 3 + 1 + 1) / 8 = +8 / 8 = +1。规格化内积为 +1 表示发送比特 1，-1 表示发送比特 0，0 表示未发送。故选 A。",
+    "knowledgeIds": [
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "CDMA内积符号计算错误"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m050",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4050,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CDMA 正交码片序列判定",
+    "stemText": "某 CDMA 系统中站点 S1 的码片序列为 (+1, +1, -1, -1)。下列哪个码片序列与 S1 相互正交，可以分配给同一信道中的另一站点 S2？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "(+1, +1, +1, -1)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "(+1, -1, +1, -1)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "(-1, -1, +1, +1)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "(+1, +1, -1, +1)"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "正交要求两向量内积为 0。检验各选项与 (+1,+1,-1,-1) 的内积：A 为 1+1-1+1=2；B 为 1-1-1+1=0（正交！）；C 为 -1-1-1-1=-4（反码，代表 S1 发 0，不能分给 S2）；D 为 1+1+1-1=2。故选 B。",
+    "knowledgeIds": [
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "反码误判为正交码"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m051",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4051,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "双绞线两两绞合的物理原理",
+    "stemText": "在以太网使用的无屏蔽双绞线（UTP）中，将两根绝缘铜导线按一定节距相互绞合的主要目的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "大幅提高电磁波在铜线中的传播速率"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "增加导线截面积以降低直流电阻"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "使相邻导线受到的外界电磁干扰和线对间串扰相互抵消"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "将模拟信号自动转换为数字信号"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "双绞线通过将两根导线紧密绞合，使外界电磁场在相邻半个绞距内感应出的干扰电动势方向相反、大小近似相等，从而相互抵消，并显著减小相邻线对之间的电磁串扰。故选 C。",
+    "knowledgeIds": [
+      "cn.phy.media"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "双绞线抗干扰原理"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m052",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4052,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "单模光纤与多模光纤的特性比较",
+    "stemText": "关于单模光纤与多模光纤的比较，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "多模光纤纤芯更细，通常使用昂贵的激光二极管作光源"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "单模光纤适合短距离局域网传输，衰耗大于多模光纤"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "多模光纤不存在光线反射，传输距离可达数十公里"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "单模光纤纤芯极细（仅数微米），光线沿直线传播无多模色散，适合长距离高速传输"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "单模光纤纤芯直径仅几微米（约与光波长相当），只允许单一模式光线沿轴线传播，消除了多模色散，衰耗极小，适合几十公里以上长距离高速干线，通常采用激光二极管作光源；多模光纤纤芯较粗，可用廉价 LED 作光源，适合短距离传输。故选 D。",
+    "knowledgeIds": [
+      "cn.phy.media"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "单模与多模光纤特性混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m053",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4053,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "中继器（Repeater）的工作原理与局限",
+    "stemText": "关于工作在物理层的中继器（Repeater），下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "中继器对衰减失真的数字信号进行整形、再生与放大，以延长传输距离"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "中继器能够识别以太网 MAC 地址并过滤掉非本网段的数据帧"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "中继器可以隔离冲突域，并允许两端连接不同速率的以太网"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "中继器可以无限级联以任意扩展传统以太网覆盖范围"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "中继器工作在物理层，只处理比特流信号，通过对失真数字信号进行再生整形放大来延长传输距离（注意它不是简单的模拟放大器，而是信号再生）。它不识别 MAC 地址、不隔离冲突域、要求两端速率和协议相同，且在传统以太网中受 5-4-3 规则限制不能无限级联。故选 A。",
+    "knowledgeIds": [
+      "cn.phy.devices"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "中继器再生与过滤混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m054",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4054,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "集线器（Hub）的带宽共享与冲突域特性",
+    "stemText": "一台 8 端口 100 Mbps 的以太网集线器（Hub）连接了 8 台主机，当这 8 台主机同时有大量数据通信需求时，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "每台主机独享 100 Mbps 全双工带宽，共有 8 个冲突域"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "8 台主机共享 100 Mbps 带宽且工作在半双工模式，构成 1 个冲突域和 1 个广播域"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "每台主机固定分得 12.5 Mbps 全双工带宽，构成 1 个冲突域和 8 个广播域"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "集线器会先缓存完整数据帧并校验 FCS，再转发给目的端口"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "集线器本质上是多端口物理层中继器，逻辑上仍是总线拓扑：所有端口处于同一个冲突域和同一个广播域，共享总计 100 Mbps 带宽，采用半双工 CSMA/CD 机制，且不具备帧缓存、MAC 地址学习和 FCS 校验能力。故选 B。",
+    "knowledgeIds": [
+      "cn.phy.devices"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "集线器与交换机特性混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m055",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4055,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "传统以太网 5-4-3 规则的含义",
+    "stemText": "在传统 10 Mbps 以太网中使用中继器/集线器级联组网时，著名的“5-4-3 规则”限制了任意两台主机之间的最大路径规模，其含义是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "最多 5 台交换机、4 条链路、3 个广播域"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "最多 5 台集线器、4 个网段、3 台主机"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "最多 5 个网段、4 个中继器（或集线器），且其中最多只有 3 个网段可挂接主机"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "最多 500 米电缆、400 Mbps 速率、300 台终端"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "5-4-3 规则是传统半双工以太网为保证 CSMA/CD 争用期（51.2 μs）内冲突信号能传播到整个冲突域而制定的物理限制：任意两站间最多 5 个网段、最多 4 个中继器/集线器、且最多 3 个网段可连接终端主机（其余 2 个网段仅作中继链路）。故选 C。",
+    "knowledgeIds": [
+      "cn.phy.devices"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "5-4-3规则记忆混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m056",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4056,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "无线通信介质与视距传播特性",
+    "stemText": "下列关于无线传输介质特点的描述中，错误的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "地面微波接力通信沿直线视距传播，受地球曲率限制需每隔一定距离设中继站"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "卫星通信覆盖范围广、通信距离远，但存在较大的单程传播时延（约 240~270 ms）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "红外线和毫米波信号方向性强，通常不能穿透墙壁"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "无线电波的频率越高，绕射能力越强，越容易穿透建筑物进行长距离传输"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "电磁波频率越高，波长越短，直线视距传播特性越明显，绕射和穿透建筑物的能力越弱、路径损耗越大（如 5 GHz Wi-Fi 穿墙能力明显弱于 2.4 GHz Wi-Fi）。因此 D 说法错误。故选 D。",
+    "knowledgeIds": [
+      "cn.phy.media"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "无线电波频率与穿墙能力"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m057",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4057,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "字符计数法组帧的致命缺陷",
+    "stemText": "数据链路层的四种基本组帧方法中，若帧首部的计数字段在传输中仅发生 1 位比特翻转，会导致接收端与发送端彻底失去帧同步、后续所有帧均无法正确定界的方法是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "字符计数法"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "带字节填充的首尾定界符法"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "带零比特填充的首尾标志法"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "违规编码法"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "字符计数法在帧首部记录该帧的字符数，一旦计数字段出错，接收端就会错误定位下一帧的起始位置，引发连锁同步丢失，且无法依靠定界符重新找回帧边界。因此现代协议几乎不再单独使用字符计数法。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.framing"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "组帧方法脆弱性对比"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m058",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4058,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "字节填充法实现透明传输的编码与还原",
+    "stemText": "某数据链路协议采用首尾定界符加字节填充实现透明传输，规定帧定界符为 `FLAG`，转义字符为 `ESC`。若原始待发送数据字段为 `A FLAG ESC B`，则经字节填充后在链路上传输的帧内容（含首尾定界符）是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "FLAG A ESC FLAG ESC B FLAG"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "FLAG A ESC FLAG ESC ESC B FLAG"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "FLAG A FLAG FLAG ESC ESC B FLAG"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "FLAG A ESC ESC FLAG ESC B FLAG"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "字节填充规则：数据字段中每出现一个 `FLAG` 或 `ESC`，均在其前面插入一个转义字符 `ESC`。因此 `A FLAG ESC B` 填充后变为 `A ESC FLAG ESC ESC B`，再加上首尾定界符 `FLAG`，最终为 `FLAG A ESC FLAG ESC ESC B FLAG`。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.framing"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "转义字符自身漏转义"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m059",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4059,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "HDLC 零比特填充法发送端编码",
+    "stemText": "HDLC 协议采用帧定界标志 `01111110` 及零比特填充法实现透明传输。若待发送的原始数据比特流为 `011111011111100`，则经过零比特填充后实际在链路上发送的数据部分（不含首尾标志）为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0111110111110100"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0111110011111100"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "01111100111110100"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "01111010111110100"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "零比特填充规则：发送端扫描数据比特流，每当遇到连续 5 个 `1` 时，无论后面紧跟的是 `0` 还是 `1`，都立即在其后插入一个 `0`。原数据 `011111` (5个1，插0) + `0` + `11111` (5个1，插0) + `100` → `0111110` + `0` + `111110` + `100` = `01111100111110100`。注意第 1 处 5 个 1 后面原本就是 0，仍必须插 0，否则接收端无法还原。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.framing"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "连续5个1后遇0漏插0"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m060",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4060,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "HDLC 零比特填充法接收端去零还原",
+    "stemText": "在采用零比特填充法的数据链路中，接收端去除首尾标志后得到的数据比特流为 `111110011111010`，则还原后的原始数据比特流为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "11111001111110"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "111111111110"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "11111011111010"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1111101111110"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "接收端扫描数据流，每遇到连续 5 个 `1` 且紧随其后为 `0`，就将该 `0` 删除。扫描 `111110011111010`：前 5 个 `1` 后的第 1 个 `0` 被删（保留第 2 个 `0`），得到 `111110`；接着 5 个 `1` 后的 `0` 被删，剩 `1111110`。合起来为 `1111101111110`。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.framing"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "接收端多删或漏删填充0"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m061",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4061,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "违规编码法（物理层编码违例）的应用场景",
+    "stemText": "在 IEEE 802 局域网中，利用曼彻斯特编码中“比特周期中间无跳变（如高-高或低-低）”作为帧的起始与终止定界符的方法称为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "违规编码法"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "字节填充法"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "零比特填充法"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "字符计数法"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "曼彻斯特编码正常数据比特中只出现“高-低”和“低-高”两种电平组合，因此可以把不会在正常数据中出现的“高-高”和“低-低”电平用作帧定界符，无需对数据做任何填充即可实现透明传输，这种方法称为违规编码法（物理层编码违例法）。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.framing",
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "违规编码法原理"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m062",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4062,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "透明传输的准确含义",
+    "stemText": "在数据链路层中，“透明传输”这一概念的准确含义是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "用户可以看到数据链路层帧首部的所有控制字段"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "无论上层交付的数据比特组合是什么，都能原封不动地穿过数据链路层而不被误判为控制字符或帧边界"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "数据链路层不对数据进行任何加密处理，以明文形式传输"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "数据链路层能够完全消除物理信道的噪声干扰，保证零误码"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "透明传输是指数据链路层对上层交付的数据内容“透明”，即使数据中恰好包含与帧定界符（如 `01111110` 或 `FLAG`）相同的比特模式，也能通过字节填充或零比特填充等机制使其不被误识别为帧结束标志，从而原样交付给接收方上层。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.framing"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "透明传输概念误解"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m063",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4063,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CRC 循环冗余校验的模 2 除法求 FCS",
+    "stemText": "已知待发送的数据比特串为 `101101`，采用的 CRC 生成多项式为 G(x) = x^3 + x + 1（对应除数 `1011`）。则计算得到的 3 位帧检验序列（FCS）及最终发送的码字分别是：",
+    "mathLatex": "101101000 \\bmod_2 1011 = 011",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "FCS = 101，发送码字 101101101"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "FCS = 010，发送码字 101101010"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "FCS = 011，发送码字 101101011"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "FCS = 110，发送码字 101101110"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "G(x) 最高次幂 r = 3，在数据后补 3 个 0 得被除数 `101101000`，模 2 除以 `1011`：\n第 1 步：`1011` ⊕ `1011` = `0000`，拉下后续 `0100` → 当前为 `100`（不足 4 位），再拉下末位 `0` 得 `1000`；\n第 2 步：`1000` ⊕ `1011` = `0011`，取 3 位余数得 FCS = `011`。故最终发送码字为 `101101011`。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "CRC模2除法异或计算错误"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m064",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4064,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CRC 校验的检错能力与定位特性",
+    "stemText": "关于以太网与 HDLC 中广泛使用的循环冗余校验（CRC），下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "CRC 接收端余数为 0 时，可以 100% 保证传输过程绝对没有发生任何比特错误"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "以太网数据链路层使用 CRC 校验是为了自动纠正接收到的多比特突发错误"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "若生成多项式阶数为 r，则 CRC 最多只能检测出长度为 r-1 的突发错误"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "以太网的 CRC 仅用于差错检测（无比特差错交付），发现余数非 0 直接丢弃该帧而不纠正"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "CRC 在数据链路层通常仅作检错使用（凡余数非 0 即丢弃），不做纠错，故称“无比特差错”而非可靠传输（D 对，B 错）。若错误图样恰好是生成多项式 G(x) 的倍式，则余数仍为 0，存在极小漏检概率（A 错）；r 阶 CRC 可 100% 检测所有长度 ≤ r 的突发错误（C 错）。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "CRC检错与可靠传输混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m065",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4065,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CRC 接收端检错验证",
+    "stemText": "已知 CRC 生成多项式对应比特串为 `1101`。接收端收到以下 4 个含 FCS 的码字，其中能通过 CRC 校验（余数为 0，认为无差错）的是：",
+    "mathLatex": "1010001 \\bmod_2 1101 = 000",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1010001"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1010011"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1010101"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1011001"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "用除数 `1101` 对 `1010001` 作模 2 除法：前 4 位 `1010` ⊕ `1101` = `0111`；拉下第 5 位 `0` 得 `1110` ⊕ `1101` = `0011`；拉下第 6 位 `0` 得 `0110`（最高位为 0 商 0）；拉下第 7 位 `1` 得 `1101` ⊕ `1101` = `0000`，余数为 `000`，通过校验。其余选项仅在某位发生单比特翻转，余数均非 0。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "CRC接收端模2整除验证"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m066",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4066,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "海明码校验位数的最小需求公式",
+    "stemText": "若要对长度为 11 位的有效数据信息构造海明码，以实现纠正任意 1 位比特错误的能力，至少需要添加的校验位数 r 以及海明码的总长度分别是：",
+    "mathLatex": "2^r \\ge k + r + 1 \\implies 2^4 = 16 \\ge 11 + 4 + 1 = 16",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "r = 3，总长 14 位"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "r = 4，总长 15 位"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "r = 5，总长 16 位"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "r = 4，总长 16 位"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "海明码纠 1 位错需满足不等式 2^r ≥ k + r + 1。当 k = 11 时，若 r = 3，2^3 = 8 < 11 + 3 + 1 = 15（不足）；若 r = 4，2^4 = 16 ≥ 11 + 4 + 1 = 16（恰好满足）。故至少需 r = 4 位校验位，总码长 = 11 + 4 = 15 位。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "海明码不等式漏加1"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m067",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4067,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "编码海明距离与检错、纠错能力的定量关系",
+    "stemText": "某编码方案中所有合法码字之间的最小海明距离 d_min = 5。关于该编码方案的检错与纠错能力，下列说法正确的是：",
+    "mathLatex": "e_{\\text{detect}} = d_{\\min} - 1 = 4,\\quad e_{\\text{correct}} = \\lfloor (d_{\\min} - 1)/2 \\rfloor = 2",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "最多可检测 5 位错，最多可纠正 2 位错"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "最多可检测 4 位错，最多可纠正 3 位错"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅用于检错时最多可检测 4 位错；仅用于纠错时最多可纠正 2 位错"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "最多可同时纠正 2 位错并额外检测 4 位错"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "最小海明距离 d_min 满足：纯检错能力 e = d_min - 1 = 4 位；纯纠错能力 t = floor((d_min - 1)/2) = 2 位。若同时要求纠 t 位并检 d 位（d > t），则需 d_min ≥ t + d + 1，故不可能同时纠 2 且检 4（需 d_min ≥ 7）。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "海明距离检错与纠错公式混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m068",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4068,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "海明码校验位位置与纠错定位",
+    "stemText": "在标准偶校验海明码（位置从 1 开始编号：H_1..H_7，其中校验位 P_1, P_2, P_3 位于 1, 2, 4 号位）中，若接收端算得三组偶校验指错字 (S_3 S_2 S_1) = (101)_2，则说明：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "码字完全正确，没有出错"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "第 3 位发生错误，应将其取反"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "第 6 位发生错误，应将其取反"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "第 5 位发生错误，应将其取反"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "在标准海明码中，校验位按 2^0, 2^1, 2^2 排列，指错字 (S_3 S_2 S_1) 的二进制值直接指示出错比特的位置编号。(101)_2 = 5，说明第 5 位（数据位）发生单比特翻转，将其取反即可完成纠错。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "海明码指错字高低位顺序"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m069",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4069,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "奇偶校验的检错局限性",
+    "stemText": "关于单比特奇偶校验码，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "能检测出所有奇数个比特的错误，但无法检测偶数个比特的错误，且不能纠错"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "能检测出任意数量的比特错误，并能纠正 1 位错误"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "只能检测 1 位错误，无法检测 3 位错误"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "最小海明距离为 3"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "奇偶校验码的最小海明距离 d_min = 2，只能保证检出奇数个（1, 3, 5, ...）比特错误；若发生偶数个比特翻转，奇偶性不变而漏检；且 d_min = 2 不具备任何纠错能力。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "奇偶校验检错范围误解"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m070",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4070,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "生成多项式包含因子 (x+1) 的特殊检错性质",
+    "stemText": "在 CRC 编码设计中，若所选生成多项式 G(x) 包含因子 (x + 1)（即 G(x) 对应的二进制比特串中含有偶数个 1），则该 CRC 必然具备的一项重要检错能力是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "能够自动纠正任意 1 位突发错误"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "能够 100% 检测出所有包含奇数个比特错误的帧"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "能够 100% 检测出所有长度大于 r 的突发错误"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "使 FCS 的长度减少一半"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "任意包含奇数个 1 的错误多项式 E(x) 满足 E(1) = 1 (mod 2)，因此不可能被因子 (x + 1) 整除。只要 G(x) 含有因子 (x + 1)，就能 100% 检出全部奇数个比特错误。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "CRC生成多项式性质"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m071",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4071,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "停止-等待协议的序号需求与信道利用率",
+    "stemText": "在停止-等待协议（Stop-and-Wait）中，为区分新帧与超时重传的重复帧，帧序号至少需要多少比特？若数据帧发送时延为 T_D，往返传播时延为 RTT（忽略确认帧发送时延），则无差错时的信道利用率 U 为：",
+    "mathLatex": "U = \\frac{T_D}{T_D + \\text{RTT}}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2 bit；T_D / (2 T_D + RTT)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1 bit；T_D / (T_D + RTT/2)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1 bit；T_D / (T_D + RTT)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2 bit；T_D / (T_D + RTT)"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "停止-等待协议发送窗口 W_T = 1、接收窗口 W_R = 1，由 W_T + W_R ≤ 2^n 得 2 ≤ 2^n → n = 1 bit（序号 0 和 1 交替）。无差错时每发送 1 帧需等待一个完整的发送+往返周期 T_D + RTT，故信道利用率 U = T_D / (T_D + RTT)。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "停等协议利用率公式"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m072",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4072,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "后退 N 帧（GBN）协议的窗口大小约束",
+    "stemText": "采用后退 N 帧（GBN）协议进行可靠传输，若帧序号字段占 4 比特，则发送窗口最大尺寸 W_T 与接收窗口尺寸 W_R 分别是：",
+    "mathLatex": "W_T \\le 2^4 - 1 = 15,\\quad W_R = 1",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "W_T = 16，W_R = 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "W_T = 8，W_R = 8"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "W_T = 15，W_R = 15"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "W_T = 15，W_R = 1"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "GBN 协议要求接收端严格按序接收，故接收窗口恒为 W_R = 1；为避免旧帧与新一轮序号帧发生混淆，需满足 W_T + W_R ≤ 2^n，即 W_T ≤ 2^4 - 1 = 15。若 W_T = 16，当全部 16 帧的 ACK 均丢失导致重传时，接收端无法区分重传的 0 号帧与新一轮 0 号帧。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "GBN最大发送窗口误算为2^n"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m073",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4073,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "选择重传（SR）协议的窗口大小约束",
+    "stemText": "采用选择重传（SR）协议，若帧序号占 5 比特（序号空间 0~31），且发送窗口与接收窗口大小相等，则发送窗口最大可设为：",
+    "mathLatex": "W_T + W_R \\le 2^5 = 32,\\; W_T = W_R \\implies W_T \\le 16",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "16"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "31"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "15"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "32"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "SR 协议需满足 W_T + W_R ≤ 2^n 且一般取 W_R ≤ W_T。当 W_T = W_R 时，最大尺寸为 2^(n-1) = 2^4 = 16。若大于 16，接收窗口向前滑动后可能与发送端未收到 ACK 的旧序号区间重叠，导致新旧帧无法区分。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "SR窗口大小误用2^n-1"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m074",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4074,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "GBN 协议累计确认与丢帧重传行为",
+    "stemText": "主机甲与主机乙使用 GBN 协议通信，发送窗口为 4，序号范围 0~7。甲依次发送 0, 1, 2, 3 号帧，乙正确收到 0, 2, 3 号帧（1 号帧在传输中丢失）。在此情况下，乙对收到的 2 号帧和 3 号帧的处理方式是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "缓存 2, 3 号帧，并分别返回 ACK 2 和 ACK 3"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "丢弃 2, 3 号帧，并每次都重新发送对最近按序到达帧的确认 ACK 0（或期望序号 1）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "直接将 2, 3 号帧交付上层，等待甲超时重传 1 号帧"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "缓存 2, 3 号帧，但只返回 ACK 0"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "GBN 协议接收窗口 W_R = 1，不缓存任何失序到达的帧。乙收到 0 号帧后交付上层并返回 ACK 0，期望收到 1 号帧；当失序的 2 号和 3 号帧到达时，乙直接丢弃它们，并重复发送 ACK 0（累计确认已按序收到 0 号帧）。甲超时后将重传 1, 2, 3 号帧。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "GBN与SR失序处理混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m075",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4075,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "SR 协议失序缓存与单独确认机制",
+    "stemText": "主机甲向主机乙采用选择重传（SR）协议发送数据，W_T = W_R = 4，序号 0~7。甲连续发出 0, 1, 2, 3 号帧，若 0 号帧丢失，而 1, 2, 3 号帧均正确到达乙。此时乙的接收窗口及发送给甲的确认情况是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "乙丢弃 1, 2, 3 号帧，接收窗口停留在 [0, 3]"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "乙交付 1, 2, 3 号帧给上层，接收窗口滑动到 [3, 6]"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "乙缓存 1, 2, 3 号帧并分别回复 ACK 1, ACK 2, ACK 3，接收窗口仍停留在 [0, 3] 等待 0 号帧"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "乙只回复 ACK 3，接收窗口滑动到 [4, 7]"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "SR 协议接收端缓存窗口内所有正确到达但失序的帧（1, 2, 3 号帧），并对每一帧单独回复确认（ACK 1, ACK 2, ACK 3）；由于窗口下界 0 号帧尚未到达，不能交付上层，接收窗口不能向前滑动，仍停留在 [0, 3]。待重传的 0 号帧到达后，再将 0, 1, 2, 3 一并交付并滑动至 [4, 7]。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "SR接收窗口滑动时机"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m076",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4076,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "连续 ARQ 协议满利用率所需的最小序号位数",
+    "stemText": "在一条带宽为 1 Mbps、单向传播时延为 20 ms 的点对点链路上，数据帧长度固定为 1000 B（忽略确认帧发送时延）。若采用 GBN 协议，为使信道利用率达到 100%，帧序号字段至少应占多少比特？",
+    "mathLatex": "T_D = \\frac{8000}{10^6} = 8\\text{ ms},\\; W_T \\ge \\frac{8 + 40}{8} = 6 \\implies 2^n - 1 \\ge 6 \\implies n = 3",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2 bit"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4 bit"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "5 bit"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3 bit"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "单帧发送时延 T_D = (1000 × 8) / 10^6 = 8 ms，往返传播时延 RTT = 2 × 20 = 40 ms。要实现连续发送（100% 利用率），需满足 W_T × T_D ≥ T_D + RTT，即 W_T ≥ (8 + 40) / 8 = 6。GBN 满足 W_T ≤ 2^n - 1，令 2^n - 1 ≥ 6 得 n ≥ 3 bit。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "GBN最小序号位数漏减1"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m077",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4077,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "滑动窗口协议的实际信道利用率计算（受窗口限制）",
+    "stemText": "某链路带宽为 2 Mbps，单向传播时延为 10 ms，数据帧长 1000 B，确认帧长忽略不计。若采用 2 比特序号的 GBN 协议（取最大允许发送窗口），在无差错情况下，该链路的最大信道利用率约为：",
+    "mathLatex": "T_D = 4\\text{ ms},\\; W_T = 2^2 - 1 = 3,\\; U = \\frac{3 \\times 4}{4 + 20} = 50\\%",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "50%"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "66.7%"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "75%"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "100%"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "单帧发送时延 T_D = 8000 / (2×10^6) = 4 ms，RTT = 2 × 10 = 20 ms。2 比特序号的 GBN 最大发送窗口 W_T = 2^2 - 1 = 3。在一个周期 T_D + RTT = 24 ms 内最多发送 3 帧（总发送时间 12 ms），故最大利用率 U = 12 / 24 = 50%。注意分子是 W_T · T_D，分母是 T_D + RTT。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "信道利用率分母误加W_T"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m078",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4078,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "确认帧长度不可忽略时的信道利用率",
+    "stemText": "某全双工点对点链路带宽为 100 kbps，单向传播时延为 50 ms。采用停止-等待协议传输 1000 bit 的数据帧，确认帧长度为 200 bit。忽略处理与排队时延，无差错时的信道利用率约为：",
+    "mathLatex": "T_D = 10\\text{ ms},\\; T_A = 2\\text{ ms},\\; U = \\frac{10}{10 + 100 + 2} \\approx 8.93\\%",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "9.09%"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "8.93%"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "16.13%"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "16.67%"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "数据帧发送时延 T_D = 1000 / 10^5 = 10 ms；确认帧发送时延 T_A = 200 / 10^5 = 2 ms；往返传播时延 2τ = 100 ms。一个完整停等周期 = T_D + 2τ + T_A = 10 + 100 + 2 = 112 ms。利用率 U = 10 / 112 ≈ 8.93%。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "确认帧发送时延漏计"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m079",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4079,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "GBN 与 SR 在高误码率链路上的效率对比",
+    "stemText": "相比于后退 N 帧（GBN）协议，选择重传（SR）协议在高误码率、大带宽时延积链路上的主要优势与代价分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "优势是接收端无需缓存；代价是发送窗口必须为 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "优势是可以使用 1 比特序号；代价是必须采用累计确认"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "优势是仅重传出错帧避免了大量正确帧的无效重传；代价是接收端需缓存失序帧且双方窗口上限减半"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "优势是完全不需要超时重传定时器；代价是帧首部大幅加长"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "SR 只重传真正丢失或出错的单个帧，极大节省了高误码大 BDP 链路的带宽；代价是接收端需要缓存失序帧、每帧需独立计时器与单独确认，且在相同序号位数 n 下最大发送窗口上限为 2^(n-1)（比 GBN 的 2^n - 1 减半）。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "GBN与SR优缺点对比"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m080",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4080,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "GBN 协议累计确认容忍单个 ACK 丢失的特性",
+    "stemText": "在 GBN 协议中，发送方连续发送了 0, 1, 2 号帧并均被接收方正确接收。若接收方发出的 ACK 0 和 ACK 1 在回程中丢失，而 ACK 2 正常到达发送方（在 0 号帧超时前），则发送方会：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "立即重传 0 号帧和 1 号帧"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅重传 0 号帧，然后继续发送 3 号帧"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "向接收方发送复位帧以重新同步序号"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "确认 0, 1, 2 号帧均已成功送达，直接将发送窗口向前滑动 3 格"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "GBN 采用累计确认机制，ACK 2 的含义是“序号 2 及之前的全部帧均已按序正确收到”。只要 ACK 2 在超时之前到达，就能顺带确认 0 号和 1 号帧，发送方直接将窗口滑动到 3 号帧，无需重传。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "累计确认含义理解"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m081",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4081,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "SR 协议最大有效吞吐量与窗口上限关系",
+    "stemText": "某链路带宽为 4 Mbps，单向传播时延为 12 ms，帧长 1000 B（含 40 B 首部与尾部开销，净荷 960 B），忽略确认帧发送时延。若采用 3 比特序号的 SR 协议（W_T = W_R = 4），该链路无差错时的最大有效净荷吞吐量约为：",
+    "mathLatex": "T_D = 2\\text{ ms},\\; T_{\\text{cycle}} = 26\\text{ ms},\\; R_{\\text{net}} = \\frac{4 \\times 960 \\times 8}{0.026} \\approx 1.18\\text{ Mbps}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1.18 Mbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1.23 Mbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2.07 Mbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4.00 Mbps"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "单帧发送时延 T_D = (1000 × 8) / (4×10^6) = 2 ms，RTT = 2 × 12 = 24 ms，周期 T = T_D + RTT = 26 ms。3 比特序号的 SR 最大 W_T = 2^(3-1) = 4 帧。每 26 ms 发送 4 帧净荷 = 4 × 960 × 8 = 30,720 bit。有效净荷吞吐量 = 30,720 / 0.026 ≈ 1.182 Mbps（若算总帧吞吐量则是 1.23 Mbps，注意题干问有效净荷吞吐量）。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.sliding_window",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "总吞吐量与有效净荷吞吐量混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m082",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4082,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "纯 ALOHA 与时隙 ALOHA 的最大吞吐量对比",
+    "stemText": "与纯 ALOHA 协议相比，时隙 ALOHA（Slotted ALOHA）将时间划分为等长时隙并规定站点只能在时隙起点发送帧，这使得冲突危险期减半，其理论最大信道吞吐量（利用率）提升至：",
+    "mathLatex": "S_{\\text{pure}} = \\frac{1}{2e} \\approx 18.4\\%,\\quad S_{\\text{slotted}} = \\frac{1}{e} \\approx 36.8\\%",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "18.4%（1 / 2e）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "36.8%（1 / e）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "50.0%（1 / 2）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "73.6%（2 / e）"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "纯 ALOHA 冲突危险期为 2T（T 为帧长），最大吞吐量 G·e^(-2G) 在 G=0.5 处取极大值 1/(2e) ≈ 18.4%。时隙 ALOHA 将冲突危险期减半为 T，最大吞吐量 G·e^(-G) 在 G=1 处取极大值 1/e ≈ 36.8%。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "纯ALOHA与时隙ALOHA效率混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m083",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4083,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "1-坚持、非坚持与 p-坚持 CSMA 的策略对比",
+    "stemText": "在三种基本载波监听多路访问（CSMA）协议中，当监听到信道忙时，“放弃持续监听，等待一个随机时间后再重新监听信道”的协议是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1-坚持 CSMA"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "p-坚持 CSMA"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "非坚持 CSMA"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "CSMA/CD"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "1-坚持 CSMA 忙时持续监听、空闲立即发送（冲突概率高）；非坚持 CSMA 忙时放弃监听、随机退避后再监听（降低冲突但可能增加空闲等待）；p-坚持 CSMA 用于时隙信道，空闲时以概率 p 发送、1-p 推迟到下一时隙。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "三种CSMA策略混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m084",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4084,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CSMA/CD 最小帧长与争用期公式计算",
+    "stemText": "某采用 CSMA/CD 协议的总线型局域网，数据传输速率为 100 Mbps，总线最大长度为 1000 m，信号在电缆中的传播速率为 2×10^8 m/s。为确保任意站点在发送完一帧前能检测到碰撞，该网络的最小帧长应为：",
+    "mathLatex": "\\tau = \\frac{1000}{2 \\times 10^8} = 5\\,\\mu\\text{s},\\quad L_{\\min} = 2\\tau B = 10\\,\\mu\\text{s} \\times 100\\text{ Mbps} = 1000\\text{ bit} = 125\\text{ B}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "64 B"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "500 bit"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "250 B"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "125 B"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "单程端到端传播时延 τ = 1000 / (2×10^8) = 5 μs，争用期 2τ = 10 μs。最小帧长 L_min = 2τ × B = 10×10^-6 s × 100×10^6 bit/s = 1000 bit = 125 B。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "最小帧长漏乘2或bit与B混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m085",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4085,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CSMA/CD 固定最小帧长下的最大总线距离反算",
+    "stemText": "某 10 Mbps 以太网采用 CSMA/CD 协议，规定最小帧长为 64 B，电磁波在介质中的传播速率为 2×10^8 m/s。在不考虑中继器转发时延的理想情况下，该局域网两站间的理论最大距离为：",
+    "mathLatex": "2\\tau = \\frac{64 \\times 8}{10^7} = 51.2\\,\\mu\\text{s} \\implies \\tau = 25.6\\,\\mu\\text{s} \\implies d = 5120\\text{ m}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5120 m"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2560 m"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "10240 m"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "640 m"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "最小帧长 64 B = 512 bit。争用期 2τ = 512 / 10^7 = 51.2 μs，故单程最大传播时延 τ = 25.6 μs。理论最大距离 d = τ × v = 25.6×10^-6 × 2×10^8 = 5120 m。（实际 10BASE5 标准受中继器时延与噪声限制规定最大 2500 m，但纯理论公式为 5120 m。）故选 A。",
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "反算最大距离忘记除以2"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m086",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4086,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CSMA/CD 二进制指数退避算法（重传次数与退避集合）",
+    "stemText": "在 10 Mbps 以太网（基本退避时间 = 争用期 51.2 μs）中，某站点发送某帧时连续发生了 3 次冲突。按照截断二进制指数退避算法，该站点在第 3 次冲突后随机选择的退避时间最大可能为：",
+    "mathLatex": "k = \\min(3, 10) = 3,\\; r \\in \\{0,1,\\dots,2^3-1\\} = \\{0..7\\},\\; t_{\\max} = 7 \\times 51.2 = 358.4\\,\\mu\\text{s}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "153.6 μs"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "358.4 μs"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "409.6 μs"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "768.0 μs"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "第 3 次冲突时，k = min(3, 10) = 3，离散随机整数 r 从 {0, 1, ..., 2^3 - 1} = {0, 1, 2, 3, 4, 5, 6, 7} 中等概率选取。最大退避时间 = 7 × 51.2 μs = 358.4 μs。选项 C 误把上界当成 2^3 = 8。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "退避上界误算为2^k而非2^k-1"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m087",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4087,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CSMA/CD 退避截断上限与放弃发送阈值",
+    "stemText": "以太网截断二进制指数退避算法中，退避指数 k 的最大截断值以及连续冲突达到多少次后放弃发送并向上层报错的阈值分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8 和 12"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "10 和 12"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "10 和 16"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "16 和 32"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "IEEE 802.3 规定：k = min(重传次数, 10)，即第 10 次至第 15 次冲突的随机集合均截断在 {0, 1, ..., 1023}；当同一帧连续冲突达到 16 次仍不能成功发送时，丢弃该帧并向高层报告错误。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "截断值10与放弃值16混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m088",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4088,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CSMA/CD 强化碰撞（Jam 信号）与冲突检测时间范围",
+    "stemText": "在总线型 CSMA/CD 网络中，站点 A 和站点 B 位于总线两端，单程传播时延为 τ。t = 0 时 A 开始发帧；若 B 在 t = τ - δ（δ 极小且 > 0）时检测到信道空闲并开始发帧，则 A 最迟在什么时刻检测到冲突？检测到冲突后站点立即执行的操作是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "t = τ；立即静默等待退避"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "t = 2τ；立即重新从头发送该帧"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "t = τ；继续把当前帧发完再退避"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "t = 2τ - δ（约 2τ）；停止发送数据并发送 32~48 bit 人为干扰信号（Jam）"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "B 在 t = τ - δ 发帧，瞬间与即将到达的 A 帧相撞，碰撞信号经时间 τ 传回 A，故 A 在 t = (τ - δ) + τ = 2τ - δ 检测到冲突。一旦检测到冲突，站点立即停止发送正常数据，并继续发送 32~48 bit 的人为干扰信号（Jamming Signal），确保总线上所有站点都明确感知到碰撞。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "强化碰撞Jam信号作用"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m089",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4089,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CSMA/CD 退避冲突概率计算",
+    "stemText": "在以太网中，站点 A 和站点 B 同时发送数据帧发生第 1 次碰撞后，立即执行二进制指数退避算法。问 A 和 B 在下一次尝试发送时再次发生碰撞的概率是（假设两站传播时延极小可忽略）：",
+    "mathLatex": "r_A, r_B \\in \\{0, 1\\},\\quad P(r_A = r_B) = \\frac{2}{4} = \\frac{1}{2}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1/2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1/4"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1/8"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3/4"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "第 1 次碰撞后，k = 1，A 和 B 各自独立等概率从 {0, 1} 中选择退避系数 r_A 和 r_B。共有 2 × 2 = 4 种组合：(0,0), (0,1), (1,0), (1,1)。仅当 r_A = r_B（即 (0,0) 或 (1,1)）时二者再次同时发送而碰撞，概率为 2/4 = 1/2。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "二次碰撞组合计数"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m090",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4090,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "无线局域网采用 CSMA/CA 而非 CSMA/CD 的根本原因",
+    "stemText": "IEEE 802.11 无线局域网在 MAC 层采用 CSMA/CA（碰撞避免）而不采用有线以太网的 CSMA/CD（碰撞检测），下列哪项不是其根本原因？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "无线网卡发送信号功率远大于接收信号功率，硬件上难以实现边发送边检测冲突"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "无线局域网的信道带宽太低，无法计算二进制指数退避时间"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "无线信道存在隐藏站（Hidden Terminal）问题，发送端本地监听不到接收端处的冲突"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "无线信号随距离迅速衰减且存在多径衰落，全网并非所有站点都能互相侦听"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "无线局域网不采用 CSMA/CD 主要有两大物理原因：（1）收发信号功率悬殊，难以边发边听实现硬件碰撞检测；（2）存在隐藏站问题，发送端侦听不到远端接收处发生的冲突。实际上 CSMA/CA 同样使用了二进制指数退避算法，与带宽高低无关。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "CSMA/CA原因辨析"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m091",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4091,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "无线局域网隐藏站与暴露站问题",
+    "stemText": "在无线局域网中，站点 A 和 C 都在站点 B 的通信范围内，但 A 和 C 互相超出对方的信号覆盖范围。当 A 正在向 B 发送数据时，C 监听信道为空闲也向 B 发送数据，导致 B 处发生碰撞。这种现象称为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "暴露站问题"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "近远效应"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "隐藏站问题"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "多径衰落问题"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "A 和 C 互相听不到对方（互为隐藏站），却同时向共同的接收者 B 发送信号导致 B 处冲突，这就是典型的“隐藏站问题”（Hidden Terminal Problem）。相反，若 B 向 A 发数据时，处于 B 覆盖范围内但不会干扰 A 的 C 因听到 B 忙而推迟向 D 发送，则称为“暴露站问题”。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "隐藏站与暴露站混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m092",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4092,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "CSMA/CA 中的帧间间隔 SIFS 与 DIFS",
+    "stemText": "在 IEEE 802.11 CSMA/CA 协议中，关于短帧间间隔（SIFS）和分布协调功能帧间间隔（DIFS）的长度及用途，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SIFS > DIFS，发送新数据帧前需等待 SIFS"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "SIFS = DIFS，二者仅用于区分不同速率的无线网卡"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "DIFS 用于发送 ACK 帧和 CTS 帧，SIFS 用于竞争信道发送 RTS 帧"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "SIFS < DIFS，高优先级的控制帧（CTS、ACK）只需等待 SIFS，而新数据帧/RTS 需等待 DIFS"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "在 802.11 中，SIFS 是最短的帧间间隔（SIFS < PIFS < DIFS）。正在进行的对话后续帧（如收到 RTS 后的 CTS、收到 CTS 后的 DATA、收到 DATA 后的 ACK）只需等待 SIFS，从而确保它们优先于任何新竞争信道（需等待更长的 DIFS）的站点。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "SIFS与DIFS长度及用途混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m093",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4093,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "RTS/CTS 握手与网络分配向量（NAV）的作用",
+    "stemText": "在 IEEE 802.11 启用 RTS/CTS 预约机制时，接收端回复的 CTS 帧中携带了本次通信的持续时间（Duration）。收到该 CTS 帧的其他周边站点（包括发送端的隐藏站）会据此设置自己的：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "网络分配向量（NAV），在该虚拟载波监听倒计时归零前保持静默不发送数据"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "本地 ARP 缓存表，更新 AP 的 MAC 地址"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "二进制指数退避上限，直接放弃本次发送"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "无线发射功率，调高功率以压制当前传输"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "RTS 和 CTS 帧首部的 Duration 字段标明了完成本次数据帧与 ACK 交换所需的剩余时间。周边站点（尤其是听到 CTS 的隐藏站）收到后更新本地的 NAV（Network Allocation Vector，虚拟载波监听计时器），在 NAV 归零前不抢占信道，有效解决隐藏站碰撞。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "NAV虚拟载波监听机制"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m094",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4094,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "IEEE 802.11 数据帧必须使用链路层 ACK 的原因",
+    "stemText": "与有线以太网数据链路层不发送确认帧不同，IEEE 802.11 无线局域网要求接收端在正确收到单播数据帧后，必须等待 SIFS 并回送一个 ACK 帧。其主要原因是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "无线局域网没有 CRC 帧检验序列（FCS），只能靠 ACK 检错"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "发送端无法边发送边检测碰撞，只能通过是否按时收到 ACK 来判断帧是否成功送达"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "无线局域网不支持 TCP 协议，必须由链路层替代 TCP 功能"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "ACK 帧用于向所有隐藏站广播发送端的 IP 地址"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "由于无线信道误码率高且发送端无法检测碰撞，802.11 必须依赖接收端显式回送的链路层 ACK（等待 SIFS 后发出）来确认单播帧已正确接收；若发送端超时未收到 ACK，则触发退避重传。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "802.11链路层ACK必要性"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m095",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4095,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "IEEE 802.11 数据帧 4 个地址字段（去往 DS：To DS=1, From DS=0）",
+    "stemText": "在基础架构模式（Infrastructure BSS）的 IEEE 802.11 无线局域网中，无线主机 H1 向接入点 AP 发送一个目的地址为有线主机 H2（经由路由器/网关）的数据帧，此时帧控制字段中 `To DS = 1, From DS = 0`。该 802.11 帧的地址 1、地址 2、地址 3 依次存放的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "目的地址 H2、源地址 H1、AP 的 BSSID"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "AP 的 BSSID、目的地址 H2、源地址 H1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "接收端 AP 的 MAC（BSSID）、发送端 H1 的 MAC、最终目的 H2 的 MAC"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "源地址 H1、接收端 AP 的 MAC、最终目的 H2 的 MAC"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "IEEE 802.11 帧地址 1 始终是无线链路的直接接收端（RA），地址 2 始终是无线链路的直接发送端（TA）。当 `To DS = 1, From DS = 0`（站点发往 AP）时：地址 1 = AP 的 MAC（BSSID），地址 2 = 源站 H1 的 MAC，地址 3 = 最终目的地址 H2 的 MAC，地址 4 不用。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "802.11地址123顺序混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m096",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4096,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "IEEE 802.11 数据帧 4 个地址字段（来自 DS：To DS=0, From DS=1）",
+    "stemText": "接续基础架构模式无线局域网：当接入点 AP 将来自有线主机 H2 的以太网帧转换为 802.11 帧并转发给无线主机 H1 时（`To DS = 0, From DS = 1`），该 802.11 帧的地址 1、地址 2、地址 3 依次是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "H2 的 MAC、AP 的 MAC、H1 的 MAC"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "AP 的 MAC、H1 的 MAC、H2 的 MAC"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "H1 的 MAC、H2 的 MAC、AP 的 MAC"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "H1 的 MAC（目的）、AP 的 MAC（BSSID）、H2 的 MAC（源）"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "牢记铁律：地址 1 = 直接接收端（RA），地址 2 = 直接发送端（TA）。当 `To DS = 0, From DS = 1`（AP 发往无线站点）时，直接接收端是 H1（地址 1），直接发送端是 AP（地址 2），而最初的源地址是 H2（地址 3）。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "802.11下行帧地址映射"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m097",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4097,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "以太网 V2 MAC 帧的长度边界与填充规则",
+    "stemText": "在标准以太网 V2（DIX Ethernet V2）MAC 帧中，有效数据字段（载荷）的合法长度范围以及不含前导码的整个 MAC 帧长度范围分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "46~1500 B；64~1518 B"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "46~1500 B；72~1526 B"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "64~1500 B；64~1518 B"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "0~1500 B；18~1518 B"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "以太网 V2 MAC 帧由目的 MAC (6 B) + 源 MAC (6 B) + 类型 (2 B) + 数据 (46~1500 B) + FCS (4 B) 组成，首尾开销共 18 B。因此整个 MAC 帧长为 64~1518 B（前导码 7 B + 帧开始定界符 1 B 属于物理层封装，不计入 MAC 帧长）。当上层数据不足 46 B 时，MAC 子层自动填充字节至 46 B。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.ethernet_mac"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "以太网数据长度与总帧长混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m098",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4098,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "以太网帧前导码与帧开始定界符（SFD）的作用",
+    "stemText": "以太网帧在物理层传输前会在 MAC 帧头部加上 7 字节前导码（交替的 `10101010`）和 1 字节帧开始定界符（`10101011`），但在帧尾却没有帧结束定界符。以太网接收端判断一帧结束的依据是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "读取 MAC 帧首部的总长度字段计数"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "以太网采用曼彻斯特编码等机制，当物理信道上信号电平停止跳变并进入空闲静默（帧间最小间隔）时判定帧结束"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "识别数据末尾连续 8 个 1 比特"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "等待发送端发回一个专门的 END 控制帧"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "以太网 V2 帧首部没有长度字段（是类型字段），帧尾也没有结束定界符；接收端依靠物理层载波信号消失（如曼彻斯特编码电平停止跳变）以及随后的帧间最小间隔（96 比特时间）来识别一帧的结束，再向前截取最后 4 字节作为 FCS 校验。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.ethernet_mac"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "以太网帧定界机制"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m099",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4099,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "以太网 MAC 地址分类（单播/组播/广播）",
+    "stemText": "关于以太网 48 位 MAC 地址（如 `01-00-5E-00-00-01` 和 `FF-FF-FF-FF-FF-FF`），网卡判断一个目的 MAC 地址是否为组播地址（Multicast）的依据是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "第 1 字节的最高位（最左位）为 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "所有 48 位全为 0"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "第 1 字节的最低位（I/G 位，按传输顺序最先发送的位）为 1 且非全 1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "第 6 字节的最低位为 1"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "MAC 地址第 1 字节的最低位（LSB，即十六进制第 2 个字符的奇偶性）为 I/G（Individual/Group）位：为 0 表示单播地址，为 1 表示组播地址（全 1 即 `FF-FF-FF-FF-FF-FF` 为广播地址）。例如 `01-00-5E-...` 第 1 字节 `01` 二进制为 `00000001`，最低位为 1，是组播地址。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.ethernet_mac"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "MAC组播判定I/G位位置"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m100",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4100,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "高速以太网（100 Mbps / 1 Gbps / 10 Gbps）与 CSMA/CD 的演进",
+    "stemText": "关于 100BASE-T 快速以太网、千兆以太网（1000BASE-T）与万兆以太网（10GBASE），下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "万兆以太网仍必须支持半双工模式并使用 CSMA/CD 协议"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "为了保持 100 m 电缆长度，100BASE-T 将以太网最小帧长扩大到了 640 B"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "千兆以太网全双工模式下仍需使用载波延伸技术以保证冲突检测"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "工作在全双工模式下的交换式以太网（含所有万兆以太网）完全不使用 CSMA/CD 协议，也不再受争用期限制"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "全双工以太网收发独立，不存在碰撞，因此不使用 CSMA/CD 协议（万兆以太网已彻底取消半双工和 CSMA/CD，D 对，A、C 错）。100BASE-T 保持 64 B 最小帧长不变，而是将最大网段长度缩减至 100 m（B 错）。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.ethernet_mac"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "高速以太网半双工与全双工混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m101",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4101,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "PPP 协议的核心组成部分与特性",
+    "stemText": "关于广域网点对点协议（PPP），下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "PPP 是面向字节的协议，支持多种网络层协议，提供差错检测（CRC）但不提供可靠传输（无序号和确认）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "PPP 使用 CSMA/CD 解决多站点信道争用问题"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "PPP 帧格式与以太网 MAC 帧完全相同，携带 48 位源和目的 MAC 地址"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "PPP 在同步传输和异步传输中均只使用零比特填充实现透明传输"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "PPP 用于点对点链路（无多址竞争，无需 MAC 地址），面向字节（帧长必为整数字节），由帧封装、LCP（链路控制协议）和 NCP（网络控制协议，支持 IP 等多种网络层协议）组成；提供 CRC 检错但不提供可靠传输（无编号与确认重传）。异步链路用字节填充（`0x7D` 转义），同步链路用零比特填充。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.ppp"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "PPP透明传输与可靠性误区"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m102",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4102,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "PPP 协议异步传输的字节填充规则",
+    "stemText": "PPP 协议的帧定界符为 `0x7E`，转义字符为 `0x7D`。在异步串行链路上采用字节填充时，若信息字段中出现字节 `0x7E` 和 `0x7D`，发送端将它们分别转义为：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0x7D 0x7E 和 0x7D 0x7D"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0x7D 0x5E 和 0x7D 0x5D"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0x7E 0x5E 和 0x7D 0x5D"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "0x7D 0x20 和 0x7D 0x5D"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "RFC 1662 规定 PPP 异步字节填充规则：将 `0x7E` 变为 `0x7D 0x5E`（即 `0x7E` 与 `0x20` 异或），将 `0x7D` 变为 `0x7D 0x5D`（`0x7D` 与 `0x20` 异或），小于 `0x20` 的控制字符也加 `0x7D` 前缀并与 `0x20` 异或。这样保证转义后的流中绝不出现 `0x7E`。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.ppp"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "PPP异步转义异或0x20规则"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m103",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4103,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "以太网交换机自学习算法（学习源 MAC 与查询目的 MAC）",
+    "stemText": "一台初始 MAC 转发表为空的以太网交换机有 4 个端口（1~4），分别连接主机 A, B, C, D。若先由 A 向 B 发送一帧，紧接着 B 向 A 回复一帧，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "A 发往 B 时，交换机同时学到 A 和 B 的端口，并只向端口 2 转发"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "A 发往 B 时，交换机丢弃该帧并要求 A 重新发送 ARP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "A 发往 B 时，交换机学习 (A, 端口1) 并向端口 2, 3, 4 泛洪；B 回 A 时，学习 (B, 端口2) 并直接单播转发给端口 1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "B 回 A 时，由于转发表尚未老化，交换机仍需向端口 1, 3, 4 泛洪"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "交换机自学习核心原则：“来帧记源，转发查目”。A→B 从端口 1 到达时，登记 (A, 端口1)，查表无 B 故向除入端口外的所有端口（2, 3, 4）泛洪；随后 B→A 从端口 2 到达时，登记 (B, 端口2)，查表命中 (A, 端口1)，直接精准单播转发至端口 1。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.switch_vlan"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "交换机学习源MAC还是目的MAC混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m104",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4104,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "交换机过滤（丢弃）同端口帧的情形",
+    "stemText": "以太网交换机端口 1 连接了一台集线器（Hub），该集线器下挂接了主机 H1 和主机 H2。当交换机已学到 H1 和 H2 均位于端口 1 后，若 H1 向 H2 发送一个单播以太网帧，交换机收到该帧后会如何处理？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "将该帧从端口 1 原路发回给 H2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "将该帧泛洪到除端口 1 以外的所有其他端口"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "修改帧的目的 MAC 后转发给默认网关"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "查表发现目的地址 H2 与入端口同为端口 1，直接丢弃（过滤）该帧"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "当交换机查 MAC 表发现目的 MAC 对应的出端口恰好等于该帧的入端口时，说明源主机和目的主机位于同一网段（集线器已直接在本地广播使 H2 收到该帧），交换机直接丢弃（过滤）该帧，避免无谓占用其他网段带宽。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.switch_vlan"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "同端口过滤动作遗忘"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m105",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4105,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "直通式（Cut-Through）与存储转发式（Store-and-Forward）交换机对比",
+    "stemText": "关于直通式以太网交换机与存储转发式以太网交换机的对比，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "直通式交换机读完帧首部 6 字节目的 MAC 即开始转发，转发时延极低，但无法校验 FCS 会转发错误帧"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "直通式交换机支持不同速率端口（如 100 Mbps 与 1 Gbps）之间的直接转发"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "存储转发式交换机的转发时延与帧长度无关"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "存储转发式交换机不进行 CRC 差错检测"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "直通式交换机只需接收前 6 字节目的 MAC 地址（不含前导码）即可查表转发，转发时延固定且极小，但不能在转发前验证帧尾的 FCS（可能转发残缺/错误帧），也不能直接匹配不同速率的出入端口。存储转发式需收完整个帧并检验 FCS，转发时延含整帧接收时间，但可过滤坏帧并支持异速端口互联。故选 A。",
+    "knowledgeIds": [
+      "cn.dll.switch_vlan"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "直通式与存储转发特性混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m106",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4106,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "集线器、交换机与路由器的冲突域和广播域计数",
+    "stemText": "某企业局域网拓扑如下：1 台路由器 R 的两个以太网接口分别连接主机 A 和集线器 H1；集线器 H1 的另外两个端口分别连接主机 B 和以太网交换机 S1；交换机 S1 的另外两个端口分别连接主机 C 和主机 D（均未划分 VLAN）。该网络中冲突域和广播域的个数分别是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "冲突域 5 个，广播域 2 个"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "冲突域 4 个，广播域 2 个"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "冲突域 4 个，广播域 1 个"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "冲突域 2 个，广播域 2 个"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "路由器隔离广播域与冲突域，交换机隔离冲突域但不隔离广播域，集线器既不隔离冲突域也不隔离广播域。广播域：路由器 2 个接口划分为 2 个广播域。冲突域：（1）R 与主机 A 之间 1 个；（2）集线器 H1 及其直连的 R 接口、主机 B、S1 上行口共构成 1 个；（3）S1 连主机 C 为 1 个；（4）S1 连主机 D 为 1 个。共 4 个冲突域、2 个广播域。故选 B。",
+    "knowledgeIds": [
+      "cn.dll.switch_vlan",
+      "cn.phy.devices"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "冲突域与广播域计数混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m107",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4107,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "IEEE 802.1Q VLAN 帧标签结构与广播域隔离",
+    "stemText": "关于 IEEE 802.1Q 虚拟局域网（VLAN）标准，下列说法正确的是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "VLAN 标签插入在以太网帧的尾部 FCS 之后，长度固定为 4 字节"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "802.1Q 标签中的 VLAN 标识符（VID）占 16 位，最多支持 65536 个 VLAN"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "VLAN 在数据链路层逻辑划分广播域，802.1Q 标签长 4 字节（其中 12 位 VID），插入在源 MAC 地址之后、类型字段之前"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "不同 VLAN 中的两台主机只要连接在同一台二层交换机上，就可以直接通过二层交换互相通信"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "IEEE 802.1Q 在标准以太网帧的源 MAC 地址和长度/类型字段之间插入 4 字节 VLAN 标签（2 B TPID = 0x8100 + 2 B TCI，其中含 12 位 VID，可用 VLAN 号为 1~4094），最大以太网帧长相应变为 1522 B。VLAN 将一个物理局域网逻辑划分为多个独立的广播域，不同 VLAN 间必须经由三层设备（路由器或三层交换机）通信。故选 C。",
+    "knowledgeIds": [
+      "cn.dll.switch_vlan"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "802.1Q标签位置与VID位数"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-m108",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4108,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "生成树协议（STP）在冗余交换网络中的核心作用",
+    "stemText": "当多台以太网交换机通过冗余链路互联形成物理环路时，若不启用生成树协议（STP），网络中最容易立即爆发的严重故障是：",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "所有主机的 IP 地址发生冲突"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "物理层双绞线发生严重码间串扰"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "交换机自动降速为 10 Mbps 半双工模式"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "广播风暴、同一数据帧的大量重复副本以及交换机 MAC 转发表持续震荡"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "二层以太网帧没有类似 IP 分组 TTL 的跳数限制字段。一旦交换机之间存在物理环路，广播帧（如 ARP 请求）或未知单播帧会在环路中无限循环转发形成广播风暴，同时交换机在不同端口反复收到同一源 MAC 的帧，导致 MAC 转发表剧烈震荡。STP 通过逻辑阻塞冗余端口构建无环生成树来彻底消除该问题。故选 D。",
+    "knowledgeIds": [
+      "cn.dll.switch_vlan"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "二层环路广播风暴成因"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c01",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4109,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】多跳分组交换流水线总时延与最优分组长度推演",
+    "stemText": "主机 A 经由 3 台路由器（共 4 段等长链路）向主机 B 发送一个总长度为 16,000 bit 的应用层报文。每段链路带宽均为 10 Mbps，单段链路的传播时延均为 0.5 ms，忽略路由器的处理时延与排队时延。\n（1）若采用报文交换（不切分，忽略首部开销），求从 A 开始发送至 B 完整收到报文的总耗时。（2 分）\n（2）若采用分组交换，将报文等分为 8 个分组，每个分组需额外附加 400 bit 首部，求端到端总耗时。（3 分）\n（3）若每个分组固定附加 h = 400 bit 首部，设每分组数据载荷为 x bit（暂将分组数 M/x 视为连续变量且忽略传播时延影响），求使端到端总传输耗时最小的最优分组数据载荷 x（单位：bit），并说明分组过小为何反而使总耗时增大。（4 分）",
+    "mathLatex": "T(x) = \\frac{1}{R}\\left(\\frac{M}{x} + K - 1\\right)(x + h),\\quad x^* = \\sqrt{\\frac{M h}{K - 1}}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 2,
+        "label": "报文交换总耗时：4×(1.6 ms + 0.5 ms) = 8.4 ms",
+        "autoMatch": "8\\.4",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "分组交换：每组 2400 bit（单跳 0.24 ms），总耗时 = 4×0.5 + (8+4-1)×0.24 = 4.64 ms",
+        "autoMatch": "4\\.64",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "最优载荷 x* = sqrt(16000×400 / 3) ≈ 1460.6 bit（约 1461 bit）",
+        "autoMatch": "1460|1461",
+        "objective": true
+      },
+      {
+        "id": "r4",
+        "points": 2,
+        "label": "阐明分组过小时分组数激增导致总首部开销 Mh/x 远超流水线收益",
+        "autoMatch": "首部|开销",
+        "objective": false
+      }
+    ],
+    "analysisMd": "（1）报文发送时延 t_m = 16000 / 10^7 = 1.6 ms，单段传播时延 0.5 ms。报文交换在每台路由器均需完整存储再转发，共经 4 段链路，总耗时 = 4 × (1.6 + 0.5) = 8.4 ms。\n（2）切分为 8 个分组，每组载荷 16000 / 8 = 2000 bit，加上 400 bit 首部后总长 2400 bit。单跳发送时延 t_p = 2400 / 10^7 = 0.24 ms。4 段总传播时延 = 4 × 0.5 = 2.0 ms。流水线发送总耗时 = (8 + 4 - 1) × 0.24 = 11 × 0.24 = 2.64 ms。故端到端总耗时 = 2.0 + 2.64 = 4.64 ms。\n（3）总发送比特等效量 f(x) = (M/x + K - 1)(x + h) = M + (K-1)h + (K-1)x + Mh/x。由均值不等式，当 (K-1)x = Mh/x 时取极小值，即 x* = sqrt(Mh / (K-1)) = sqrt(16000 × 400 / 3) = sqrt(2,133,333.3) ≈ 1460.6 bit。当分组过小时，分组数量 M/x 急剧增加，附加的总首部比特数 Mh/x 大幅膨胀，抵消甚至超过多跳流水线并行带来的时间节省。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c01-sol",
+        "title": "多跳分组交换与最优载荷标准解",
+        "equivalenceRule": "x* 写 1460.6 bit、1461 bit 或 800√(10/3) 均满分。",
+        "codeOrSteps": "(1) 报文交换：4×(1.6 + 0.5) = 8.4 ms。\n(2) 分组交换：每组 2000+400=2400 bit，单跳 0.24 ms，总耗时 = 4×0.5 + 11×0.24 = 4.64 ms。\n(3) x* = sqrt(16000×400/(4-1)) ≈ 1460.6 bit；分组过小会使总首部开销 Mh/x 激增，导致总时延反升。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.arch.switching",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "分组交换跳数与最优载荷"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c02",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4110,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】TCP/IP 分层封装开销、PDU 演进与协议效率分析",
+    "stemText": "某 Web 服务器向客户端发送一个长度为 2400 B 的 HTTP 响应报文。该报文在 TCP 层按 MSS = 1200 B 切分为两个 TCP 报文段（每个 TCP 首部 20 B），经 IPv4 层封装（首部 20 B，无需 IP 分片），再由以太网 MAC 层封装（目的/源 MAC 及类型共 14 B，尾部 FCS 4 B，物理层另加 8 B 前导码与定界符）。\n（1）依次写出应用层、传输层、网络层、数据链路层对应的协议数据单元（PDU）标准名称。（2 分）\n（2）计算单个以太网 MAC 帧的总长度（不含物理层前导码）以及发送完整 2400 B HTTP 报文在物理层实际发送的总比特数。（4 分）\n（3）计算本次传输在物理层比特流上的应用层有效载荷利用率（保留两位小数），并说明若将 MSS 缩小为 200 B 会对有效载荷利用率产生何种影响。（3 分）",
+    "mathLatex": "L_{\\text{MAC}} = 1200 + 20 + 20 + 18 = 1258\\text{ B},\\quad \\eta = \\frac{2400}{2 \\times (1258 + 8)} \\approx 94.79\\%",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 2,
+        "label": "PDU 名称准确：报文、报文段、分组（IP数据报）、帧",
+        "autoMatch": "报文.*报文段.*分组.*帧|报文.*报文段.*数据报.*帧",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 2,
+        "label": "单个 MAC 帧长 = 1200+20+20+14+4 = 1258 B",
+        "autoMatch": "1258",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "物理层总发送字节 = 2×(1258+8) = 2532 B，即 20256 bit",
+        "autoMatch": "20256|2532",
+        "objective": true
+      },
+      {
+        "id": "r4",
+        "points": 3,
+        "label": "物理层有效利用率 2400/2532 ≈ 94.79%；MSS 缩小至 200 B 使帧数增至 12 帧，开销比例大幅上升，利用率降至 200/266 ≈ 75.19%",
+        "autoMatch": "94\\.79|75\\.19",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）应用层：报文（Message）；传输层：报文段（Segment）；网络层：分组或 IP 数据报（Packet/Datagram）；数据链路层：帧（Frame）。\n（2）每个 TCP 报文段携带 1200 B 应用数据：加 TCP 首部 20 B 得 1220 B；加 IP 首部 20 B 得 1240 B；加以太网 MAC 首部 14 B 与尾部 FCS 4 B 得单个 MAC 帧长 1258 B。加上物理层 8 B 前导码与 SFD，每帧在物理层共发送 1258 + 8 = 1266 B。2 个帧共 2 × 1266 = 2532 B = 20,256 bit。\n（3）应用层有效载荷利用率 = 2400 / 2532 ≈ 94.79%。若 MSS 缩小为 200 B，需切分为 12 个帧，每帧固定协议开销仍为 20 + 20 + 18 + 8 = 66 B，利用率骤降至 200 / (200 + 66) ≈ 75.19%，封装效率明显下降。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c02-sol",
+        "title": "分层封装开销与效率标准解",
+        "equivalenceRule": "有效载荷利用率误差在 ±0.05% 内均给分。",
+        "codeOrSteps": "(1) 报文、报文段、分组（IP数据报）、帧。\n(2) 单 MAC 帧 1258 B；物理层含 8 B 前导码每帧 1266 B，2 帧共 2532 B = 20256 bit。\n(3) 利用率 = 2400 / 2532 ≈ 94.79%；MSS 降为 200 B 后需 12 帧，利用率降至 200/266 ≈ 75.19%。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.arch.osi_tcpip",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-02",
+    "prereqLessonId": "cn-lab-02",
+    "errorTags": [
+      "物理层前导码与MAC帧长区分"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c03",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4111,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】跨洋高带宽时延积链路的 RTT、管道容量与吞吐量瓶颈",
+    "stemText": "数据中心 A 与 B 之间通过一条长 12,000 km 的跨洋光纤直连，光在光纤中的传播速率为 2×10^8 m/s，链路带宽为 10 Gbps。\n（1）求该链路的单向传播时延 τ、往返传播时延 RTT 以及单向时延带宽积（单位：bit 和 MB，按 1 MB = 10^6 B 计）。（3 分）\n（2）若 A 每次向 B 发送一个 1500 B 的数据帧并等待 B 回复一个极短确认（忽略确认发送时延与处理时延）才能发下一帧，求该工作模式下的信道利用率与有效吞吐量。（3 分）\n（3）若希望利用滑动窗口机制使该 10 Gbps 跨洋链路的信道利用率达到 100%，发送方在不等待确认的情况下至少需要连续向链路注入多少字节的数据？说明为什么长肥网络（LFN）必须采用大窗口机制。（3 分）",
+    "mathLatex": "\\tau = 60\\text{ ms},\\; \\text{RTT} = 120\\text{ ms},\\; \\text{BDP} = 6 \\times 10^8\\text{ bit} = 75\\text{ MB}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "τ = 60 ms，RTT = 120 ms，单向 BDP = 6×10^8 bit = 75 MB",
+        "autoMatch": "60.*120.*75",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "单帧发送时延 1.2 μs，停等利用率 ≈ 0.001%（10^-5），有效吞吐量 ≈ 100 kbps",
+        "autoMatch": "1\\.2|100\\s*kbps|0\\.001",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "满利用率需在一个 RTT 内持续发送：120 ms × 10 Gbps = 1.2×10^9 bit = 150 MB（即 2×BDP）",
+        "autoMatch": "150\\s*MB|1\\.2",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）单向传播时延 τ = 12,000×10^3 / (2×10^8) = 0.06 s = 60 ms；往返时延 RTT = 2τ = 120 ms。单向时延带宽积 BDP = 0.06 s × 10^10 bit/s = 6×10^8 bit = 7.5×10^7 B = 75 MB。\n（2）1500 B = 12,000 bit，发送时延 T_D = 12,000 / 10^10 = 1.2 μs = 0.0012 ms。停等周期 T = T_D + RTT = 120.0012 ms。利用率 U = 0.0012 / 120.0012 ≈ 1.0 × 10^-5 = 0.001%。有效吞吐量 = 12,000 bit / 0.1200012 s ≈ 100 kbps。\n（3）要使发送方在收到第 1 个比特的确认前永不停顿（100% 利用率），窗口容量至少等于 RTT × 带宽 = 0.12 s × 10^10 bit/s = 1.2×10^9 bit = 150 MB（即 2 倍单向时延带宽积）。长肥网络（高带宽×高时延）管道容量极大，若窗口过小则绝大部分时间都在空等 ACK，信道利用率趋近于 0。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c03-sol",
+        "title": "长肥网络 BDP 与窗口容量标准解",
+        "equivalenceRule": "若按 1 MB = 2^20 B 折算为 71.53 MB 和 143.05 MB 且过程正确也给满分。",
+        "codeOrSteps": "(1) τ = 60 ms，RTT = 120 ms，单向 BDP = 6×10^8 bit = 75 MB。\n(2) T_D = 1.2 μs，U ≈ 10^-5 (0.001%)，有效吞吐量 ≈ 100 kbps。\n(3) 至少需发送 RTT×B = 1.2×10^9 bit = 150 MB 才能填满往返管道实现 100% 利用率。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.arch.perf",
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-03",
+    "prereqLessonId": "cn-lab-03",
+    "errorTags": [
+      "单向BDP与往返窗口2BDP混淆"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c04",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4112,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】奈奎斯特定理与香农定理联合分析及电平设计",
+    "stemText": "某模拟通信信道的频带范围为 2 kHz ~ 6 kHz，测得信道信噪比为 30 dB（计算时可取 log2(1001) ≈ 9.97）。\n（1）求该信道的带宽 W，以及根据香农定理计算该信道的极限信息传输速率 C_Sha。（3 分）\n（2）若要求在该信道上以奈奎斯特最高码元速率传输数据，且实际比特率不超过香农极限，求最高码元速率（波特率）以及每个码元最多可携带的整数比特数与对应的信号离散电平数 V。（3 分）\n（3）若后来信道噪声恶化，信噪比降至 15（无量纲比值，非 dB），而发送端仍强行采用 16 电平调制以 2W 波特率发送，请分别计算此时的奈奎斯特速率与香农极限，并判断能否实现无差错传输。（3 分）",
+    "mathLatex": "W = 4\\text{ kHz},\\; C_{\\text{Sha}} = 4\\text{k} \\log_2(1001) \\approx 39.88\\text{ kbps}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "带宽 W = 6-2 = 4 kHz，30 dB → S/N = 1000，香农极限 C_Sha ≈ 39.88 kbps",
+        "autoMatch": "39\\.88|39\\.87|40\\s*kbps",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "最高码元速率 2W = 8000 Baud；每码元最多 floor(39.88/8) = 4 bit，对应 V = 16 电平",
+        "autoMatch": "8000.*16|16",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "S/N=15 时 C_Sha = 4k×log2(16) = 16 kbps < C_Nyq = 32 kbps，超过香农极限，不能无差错传输",
+        "autoMatch": "16\\s*kbps.*32\\s*kbps|不能|无法",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）信道带宽 W = 6 kHz - 2 kHz = 4 kHz。信噪比 30 dB 对应 10·log10(S/N) = 30 → S/N = 1000。由香农定理 C_Sha = W·log2(1 + S/N) = 4000 × log2(1001) ≈ 4000 × 9.97 = 39.88 kbps。\n（2）奈奎斯特最高码元速率 = 2W = 8000 Baud。为不超过香农极限 39.88 kbps，每个码元携带比特数 b 需满足 8000 × b ≤ 39,880 → b ≤ 4.985，取整数 b = 4 bit，对应信号离散电平数 V = 2^4 = 16（此时实际速率 32 kbps ≤ 39.88 kbps）。\n（3）当 S/N 降至 15 时，香农极限降为 C_Sha = 4000 × log2(1 + 15) = 4000 × 4 = 16 kbps。而 16 电平以 8000 Baud 发送的奈奎斯特速率为 8000 × 4 = 32 kbps > 16 kbps，已突破香农极限，故无论采用何种编码都无法实现无差错传输（误码率必显著上升）。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c04-sol",
+        "title": "奈奎斯特与香农联合分析标准解",
+        "equivalenceRule": "香农极限写 39.87~40 kbps 均可；b=4、V=16 必须准确。",
+        "codeOrSteps": "(1) W = 4 kHz，S/N = 1000，C_Sha = 4k×log2(1001) ≈ 39.88 kbps。\n(2) 2W = 8000 Baud，floor(39.88/8) = 4 bit/码元，V = 16。\n(3) S/N=15 → C_Sha = 16 kbps < 32 kbps，超过香农容量极限，无法无差错传输。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.phy.nyquist_shannon"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "双定理联合极限与dB换算"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c05",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4113,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】曼彻斯特、差分曼彻斯特与 NRZI 编码波形推演",
+    "stemText": "已知一段 6 位二进制数据为 `101100`，编码前线路初始电平为低电平（L）。约定：普通曼彻斯特编码中“高→低（HL）”表示 1、“低→高（LH）”表示 0；差分曼彻斯特编码中比特起始边界“有跳变表示 0，无跳变表示 1”；NRZI 编码中“遇 1 翻转，遇 0 保持不变”。\n（1）写出该数据经普通曼彻斯特编码后的 6 组半周期电平序列（用 H/L 表示）。（2 分）\n（2）写出该数据经差分曼彻斯特编码后的 6 组半周期电平序列，并指出若在传输中线路双绞线极性接反（H 与 L 全部互换），普通曼彻斯特与差分曼彻斯特的解码结果分别会怎样变化。（4 分）\n（3）写出该数据经 NRZI 编码后的 6 位电平序列，并对比曼彻斯特编码与 NRZI 在 100 Mbps 速率下的波特率与自同步能力。（3 分）",
+    "mathLatex": "B_{\\text{Man}} = 2 R_b = 200\\text{ MBaud},\\quad B_{\\text{NRZI}} = R_b = 100\\text{ MBaud}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 2,
+        "label": "普通曼彻斯特：HL, LH, HL, HL, LH, LH",
+        "autoMatch": "HL.*LH.*HL.*HL.*LH.*LH",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 2,
+        "label": "差分曼彻斯特（初态 L）：LH, LH, HL, LH, LH, LH",
+        "autoMatch": "LH.*LH.*HL.*LH.*LH.*LH",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "极性反转：普通曼彻斯特全部比特取反（出错），差分曼彻斯特因依赖相对跳变故解码完全不受影响",
+        "autoMatch": "不受影响|不变",
+        "objective": false
+      },
+      {
+        "id": "r4",
+        "points": 3,
+        "label": "NRZI（初态 L）：H, H, L, H, H, H；100 Mbps 下曼彻斯特 200 MBaud（全自同步），NRZI 100 MBaud（遇长串0易失步）",
+        "autoMatch": "200.*100|长串.*0|连续.*0",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）普通曼彻斯特编码（1=HL，0=LH），`101100` 直接映射为：`HL, LH, HL, HL, LH, LH`。\n（2）差分曼彻斯特编码（初始电平 L，边界跳变=0，边界不跳=1，中间必跳）：\n- 第 1 位 `1`：边界不跳→L，中间跳→H，得 `LH`（末态 H）；\n- 第 2 位 `0`：边界跳（H→L）→L，中间跳→H，得 `LH`（末态 H）；\n- 第 3 位 `1`：边界不跳→H，中间跳→L，得 `HL`（末态 L）；\n- 第 4 位 `1`：边界不跳→L，中间跳→H，得 `LH`（末态 H）；\n- 第 5 位 `0`：边界跳（H→L）→L，中间跳→H，得 `LH`（末态 H）；\n- 第 6 位 `0`：边界跳（H→L）→L，中间跳→H，得 `LH`。\n合起来为 `LH, LH, HL, LH, LH, LH`。若线路极性接反（H/L 互换），普通曼彻斯特所有比特全部反相出错；差分曼彻斯特只看边界有无跳变，极性互换后跳变关系不变，解码完全正确！\n（3）NRZI（初始 L，遇 1 翻、遇 0 不变）：`1`→H、`0`→H、`1`→L、`1`→H、`0`→H、`0`→H，即 `H, H, L, H, H, H`。在 100 Mbps 下，曼彻斯特波特率 200 MBaud（每比特必跳，完美自同步，但带宽效率仅 50%）；NRZI 波特率 100 MBaud（带宽效率翻倍，但连续 0 无跳变易失步）。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c05-sol",
+        "title": "三种线路编码波形推演标准解",
+        "equivalenceRule": "电平用 +/- 或 1/0 对应 H/L 表示且过程一致均给满分。",
+        "codeOrSteps": "(1) 普通曼彻斯特：HL, LH, HL, HL, LH, LH。\n(2) 差分曼彻斯特：LH, LH, HL, LH, LH, LH；极性反转使普通曼彻斯特全错，差分曼彻斯特完全不受影响。\n(3) NRZI：H, H, L, H, H, H；100 Mbps 时曼彻斯特 200 MBaud（全自同步），NRZI 100 MBaud（长串 0 失步）。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.phy.encoding"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "差分曼彻斯特初态与极性反转"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c06",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4114,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】PCM 语音数字化、TDM 复用帧与 QAM 调制联合计算",
+    "stemText": "某数字通信系统需将 24 路模拟语音信号通过同步时分复用（TDM）合并传输。每路模拟语音最高频率为 4 kHz，采用 PCM 编码（按奈奎斯特最低采样率采样，256 级量化）。复用时，每帧包含全部 24 路各 1 个采样点，并额外添加 1 bit 的帧同步开销（即标准 T1 载波格式）。\n（1）计算单路 PCM 语音的数据速率，以及 24 路经 TDM 复用后的总比特率。（3 分）\n（2）现需将该 TDM 复用后的总比特流经由一个带宽为 200 kHz 的无噪带通信道（假设最高可用波特率为 200 kBaud，即无滚降理想带通）通过 QAM 调制发送，至少需要采用多少阶（V-QAM，V 取 2 的整数次幂）的 QAM 调制？（3 分）\n（3）若上述 24 路语音改为统计时分复用（STDM），且每路语音平均仅有 40% 的时间在说话（其余为静默），忽略地址开销，此时传输这 24 路语音所需的平均链路带宽约为多少？简述 STDM 相比同步 TDM 的代价。（3 分）",
+    "mathLatex": "R_{\\text{T1}} = 8000 \\times (24 \\times 8 + 1) = 1.544\\text{ Mbps}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "单路 64 kbps；每帧 24×8+1 = 193 bit，总速率 8000×193 = 1.544 Mbps",
+        "autoMatch": "1\\.544|1544",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "每码元需携带 ceil(1544/200) = 8 bit，至少需 2^8 = 256-QAM",
+        "autoMatch": "256",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "平均带宽 24×64×0.4 = 614.4 kbps；代价是需附加用户地址标签、引入排队时延与缓存开销",
+        "autoMatch": "614\\.4",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）单路采样频率 f_s = 2 × 4 kHz = 8000 Hz，256 级量化占 8 bit/采样点，单路速率 = 8000 × 8 = 64 kbps。每个 TDM 复用帧含 24 × 8 + 1 = 193 bit，每秒 8000 帧，总速率 = 8000 × 193 = 1,544,000 bit/s = 1.544 Mbps（即经典 T1 速率）。\n（2）波特率为 200 kBaud 时，每个码元至少需携带比特数 b = ceil(1544 kbps / 200 kBaud) = ceil(7.72) = 8 bit，因此至少需要 V = 2^8 = 256 阶 QAM（即 256-QAM，可提供 200k × 8 = 1.6 Mbps ≥ 1.544 Mbps）。\n（3）24 路总峰值 24 × 64 = 1536 kbps，40% 活跃度下的平均带宽 = 1536 × 0.4 = 614.4 kbps。STDM 的代价是：每个时隙不再固定对应某用户，必须携带用户地址标记增加头部开销，且并发突发时存在缓冲排队时延甚至丢包风险。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c06-sol",
+        "title": "PCM+TDM+QAM 综合标准解",
+        "equivalenceRule": "STDM 若带入 1 bit 同步开销算 617.6 kbps 也给分；256-QAM 须明确。",
+        "codeOrSteps": "(1) 单路 64 kbps；T1 总速率 = 8000×(24×8+1) = 1.544 Mbps。\n(2) ceil(1544/200) = 8 bit/码元 → 至少 256-QAM。\n(3) 平均带宽 = 24×64×0.4 = 614.4 kbps；代价为地址标签开销、缓存排队与时延抖动。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.phy.encoding",
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "TDM帧同步位漏算与QAM向上取整"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c07",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4115,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】CDMA 码分多址正交验证、多站信号合成与接收解码",
+    "stemText": "某 CDMA 无线系统共有 4 个站点 A、B、C、D，其 4 位码片序列分别为：\nA = (+1, +1, +1, +1)\nB = (+1, -1, +1, -1)\nC = (+1, +1, -1, -1)\nD = (+1, -1, -1, +1)\n（1）验证站点 A、B、C、D 的码片序列两两正交。（2 分）\n（2）若在某一码元周期内，站点 A 发送比特 1，站点 B 发送比特 0，站点 C 未发送数据，站点 D 发送比特 1，写出信道上叠加形成的复合码片序列 S。（3 分）\n（3）若在另一码元周期，接收站测得信道上的复合码片序列为 R = (0, -2, +2, 0)，请通过规格化内积逐一判断 A、B、C、D 四个站点在该周期内的发送状态（发 1、发 0 或未发送）。（4 分）",
+    "mathLatex": "S = A - B + D = (+1, +1, -1, +3)",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 2,
+        "label": "计算 6 对两两内积均为 0，证明严格正交",
+        "autoMatch": "0|正交",
+        "objective": false
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "合成序列 S = A - B + D = (+1, +1, -1, +3)",
+        "autoMatch": "\\+?1,\\s*\\+?1,\\s*-1,\\s*\\+?3",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 4,
+        "label": "解码 R=(0,-2,+2,0)：A·R/4=0（未发），B·R/4=+1（发1），C·R/4=-1（发0），D·R/4=0（未发）",
+        "autoMatch": "B.*1.*C.*0|发1.*发0",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）两两内积检验：A·B = 1-1+1-1 = 0；A·C = 1+1-1-1 = 0；A·D = 1-1-1+1 = 0；B·C = 1-1-1+1 = 0；B·D = 1+1-1-1 = 0；C·D = 1-1+1-1 = 0。6 对内积全为 0，严格两两正交。\n（2）发送 1 取原码片，发送 0 取反码片，未发送取全 0：\nS = (+1)·A + (-1)·B + 0·C + (+1)·D = (+1,+1,+1,+1) + (-1,+1,-1,+1) + (0,0,0,0) + (+1,-1,-1,+1) = (+1, +1, -1, +3)。\n（3）用 R = (0, -2, +2, 0) 分别与各站码片作规格化内积（除以 4）：\n- A·R / 4 = (0 - 2 + 2 + 0) / 4 = 0 → A 未发送；\n- B·R / 4 = (0 + 2 + 2 + 0) / 4 = +4 / 4 = +1 → B 发送比特 1；\n- C·R / 4 = (0 - 2 - 2 + 0) / 4 = -4 / 4 = -1 → C 发送比特 0；\n- D·R / 4 = (0 + 2 - 2 + 0) / 4 = 0 → D 未发送。\n验算：B - C = (+1,-1,+1,-1) - (+1,+1,-1,-1) = (0, -2, +2, 0) = R，完全吻合！",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c07-sol",
+        "title": "CDMA 正交合成与解码标准解",
+        "equivalenceRule": "序列书写有无加号或括号变体均等价。",
+        "codeOrSteps": "(1) 6 对内积均为 0，两两正交。\n(2) S = A - B + D = (1, 1, -1, 3)。\n(3) A=未发(0)，B=发1(+1)，C=发0(-1)，D=未发(0)。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.phy.modulation"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "CDMA发送0取反码片与规格化内积"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c08",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4116,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】物理层中继器/集线器组网、冲突域与升级交换机对比",
+    "stemText": "某校园实验室原有局域网采用 2 台 10 Mbps 集线器（Hub1、Hub2）通过 1 条同轴中继链路级联构成，Hub1 下接 4 台主机（H1~H4），Hub2 下接 4 台主机（H5~H8）。\n（1）指出当前网络中冲突域和广播域的数量，并计算每台主机在全员满载并发通信时的平均有效带宽上限。（3 分）\n（2）当 H1 向 H2 发送单播数据帧时，H5~H8 的网卡物理层能否收到该帧的电信号？若能收到，H5 的网卡数据链路层会如何处理？（3 分）\n（3）现将 Hub1 和 Hub2 替换为 2 台 100 Mbps 全双工以太网交换机（S1、S2）级联（未划分 VLAN），重新统计冲突域和广播域的数量，并说明此时网络总吞吐量上限的变化及原因。（3 分）",
+    "mathLatex": "R_{\\text{hub,avg}} = \\frac{10\\text{ Mbps}}{8} = 1.25\\text{ Mbps}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "集线器组网：1 个冲突域、1 个广播域；8 台主机共享 10 Mbps，平均上限 ≤ 1.25 Mbps",
+        "autoMatch": "1\\.25",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "物理层能收到（集线器广播放大至所有其他端口）；H5 网卡对比目的 MAC 非本机且非广播，直接丢弃",
+        "autoMatch": "丢弃",
+        "objective": false
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "换交换机后：9 个冲突域（8 台主机接入段 + 1 条 S1-S2 级联段）、仍为 1 个广播域；支持多对主机并发独享 100 Mbps 全双工，总吞吐量大幅提升（可达数百 Mbps）",
+        "autoMatch": "9.*1|1.*广播域",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）集线器工作在物理层，不隔离冲突域也不隔离广播域。两台集线器级联后所有 8 台主机处于 1 个冲突域和 1 个广播域中，共享 10 Mbps 总带宽，全员并发时平均每台上限仅 10 / 8 = 1.25 Mbps（实际因 CSMA/CD 冲突更低）。\n（2）集线器收到电信号后立即整形放大并转发到除入端口外的所有其他端口，因此 H5~H8 物理层都会收到该帧信号。H5 网卡在数据链路层检查帧头目的 MAC 地址，发现既不是自身 MAC 也不是广播/订阅组播地址，于是直接丢弃该帧（非混杂模式下）。\n（3）替换为 2 台交换机（无 VLAN）后：交换机每个工作端口隔离为一个独立冲突域，共有 8 条主机链路 + 1 条 S1-S2 级联链路 = 9 个冲突域；但交换机默认不隔离广播域，仍为 1 个广播域。每台主机独享 100 Mbps 全双工通道，且 S1 内部 H1↔H2、H3↔H4 与 S2 内部 H5↔H6、H7↔H8 等多对主机可完全并行通信，整网聚合吞吐量较集线器提升几十倍。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c08-sol",
+        "title": "集线器与交换机演进对比标准解",
+        "equivalenceRule": "第(3)问若仅计 8 个主机接入冲突域或计入级联段共 9 个，只要说明依据合理均给分。",
+        "codeOrSteps": "(1) 1 个冲突域，1 个广播域；共享 10 Mbps，平均上限 1.25 Mbps。\n(2) 物理层会收到；H5 网卡 MAC 过滤发现非本机目的地址直接丢弃。\n(3) 换交换机后为 9 个冲突域（含级联口）、1 个广播域；各端口独享 100 Mbps 全双工且多对并行转发，总吞吐量成倍跃升。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.phy.devices",
+      "cn.dll.switch_vlan"
+    ],
+    "linkedLessonId": "cn-lab-04",
+    "prereqLessonId": "cn-lab-04",
+    "errorTags": [
+      "集线器物理层广播与MAC过滤"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c09",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4117,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】零比特填充与字节填充透明传输及误码边界影响",
+    "stemText": "某广域网同步链路采用 HDLC 帧格式，帧定界标志为 `F = 01111110`，采用零比特填充实现透明传输。\n（1）待发送的原始数据比特串为 `0111111011111011111110`，请写出经过零比特填充并加上首尾定界标志后实际在链路上传输的完整比特流。（3 分）\n（2）接收端收到一段（已去除首尾定界标志的）数据比特流 `111110101111100111110`，请还原出发送端的原始数据比特串。（3 分）\n（3）若在传输过程中，上述零比特填充流中某处原本为 `01111101` 的数据段，因信道噪声导致其中的填充 `0` 翻转为 `1`，变成 `01111111`（或变成 `01111110`），简述这会对接收端帧同步与 CRC 校验分别造成什么后果。（3 分）",
+    "mathLatex": "\\text{规则：每逢连续 } 5 \\text{ 个 } 1 \\text{ 后强制插 } 0",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "填充后数据部分为 0111110101111100111110110，加首尾标志 01111110 正确",
+        "autoMatch": "0111110101111100111110110",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "去零还原结果：111111011111011111",
+        "autoMatch": "111111011111011111",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "变 01111110 会被误判为帧提前结束（截断成两残帧，CRC 校验失败）；变 01111111 为连续 7 个 1（HDLC 中止/异常信号），接收端直接作废当前帧",
+        "autoMatch": "提前结束|中止|CRC",
+        "objective": false
+      }
+    ],
+    "analysisMd": "（1）逐段扫描原始数据 `0111111011111011111110`：\n- `011111`（满 5 个 1 插 `0`）→ `0111110`；\n- 接着 `10` → `10`；\n- 接着 `11111`（满 5 个 1 插 `0`）→ `111110`；\n- 接着 `0` → `0`；\n- 接着 `11111`（满 5 个 1 插 `0`）→ `111110`；\n- 剩余 `110` → `110`。\n拼接填充数据：`0111110101111100111110110`。加上首尾 `01111110` 得完整帧：`01111110 0111110101111100111110110 01111110`。\n（2）对 `111110101111100111110` 执行去零（凡遇 5 个 1 删其后 1 个 0）：\n- `111110` → `11111`；\n- `10` → `10`；\n- `111110` → `11111`；\n- `0` → `0`；\n- `111110` → `11111`。\n还原结果：`111111011111011111`。\n（3）若噪声产生 `01111110`，接收端会将其误识别为帧结束定界符，导致原帧被拦腰截断，前半截因缺少正确 FCS 而 CRC 校验失败被丢弃，后半截也会因残缺校验失败；若产生连续 7 个 1（`01111111`），在 HDLC 中为帧中止（Abort）标志，接收端立即放弃当前正在接收的帧。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c09-sol",
+        "title": "HDLC 零比特填充与异常处理标准解",
+        "equivalenceRule": "比特流中加空格分段便于阅读完全等价。",
+        "codeOrSteps": "(1) 完整帧：01111110 0111110101111100111110110 01111110。\n(2) 还原数据：111111011111011111。\n(3) 变成 01111110 触发伪帧尾截断导致 CRC 失败；变成 01111111 触发 HDLC 中止信号直接丢弃该帧。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.framing"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "连续7个1填充漏算与去零误删"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c10",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4118,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】CRC 循环冗余校验生成与海明码单比特纠错定位",
+    "stemText": "数据链路层差错控制包含检错编码（如 CRC）和纠错编码（如海明码）。\n（1）已知待发送数据 M = `11010110`，CRC 生成多项式 G(x) = x^4 + x + 1。写出 G(x) 对应的二进制除数，并用模 2 除法求出 4 位 FCS 及最终发送的 12 位码字。（4 分）\n（2）某 4 位有效数据 D_4 D_3 D_2 D_1 = `1011` 采用标准偶校验海明码编码（7 位码字 H_7 H_6 H_5 H_4 H_3 H_2 H_1，其中 P_1=H_1, P_2=H_2, P_3=H_4 为校验位，数据位依次放入 H_7=D_4, H_6=D_3, H_5=D_2, H_3=D_1）。求出校验位 P_1, P_2, P_3 并写出完整 7 位海明码。（3 分）\n（3）若接收端收到上述 7 位海明码时第 6 位发生翻转，写出接收端计算出的指错字 S_3 S_2 S_1 并说明如何完成纠错。（2 分）",
+    "mathLatex": "110101100000 \\bmod_2 10011 = 0110",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 4,
+        "label": "除数 10011；模 2 除法余数 FCS = 0110；最终发送码字 110101100110",
+        "autoMatch": "0110.*110101100110|110101100110",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "P1=1, P2=0, P3=0，7 位海明码 H7..H1 = 1010101",
+        "autoMatch": "1010101",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "第 6 位翻转收到 1110101，算得 S3 S2 S1 = 110（十进制 6），将第 6 位取反恢复为 1010101",
+        "autoMatch": "110",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）G(x) = x^4 + x + 1 对应 5 位二进制除数 `10011`（阶数 r = 4）。在 M = `11010110` 后补 4 个 0 得 12 位被除数 `110101100000`，用 `10011` 作模 2 除法：\n- 前 5 位 `11010` ⊕ `10011` = `01001`；\n- 拉下第 6 位 `1` 得 `10011` ⊕ `10011` = `00000`；\n- 依次拉下后续 `10000`（商 00001），`10000` ⊕ `10011` = `00011`；\n- 拉下末位 `0` 得 `00110`（最高位为 0，商 0）。\n取 4 位余数得 FCS = `0110`，最终发送 12 位码字 `110101100110`（验算：`110101100110` 可被 `10011` 模 2 整除）。\n（2）海明码（H7=1, H6=0, H5=1, H4=P3, H3=1, H2=P2, H1=P1）：\n- P1 覆盖位号 (1, 3, 5, 7)：P1 ⊕ H3(1) ⊕ H5(1) ⊕ H7(1) = 0 → P1 = 1；\n- P2 覆盖位号 (2, 3, 6, 7)：P2 ⊕ H3(1) ⊕ H6(0) ⊕ H7(1) = 0 → P2 = 0；\n- P3 覆盖位号 (4, 5, 6, 7)：P3 ⊕ H5(1) ⊕ H6(0) ⊕ H7(1) = 0 → P3 = 0。\n故 7 位海明码 H7..H1 = `1010101`。\n（3）第 6 位翻转后收到 `1110101`：计算三组偶校验指错字 S1 = H1⊕H3⊕H5⊕H7 = 0，S2 = H2⊕H3⊕H6⊕H7 = 1，S3 = H4⊕H5⊕H6⊕H7 = 1。得指错字 S3 S2 S1 = `110`（十进制 6），定位第 6 位出错，将第 6 位取反即恢复为 `1010101`。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c10-sol",
+        "title": "CRC 与海明码标准解",
+        "equivalenceRule": "海明码按从左到右 H1..H7 排列为 1010101（回文对称），只要位号对应正确即满分。",
+        "codeOrSteps": "(1) 除数 10011，模 2 除法余数 FCS = 0110，最终发送码字 110101100110。\n(2) P1=1, P2=0, P3=0，7 位海明码 H7..H1 = 1010101。\n(3) 第 6 位翻转得 1110101，指错字 S3 S2 S1 = 110 (6)，取反第 6 位即恢复 1010101。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.crc_hamming"
+    ],
+    "linkedLessonId": "cn-lab-05",
+    "prereqLessonId": "cn-lab-05",
+    "errorTags": [
+      "CRC模2除法余数与海明码偶校验组"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c11",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4119,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】停等协议与 GBN 滑动窗口的信道利用率及序号位数设计",
+    "stemText": "主机 A 与主机 B 之间通过一条长 2000 km、带宽为 4 Mbps 的全双工点对点链路相连，信号传播速率为 2×10^8 m/s。数据帧总长固定为 1000 B（其中有效数据载荷为 960 B），确认帧长度为 50 B，忽略处理与排队时延。\n（1）计算单向传播时延 τ、数据帧发送时延 T_D 以及确认帧发送时延 T_A。（3 分）\n（2）若采用停止-等待协议，计算无差错时的信道利用率以及有效数据载荷吞吐量。（3 分）\n（3）若改用后退 N 帧（GBN）协议，且希望无差错时信道利用率达到 100%，求所需的最小发送窗口尺寸 W_T 以及帧序号字段至少应占用的比特数 n。（3 分）",
+    "mathLatex": "\\tau = 10\\text{ ms},\\; T_D = 2\\text{ ms},\\; T_A = 0.1\\text{ ms},\\; W_T \\ge \\frac{2 + 20 + 0.1}{2} = 11.05 \\implies W_T = 12",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "τ = 10 ms，T_D = 2 ms，T_A = 0.1 ms",
+        "autoMatch": "10.*2.*0\\.1",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "停等利用率 U = 2 / (2 + 20 + 0.1) ≈ 9.05%；有效净荷吞吐量 = 960×8 / 0.0221 ≈ 347.5 kbps",
+        "autoMatch": "9\\.05|347\\.5",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "GBN 满利用率最小 W_T = ceil(22.1 / 2) = 12；由 2^n - 1 ≥ 12 得最小序号位数 n = 4 bit",
+        "autoMatch": "12.*4|n\\s*=\\s*4",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）τ = 2000×10^3 / (2×10^8) = 10 ms；T_D = (1000 × 8) / (4×10^6) = 2 ms；T_A = (50 × 8) / (4×10^6) = 0.1 ms。\n（2）停等协议一个完整周期 = T_D + 2τ + T_A = 2 + 20 + 0.1 = 22.1 ms。信道利用率 U = T_D / 22.1 = 2 / 22.1 ≈ 9.05%。有效数据载荷吞吐量 = (960 × 8 bit) / 0.0221 s ≈ 347.51 kbps。\n（3）GBN 协议要实现连续不间断发送（100% 利用率），需满足 W_T × T_D ≥ T_D + 2τ + T_A = 22.1 ms，解得 W_T ≥ 22.1 / 2 = 11.05，向上取整得最小发送窗口 W_T = 12。GBN 满足 W_T ≤ 2^n - 1，当 n = 3 时最大仅 7 < 12；当 n = 4 时最大为 15 ≥ 12，故至少需要 4 bit 序号。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c11-sol",
+        "title": "停等与 GBN 利用率及窗口设计标准解",
+        "equivalenceRule": "停等有效净荷吞吐量写 347.5 kbps 或 0.348 Mbps 均满分。",
+        "codeOrSteps": "(1) τ = 10 ms，T_D = 2 ms，T_A = 0.1 ms。\n(2) 停等 U = 2/22.1 ≈ 9.05%，有效净荷吞吐量 ≈ 347.5 kbps。\n(3) W_T = ceil(22.1/2) = 12，由 2^n - 1 ≥ 12 得 n = 4 bit。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.sliding_window",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "GBN窗口向上取整与序号位数"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c12",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4120,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 10,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】GBN 与 SR 滑动窗口在丢帧/丢 ACK 下的动态演进推演",
+    "stemText": "主机甲向主机乙连续发送编号为 0~7（3 bit 序号）的数据帧，链路传播时延较大，双方初始窗口下界均为 0。\n（1）在 GBN 协议下，设发送窗口 W_T = 4。甲连续发出 0, 1, 2, 3 号帧：0 号帧正确到达乙且 ACK 0 丢失；1 号帧在传输中丢失；2, 3 号帧正确到达乙。请描述乙对 0, 2, 3 号帧的处理及回送的 ACK 序号，并说明甲在 0 号帧超时后需重传哪些帧。（4 分）\n（2）在 SR 协议下，设 W_T = W_R = 4。甲连续发出 0, 1, 2, 3 号帧：0 号帧丢失，1, 2, 3 号帧均正确到达乙且其对应的 ACK 1, ACK 2, ACK 3 均安全返回甲。指出此时甲的发送窗口区间、乙的接收窗口区间及乙缓存中的帧，并说明甲超时后仅重传哪一帧，以及该重传帧到达乙后双方窗口如何滑动。（4 分）\n（3）若 3 bit 序号的 SR 协议强行将发送窗口与接收窗口均设为 5（即 W_T = W_R = 5），请举一个具体场景说明接收端为何会产生新旧帧混淆。（2 分）",
+    "mathLatex": "W_T + W_R \\le 2^3 = 8",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 4,
+        "label": "GBN：乙交付 0 并回 ACK 0；丢弃失序的 2, 3 并各回 ACK 0；甲收到后续 ACK 0（确认 0 号帧已达）滑动至 [1,4] 并可发 4 号帧，待 1 号帧超时后重传 1, 2, 3（及若已发的 4）",
+        "autoMatch": "ACK\\s*0|丢弃.*2.*3",
+        "objective": false
+      },
+      {
+        "id": "r2",
+        "points": 4,
+        "label": "SR：甲窗口停在 [0,3]（1,2,3已标记确认）；乙窗口停在 [0,3] 且缓存 1,2,3；甲仅超时重传 0 号帧；乙收到 0 后将 0,1,2,3 一并交付上层并滑至 [4,7]，甲收到 ACK 0 后滑至 [4,7]",
+        "autoMatch": "\\[4,\\s*7\\]|仅重传\\s*0",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "W_T=W_R=5 时：甲发 0..4 全达，乙窗口滑至 [5,6,7,0,1]；若 5 个 ACK 全丢，甲超时重传旧 0 号帧，落在乙新窗口内被误当成新一轮 0 号帧",
+        "autoMatch": "5,6,7,0,1|新旧.*0|混淆",
+        "objective": false
+      }
+    ],
+    "analysisMd": "（1）GBN 中：乙收到 0 号帧交付上层并回 ACK 0（丢失）；1 号帧丢失；乙收到失序的 2 号帧和 3 号帧时均直接丢弃，且每次都重复回送累计确认 ACK 0。注意关键细节：虽然最初的 ACK 0 丢失了，但乙因 2、3 号帧失序而重复发送的 ACK 0 会到达甲！甲收到重复的 ACK 0 后确认 0 号帧已成功送达，发送窗口滑至 [1, 4]（可发 4 号帧）；随后 1 号帧超时，甲重传窗口内全部未确认帧（1, 2, 3 及若已发出的 4 号帧）。\n（2）SR 中：乙收到 1, 2, 3 号帧后缓存并分别回复 ACK 1, ACK 2, ACK 3，因 0 号帧未到，乙接收窗口停留在 [0, 3]。甲收到 ACK 1, 2, 3 后将它们标记为已确认，但发送窗口下界 0 号帧未确认，故甲发送窗口仍停留在 [0, 3]。待 0 号帧计时器超时，甲仅重传 0 号帧。乙收到 0 号帧后，连同缓存的 1, 2, 3 一并按序交付上层，接收窗口滑动到 [4, 7] 并回 ACK 0；甲收到 ACK 0 后发送窗口也滑动到 [4, 7]。\n（3）若 W_T = W_R = 5（超过 2^(3-1) = 4）：甲发出 0, 1, 2, 3, 4 号帧并全部正确到达乙，乙将其交付上层并把接收窗口滑动 5 格至 {5, 6, 7, 0, 1}。若这 5 个 ACK 全部丢失，甲超时重传旧的 0 号帧，而 0 恰好落在新接收窗口 {5, 6, 7, 0, 1} 中，乙无法分辨它是旧 0 号帧还是新一轮的 0 号帧，导致数据重复交付错误。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c12-sol",
+        "title": "GBN 与 SR 动态窗口演进标准解",
+        "equivalenceRule": "第(1)问若假设后续重复 ACK 0 也丢失导致甲重传 0,1,2,3 且逻辑自洽，亦酌情给满分。",
+        "codeOrSteps": "(1) GBN：乙交付 0 并回 ACK 0，丢弃 2,3 并各回 ACK 0；甲收到后续 ACK 0 确认 0 号帧，待 1 号帧超时重传 1,2,3(,4)。\n(2) SR：双方窗口均停在 [0,3]，乙缓存 1,2,3；甲仅重传 0；乙收到 0 后交付 0..3，双方窗口滑至 [4,7]。\n(3) W_T=W_R=5 时，乙滑至 {5,6,7,0,1}，若 ACK 全丢甲重传旧 0 落入新窗引发新旧帧混淆。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.sliding_window"
+    ],
+    "linkedLessonId": "cn-lab-06",
+    "prereqLessonId": "cn-lab-06",
+    "errorTags": [
+      "GBN重复ACK累计确认与SR窗口越界反例"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c13",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4121,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】CSMA/CD 最小帧长、最大站距与二进制指数退避推演",
+    "stemText": "某采用 CSMA/CD 协议的半双工总线局域网，数据传输速率为 100 Mbps，信号在电缆中的传播速率为 2×10^8 m/s，规定以太网最小帧长为 64 B。\n（1）计算该局域网的争用期（2τ）以及两站之间允许的理论最大总线距离。（3 分）\n（2）若现需将总线最大长度扩展到 1000 m 且保持 100 Mbps 速率不变，则最小帧长应调整为多少字节？或者保持最小帧长 64 B 不变，网络速率最高只能设为多少 Mbps？（3 分）\n（3）在上述 100 Mbps（争用期按（1）所求）网络中，站点 A 和站点 B 同时发帧发生碰撞：第 1 次碰撞后 A 选 r_A = 1、B 选 r_B = 1；第 2 次碰撞后 A 选 r_A = 2、B 选 r_B = 3。求第 2 次碰撞后 A 和 B 各自的退避时间，并判断哪一方先抢到信道发送。（3 分）",
+    "mathLatex": "2\\tau = \\frac{512}{10^8} = 5.12\\,\\mu\\text{s},\\quad d_{\\max} = \\tau v = 512\\text{ m}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "争用期 2τ = 512 / 10^8 = 5.12 μs，单程 τ = 2.56 μs，理论最大距离 d = 512 m",
+        "autoMatch": "5\\.12.*512",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "1000 m 时最小帧长 = 2×(1000/2×10^8)×10^8 = 1000 bit = 125 B；保持 64 B 则最高速率 = 512 / 10 μs = 51.2 Mbps",
+        "autoMatch": "125.*51\\.2",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "第 2 次碰撞后 A 退避 2×5.12 = 10.24 μs，B 退避 3×5.12 = 15.36 μs，A 先抢到信道发送",
+        "autoMatch": "10\\.24.*15\\.36",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）最小帧长 64 B = 512 bit。争用期 2τ = 512 bit / 10^8 bit/s = 5.12 μs，单程最大传播时延 τ = 2.56 μs。理论最大距离 d_max = 2.56×10^-6 × 2×10^8 = 512 m。\n（2）当 d = 1000 m 时，τ = 1000 / (2×10^8) = 5 μs，争用期 2τ = 10 μs。若保持 100 Mbps，最小帧长 L_min = 10 μs × 100 Mbps = 1000 bit = 125 B；若保持 64 B（512 bit），最高速率 B_max = 512 bit / 10 μs = 51.2 Mbps。\n（3）第 1 次碰撞后二者均选 r=1，同时重发导致第 2 次碰撞。第 2 次碰撞后 k = 2，随机集为 {0, 1, 2, 3}。基本退避时间 = 争用期 5.12 μs：A 退避 2 × 5.12 = 10.24 μs，B 退避 3 × 5.12 = 15.36 μs。因 A 退避时间更短，A 先监听到信道空闲并抢先发送；待 B 退避满 15.36 μs 时监听到信道忙（A 正在发帧，且 15.36 - 10.24 = 5.12 μs > τ），B 推迟发送不再冲突。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c13-sol",
+        "title": "CSMA/CD 争用期与退避推演标准解",
+        "equivalenceRule": "所有时间单位用 μs 或 s 等价表达均给分。",
+        "codeOrSteps": "(1) 2τ = 5.12 μs，d_max = 512 m。\n(2) d=1000 m 时 L_min = 125 B；保持 64 B 时最高速率 51.2 Mbps。\n(3) A 退避 10.24 μs，B 退避 15.36 μs，A 先抢到信道发送。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.aloha_csmacd"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "CSMA/CD基本退避时间随速率变化"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c14",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4122,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】IEEE 802.11 CSMA/CA 隐藏站、RTS/CTS 预约与 NAV 时序",
+    "stemText": "在 IEEE 802.11 无线局域网中，站点 A 和站点 C 均位于接入点 AP 的信号覆盖范围内，但 A 和 C 互相超出对方的信号覆盖范围。系统启用 RTS/CTS 预约机制。已知 DIFS = 50 μs，SIFS = 10 μs，RTS 发送时间 = 20 μs，CTS 发送时间 = 15 μs，DATA 发送时间 = 200 μs，ACK 发送时间 = 15 μs（忽略电波传播时延）。\n（1）说明 A 和 C 在该拓扑中的关系，并解释为何不启用 RTS/CTS 时容易发生碰撞。（2 分）\n（2）假设 t = 0 时刻信道变为空闲，A 经 DIFS 后立即发送 RTS 预约向 AP 发送 DATA。请按时间顺序写出从 t = 0 到 A 完整收到 ACK 的各阶段时刻节点，并求整个传输过程的总耗时。（4 分）\n（3）分别写出 A 发送的 RTS 帧以及 AP 回复的 CTS 帧中 Duration（持续时间）字段应填入的数值，并指出站点 C 是通过哪一帧设置自己的 NAV 的。（3 分）",
+    "mathLatex": "T_{\\text{total}} = \\text{DIFS} + \\text{RTS} + \\text{CTS} + \\text{DATA} + \\text{ACK} + 3\\,\\text{SIFS} = 330\\,\\mu\\text{s}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 2,
+        "label": "A 和 C 互为隐藏站；A 发数据时 C 侦听不到 A 而误判信道空闲并向 AP 发送，导致 AP 处碰撞",
+        "autoMatch": "隐藏站",
+        "objective": false
+      },
+      {
+        "id": "r2",
+        "points": 4,
+        "label": "时序：0~50 DIFS，50~70 RTS，70~80 SIFS，80~95 CTS，95~105 SIFS，105~305 DATA，305~315 SIFS，315~330 ACK；总耗时 330 μs",
+        "autoMatch": "330",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "RTS Duration = 3×SIFS + CTS + DATA + ACK = 260 μs；CTS Duration = 2×SIFS + DATA + ACK = 235 μs；C 听不到 A 的 RTS，通过 AP 的 CTS 设置 NAV",
+        "autoMatch": "260.*235|CTS",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）A 和 C 互相侦听不到对方但都能与 AP 通信，互为“隐藏站”。若不用 RTS/CTS，A 向 AP 发长数据帧时，C 载波监听认为信道空闲，也向 AP 发送数据，在 AP 处产生碰撞导致整帧重传。\n（2）完整时序推演：\n- 0 ~ 50 μs：A 等待 DIFS；\n- 50 ~ 70 μs：A 发送 RTS（20 μs）；\n- 70 ~ 80 μs：AP 等待 SIFS（10 μs）；\n- 80 ~ 95 μs：AP 回复 CTS（15 μs）；\n- 95 ~ 105 μs：A 等待 SIFS（10 μs）；\n- 105 ~ 305 μs：A 发送 DATA（200 μs）；\n- 305 ~ 315 μs：AP 等待 SIFS（10 μs）；\n- 315 ~ 330 μs：AP 回复 ACK（15 μs）。\n总耗时 = 50 + 20 + 10 + 15 + 10 + 200 + 10 + 15 = 330 μs。\n（3）Duration 字段表示从本帧结束时刻起，直到 ACK 结束所需的剩余预约时长：\n- RTS 的 Duration = SIFS + CTS + SIFS + DATA + SIFS + ACK = 10 + 15 + 10 + 200 + 10 + 15 = 260 μs（即 330 - 70）；\n- CTS 的 Duration = SIFS + DATA + SIFS + ACK = 10 + 200 + 10 + 15 = 235 μs（即 330 - 95）。\n因为 C 超出 A 的覆盖范围，听不到 RTS，但 C 在 AP 覆盖范围内，能够清晰收到 AP 广播出的 CTS 帧，从而据此将自己的 NAV 设为 235 μs 并保持静默。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c14-sol",
+        "title": "CSMA/CA RTS/CTS 时序与 NAV 标准解",
+        "equivalenceRule": "总耗时 330 μs、RTS Duration 260 μs、CTS Duration 235 μs 须准确。",
+        "codeOrSteps": "(1) A 与 C 互为隐藏站。\n(2) DIFS(50)+RTS(20)+SIFS(10)+CTS(15)+SIFS(10)+DATA(200)+SIFS(10)+ACK(15) = 330 μs。\n(3) RTS Duration = 260 μs，CTS Duration = 235 μs；C 通过收到的 CTS 设置 NAV。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "RTS/CTS持续时间Duration计算"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c15",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4123,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】IEEE 802.11 MAC 帧 4 地址字段与有线/无线帧转换",
+    "stemText": "某企业无线局域网采用基础架构模式（Infrastructure BSS）：无线主机 H1（MAC 为 `M_H1`）关联至接入点 AP1（无线接口 BSSID 为 `M_AP1`），AP1 通过有线以太网交换机连接到默认网关路由器 R1（接口 MAC 为 `M_R1`），同一有线网段还连接了一台有线服务器 S1（MAC 为 `M_S1`）。另有一台无线主机 H2（MAC 为 `M_H2`）也关联到同一个 AP1。\n（1）当 H1 向有线服务器 S1 发送数据帧时，写出无线链路（H1 → AP1）上 802.11 帧的 `To DS`、`From DS` 位以及地址 1、地址 2、地址 3 的具体 MAC 地址；并写出 AP1 转换后发往有线交换机的 802.3 以太网帧的目的 MAC 与源 MAC。（4 分）\n（2）当有线服务器 S1 向 H1 回复数据帧时，写出无线链路（AP1 → H1）上 802.11 帧的 `To DS`、`From DS` 位及地址 1、地址 2、地址 3。（3 分）\n（3）当同一 BSS 内的 H1 向 H2 发送数据帧时，在基础架构模式下该帧必须经由 AP1 中转。请写出 H1 → AP1 阶段和 AP1 → H2 阶段的 `To DS / From DS` 组合及地址 1、2、3。（2 分）",
+    "mathLatex": "\\text{地址1} = \\text{RA（直接接收）},\\quad \\text{地址2} = \\text{TA（直接发送）}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 4,
+        "label": "H1→AP1：To DS=1, From DS=0，Addr1=M_AP1, Addr2=M_H1, Addr3=M_S1；有线帧：Dst=M_S1, Src=M_H1",
+        "autoMatch": "M_AP1.*M_H1.*M_S1",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "AP1→H1：To DS=0, From DS=1，Addr1=M_H1, Addr2=M_AP1, Addr3=M_S1",
+        "autoMatch": "M_H1.*M_AP1.*M_S1",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "H1→AP1(1,0)：(M_AP1, M_H1, M_H2)；AP1→H2(0,1)：(M_H2, M_AP1, M_H1)",
+        "autoMatch": "M_H2.*M_AP1.*M_H1",
+        "objective": true
+      }
+    ],
+    "analysisMd": "牢记 802.11 帧地址铁律：地址 1 永远是无线段直接接收者（RA），地址 2 永远是无线段直接发送者（TA），地址 3 补齐最终目的或最初源地址。\n（1）H1 → AP1（发往分配系统）：`To DS = 1, From DS = 0`，地址 1 = `M_AP1`（RA/BSSID），地址 2 = `M_H1`（TA/源），地址 3 = `M_S1`（最终目的）。AP1 收到后剥离 802.11 首部并按 802.3 封装发往有线网：目的 MAC = `M_S1`，源 MAC = `M_H1`（AP 如同透明二层网桥，不把源 MAC 改成 `M_AP1`）。\n（2）S1 → AP1 → H1（来自分配系统）：`To DS = 0, From DS = 1`，地址 1 = `M_H1`（RA/目的），地址 2 = `M_AP1`（TA/BSSID），地址 3 = `M_S1`（最初源）。\n（3）基础架构模式下同 BSS 通信须经 AP1 中转：\n- 第 1 跳 H1 → AP1：`To DS = 1, From DS = 0`，Addr1 = `M_AP1`，Addr2 = `M_H1`，Addr3 = `M_H2`；\n- 第 2 跳 AP1 → H2：`To DS = 0, From DS = 1`，Addr1 = `M_H2`，Addr2 = `M_AP1`，Addr3 = `M_H1`。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c15-sol",
+        "title": "IEEE 802.11 四地址字段标准解",
+        "equivalenceRule": "地址 4 注明“不使用”或省略均满分。",
+        "codeOrSteps": "(1) H1→AP1 (To=1,From=0): Addr1=M_AP1, Addr2=M_H1, Addr3=M_S1；有线帧 Dst=M_S1, Src=M_H1。\n(2) AP1→H1 (To=0,From=1): Addr1=M_H1, Addr2=M_AP1, Addr3=M_S1。\n(3) H1→AP1 (1,0): (M_AP1, M_H1, M_H2)；AP1→H2 (0,1): (M_H2, M_AP1, M_H1)。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.csmaca_wifi"
+    ],
+    "linkedLessonId": "cn-lab-07",
+    "prereqLessonId": "cn-lab-07",
+    "errorTags": [
+      "802.11地址123与有线网桥透明性"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c16",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4124,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】以太网 V2 MAC 帧封装、最小填充与物理层传输效率",
+    "stemText": "主机 A 需通过 100 Mbps 全双工以太网向主机 B 发送一个仅包含 20 B IP 首部和 8 B UDP 首部及 4 B 应用数据的极短 IP 数据报（IP 数据报总长 32 B）。\n（1）写出该 IP 数据报封装成以太网 V2 MAC 帧时，目的 MAC、源 MAC、类型、数据（含填充）与 FCS 各字段的长度，并计算需要填充多少字节（Padding）。（3 分）\n（2）已知该以太网物理层在每帧前附加 8 B 前导码与 SFD，且每两帧之间必须保留 96 比特时间的最小帧间间隔（IFG）。若主机 A 连续不断地以最大速率发送上述最短帧，计算发送一个最短帧（含前导码和帧间间隔）占用的总比特数及耗时。（3 分）\n（3）计算此极端小包场景下的应用层有效数据速率（仅计 4 B 应用数据），说明为何实际网络应尽量避免频繁发送极小数据包。（2 分）",
+    "mathLatex": "L_{\\text{wire}} = (64 + 8)\\times 8 + 96 = 672\\text{ bit},\\quad t = 6.72\\,\\mu\\text{s}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 3,
+        "label": "目的6B、源6B、类型2B、数据46B（需填充 46-32=14 B）、FCS 4B，MAC 帧总长 64 B",
+        "autoMatch": "14",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "线路等效总比特 = (64+8)×8 + 96 = 672 bit（84 B）；100 Mbps 下耗时 6.72 μs",
+        "autoMatch": "672|6\\.72",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "应用层有效速率 = (4×8) / 6.72 μs ≈ 4.76 Mbps（利用率仅 4.76%），小包导致协议头、填充与 IFG 开销占比极高",
+        "autoMatch": "4\\.76",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）以太网 V2 MAC 帧各字段：目的 MAC 6 B、源 MAC 6 B、类型 2 B（IPv4 为 `0x0800`）、数据字段最小 46 B、FCS 4 B，总长 64 B。因 IP 数据报仅 32 B < 46 B，MAC 层必须自动填充 46 - 32 = 14 B。\n（2）加上物理层 8 B 前导码/SFD 后为 72 B = 576 bit，再加 96 bit 最小帧间间隔（12 B），单帧占用线路等效总比特数 = 576 + 96 = 672 bit。在 100 Mbps 链路上耗时 = 672 / 10^8 = 6.72 μs。\n（3）每 6.72 μs 仅传输 4 B = 32 bit 应用数据，应用层有效数据速率 = 32 / (6.72×10^-6) ≈ 4.76 Mbps（不足链路带宽的 5%）。可见极小数据包会导致巨额首部、填充与帧间隔开销，严重浪费带宽与设备包转发能力。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c16-sol",
+        "title": "以太网最小帧填充与线路效率标准解",
+        "equivalenceRule": "应用层有效速率写 4.76 Mbps 或 4.76% 均给分。",
+        "codeOrSteps": "(1) 6+6+2+46+4 = 64 B，需填充 46-32 = 14 B。\n(2) 等效比特 = (64+8)×8 + 96 = 672 bit，耗时 6.72 μs。\n(3) 应用有效速率 = 32 / 6.72 μs ≈ 4.76 Mbps，开销占比超 95%。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.ethernet_mac",
+      "cn.arch.perf"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "以太网最小填充与96bit帧间间隔"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c17",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4125,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 10,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】双交换机级联自学习、MAC 表构建与直通/存储转发时延",
+    "stemText": "两台 100 Mbps 以太网交换机 S1 和 S2 级联：S1 的端口 1、2 分别连接主机 A、B，端口 3 与 S2 的端口 1 级联；S2 的端口 2、3 分别连接主机 C、D。初始时 S1 和 S2 的 MAC 转发表均为空。\n（1）主机按如下顺序依次发送单播以太网帧：① A → C；② C → A；③ B → D；④ D → B。请依次列出每一步发生时 S1 和 S2 各自新学到的 MAC 表项（MAC → 端口），以及每台交换机对该帧执行的转发端口（单播/泛洪）。（5 分）\n（2）上述 4 步完成后，若主机 A 向广播地址 `FF-FF-FF-FF-FF-FF` 发送一个 ARP 请求帧，列出最终能收到该帧的所有主机，并说明 S1 和 S2 是否会将 `FF-FF-FF-FF-FF-FF` 写入转发表。（2 分）\n（3）若主机 A 向主机 C 发送一个总长 1000 B 的以太网帧（含 8 B 前导码共 1008 B），忽略链路传播时延与查表处理时延，分别计算当 S1 和 S2 均采用“存储转发式”以及均采用“直通式（读完前导码 8 B + 目的 MAC 6 B = 14 B 即开始转发）”时，从 A 开始发送至 C 完整收到该帧的总耗时。（3 分）",
+    "mathLatex": "T_{\\text{SF}} = 3 \\times \\frac{1008\\times 8}{10^8} = 241.92\\,\\mu\\text{s},\\quad T_{\\text{CT}} = \\frac{(1008 + 2\\times 14)\\times 8}{10^8} = 82.88\\,\\mu\\text{s}",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 5,
+        "label": "4步自学习准确：①S1学A→1泛洪2,3，S2学A→1泛洪2,3；②S2学C→2单播1，S1学C→3单播1；③S1学B→2泛洪1,3，S2学B→1泛洪2,3；④S2学D→3单播1，S1学D→3单播2",
+        "autoMatch": "S1.*C.*3|单播",
+        "objective": false
+      },
+      {
+        "id": "r2",
+        "points": 2,
+        "label": "广播帧到达 B, C, D；交换机只学源 MAC，绝不将广播地址写入转发表",
+        "autoMatch": "B.*C.*D|不会|不写入",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 3,
+        "label": "存储转发：3×80.64 = 241.92 μs（不计前导码则 3×80 = 240 μs）；直通式：80.64 + 2×1.12 = 82.88 μs（不计前导码 6B 则 80 + 2×0.48 = 80.96 μs）",
+        "autoMatch": "241\\.92|240|82\\.88|80\\.96",
+        "objective": true
+      }
+    ],
+    "analysisMd": "（1）逐步推演：\n① A → C：S1 从口 1 收到，学 (A→1)，查无 C 向口 2, 3 泛洪；S2 从口 1 收到，学 (A→1)，查无 C 向口 2, 3 泛洪（B, C, D 均收到，仅 C 接收）。\n② C → A：S2 从口 2 收到，学 (C→2)，查表命中 (A→1) 单播至口 1；S1 从口 3 收到，学 (C→3)，查表命中 (A→1) 单播至口 1。\n③ B → D：S1 从口 2 收到，学 (B→2)，查无 D 向口 1, 3 泛洪；S2 从口 1 收到，学 (B→1)，查无 D 向口 2, 3 泛洪。\n④ D → B：S2 从口 3 收到，学 (D→3)，查表命中 (B→1) 单播至口 1；S1 从口 3 收到，学 (D→3)，查表命中 (B→2) 单播至口 2。\n（2）广播帧在二层全网泛洪，除发送者 A 外，主机 B、C、D 全部收到。交换机只学习帧首部的源 MAC 地址，目的地址 `FF-FF-FF-FF-FF-FF` 绝不会被写入 MAC 转发表。\n（3）A → S1 → S2 → C 共 3 段 100 Mbps 链路。按含 8 B 前导码共 1008 B（8064 bit）计，单跳发送时延 = 80.64 μs：\n- 存储转发式：S1 和 S2 均需收完整个 1008 B 才转发，总耗时 = 3 × 80.64 = 241.92 μs；\n- 直通式：每台交换机仅延迟 14 B（112 bit → 1.12 μs）即开始边收边发，总耗时 = 80.64 + 2 × 1.12 = 82.88 μs（节省近 2/3 时延）。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c17-sol",
+        "title": "双交换机自学习与转发时延标准解",
+        "equivalenceRule": "第(3)问按 1008 B/14 B 得 241.92 μs 与 82.88 μs，或按 1000 B/6 B 得 240 μs 与 80.96 μs 均给满分。",
+        "codeOrSteps": "(1) 最终 S1 表：A→1, B→2, C→3, D→3；S2 表：A→1, B→1, C→2, D→3；①③泛洪，②④单播。\n(2) B、C、D 收到；不将广播地址写入转发表。\n(3) 存储转发 241.92 μs；直通式 82.88 μs。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.switch_vlan"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "级联交换机MAC表与直通式时延"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cn-b2-c18",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4126,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "【综合分步】IEEE 802.1Q VLAN 划分、Trunk 帧打标与跨 VLAN 通信",
+    "stemText": "两台支持 IEEE 802.1Q 的二层以太网交换机 S1 和 S2 通过一条 Trunk（中继）链路互联（允许 VLAN 10 和 VLAN 20 通过）。S1 的端口 1（Access，PVID=10）接主机 A，端口 2（Access，PVID=20）接主机 B；S2 的端口 1（Access，PVID=10）接主机 C，端口 2（Access，PVID=20）接主机 D。\n（1）写出主机 A 发送一个 1518 B 的标准最大以太网广播帧后，该帧在 S1 端口 1、S1→S2 的 Trunk 链路以及 S2 端口 1 上传输时的帧长变化，并说明哪些主机最终能收到该广播帧。（4 分）\n（2）简述 IEEE 802.1Q 4 字节标签插入在以太网帧的什么位置，其中 TPID 字段的固定十六进制值以及 VID 字段的位数和可用范围。（3 分）\n（3）若主机 A（VLAN 10）需要与主机 B（VLAN 20）通信，能否直接通过 S1 二层转发完成？应引入什么网络设备或技术（如单臂路由或三层交换机）来实现？（2 分）",
+    "mathLatex": "L_{\\text{802.1Q,max}} = 1518 + 4 = 1522\\text{ B},\\quad \\text{VID} \\in [1, 4094]",
+    "rubric": [
+      {
+        "id": "r1",
+        "points": 4,
+        "label": "入 S1 口 1 为 1518 B（无标签）；S1→S2 Trunk 链路上打上 VID=10 标签变为 1522 B；出 S2 口 1 剥离标签恢复 1518 B；仅主机 C 收到（B, D 隔离）",
+        "autoMatch": "1522.*C|仅.*C",
+        "objective": true
+      },
+      {
+        "id": "r2",
+        "points": 3,
+        "label": "插入在源 MAC 与类型/长度字段之间；TPID = 0x8100；VID 占 12 位，可用 1~4094（0 和 4095 保留）",
+        "autoMatch": "8100.*12.*4094",
+        "objective": true
+      },
+      {
+        "id": "r3",
+        "points": 2,
+        "label": "不能直接二层转发（不同 VLAN 属于不同广播域/子网）；需借助路由器（如单臂路由）或三层交换机进行三层路由转发",
+        "autoMatch": "路由器|三层交换机",
+        "objective": false
+      }
+    ],
+    "analysisMd": "（1）主机 A 发出的标准以太网广播帧不含 VLAN 标签，长度为 1518 B。S1 从 PVID=10 的 Access 端口 1 收到后，为其打上 VID=10 的 4 B 802.1Q 标签，经 Trunk 链路发往 S2 时帧长变为 1522 B（注意 S1 不会转发给属于 VLAN 20 的端口 2）。S2 从 Trunk 端口收到 VID=10 的帧后，仅向属于 VLAN 10 的 Access 端口 1 转发并在发出前剥离 4 B 标签恢复为 1518 B，最终只有主机 C 收到，B 和 D 均收不到。\n（2）802.1Q 的 4 B 标签插入在以太网帧的源 MAC 地址之后、类型/长度字段之前。前 2 B 为 TPID（Tag Protocol Identifier），固定值为 `0x8100`；后 2 B 为 TCI，其中低 12 位为 VID（VLAN ID），共 2^12 = 4096 个值，去掉保留值 0 和 4095，可用范围 1~4094。\n（3）VLAN 10 与 VLAN 20 属于两个完全隔离的二层广播域（通常对应不同 IP 子网），纯二层交换机无法跨 VLAN 转发。必须借助具备网络层路由功能的设备（如配置子接口的单臂路由器，或开启 SVI 虚拟接口的三层交换机）实现跨 VLAN 互访。",
+    "acceptedSolutions": [
+      {
+        "id": "cn-c18-sol",
+        "title": "802.1Q VLAN 标签与 Trunk 转发标准解",
+        "equivalenceRule": "TPID 写 8100H 或 0x8100 均等价。",
+        "codeOrSteps": "(1) 入 S1 口 1: 1518 B → Trunk: 1522 B (VID=10) → 出 S2 口 1: 1518 B；仅主机 C 收到。\n(2) 插入源 MAC 与类型字段之间；TPID=0x8100；VID 12 位（1~4094）。\n(3) 不能二层直通，需路由器（单臂路由）或三层交换机路由转发。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.dll.switch_vlan"
+    ],
+    "linkedLessonId": "cn-lab-08",
+    "prereqLessonId": "cn-lab-08",
+    "errorTags": [
+      "Access去标签与Trunk打标签规则"
+    ],
+    "sources": []
+  }
+]

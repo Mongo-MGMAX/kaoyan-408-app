@@ -1,0 +1,1636 @@
+[
+  {
+    "id": "408-cdx-01",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 501,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "指针的自增先作用于谁",
+    "stemText": "下面的 C 片段输出什么？",
+    "codeSnippet": "int a[]={7,5,2,9}, *p=a;\nint x=*p++;\nint y=(*p)++;\nprintf(\"%d %d %d\",x,y,*++p);",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8 5 2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "7 6 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "7 5 2"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "7 6 2"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "第一句取出 7 后 p 指向 a[1]。第二句先取 5 再把 a[1] 改为 6。最后 ++p 移到 a[2]，所以三个输出是 7、5、2。",
+    "knowledgeIds": [
+      "ds.linear.two-pointers"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-02",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 502,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "二级指针删除链表结点",
+    "stemText": "已用 typedef 定义结点类型 N，字段依次为整数 v 和后继指针 next。以下 C 片段最终输出什么？",
+    "codeSnippet": "N d={4,0},c={2,&d},b={2,&c},a={1,&b};\nN *head=&a, **pp=&head;\nwhile(*pp){\n  if((*pp)->v==2) *pp=(*pp)->next;\n  else pp=&(*pp)->next;\n}\nprintf(\"%d %d\",head->v,head->next->v);",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1 4"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "3 4"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2 4"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1 2"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "pp 起初指向头指针，遇到 1 后改为指向 a.next。连续两次命中时 pp 自身不动，a.next 先改指 c，再改指 d，因此保留 1 和 4。",
+    "knowledgeIds": [
+      "ds.linear.two-pointers"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-03",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 503,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "双向链表剪接的别名",
+    "stemText": "双向链表最初为 A↔B↔C↔D，p 指向 B，q 指向 D。执行下列 C 语句后，从 A 沿 next 访问的顺序是？",
+    "codeSnippet": "p->prev->next=p->next;\np->next->prev=p->prev;\np->prev=q->prev; p->next=q;\nq->prev->next=p; q->prev=p;",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ADBC"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "ACDB"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "ABCD"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "ACBD"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "前两句把 B 从链中摘下，使 A 和 C 相邻。随后 p 的前驱取 q 的旧前驱 C，后继取 D。最后补回 C 的后继和 D 的前驱，所以 B 位于 C、D 之间。",
+    "knowledgeIds": [
+      "ds.linear.dlist"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-04",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 504,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "双端队列中的旋转与删除",
+    "stemText": "下列 C++17 代码执行后输出什么？已引入 deque 和 iostream 并使用 std 命名空间。",
+    "codeSnippet": "deque<int> q{1,2,3,4,5};\nfor(int i=0;i<3;i++){\n  q.push_back(q.front());\n  q.pop_front(); q.pop_front();\n}\ncout<<q.front()<<\" \"<<q.back();",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3 5"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4 2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "4 3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3 4"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "每轮把队首移到队尾，再删去新的队首。三轮结束后的队列分别是 [3,4,5,1]、[5,1,3]、[3,5]。因此两端为 3 和 5。",
+    "knowledgeIds": [
+      "ds.queue.deque"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-05",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 505,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "单调栈与相等元素",
+    "stemText": "栈中存放数组下标。C++ 代码运行后，从栈底到栈顶的下标序列是什么？",
+    "codeSnippet": "int a[]={4,1,3,3,5};\nvector<int> s;\nfor(int i=0;i<5;i++){\n  while(!s.empty() && a[s.back()]>=a[i]) s.pop_back();\n  s.push_back(i);\n}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4,3,1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1,3,4"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0,1,3,4"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1,2,3,4"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "读到下标 1 时弹出 0。下标 2 的值与下标 3 相等，也会因大于等于的条件被弹出。最后 4 对应的值 5 入栈，剩下 1、3、4。",
+    "knowledgeIds": [
+      "ds.stack.shared"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-06",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 506,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "递归返回时才访问父结点",
+    "stemText": "二叉树用数组下标 1 到 6 存储，左右孩子下标为 2i 和 2i+1。调用 f(1) 输出哪串数字？",
+    "codeSnippet": "void f(int i){\n  if(i>6) return;\n  f(2*i+1); f(2*i); printf(\"%d\",i);\n}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "452631"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "465231"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "635421"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "546321"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "先递归右子树，3 的右孩子不存在，左孩子是 6，故输出 63。左子树 2 先访问 5 再访问 4，输出 542。最后输出根 1，合并为 635421。",
+    "knowledgeIds": [
+      "ds.tree.traversal"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-07",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 507,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "后继替换后的查找路径",
+    "stemText": "依次插入 50、30、80、60、90、55、70、57 构造 BST。删除 50 时用中序后继替换并接回后继的右子树。查找 57 依次比较哪些键？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "55→57"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "60→55→57"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "55→80→60→57"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "55→80→60"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "右子树最左结点是 55，其右孩子 57 接到 60 的左侧。新根为 55，查找 57 先右行到 80，再左行两次到 60、57。",
+    "knowledgeIds": [
+      "ds.tree.bst"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-08",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 508,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "删除后的零平衡因子分支",
+    "stemText": "AVL 树根 8，左孩子 4 的孩子为 2、6，右孩子 10 是叶子。删除 10 并恢复平衡后，按左高减右高计算，新根及其平衡因子为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4，−1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "8，+1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6，0"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4，0"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "删除后 8 左高 2、右高 0，左孩子 4 两侧等高，单右旋即可。6 成为 8 的左孩子，新根 4 左高 1、右高 2，故平衡因子为 −1。",
+    "knowledgeIds": [
+      "ds.tree.avl-delete"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-09",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 509,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "访问标记推迟到出队",
+    "stemText": "有向图的邻接表为 0:[1,2]，1:[3,4]，2:[3,4]，3:[4]，4:[]。下列 BFS 片段总共执行几次 pop？",
+    "codeSnippet": "bool seen[5]={}; queue<int> q; q.push(0);\nwhile(!q.empty()){\n  int u=q.front(); q.pop();\n  if(seen[u]) continue;\n  seen[u]=true;\n  for(int v:g[u]) if(!seen[v]) q.push(v);\n}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "6"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "5"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "7"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "8"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "初始 0 入队一次。处理 0 加入 1、2；处理 1 和 2 各加入 3、4；第一次处理 3 时 4 尚未出队，又加入一次。合计 1+2+2+2+1=8，重复项也会执行 pop。",
+    "knowledgeIds": [
+      "ds.graph.storage"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-10",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 510,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "拓扑序列的分支计数",
+    "stemText": "DAG 只有 A→C、B→C、B→D、C→E、D→E 五条边。共有多少种拓扑序列？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "5"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "E 必在最后。A 开头时第二位只能是 B，其后 C、D 可交换，得 2 种。B 开头时剩余 A、C、D 只需 A 先于 C，得 3 种，共 5 种。",
+    "knowledgeIds": [
+      "ds.graph.toposort"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-11",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 511,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "交换 Floyd 循环次序的后果",
+    "stemText": "顶点编号 0 至 3，只有 0→3、3→2、2→1 三条单位权边。对角线初值 0，其他无边项为 99。以下 C++ 片段仅运行一遍，d[0][1] 的值是多少？",
+    "codeSnippet": "for(int i=0;i<4;++i)\n  for(int j=0;j<4;++j)\n    for(int k=0;k<4;++k)\n      d[i][j]=min(d[i][j],d[i][k]+d[k][j]);",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "99"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "处理 i=0、j=1 时，d[0][2] 和 d[3][1] 都还是 99，找不到可拼接的两段路径。随后虽更新了 d[0][2]，却不会再回访 j=1。正确 Floyd 应将 k 放在最外层。",
+    "knowledgeIds": [
+      "ds.graph.floyd"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-12",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 512,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "一次 Lomuto 分区中的自交换",
+    "stemText": "下列 C++ 代码每调用一次 swap 都计数，包括同一位置与自身交换。分区结束时调用次数和枢轴下标分别是？",
+    "codeSnippet": "int a[]={2,7,1,8,3,5},i=0;\nfor(int j=0;j<5;++j)\n  if(a[j]<a[5]) swap(a[i++],a[j]);\nswap(a[i],a[5]);",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4，4"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4，3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2，3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3，3"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "小于 5 的键依次为 2、1、3，对应三次交换，第一次是自交换。循环结束 i=3，再把末尾的 5 与下标 3 交换，总计四次。",
+    "knowledgeIds": [
+      "ds.sort.compare"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-13",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 513,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "插入排序中只统计键比较",
+    "stemText": "用直接插入排序升序处理 [5,2,4,1,3]。按下列短路条件，只统计 a[j]>x 的求值次数，共多少次？",
+    "codeSnippet": "for(int i=1;i<5;i++){\n  int x=a[i],j=i-1;\n  while(j>=0 && a[j]>x){a[j+1]=a[j]; --j;}\n  a[j+1]=x;\n}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "10"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "9"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "7"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "插入 2 时比较 1 次；插入 4 时比较 5、2，共 2 次；插入 1 时比较 3 次；插入 3 时比较 5、4、2，共 3 次。下标越界时短路不计，共 9 次。",
+    "knowledgeIds": [
+      "ds.sort.compare"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-14",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 514,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "大根堆删除后的下沉路径",
+    "stemText": "大根堆按层序为 [90,75,80,60,70,65,55,20,50,45]。删除堆顶并以末元素填根，每次与较大孩子交换。原来的 45 最终落在从 1 开始的哪个下标？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "7"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "5"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "9"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "6"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "45 先在 75、80 中选择 80，移到下标 3。再在 65、55 中选择 65，移到下标 6。此处没有孩子，下沉结束。",
+    "knowledgeIds": [
+      "ds.sort.heap"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-15",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 515,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "带删除标记的线性探测",
+    "stemText": "表长 11，散列函数为键值模 11，冲突后逐格向后探测。依次插入 9、20、31、42，删除 20 留墓碑。查找不存在的 53，含终止空槽共访问几个槽？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "5"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "四个键原本依次占据 9、10、0、1。墓碑不能证明后方无同义词。53 从 9 开始，经过 10、0、1，在空槽 2 才停止，共访问 5 个槽。",
+    "knowledgeIds": [
+      "ds.search.hash"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-16",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 516,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "倍增步长与内层累计",
+    "stemText": "设 n=2ᵏ，k 为正整数，s 初值为 0，变量范围足够。以下循环中 ++s 的执行次数及其渐近阶为？",
+    "codeSnippet": "for(int i=1;i<=n;i*=2)\n  for(int j=0;j<n;j+=i) ++s;",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2n−1，Θ(n)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "nk，Θ(n log n)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2n，Θ(n)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "n−1，Θ(n)"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "步长依次为 1、2、4 直到 n，内层次数是 n、n/2、…、1。等比数列求和得 2n−1。外层有对数轮，但内层长度并非常量 n。",
+    "knowledgeIds": [
+      "ds.complexity.order"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-17",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 517,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "顺序递归调用与峰值栈深",
+    "stemText": "设 n=2ᵏ（k 为非负整数），以下函数不做尾调用优化。含初始调用和基例，累计调用次数、同时存活的最大栈帧数分别为？",
+    "codeSnippet": "void f(int n){\n  if(n<=1) return;\n  f(n/2);\n  f(n/2);\n}",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "n，k"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2n−1，k+1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2ⁿ，k+1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2n−1，n"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "每次分成两个一半规模的调用，共有 n 个叶子，满二叉递归树共 2n−1 个结点。两次递归顺序执行，只同时保留一条根到叶路径，共 k+1 帧。",
+    "knowledgeIds": [
+      "ds.complexity.space"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-18",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 518,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "有重复值的原地压缩",
+    "stemText": "以下 C++17 代码结束后，w 和数组前 w 个元素是什么？",
+    "codeSnippet": "int a[]={1,1,2,2,1,3,3},w=0;\nfor(int x:a)\n  if(!w || a[w-1]!=x) a[w++]=x;",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5，1 2 1 3 3"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4，1 2 1 3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "4，1 2 3 3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3，1 2 3"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "w 指向下一个写入位置。每次只和最后保留的值比较，连续段各保留一个；被 2 隔开的第二段 1 仍会保留，因此结果为 1、2、1、3。",
+    "knowledgeIds": [
+      "ds.linear.two-pointers"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-19",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 519,
+    "subject": "DS",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "判环并找出环入口",
+    "stemText": "单链表从头开始的后继关系为 A→B→C→D→E→F→G→H→D。慢指针每次走一步，快指针每次走两步，均从 A 出发，先移动再比较。求首次相遇的位置与轮数，再说明怎样找到入口，证明其正确性并给出复杂度。",
+    "acceptedSolutions": [
+      {
+        "id": "sol-cdx-19",
+        "title": "Floyd 双指针",
+        "equivalenceRule": "首遇轮数、入口、同速追踪的理由与时空复杂度均正确；允许用下标或距离同余表述。",
+        "codeOrSteps": "列出第 1 至 5 轮位置对 (B,C)、(C,E)、(D,G)、(E,D)、(F,F)。重置后依次为 (B,G)、(C,H)、(D,D)。以路程差证明入口位置。"
+      }
+    ],
+    "analysisMd": "前段长 μ=3，环长 λ=5。首次相遇要求慢指针已进环且两者路程差为环长的正倍数。第 5 轮慢指针距 D 两步，故相遇于 F。此时把一个指针移回 A，另一个留在 F，同时每次走一步，3 步后都到 D。一般地，相遇时慢指针走了 t 步，t 是 λ 的倍数；再走 μ 步时环内偏移为 t−μ+μ，恰为 0。总时间 O(μ+λ)，额外空间 O(1)。\n\n列出第 1 至 5 轮位置对 (B,C)、(C,E)、(D,G)、(E,D)、(F,F)。重置后依次为 (B,G)、(C,H)、(D,D)。以路程差证明入口位置。",
+    "knowledgeIds": [
+      "ds.linear.two-pointers"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-20",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 520,
+    "subject": "DS",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "关键路径与工期压缩",
+    "stemText": "AOE 网有活动 S→A(3)、S→B(4)、A→C(5)、B→C(3)、A→D(4)、C→T(4)、D→T(6)，括号内为工期。求各事件最早、最迟时间和所有关键活动。若仅能缩短一个活动 2 个时间单位，最短总工期是多少？",
+    "acceptedSolutions": [
+      {
+        "id": "sol-cdx-20",
+        "title": "正向最长路与逆向回推",
+        "equivalenceRule": "须给出两组时间、全部零时差活动及单活动压缩的最优性依据。",
+        "codeOrSteps": "正推取最大，逆推取最小。筛出时差为零的边，再将 S→A 从 3 压到 1，重新计算三条路径。"
+      }
+    ],
+    "analysisMd": "按 S,A,B,C,D,T 排列，最早时间为 0,3,4,8,7,13。令 T 的最迟时间为 13，逆推时对各后继取最小值，得 0,3,6,9,7,13。用终点最迟时间减活动长度再减起点最早时间，零时差活动为 S→A、A→D、D→T。缩短 S→A 后三条路径工期从 12、11、13 变为 10、11、11，总工期 11。原最长路至多缩短 2，因此已经最优。\n\n正推取最大，逆推取最小。筛出时差为零的边，再将 S→A 从 3 压到 1，重新计算三条路径。",
+    "knowledgeIds": [
+      "ds.graph.toposort"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-21",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 521,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "单精度负数的十六进制编码",
+    "stemText": "IEEE 754 binary32 中，−13.25 的 32 位编码按最高有效位在左写成十六进制为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "C1540000"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "C1500000"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "41540000"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "C1A80000"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "13.25 的二进制为 1101.01，规格化为 1.10101×2³。符号位 1，阶码 130，尾数字段高五位 10101。拼接后得到 C1540000。",
+    "knowledgeIds": [
+      "co.data.float-add"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-22",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 522,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "半个 ULP 与偶数舍入",
+    "stemText": "binary32 按最近值舍入，正好在中点时取末位为偶数者。将 1+2⁻²³ 与 2⁻²⁴ 相加并舍入一次，结果是多少？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1+3×2⁻²³"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1+2⁻²²"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1+2⁻²³"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "在 [1,2) 内，相邻数间隔为 2⁻²³。精确和位于第 1 与第 2 个间隔端点的中间，下端尾数末位为 1，上端为 0。取上端，即 1+2×2⁻²³。",
+    "knowledgeIds": [
+      "co.data.float-add"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-23",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 523,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "最小规格化数的前驱",
+    "stemText": "binary32 的最小正规格化正数减去最大非规格化正数，精确差值为多少？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2⁻¹⁴⁹"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2⁻¹⁵⁰"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2⁻¹²⁷"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2⁻¹²⁶"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "两者实际指数都是 −126，前者有效数为 1，后者为 1−2⁻²³。相减后只剩 2⁻²³×2⁻¹²⁶，即最小正非规格化数。",
+    "knowledgeIds": [
+      "co.data.float-add"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-24",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 524,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "有符号溢出与无符号进位",
+    "stemText": "8 位 ALU 计算十六进制 8C+9A，结果只保留低 8 位。按结果、进位 CF、溢出 OF 的顺序，正确的一组是？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "26，1，0"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "26，1，1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "26，0，1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "E6，0，0"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "无符号相加为 140+154=294，即 126H，截断得 26H 且进位为 1。补码解释是 −116 与 −102 相加，超出下界 −128，截断后变正，OF 也为 1。",
+    "knowledgeIds": [
+      "co.alu.flags"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-25",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 525,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "算术右移与截断除法",
+    "stemText": "8 位补码 E5H 算术右移 2 位。分别求移位结果的真值和原真值除以 4 后向零截断的商。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "−7，−6"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "−7，−7"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "57，−6"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "−6，−7"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "E5H 表示 −27。算术右移时高位补 1，得到 F9H，即 −7。−27/4 为 −6.75，向零截断为 −6。两者对不能整除的负数相差 1。",
+    "knowledgeIds": [
+      "co.data.shift"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-26",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 526,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "立即数扩展与地址回绕",
+    "stemText": "32 位按字节编址的机器执行基址加偏移访存，基址 00000018H，12 位补码偏移 FECH 先符号扩展。有效地址为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0000002CH"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "00001004H"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "00000004H"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "FFFFFFFCH"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "FECH 在 12 位补码中为 4076−4096=−20。符号扩展得到 FFFFFFECH，与 24 相加后只保留低 32 位，得到 4。零扩展才会误得 1004H。",
+    "knowledgeIds": [
+      "co.data.codes"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-27",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 527,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "补码乘法截断的溢出判定",
+    "stemText": "两个 8 位补码整数 −19 与 7 相乘。若将 16 位积截为 8 位补码，截断值和溢出情况如何？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "−123，未溢出"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "123，未溢出"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "−5，溢出"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "123，溢出"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "精确积为 −133，16 位编码 FF7BH。低字节 7BH 是 +123，其符号位为 0，高字节却全为 1，并非低字节符号扩展，故发生溢出。",
+    "knowledgeIds": [
+      "co.alu.mul-div"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-28",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 528,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "组相联 Cache 地址拆分",
+    "stemText": "32 位字节地址，Cache 数据容量 32 KiB，4 路组相联，块长 64 B。地址 1234ABCDH 对应的十进制组号和块内偏移为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "43，13"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "47，45"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "111，13"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "47，13"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "共有 32768÷(4×64)=128 组。低 6 位是偏移，CDH 的低 6 位为 13；地址右移 6 位后取低 7 位，即 (ABCDH÷64 向下取整) 模 128，得 47。",
+    "knowledgeIds": [
+      "co.memory.cache-mapping"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-29",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 529,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "两路 LRU 的冲突序列",
+    "stemText": "Cache 共 4 组，每组 2 路，初始为空，块号模 4 选组，采用 LRU。依次访问块 0、4、0、8、4、0、4、8，命中几次？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "全部映射到组 0。第 3 次命中 0，随后 8 淘汰 4，4 淘汰 0，0 淘汰 8。第 7 次命中 4，最后访问 8 时淘汰 0。仅第 3、7 次命中。",
+    "knowledgeIds": [
+      "co.memory.cache-locality"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-30",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 530,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "写回策略下的总线流量",
+    "stemText": "直接映射 Cache 有 2 行，块长 32 B，初始为空，写回且写分配。依次进行 W0、W2、R0、W1、R3，数字为主存块号。只计块传输，结束不冲刷，总线共传多少字节？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "288"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "160"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "256"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "224"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "5 次均不命中，每次调入 32 B。W2、R0、R3 分别淘汰脏块 0、2、1，另写回 3 块。双向流量为 (5+3)×32=256 B。",
+    "knowledgeIds": [
+      "co.memory.cache-locality"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-31",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 531,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "两级 Cache 的局部缺失率",
+    "stemText": "每次先访问 L1 用 1 ns，L1 缺失率 8%。随后串行查 L2 另用 6 ns，L2 局部缺失率 25%，再缺失另加 80 ns。平均访问时间为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2.60 ns"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "7.48 ns"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3.56 ns"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3.08 ns"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "只有 8% 的请求访问 L2，访问主存的比例是 8%×25%=2%。平均时间为 1+0.08×6+0.02×80=3.08 ns，不能把局部缺失率直接当全局比例。",
+    "knowledgeIds": [
+      "co.memory.cache-tlb"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-32",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 532,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "数据前递后的剩余停顿",
+    "stemText": "五级 IF、ID、EX、MEM、WB 流水线，单发射、顺序执行，完整前递。load 的数据到 MEM 末才可用，使用者在 EX 初需要。以下 4 条指令从取第一条到最后写回共几拍？无其他冲突。",
+    "codeSnippet": "LW R1,0(R2)\nADD R3,R1,R4\nLW R5,0(R3)\nADD R6,R5,R1",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "11"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "9"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "10"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "理想需要 4+4=8 拍。第一、三条都是 load，各自紧跟直接使用结果的加法，分别停 1 拍。第二条算出的地址可前递给第三条 EX，无需再停。",
+    "knowledgeIds": [
+      "co.cpu.pipeline"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-33",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 533,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "分支预测与有限流水线",
+    "stemText": "六级单发射流水线有 200 条正确路径指令，其中 40 条条件分支，预测正确率恰为 85%。每次误预测另损失 3 拍，另有互不重叠的 12 拍数据停顿。总周期数？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "253"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "230"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "235"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "223"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "填充和排空计入后理想周期数为 200+5。误预测 40×15%=6 次，损失 18 拍，再加 12 拍停顿，合计 235。",
+    "knowledgeIds": [
+      "co.cpu.pipeline"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-34",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 534,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "频率提升能否抵消 CPI 增长",
+    "stemText": "同一任务指令数不变。原 CPU 为 2.4 GHz、CPI 1.5，新 CPU 为 3.2 GHz、CPI 1.8。新机相对旧机的加速比为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "9/10"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4/3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6/5"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "10/9"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "执行时间与 CPI 成正比、与频率成反比。旧时间除以新时间为 (1.5×3.2)/(2.4×1.8)=10/9。直接用频率比会忽略 CPI 变化。",
+    "knowledgeIds": [
+      "co.perf.amdahl"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-35",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 535,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "虚拟地址到物理地址",
+    "stemText": "页大小 8 KiB，虚拟地址 0123ABCDH 所在页映射到物理页框号 35H。按字节编址，物理地址为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "35BCDH"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "6BBCDH"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6ABCDH"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "6A3CDH"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "页内偏移占 13 位，ABCDH 与 1FFFH 按位与得到 0BCDH。页框基址为 35H 左移 13 位，即 6A000H。拼接后得到 6ABCDH。",
+    "knowledgeIds": [
+      "co.memory.cache-tlb"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-36",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 536,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "TLB 与串行两级页表",
+    "stemText": "查 TLB 为 2 ns，命中率 95%。主存每次 80 ns。TLB 未命中时串行访问两级页表并回填，回填耗时忽略，不缺页。无 Cache，平均一次数据读取耗时为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "88 ns"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "90 ns"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "98 ns"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "86 ns"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "每次都要查 TLB 并读取数据，基础代价 82 ns。未命中额外查两次主存，平均增加 0.05×160=8 ns，合计 90 ns。",
+    "knowledgeIds": [
+      "co.memory.cache-tlb"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-37",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 537,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "相对转移的符号扩展顺序",
+    "stemText": "某 32 位定长指令地址为 1000H，下一条地址为 1004H。转移目标等于下一条地址加上 16 位补码立即数符号扩展后左移 2 位的值。立即数 FFF9H，目标为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0FE8H"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0FE4H"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "100FH"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "0FFDH"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "FFF9H 代表 −7，按字为单位的偏移换成字节是 −28，即 −1CH。基准是 1004H，减去 1CH 得 0FE8H。",
+    "knowledgeIds": [
+      "co.isa.addressing"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-38",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 538,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "小端存储中的局部改写",
+    "stemText": "小端机器从地址 100H 起存有 32 位字 12345678H。再从 101H 起按小端方式写入 16 位值 ABCDH，允许非对齐写入。重新读 100H 处的 32 位值为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1234ABCDH"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "12ABCD78H"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "12CDAB78H"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "ABCD5678H"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "原四个字节按地址递增为 78、56、34、12。写入后中间两个字节依次为 CD、AB，首尾不变。逆序拼接高位到低位得到 12ABCD78H。",
+    "knowledgeIds": [
+      "co.data.alignment"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-39",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 539,
+    "subject": "CO",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "矩阵跨行访问与组冲突",
+    "stemText": "按行连续存储 int A[64][64]，首地址 0，每元素 4 B。Cache 数据容量 1 KiB，块长 32 B，直接映射，初始空。以 j 为外层、i 为内层，两者均从 0 递增至 63，按 A[i][j] 的顺序只读矩阵。求每列涉及的组数、总缺失次数与命中率。若交换两重循环并从空 Cache 重来，缺失次数和命中率如何变化？",
+    "acceptedSolutions": [
+      {
+        "id": "sol-cdx-39",
+        "title": "步长与复用距离分析",
+        "equivalenceRule": "须给出列访问映射循环、两种缺失数及对应命中率。允许按块号枚举。",
+        "codeOrSteps": "块号为 8i+⌊j/8⌋。取模 32 后列方向周期为 4。列序命中率 0；行序命中 3584 次，命中率 7/8。 "
+      }
+    ],
+    "analysisMd": "相邻行相距 256 B，即 8 块。Cache 有 32 行，固定列时组号每次加 8 取模，只轮转 4 组。每组轮流容纳 16 个不同块，下一列再用同一块前早已被替换，列优先的 4096 次访问全部缺失。行优先时每块连续读 8 次，只有首次缺失，共 512 次缺失，命中率 87.5%。\n\n块号为 8i+⌊j/8⌋。取模 32 后列方向周期为 4。列序命中率 0；行序命中 3584 次，命中率 7/8。 ",
+    "knowledgeIds": [
+      "co.memory.cache-mapping"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-40",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 540,
+    "subject": "CO",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "非均衡流水线的拆级收益",
+    "stemText": "某四级流水线组合逻辑耗时依次为 120、200、150、100 ps，每级另计 20 ps 寄存器开销。将第二级拆成两个 100 ps 的级。执行 100 条指令，旧流水线另有 8 拍停顿，新流水线另有 16 拍。求拆分前后时钟周期、总时间、加速比，以及新流水线仍严格快于旧流水线时允许的最大总停顿拍数。",
+    "acceptedSolutions": [
+      {
+        "id": "sol-cdx-40",
+        "title": "含填充开销的吞吐分析",
+        "equivalenceRule": "分清周期数与时长。加速比取旧时间除以新时间，临界值必须满足严格不等式。",
+        "codeOrSteps": "四级需 111 拍，五级需 120 拍。新机停顿 39 拍时共 143 拍，耗时 24310 ps；停顿 40 拍时为 24480 ps，已反超旧耗时。"
+      }
+    ],
+    "analysisMd": "原周期由最慢级决定，为 220 ps；新瓶颈是 150 ps 的级，周期 170 ps。旧耗时 (100+3+8)×220=24420 ps，新耗时 (100+4+16)×170=20400 ps，加速比约 1.197。令新总停顿为 s，则 (104+s)×170<24420，最大整数 s 为 39。\n\n四级需 111 拍，五级需 120 拍。新机停顿 39 拍时共 143 拍，耗时 24310 ps；停顿 40 拍时为 24480 ps，已反超旧耗时。",
+    "knowledgeIds": [
+      "co.cpu.pipeline"
+    ],
+    "sources": []
+  }
+]

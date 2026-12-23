@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "module": "NodeNext",
+    "target": "ES2022"
+  },
+  "include": [
+    "preload.cjs",
+    "../contracts/ui-bridge.ts"
+  ]
+}

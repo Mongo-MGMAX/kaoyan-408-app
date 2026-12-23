@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "0.2-draft-r1",
+  "scriptId": "script-avl-delete-demo",
+  "title": "AVL删除：跷跷板自己找平衡",
+  "family": "tree",
+  "knowledgeRef": "ds.avl.delete",
+  "relatedExamSlots": ["408-2027-8"],
+  "originalityNote": "原创样例树（根4），与2027年第8题同构不同数，避免模考泄题",
+  "dualTrack": { "sharedStateMachine": true, "textLayers": ["kid", "formal"], "switchPolicy": "preserve-step" },
+  "awaitingInputPolicy": { "scored": false, "unlimitedRetries": true },
+  "figure": {
+    "figureId": "fig-avl-demo-01",
+    "type": "tree",
+    "initial": {
+      "root": "node-4",
+      "nodes": [
+        { "id": "node-4", "key": 4, "left": "node-2", "right": "node-5" },
+        { "id": "node-2", "key": 2, "left": "node-1", "right": "node-3" },
+        { "id": "node-1", "key": 1, "left": null, "right": null },
+        { "id": "node-3", "key": 3, "left": null, "right": null },
+        { "id": "node-5", "key": 5, "left": null, "right": null }
+      ]
+    }
+  },
+  "operatorRegistry": { "family": "tree", "allowed": ["tree.highlight", "tree.remove", "tree.annotate", "tree.rotateRight", "tree.traverse"] },
+  "steps": [
+    {
+      "id": "s1",
+      "focusIds": ["node-4", "node-2", "node-5"],
+      "ops": [
+        { "op": "tree.highlight", "targets": ["node-4"] },
+        { "op": "tree.annotate", "target": "node-4", "label": "BF=+1" }
+      ],
+      "kidText": "这是一棵跷跷板树：队长4的左边坐着2（手里牵着1和3，两层高），右边坐着5（一层高）。左边比右边高1格，还在允许范围内，跷跷板算合格！",
+      "formalText": "AVL树定义：任一结点的平衡因子 BF=左子树高度−右子树高度，且 |BF|≤1。初始树 BF(4)=2−1=+1，BF(2)=0，全树平衡。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "focusIds": ["node-5"],
+      "ops": [
+        { "op": "tree.highlight", "targets": ["node-5"] },
+        { "op": "tree.remove", "target": "node-5" }
+      ],
+      "kidText": "小熊5要搬家啦！它没有孩子（它是叶子），直接挥手离开就行，不用找谁来顶替它的位置。",
+      "formalText": "删除叶子结点5：直接摘除，父结点4的右指针置空。叶子删除无需前驱/后继替换。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "s3"
+    },
+    {
+      "id": "s3",
+      "focusIds": ["node-4", "node-2"],
+      "ops": [
+        { "op": "tree.annotate", "target": "node-4", "label": "BF=+2" },
+        { "op": "tree.highlight", "targets": ["node-4"] }
+      ],
+      "kidText": "糟糕！右边突然空了，左边还有两层高，队长4的跷跷板猛地向左歪——歪超过1格就不合格啦！",
+      "formalText": "删除后 BF(4)=2−0=+2，违反平衡条件。失衡结点4的左孩子 BF(2)=0，按 AVL 删除调整规则做一次右旋即可（BF=0 是删除场景特有情形，旋转后子树高度不变，无需继续向上回溯调整）。",
+      "analogyBoundary": "跷跷板比的是『高度』不是『重量』：平衡因子=左子树高−右子树高，和结点个数无关。",
+      "awaitingInput": {
+        "prompt": "删掉5之后，队长4的跷跷板往哪边歪？",
+        "choices": [
+          { "id": "c1", "text": "向左歪（左边更高）" },
+          { "id": "c2", "text": "向右歪（右边更高）" },
+          { "id": "c3", "text": "还是平的" }
+        ],
+        "correctChoice": "c1",
+        "correctBranch": "s4",
+        "wrongBranch": { "action": "retry-current-step", "retryHint": "数一数层数：左边2还牵着1和3，有两层高；右边空空的，是0层。2−0=+2，往哪边歪？" },
+        "scored": false,
+        "unlimitedRetries": true
+      },
+      "next": "s4"
+    },
+    {
+      "id": "s4",
+      "focusIds": ["node-2", "node-4", "node-3"],
+      "ops": [
+        { "op": "tree.rotateRight", "pivot": "node-4" }
+      ],
+      "kidText": "转一下跷跷板！2升上来当新队长，4滑到右边去；2原来右手牵着的3，改交给4左手牵——一个小朋友都没丢！",
+      "formalText": "在4处右旋：2成为子树新根，4成为2的右孩子，2的原右子树(3)改挂为4的左孩子。旋转后 BF(2)=−1、BF(4)=+1，恢复平衡；父子拓扑与中序性质完整保留。",
+      "analogyBoundary": "旋转不是随便搬家：必须保持『左<根<右』，旋转前后中序遍历完全一致。这是跷跷板玩具没有的硬约束。",
+      "awaitingInput": null,
+      "next": "s5"
+    },
+    {
+      "id": "s5",
+      "focusIds": ["node-1", "node-2", "node-3", "node-4"],
+      "ops": [
+        { "op": "tree.traverse", "order": "inorder", "output": [1, 2, 3, 4] }
+      ],
+      "kidText": "从小到大排队点名：1、2、3、4——和搬家前一模一样（只少了5）！说明我们真的没有弄乱排序树的规矩。",
+      "formalText": "中序遍历验证：1,2,3,4，与删除前序列去掉5后一致，BST 排序性质保持。最终树：根2，左1，右4（4的左孩子为3）。删除+调整完成。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "end"
+    }
+  ]
+}

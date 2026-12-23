@@ -1,0 +1,32 @@
+{
+  "name": "kaoyan-408-desktop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "validate": "node validate.mjs",
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "check": "tsc",
+    "studio": "electron . --studio-dev",
+    "pack-local": "node pack.mjs",
+    "verify": "npm run check && npm run validate && npm test && npm run smoke"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "electron": "^45.8.2",
+    "prettier": "^3.10.3",
+    "saxes": "^6.0.0",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

@@ -1,0 +1,477 @@
+{
+  "packId": "week1",
+  "release": 1,
+  "scope": "personal",
+  "schemaVersion": "0.2",
+  "withdrawn": [],
+  "lessons": [
+    {
+      "figure": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "avl",
+        "family": "tree",
+        "model": {
+          "root": "n4",
+          "nodes": [
+            {
+              "id": "n4",
+              "key": 4,
+              "left": "n2",
+              "right": "n5"
+            },
+            {
+              "id": "n2",
+              "key": 2,
+              "left": "n1",
+              "right": "n3"
+            },
+            {
+              "id": "n1",
+              "key": 1,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n3",
+              "key": 3,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n5",
+              "key": 5,
+              "left": null,
+              "right": null
+            }
+          ]
+        },
+        "alt": "删除 5 后谁成为新根？"
+      },
+      "animation": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "avl",
+        "figureRef": {
+          "id": "avl",
+          "revision": 1
+        },
+        "startStep": "s0",
+        "steps": [
+          {
+            "id": "s0",
+            "kidText": "拿走最右边的 5，哪边更高？",
+            "formalText": "删除叶子 5，根的平衡因子变为 2。",
+            "ops": [
+              {
+                "op": "tree.removeLeaf",
+                "args": {
+                  "node": "n5"
+                }
+              }
+            ],
+            "next": "s1",
+            "awaitingInput": {
+              "prompt": "删除 5 后谁成为新根？",
+              "choices": [
+                "2",
+                "4"
+              ],
+              "answer": "2",
+              "onCorrect": {
+                "feedback": "答对了，继续观察。",
+                "next": "s1"
+              },
+              "onWrong": {
+                "feedback": "再观察一次变化。",
+                "next": "retry"
+              },
+              "scored": false,
+              "retries": "unlimited"
+            }
+          },
+          {
+            "id": "s1",
+            "kidText": "2 上楼，3 搬到 4 左边。",
+            "formalText": "以 4 为支点右旋，保持中序有序。",
+            "ops": [
+              {
+                "op": "tree.rotateRight",
+                "args": {
+                  "pivot": "n4"
+                }
+              }
+            ],
+            "next": null,
+            "analogyBoundary": {
+              "limit": "高度取最长路径，不按积木总数算。",
+              "formal": "以 4 为支点右旋，保持中序有序。"
+            }
+          }
+        ]
+      },
+      "knowledge": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "avl",
+        "title": "删除 5 后谁成为新根？",
+        "subject": "ds",
+        "prerequisiteIds": [],
+        "tags": [
+          "tree"
+        ],
+        "lessonRefs": [
+          {
+            "id": "avl",
+            "revision": 1
+          }
+        ],
+        "kidText": "拿走最右边的 5，哪边更高？",
+        "formalText": "以 4 为支点右旋，保持中序有序。",
+        "analogyLimit": "高度取最长路径，不按积木总数算。",
+        "exercise": "删除 5 后谁成为新根？"
+      },
+      "question": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "avl",
+        "scope": "personal",
+        "examYear": 2027,
+        "slot": 1,
+        "subject": "ds",
+        "points": 2,
+        "origin": "original",
+        "reviewStatus": "reviewed",
+        "rightsStatus": "own",
+        "sources": [],
+        "stemBlocks": [
+          {
+            "type": "text",
+            "value": "删除 5 后谁成为新根？"
+          }
+        ],
+        "knowledgeIds": [
+          "avl"
+        ],
+        "explanation": "以 4 为支点右旋，保持中序有序。",
+        "explanationOrigin": "original",
+        "figureRef": {
+          "id": "avl",
+          "revision": 1
+        },
+        "kind": "single",
+        "options": [
+          {
+            "id": "A",
+            "text": "2"
+          },
+          {
+            "id": "B",
+            "text": "4"
+          }
+        ],
+        "correctOptionId": "A"
+      }
+    },
+    {
+      "figure": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "tcp",
+        "family": "timeline",
+        "model": {
+          "participants": [
+            "client",
+            "server"
+          ]
+        },
+        "alt": "丢包重传时首字节序号是多少？"
+      },
+      "animation": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "tcp",
+        "figureRef": {
+          "id": "tcp",
+          "revision": 1
+        },
+        "startStep": "s0",
+        "steps": [
+          {
+            "id": "s0",
+            "kidText": "寄出从 100 开始的十张卡。",
+            "formalText": "发送 seq=100，长度 10 字节。",
+            "ops": [
+              {
+                "op": "tcp.send",
+                "args": {
+                  "packet": "p1",
+                  "seq": 100,
+                  "length": 10
+                }
+              }
+            ],
+            "next": "s1",
+            "awaitingInput": {
+              "prompt": "丢包重传时首字节序号是多少？",
+              "choices": [
+                "100",
+                "110"
+              ],
+              "answer": "100",
+              "onCorrect": {
+                "feedback": "答对了，继续观察。",
+                "next": "s1"
+              },
+              "onWrong": {
+                "feedback": "再观察一次变化。",
+                "next": "retry"
+              },
+              "scored": false,
+              "retries": "unlimited"
+            }
+          },
+          {
+            "id": "s1",
+            "kidText": "信封丢了。",
+            "formalText": "原报文段丢失。",
+            "ops": [
+              {
+                "op": "tcp.drop",
+                "args": {
+                  "packet": "p1"
+                }
+              }
+            ],
+            "next": "s2",
+            "analogyBoundary": {
+              "limit": "真实发送方无法直接看见丢包。",
+              "formal": "原报文段丢失。"
+            }
+          },
+          {
+            "id": "s2",
+            "kidText": "等太久了，再寄同样的十张卡。",
+            "formalText": "超时重传相同字节范围。",
+            "ops": [
+              {
+                "op": "tcp.retry",
+                "args": {
+                  "packet": "p1",
+                  "as": "p2"
+                }
+              }
+            ],
+            "next": null,
+            "analogyBoundary": {
+              "limit": "真实发送方无法直接看见丢包。",
+              "formal": "超时重传相同字节范围。"
+            }
+          }
+        ]
+      },
+      "knowledge": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "tcp",
+        "title": "丢包重传时首字节序号是多少？",
+        "subject": "cn",
+        "prerequisiteIds": [],
+        "tags": [
+          "timeline"
+        ],
+        "lessonRefs": [
+          {
+            "id": "tcp",
+            "revision": 1
+          }
+        ],
+        "kidText": "寄出从 100 开始的十张卡。",
+        "formalText": "超时重传相同字节范围。",
+        "analogyLimit": "真实发送方无法直接看见丢包。",
+        "exercise": "丢包重传时首字节序号是多少？"
+      },
+      "question": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "tcp",
+        "scope": "personal",
+        "examYear": 2027,
+        "slot": 2,
+        "subject": "cn",
+        "points": 2,
+        "origin": "original",
+        "reviewStatus": "reviewed",
+        "rightsStatus": "own",
+        "sources": [],
+        "stemBlocks": [
+          {
+            "type": "text",
+            "value": "丢包重传时首字节序号是多少？"
+          }
+        ],
+        "knowledgeIds": [
+          "tcp"
+        ],
+        "explanation": "超时重传相同字节范围。",
+        "explanationOrigin": "original",
+        "figureRef": {
+          "id": "tcp",
+          "revision": 1
+        },
+        "kind": "single",
+        "options": [
+          {
+            "id": "A",
+            "text": "100"
+          },
+          {
+            "id": "B",
+            "text": "110"
+          }
+        ],
+        "correctOptionId": "A"
+      }
+    },
+    {
+      "figure": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "mux",
+        "family": "datapath",
+        "model": {
+          "anchors": [
+            "mux-alubsrc",
+            "bus-w"
+          ],
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><polygon id=\"mux-alubsrc\" points=\"10,10 80,30 80,70 10,90\" fill=\"#446688\"/><path id=\"bus-w\" d=\"M80 50 H190\" stroke=\"#334455\"/></svg>"
+        },
+        "alt": "二选一选择器同时选几路？"
+      },
+      "animation": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "mux",
+        "figureRef": {
+          "id": "mux",
+          "revision": 1
+        },
+        "startStep": "s0",
+        "steps": [
+          {
+            "id": "s0",
+            "kidText": "拨动岔路开关。",
+            "formalText": "控制位决定 MUX 选通哪一路输入。",
+            "ops": [
+              {
+                "op": "datapath-highlight.highlight",
+                "args": {
+                  "anchor": "mux-alubsrc"
+                }
+              }
+            ],
+            "next": "s1",
+            "awaitingInput": {
+              "prompt": "二选一选择器同时选几路？",
+              "choices": [
+                "1",
+                "2"
+              ],
+              "answer": "1",
+              "onCorrect": {
+                "feedback": "答对了，继续观察。",
+                "next": "s1"
+              },
+              "onWrong": {
+                "feedback": "再观察一次变化。",
+                "next": "retry"
+              },
+              "scored": false,
+              "retries": "unlimited"
+            }
+          },
+          {
+            "id": "s1",
+            "kidText": "顺着亮线看出口。",
+            "formalText": "被选输入传到输出总线。",
+            "ops": [
+              {
+                "op": "datapath-highlight.highlight",
+                "args": {
+                  "anchor": "bus-w"
+                }
+              }
+            ],
+            "next": null,
+            "analogyBoundary": {
+              "limit": "亮线只标位置，不模拟电信号传播。",
+              "formal": "被选输入传到输出总线。"
+            }
+          }
+        ]
+      },
+      "knowledge": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "mux",
+        "title": "二选一选择器同时选几路？",
+        "subject": "co",
+        "prerequisiteIds": [],
+        "tags": [
+          "datapath"
+        ],
+        "lessonRefs": [
+          {
+            "id": "mux",
+            "revision": 1
+          }
+        ],
+        "kidText": "拨动岔路开关。",
+        "formalText": "被选输入传到输出总线。",
+        "analogyLimit": "亮线只标位置，不模拟电信号传播。",
+        "exercise": "二选一选择器同时选几路？"
+      },
+      "question": {
+        "schemaVersion": "0.2",
+        "revision": 1,
+        "id": "mux",
+        "scope": "personal",
+        "examYear": 2027,
+        "slot": 3,
+        "subject": "co",
+        "points": 2,
+        "origin": "original",
+        "reviewStatus": "reviewed",
+        "rightsStatus": "own",
+        "sources": [],
+        "stemBlocks": [
+          {
+            "type": "text",
+            "value": "二选一选择器同时选几路？"
+          }
+        ],
+        "knowledgeIds": [
+          "mux"
+        ],
+        "explanation": "被选输入传到输出总线。",
+        "explanationOrigin": "original",
+        "figureRef": {
+          "id": "mux",
+          "revision": 1
+        },
+        "kind": "single",
+        "options": [
+          {
+            "id": "A",
+            "text": "1"
+          },
+          {
+            "id": "B",
+            "text": "2"
+          }
+        ],
+        "correctOptionId": "A"
+      }
+    }
+  ]
+}

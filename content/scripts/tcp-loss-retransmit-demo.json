@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "0.2-draft-r1",
+  "scriptId": "script-tcp-loss-retransmit-demo",
+  "title": "TCP丢包重传：等不到回执就再寄一次",
+  "family": "tcp",
+  "knowledgeRef": "cn.tcp.retransmission",
+  "relatedExamSlots": ["408-2026-47", "408-2025-38"],
+  "originalityNote": "原创数值样例（seq=1001起），逻辑时间轴驱动，非真题原图",
+  "dualTrack": { "sharedStateMachine": true, "textLayers": ["kid", "formal"], "switchPolicy": "preserve-step" },
+  "awaitingInputPolicy": { "scored": false, "unlimitedRetries": true },
+  "timeModel": "logical-ticks",
+  "figure": {
+    "figureId": "fig-tcp-timeline-demo-01",
+    "type": "timeline",
+    "initial": {
+      "hosts": [
+        { "id": "host-a", "role": "sender", "label": "甲" },
+        { "id": "host-b", "role": "receiver", "label": "乙", "nextExpectedByte": 1001 }
+      ],
+      "connectionState": "ESTABLISHED",
+      "timers": [{ "id": "timer-rto", "at": "host-a", "state": "idle" }]
+    }
+  },
+  "operatorRegistry": { "family": "tcp", "allowed": ["tcp.send", "tcp.lose", "tcp.timeout", "tcp.retransmit", "tcp.ack"] },
+  "steps": [
+    {
+      "id": "s1",
+      "logicalTick": "t0",
+      "focusIds": ["host-a", "seg-1"],
+      "ops": [
+        { "op": "tcp.send", "segmentId": "seg-1", "from": "host-a", "to": "host-b", "seq": 1001, "bytes": 100, "startTimer": "timer-rto" }
+      ],
+      "kidText": "寄件人甲寄出一个包裹，标签写着『这是第1001到1100号字节』。同时它上了一个小闹钟：要是闹钟响了还没收到回执，就再寄一次！",
+      "formalText": "甲发送数据段 seq=1001（100B，占用字节1001~1100），启动重传定时器RTO，等待确认。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "logicalTick": "t1",
+      "focusIds": ["seg-1", "host-b"],
+      "ops": [
+        { "op": "tcp.lose", "segment": "seg-1" }
+      ],
+      "kidText": "哎呀，包裹半路掉进河里了！注意看乙这边：它什么也没收到，所以它一句话也不会说——它根本不知道有个包裹存在过。",
+      "formalText": "段在网络中丢失：接收端乙不产生任何接收事件，期望序号保持1001不变。TCP没有NACK机制，接收方不会也无法主动通告『我没收到』。",
+      "analogyBoundary": "快递类比在这里失效：真实快递丢件可能通知你，但TCP接收方对丢失的段毫无感知，不会发任何『没收到』通知——恢复全靠发送方自己的闹钟。",
+      "awaitingInput": {
+        "prompt": "段丢了，接收方乙这时候会做什么？",
+        "choices": [
+          { "id": "c1", "text": "立刻回一个『没收到』通知" },
+          { "id": "c2", "text": "什么都不发生，不发任何报文" },
+          { "id": "c3", "text": "重发上一次的ACK提醒甲" }
+        ],
+        "correctChoice": "c2",
+        "correctBranch": "s3",
+        "wrongBranch": { "action": "retry-current-step", "retryHint": "想一想：包裹根本没到乙家门口，乙怎么会知道世界上有过这个包裹呢？" },
+        "scored": false,
+        "unlimitedRetries": true
+      },
+      "next": "s3"
+    },
+    {
+      "id": "s3",
+      "logicalTick": "t2",
+      "focusIds": ["host-a", "timer-rto"],
+      "ops": [
+        { "op": "tcp.timeout", "timer": "timer-rto", "at": "host-a" }
+      ],
+      "kidText": "叮铃铃——闹钟响了！甲一看：回执一直没来，包裹多半丢了。别慌，仓库里还留着底稿，准备再寄一份。",
+      "formalText": "RTO超时事件（逻辑时间轴推进，非真实秒数）：发送方推断段丢失，触发超时重传。本场景无后续段到达接收方，不产生重复ACK，故不走快重传路径——超时重传是此处唯一的丢失检测信号。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "s4"
+    },
+    {
+      "id": "s4",
+      "logicalTick": "t3",
+      "focusIds": ["seg-1-retx"],
+      "ops": [
+        { "op": "tcp.retransmit", "segmentId": "seg-1-retx", "original": "seg-1", "seq": 1001, "bytes": 100, "restartTimer": "timer-rto" }
+      ],
+      "kidText": "再寄一个一模一样的包裹，标签还是『1001到1100』——不是换新编号哦！闹钟也重新上好。",
+      "formalText": "重传段 seq=1001，序号与数据与原段完全相同，重启RTO。",
+      "analogyBoundary": "重传不是『接着寄新的』：重传段seq必须与丢失段相同，换了编号乙就拼不出完整的字节流了。",
+      "awaitingInput": null,
+      "next": "s5"
+    },
+    {
+      "id": "s5",
+      "logicalTick": "t4",
+      "focusIds": ["host-b", "ack-1"],
+      "ops": [
+        { "op": "tcp.ack", "from": "host-b", "to": "host-a", "ackSeq": 1101, "stopTimer": "timer-rto" }
+      ],
+      "kidText": "这次包裹平安到达！乙寄回回执：『1100号为止我全收齐啦，下一件请从1101号开始！』甲收到回执，关掉闹钟，放心地继续寄下一件。",
+      "formalText": "乙按序收到字节1001~1100，发送累积确认 ack_seq=1101（期望的下一个字节序号）；甲收到ACK后停止RTO定时器，发送窗口向前滑动。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "end"
+    }
+  ]
+}

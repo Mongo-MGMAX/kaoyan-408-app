@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:408:animation:0.2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        "0.2"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384,
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "figureRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384,
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "startStep": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384,
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384,
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "kidText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "formalText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "ops": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "tree.removeLeaf"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "node": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        }
+                      },
+                      "required": [
+                        "node"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "tree.rotateLeft"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "pivot": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        }
+                      },
+                      "required": [
+                        "pivot"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "tree.rotateRight"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "pivot": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        }
+                      },
+                      "required": [
+                        "pivot"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "graph.select"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "edge": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        }
+                      },
+                      "required": [
+                        "edge"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "graph.clear"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {},
+                      "required": [],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "tcp.send"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "packet": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        },
+                        "seq": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 2147483647
+                        },
+                        "length": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 2147483647
+                        }
+                      },
+                      "required": [
+                        "packet",
+                        "seq",
+                        "length"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "tcp.drop"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "packet": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        }
+                      },
+                      "required": [
+                        "packet"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "tcp.retry"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "packet": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        },
+                        "as": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        }
+                      },
+                      "required": [
+                        "packet",
+                        "as"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "tcp.receive"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "packet": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                        }
+                      },
+                      "required": [
+                        "packet"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "datapath-highlight.highlight"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {
+                        "anchor": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 16384,
+                          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$"
+                        }
+                      },
+                      "required": [
+                        "anchor"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "datapath-highlight.clear"
+                      ]
+                    },
+                    "args": {
+                      "type": "object",
+                      "properties": {},
+                      "required": [],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "args"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 512
+          },
+          "next": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "analogyBoundary": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "pattern": "^[^\\r\\n]+$"
+              },
+              "formal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "pattern": "^[^\\r\\n]+$"
+              }
+            },
+            "required": [
+              "limit",
+              "formal"
+            ],
+            "additionalProperties": false
+          },
+          "awaitingInput": {
+            "type": "object",
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384,
+                  "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                },
+                "minItems": 2,
+                "maxItems": 512
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+              },
+              "onCorrect": {
+                "type": "object",
+                "properties": {
+                  "feedback": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384
+                  },
+                  "next": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16384,
+                        "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "feedback",
+                  "next"
+                ],
+                "additionalProperties": false
+              },
+              "onWrong": {
+                "type": "object",
+                "properties": {
+                  "feedback": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384
+                  },
+                  "next": {
+                    "enum": [
+                      "retry"
+                    ]
+                  }
+                },
+                "required": [
+                  "feedback",
+                  "next"
+                ],
+                "additionalProperties": false
+              },
+              "scored": {
+                "enum": [
+                  false
+                ]
+              },
+              "retries": {
+                "enum": [
+                  "unlimited"
+                ]
+              }
+            },
+            "required": [
+              "prompt",
+              "choices",
+              "answer",
+              "onCorrect",
+              "onWrong",
+              "scored",
+              "retries"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "kidText",
+          "formalText",
+          "ops",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 512
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "figureRef",
+    "startStep",
+    "steps"
+  ],
+  "additionalProperties": false
+}

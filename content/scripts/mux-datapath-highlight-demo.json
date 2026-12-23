@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "0.2-draft-r1",
+  "scriptId": "script-mux-datapath-highlight-demo",
+  "title": "CPU里的道岔：多路选择器给数据让路",
+  "family": "datapath-highlight",
+  "knowledgeRef": "co.datapath.mux",
+  "relatedExamSlots": ["408-2026-44", "408-2024-43"],
+  "originalityNote": "简化数据通路底图（白名单安全SVG），锚点命名遵循 contracts 锚点规范草案；演示 base/overlay 分层防泄题",
+  "dualTrack": { "sharedStateMachine": true, "textLayers": ["kid", "formal"], "switchPolicy": "preserve-step" },
+  "awaitingInputPolicy": { "scored": false, "unlimitedRetries": true },
+  "figure": {
+    "figureId": "fig-datapath-mux-demo-01",
+    "type": "datapath",
+    "baseSvgWhitelist": true,
+    "layers": {
+      "base": "试题原图层：只读，永不修改，不含任何解析标注",
+      "overlay": "解析高亮层：本脚本所有 ops 仅作用于此层"
+    },
+    "examModePolicy": "模考模式整体隐藏 overlay 层，防止解析标注泄题",
+    "anchors": ["reg-file", "bus-a", "bus-b", "alu-main", "mux-alubsrc", "ext-imm", "bus-w", "ctrl-regwr"],
+    "muxConvention": {
+      "mux-alubsrc": { "0": "bus-b（寄存器输出）", "1": "ext-imm（扩展后的立即数）" }
+    }
+  },
+  "operatorRegistry": { "family": "datapath-highlight", "allowed": ["datapath.highlight", "datapath.dim", "datapath.pulse", "datapath.showControl"] },
+  "steps": [
+    {
+      "id": "s1",
+      "focusIds": ["reg-file"],
+      "ops": [
+        { "op": "datapath.highlight", "targets": ["reg-file"], "layer": "overlay" }
+      ],
+      "kidText": "寄存器堆是一排带编号的小格子，每格存一个数。上面两扇是『读门』（一次能读两格），下面一扇是『写门』（结果回家走的门）。",
+      "formalText": "通用寄存器组GPRs：ra/rb两个读端口分别输出busA/busB；rw写端口在RegWr=1时于时钟边沿经busW写入。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "s2"
+    },
+    {
+      "id": "s2",
+      "focusIds": ["bus-a", "bus-b", "alu-main"],
+      "ops": [
+        { "op": "datapath.highlight", "targets": ["bus-a", "bus-b", "alu-main"], "layer": "overlay" }
+      ],
+      "kidText": "两条传送带把格子里的数送往算术机（ALU）。可是仔细看：第二条传送带前面有个岔路口，它不能直接进算术机！",
+      "formalText": "busA直连ALU.A输入；busB不直连ALU.B，需经多路选择器mux-alubsrc选择后才能进入ALU.B。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "s3"
+    },
+    {
+      "id": "s3",
+      "focusIds": ["mux-alubsrc", "ext-imm", "bus-b"],
+      "ops": [
+        { "op": "datapath.pulse", "target": "mux-alubsrc", "layer": "overlay" },
+        { "op": "datapath.showControl", "anchor": "mux-alubsrc", "value": "?", "layer": "overlay" }
+      ],
+      "kidText": "这个岔路口叫『多路选择器』，像铁路道岔：两条进线，同一时刻只许接通一条。接哪条，由控制信号这位调度员说了算。",
+      "formalText": "MUX为多输入单输出组合逻辑部件，选择端ALUBsrc决定透传哪一路。本图约定：0=busB（寄存器），1=ext-imm（扩展后立即数）。",
+      "analogyBoundary": "道岔一次只通一条路：MUX任一时刻只透传一路输入，绝不会把两路数据『合并』成一路。",
+      "awaitingInput": {
+        "prompt": "指令要求用『指令里自带的立即数』做ALU的第二个操作数，mux-alubsrc该接通哪一路？",
+        "choices": [
+          { "id": "c1", "text": "0路：来自寄存器格子的busB" },
+          { "id": "c2", "text": "1路：来自扩展器ext-imm的立即数" }
+        ],
+        "correctChoice": "c2",
+        "correctBranch": "s4",
+        "wrongBranch": { "action": "retry-current-step", "retryHint": "看两块输入路牌：0路来自寄存器格子，1路来自指令自己（经扩展器）。题目要的数写在哪里？" },
+        "scored": false,
+        "unlimitedRetries": true
+      },
+      "next": "s4"
+    },
+    {
+      "id": "s4",
+      "focusIds": ["ext-imm", "mux-alubsrc", "alu-main"],
+      "ops": [
+        { "op": "datapath.showControl", "anchor": "mux-alubsrc", "value": "1", "layer": "overlay" },
+        { "op": "datapath.highlight", "targets": ["ext-imm", "alu-main"], "layer": "overlay" },
+        { "op": "datapath.dim", "targets": ["bus-b"], "layer": "overlay" }
+      ],
+      "kidText": "道岔扳向1路！指令里的立即数沿着亮起来的路线滑进算术机；寄存器那条路暗下去——这一轮它休息。",
+      "formalText": "ALUBsrc=1：扩展后立即数经MUX进入ALU.B，ALU执行运算。busB路径未被选通（dim仅为overlay视觉表达，不修改底图连线）。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "s5"
+    },
+    {
+      "id": "s5",
+      "focusIds": ["bus-w", "reg-file", "ctrl-regwr"],
+      "ops": [
+        { "op": "datapath.highlight", "targets": ["bus-w", "reg-file"], "layer": "overlay" },
+        { "op": "datapath.showControl", "anchor": "ctrl-regwr", "value": "1", "layer": "overlay" }
+      ],
+      "kidText": "算好的结果顺着回程传送带busW滑回格子间。写门门卫查通行证：RegWr=1，放行！数字住进指定格子，这一趟旅程结束。",
+      "formalText": "运算结果经busW回送写端口，RegWr=1时于时钟边沿写入rw指定的寄存器。分层验证点：底图(base)全程零修改，所有高亮/控制值均在overlay层；模考模式隐藏overlay即还原无标注原图。",
+      "analogyBoundary": null,
+      "awaitingInput": null,
+      "next": "end"
+    }
+  ]
+}

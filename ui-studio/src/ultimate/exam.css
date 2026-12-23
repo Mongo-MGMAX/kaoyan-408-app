@@ -1,0 +1,129 @@
+.sim408 .ug-score .legacy-go,
+.ug .back-paper {
+  border: var(--line);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.sim408 .paper-meta {
+  margin-top: 10px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+.sim408 fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.sim408 legend {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-bottom: 10px;
+}
+.sim408 .paper-opt {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.sim408 .paper-opt input {
+  width: 16px;
+  flex: none;
+  accent-color: var(--accent);
+  height: 16px;
+  padding: 0;
+  margin: 0;
+}
+.sim408 .paper-opt b {
+  color: var(--ink-secondary);
+}
+.sim408 .paper-opt strong {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sim408 fieldset:disabled .paper-opt {
+  cursor: default;
+}
+.sim408 fieldset:enabled .paper-opt:hover,
+.sim408 .paper-opt.picked {
+  background: var(--subj-ds-soft);
+  border-color: var(--accent);
+}
+.sim408 .paper-opt.good {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: var(--success);
+}
+.sim408 .paper-opt.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.sim408 .paper-ask {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-primary);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.sim408 .paper-sol {
+  margin: 18px 0;
+  padding-bottom: 14px;
+  border-bottom: var(--line);
+  line-height: 1.75;
+}
+.sim408 .paper-sol details {
+  padding: 0;
+  border: 0;
+  margin: 10px 0;
+}
+.sim408 .paper-sol summary {
+  color: var(--accent);
+}
+.sim408 .ug-result p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sim408 .ug-actions,
+.sim408 .ug-score {
+  flex-wrap: wrap;
+}
+.sim408 .ug-head {
+  min-height: fit-content;
+}
+.sim408 .ug-scroll {
+  scroll-padding-top: 15px;
+}
+.sim408 article {
+  max-width: 880px;
+}
+.sim408 .ug-result {
+  scroll-margin-top: 20px;
+}
+.ug .ug-score .back-paper {
+  padding: 6px 8px;
+}
+@container (max-width:850px) {
+  .ug .ug-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ug .ug-score {
+    gap: 8px;
+  }
+  .sim408 .paper-opt {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

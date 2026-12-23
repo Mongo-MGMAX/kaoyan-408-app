@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "408-cdx-41",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 541,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "最短剩余时间的抢占点",
+    "stemText": "P1、P2、P3、P4 的到达时刻分别为 0、2、3、5，CPU 服务时间依次为 8、4、2、1。采用抢占式最短剩余时间优先，忽略切换开销。平均等待时间是多少？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2.5"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "3.5"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "4"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "执行区间依次为 P1[0,2)、P2[2,3)、P3[3,5)、P4[5,6)、P2[6,9)、P1[9,15)。用完成减到达再减服务，各等待 7、3、0、0，平均 2.5。",
+    "knowledgeIds": [
+      "os.sched.srtf"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-42",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 542,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "响应比随等待时间变化",
+    "stemText": "非抢占式高响应比优先。在时刻 12，甲、乙、丙均未运行，到达时刻为 0、5、9，服务时间为 8、4、2。此后没有新进程，响应比相同选先到者。执行顺序是？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "甲乙丙"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "乙甲丙"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "丙乙甲"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "乙丙甲"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "时刻 12 的响应比分别为 2.5、2.75、2.5，选乙。到 16 时甲的响应比为 3，丙为 4.5，因此选择丙，最后执行甲。",
+    "knowledgeIds": [
+      "os.sched.hrrn"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-43",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 543,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "多级反馈队列的降级顺序",
+    "stemText": "两个就绪队列，高队列时间片 2，低队列时间片 4，低队列用完时间片回本队尾。三个作业均在时刻 0 按 A、B、C 顺序进入高队列，服务时间为 7、3、5。高队列用满未完成就降级。忽略切换开销，B 何时完成？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "13"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "9"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "11"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "7"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "高队列轮转一圈用时 6，三者剩余 5、1、3。低队列先让 A 运行 4，时刻 10 才轮到 B。B 用 1 个单位即在 11 完成。",
+    "knowledgeIds": [
+      "os.sched.mfq"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-44",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 544,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "时间片边界的新到达进程",
+    "stemText": "单 CPU 时间片轮转，片长 3。A 在 0 到达需 7，B 在 1 到达需 4，C 在 3 到达需 2。片末同一时刻先将新到达者入队，再让未完成者入队。忽略开销，C 的周转时间为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "5"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "A 跑到 3 时就绪顺序为 B、C、A。B 跑到 6，C 从 6 执行到 8。周转时间包含执行时间，为 8−3=5，而等待时间为 3。",
+    "knowledgeIds": [
+      "os.sched.rr"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-45",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 545,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "负信号量与唤醒人数",
+    "stemText": "记录型信号量 S 初值 2。P 先减 1，结果小于 0 则阻塞；V 先加 1，结果不大于 0 则唤醒一人。不同进程依次发起 P、P、P、P、V、P、V。结束时 S 和累计唤醒人数为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0，2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "−1，2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1，2"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "−1，1"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "前四次 P 后 S=−2，两个进程阻塞。V 将值增至 −1 并唤醒一个，随后 P 再减到 −2，最后 V 又唤醒一个。被唤醒者不重新执行减一。",
+    "knowledgeIds": [
+      "os.sync.semaphore"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-46",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 546,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "先取互斥锁的代价",
+    "stemText": "容量 1 的缓冲区已满，只有一个生产者和一个消费者。生产者依次 P(mutex)、P(empty)，消费者依次 P(full)、P(mutex)。mutex=1、empty=0、full=1。若生产者先完成第一次 P，双方均不撤销申请，最终会发生什么？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅生产者永久阻塞，消费者仍能继续消费"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "双方死锁"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "生产者覆盖原数据"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "消费者先释放 empty"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "生产者持有 mutex 又等待 empty；消费者虽能取得 full，但在拿到 mutex 之前无法取走产品，也就不能释放 empty。两者形成循环等待。生产者应先申请空位再申请互斥锁。",
+    "knowledgeIds": [
+      "os.sync.producer_consumer"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-47",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 547,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "最后一个读者释放写锁",
+    "stemText": "读者计数 count 初值 0，修改计数时互斥。第一个读者进入时 P(w)，最后一个离开时 V(w)，其他读者不操作 w。三个读者按 R1进、R2进、R1出、R3进、R2出、R3出 完成计数更新。这段时间读者对 w 执行 P 和 V 各几次？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2，2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1，1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3，3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1，3"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "计数轨迹是 0→1→2→1→2→1→0。只有 R1 进入时经历 0 到 1，只有 R3 离开时经历 1 到 0。整个区间读者群连续占用写锁。",
+    "knowledgeIds": [
+      "os.sync.readers_writers"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-48",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 548,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "试分配后资源够用但不安全",
+    "stemText": "系统仅有一种资源共 10 个单位，P0、P1、P2 已分配 3、2、2，最大需求为 7、5、6。现有请求分别独立试算。哪项可通过银行家安全检查？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "P0 申请 3"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "P1 申请 2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "P2 申请 1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "P0 申请 1"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "初始可用 3，剩余需求为 4、3、4。给 P1 两个后可用 1，P1 只需 1，完成后可用变为 5，可依次完成其余进程。给另两者中的任何一个资源后，其剩余需求仍比可用量大 1，P1 也不再能完成。",
+    "knowledgeIds": [
+      "os.deadlock.banker"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-49",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 549,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "同类资源保证无死锁的下界",
+    "stemText": "4 个进程对同一类可重用资源的最大需求分别为 2、3、4、5。每次申请 1 个，满足全部需求后能完成并释放。任意合法分配下保证不因这种资源死锁，最少需要多少个？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "14"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "11"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "12"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "10"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "每个进程都差 1 个时可同时占用 1+2+3+4=10 个，此时若总共只有 10 个就可能死锁。再增加 1 个即可使至少一个进程具备完成条件，其释放后其余进程能继续。",
+    "knowledgeIds": [
+      "os.deadlock.prevention"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-50",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 550,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "末级页表跨边界分配",
+    "stemText": "32 位虚拟地址，4 KiB 页，二级页表按 10、10、12 位划分。进程仅映射虚页号 1022 至 1026 及 2048 至 2050，区间含端点。页目录和每个末级页表各占一页，按需分配。页表共占多少 KiB？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "20"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "16"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "12"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "虚页号除以 1024 取整，第一段横跨目录项 0、1，第二段落在目录项 2。需要 3 个末级页表，加上 1 页目录，共 4×4=16 KiB。",
+    "knowledgeIds": [
+      "os.mem.multilevel_paging"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-51",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 551,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "三级页表的顶层有效位",
+    "stemText": "虚拟地址 39 位，页大小 8 KiB，页表项 8 B，各级表最多一页。采用三级页表，低两级尽量用满索引位。顶级有多少个可寻址表项？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "64"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "32"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "128"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1024"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "页内偏移为 13 位，虚页号剩 26 位。每页可容纳 8192/8=1024 项，低两级各用 10 位，顶级剩 6 位，可寻址 64 项。",
+    "knowledgeIds": [
+      "os.mem.multilevel_paging"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-52",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 552,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "脏页淘汰与磁盘操作",
+    "stemText": "3 个空页框，采用 LRU，访问序列 W1、R2、W3、R1、R4、R2、R5。缺页必读盘，脏页被淘汰才写盘，结束不冲刷。读盘和写盘各几次？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "7，2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "5，2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6，2"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "6，1"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "前三次读盘，R1 命中且不会把脏页变干净。随后 4 淘汰干净页 2，2 淘汰脏页 3，5 淘汰脏页 1。因此三次额外读盘加两次写回。",
+    "knowledgeIds": [
+      "os.vm.lru"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-53",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 553,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "时钟指针在命中时不移动",
+    "stemText": "简化 Clock 有 4 个页框，顺序存页 1、2、3、4，访问位分别为 1、1、0、1，指针指页 1。扫描遇 1 清零前移，遇 0 替换，新页的访问位置为 1 并前移；命中只置 1。访问 5、1、6 时依次淘汰哪两页？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3、1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1、2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3、4"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3、2"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "访问 5 时先清除页 1、2 的访问位，淘汰页 3，指针到 4。命中 1 使它重新置 1。访问 6 时清除 4、1 的访问位，接下来页 2 为 0，故淘汰 2。",
+    "knowledgeIds": [
+      "os.vm.clock"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-54",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 554,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "缺页率对平均访问时间的约束",
+    "stemText": "一次正常访存耗时 100 ns。一次缺页从开始到重试成功的总耗时恰为 5,000,100 ns。要求平均访存时间不超过 150 ns，缺页率最大为多少？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "10⁻⁴"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "10⁻⁶"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3×10⁻⁵"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "10⁻⁵"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "缺页的额外代价为 5,000,000 ns。平均时间为 100+5,000,000p，允许的增量只有 50 ns，因此 p≤50/5,000,000=10⁻⁵。",
+    "knowledgeIds": [
+      "os.vm.page_fault"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-55",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 555,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "inode 双重间接块的新增开销",
+    "stemText": "块长 1 KiB，块号占 4 B。inode 有 10 个直接指针、一个一次间接和一个二次间接指针。空文件顺序写入恰好 267 KiB，除 inode 外需分配多少个数据块和索引块合计？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "270"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "269"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "268"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "267"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "每个索引块可存 256 个块号。前 266 个数据块用完直接和一次间接范围，需 1 个一次索引块。第 267 个数据块首次进入二次间接区，还要 1 个根和 1 个叶索引块，共 267+3=270。",
+    "knowledgeIds": [
+      "os.fs.allocation"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-56",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 556,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "共享文件偏移与独立打开",
+    "stemText": "普通文件内容为 ABCDEFGH。进程先只读打开得到 fd1，再 dup 得 fd2，随后独立打开同一文件得 fd3。依次从 fd1 读 2 字节、fd2 读 3 字节、fd3 读 1 字节，再从 fd1 读 1 字节，均成功。最后一次读到哪个字符？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "G"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "D"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "F"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "E"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "fd1 和 fd2 共享打开文件描述，前两次读取将共同偏移从 0 推到 5。fd3 独立维护偏移，读 A 不改变前者。最后 fd1 从零起始偏移 5 读到 F。",
+    "knowledgeIds": [
+      "os.fs.open"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-57",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 557,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "位示图的块内定位",
+    "stemText": "磁盘块从 0 编号，位示图按块号递增，每个磁盘块占 1 位。位示图自身连续存放于磁盘块 100 起，每块 1 KiB，每字节低位在前。磁盘块 20003 对应的位示图物理块号、块内字节偏移、位号分别为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "102，452，3"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "102，453，3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "102，452，4"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "101，452，3"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "每个位示图块含 8192 位。20003=2×8192+3619，故物理块为 102。3619=452×8+3，所以在第 452 字节偏移处的第 3 位，均从 0 计。",
+    "knowledgeIds": [
+      "os.fs.freespace"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-58",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 558,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "LOOK 与 SCAN 端点的区别",
+    "stemText": "磁道号 0 至 199，磁头在 53 并向大号方向移动。请求为 14、37、65、67、98、122、124、183。分别采用 LOOK 和 SCAN，处理完最后一个请求立即停止。SCAN 比 LOOK 多移动多少磁道？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "32"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "46"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "64"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "16"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "LOOK 到最大请求 183 就折返，SCAN 要到 199 才折返。两者最后都在 14 停止。多出的路程为从 183 到 199 再回来，共 2×16=32。",
+    "knowledgeIds": [
+      "os.io.disk"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-59",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 559,
+    "subject": "OS",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "双资源试分配与安全序列",
+    "stemText": "资源 A、B 当前可用 (1,1)。P0、P1、P2 的 Allocation 依次为 (1,0)、(1,1)、(0,2)，Max 依次为 (3,1)、(2,2)、(1,3)。先求 Need 和全部安全序列，再分别判断 P0 与 P1 各独立申请 (1,0) 能否批准，列出试分配依据。",
+    "acceptedSolutions": [
+      {
+        "id": "sol-cdx-59",
+        "title": "逐分量检查与回滚",
+        "equivalenceRule": "Need、全部可行顺序、两次独立试算的 Work 和结论均须正确。",
+        "codeOrSteps": "以 Work=Available 开始，完成进程时加回它已占的资源。P0 请求须撤销试分配，P1 请求可按 P1→P0→P2 完成。"
+      }
+    ],
+    "analysisMd": "Need 依次为 (2,1)、(1,1)、(1,1)。初始可选 P1 或 P2。先 P1 则 Work 变 (2,2)，其余可任意排序；先 P2 则 Work 为 (1,3)，只能接 P1 再接 P0。故序列为 102、120、210。给 P0 后可用 (0,1)，三者都还需至少一个 A，不安全。给 P1 后其 Need 为 (0,1)，能完成并释放 (2,1)，Work 变 (2,2)，可以批准。\n\n以 Work=Available 开始，完成进程时加回它已占的资源。P0 请求须撤销试分配，P1 请求可按 P1→P0→P2 完成。",
+    "knowledgeIds": [
+      "os.deadlock.banker"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-60",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 560,
+    "subject": "OS",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "两个前驱汇合与可复用交替",
+    "stemText": "三个进程循环执行 A、B、C 三项操作，每轮 A、B 可并行，C 必须等本轮二者完成，且下一轮 A、B 都要等本轮 C 完成。仅用 P、V 和初值为 0 或 1 的信号量设计协议，给出初值，解释为何不会串轮或死锁。假定操作均有限且调度公平。",
+    "acceptedSolutions": [
+      {
+        "id": "sol-cdx-60",
+        "title": "双许可与双完成信号",
+        "equivalenceRule": "接受等价屏障方案。必须保证每轮两条前驱边、两条跨轮约束及首轮可启动，不能只实现单轮等待。",
+        "codeOrSteps": "A 循环执行 P(goA), A, V(doneA)；B 循环执行 P(goB), B, V(doneB)；C 循环执行 P(doneA), P(doneB), C, V(goA), V(goB)。"
+      }
+    ],
+    "analysisMd": "令 goA、goB 初值 1，doneA、doneB 初值 0。A 和 B 各消耗本轮专属许可后工作，分别报告完成。C 取齐两份报告才执行，结束后各发一次下一轮许可。即使 C 先拿到 A 的报告，B 的许可也不受影响。首轮可启动，且每轮恰产生与消耗一份各类信号，不会把两次 A 误认成 A、B 各一次。\n\nA 循环执行 P(goA), A, V(doneA)；B 循环执行 P(goB), B, V(doneB)；C 循环执行 P(doneA), P(doneB), C, V(goA), V(goB)。",
+    "knowledgeIds": [
+      "os.sync.semaphore"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-61",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 561,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "按需划分后的第四个子网",
+    "stemText": "将 192.168.32.0/22 从低地址起按需求递减紧凑分配给四个部门，分别至少要 400、200、100、50 个可用主机地址。每个部门取能容纳需求的最小传统 IPv4 子网。第四个子网是？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "192.168.35.64/26"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "192.168.34.128/26"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "192.168.35.128/27"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "192.168.35.128/26"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "前三个部门依次占 512、256、128 个地址，即 32.0 到 33.255、34.0 到 34.255、35.0 到 35.127。第四个需要 64 个地址且起点已对齐，因此从 35.128 开始，前缀长 26。",
+    "knowledgeIds": [
+      "cn.net.cidr"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-62",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 562,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "覆盖不对齐网段的最小超网",
+    "stemText": "某单位希望用一条 CIDR 路由覆盖 10.8.6.0/24 至 10.8.9.0/24 的四个连续网络，允许额外覆盖。能做到这一点的最长前缀为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "10.8.8.0/21"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "10.8.4.0/22"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "10.8.0.0/21"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "10.8.0.0/20"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "第三字节的端点 6 与 9 分别为 00000110 和 00001001，只共享高 4 位。连同前 16 位构成 /20，范围覆盖第三字节 0 至 15。连续四个 /24 若未按边界对齐，不能直接聚成 /22。",
+    "knowledgeIds": [
+      "cn.net.cidr"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-63",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 563,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "最长前缀匹配与默认路由",
+    "stemText": "路由表为 172.16.0.0/16→甲，172.16.128.0/17→乙，172.16.160.0/19→丙，172.16.176.0/21→丁。目的地址 172.16.184.9 应从哪个接口转发？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "甲"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "丁"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "丙"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "乙"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "/21 的第三字节跨度是 8，丁只覆盖 176 到 183。丙覆盖 160 到 191，目标 184 在内，且比甲、乙前缀更长，故选丙。",
+    "knowledgeIds": [
+      "cn.net.cidr"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-64",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 564,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "非整齐 MTU 下的分片偏移",
+    "stemText": "IPv4 数据报总长 3500 B，首部 20 B，无选项，允许分片。链路 MTU 为 1000 B，按最大合法载荷依次分片。末片的片偏移字段值和总长度分别为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "366，572 B"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "375，500 B"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "367，580 B"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "366，552 B"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "非末片载荷上限为 ⌊980/8⌋×8=976 B。载荷 3480 B，前三片用去 2928 B，末片剩 552 B。偏移字段为 2928/8=366，末片总长须再加 20 B。",
+    "knowledgeIds": [
+      "cn.net.ipv4"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-65",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 565,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "一个中间分片再次分片",
+    "stemText": "IPv4 某片总长 1500 B，首部 20 B，片偏移字段为 185，MF=1。下段链路 MTU=620 B，无选项，按最大载荷再分片。最后一个子片的偏移字段和 MF 为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "260，1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "335，0"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "335，1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "150，0"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "父片载荷 1480 B，分成 600、600、280 B。最后一个子片相对父片移动 1200 B，换算为 150 个偏移单位，再加原偏移 185 得 335。父片后面还有数据，故 MF 仍为 1。",
+    "knowledgeIds": [
+      "cn.net.ipv4"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-66",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 566,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "来自原下一跳的坏消息",
+    "stemText": "路由器 R 到网络 N 的当前 RIP 路由经 X，度量为 4。先收到 X 通告到 N 的距离 8，再收到 Y 通告距离 6。按基本距离向量算法处理，邻居链路代价均为 1，无其他路由或抑制定时器。处理完两次更新后，下一跳和度量为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "X，4"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Y，6"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "Y，7"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "X，9"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "X 是当前下一跳，即使通告变差也要把原路由更新为 8+1=9。经 Y 的新候选为 6+1=7，更短，故改走 Y。不能保留已经失效的旧距离 4。",
+    "knowledgeIds": [
+      "cn.net.rip"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-67",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 567,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "毒性逆转与无穷大",
+    "stemText": "R 的 RIP 表中，到 N1 经 A 距离 3，到 N2 经 B 距离 15，A、B 分属不同接口。启用毒性逆转，发送当前表项度量，接收者再加链路代价 1。R 向 A 通告的两个度量及 A 经 R 到 N2 的候选度量依次为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "16，16，16"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "16，15，16"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3，15，16"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "16，15，15"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "向 A 通告时，经 A 学到的 N1 要反向置为不可达 16。N2 经 B 学到，通告原度量 15。A 再加 1 达到 RIP 的无穷大 16，不能作为可达路径。",
+    "knowledgeIds": [
+      "cn.net.rip"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-68",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 568,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "链路状态变化后的最短路径",
+    "stemText": "无向图有 R—A(2)、R—B(5)、A—B(1)、A—C(7)、B—C(2)、C—T(1)、B—T(6)。若 A—B 的代价升至 6，其他不变，收敛后 R 到 T 的最短代价及第一跳是？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8，B"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "6，A"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "11，B"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "9，A"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "变更后经 A 到 B 需 8，直达 B 只需 5。到 C 取 min(2+7,5+2)=7。到 T 取 min(7+1,5+6)=8，因此首跳为 B。",
+    "knowledgeIds": [
+      "cn.net.ospf"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-69",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 569,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "TCP 序号跨越 32 位边界",
+    "stemText": "已建立的 TCP 连接中，接收方正期待序号 4294967290。随后按序收到从该序号开始的 12 B 数据和一个紧随其后的独立 FIN，均无丢失。确认 FIN 的 ACK 字段是多少？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "13"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "7"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "TCP 序号按 2³² 取模。数据占 12 个序号，下一期待值为 4294967290+12−4294967296=6。FIN 再占一个序号，确认号变为 7。",
+    "knowledgeIds": [
+      "cn.trans.tcp_seq"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-70",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 570,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "乱序、重叠与累计确认",
+    "stemText": "接收方期待字节 1000，能缓存全部乱序数据。依次收到 (SEQ,长度) 为 (1200,200)、(1000,150)、(1100,150) 的三个无控制位数据段。每段到达立即回复累计确认。三个 ACK 值依次是？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1400，1400，1400"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1000，1150，1250"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "1000，1150，1300"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1000，1150，1400"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "第一段留下开头空洞，ACK 不变。第二段填至 1149，期待 1150。第三段覆盖 1100 至 1249，补齐缺口并与已缓存的 1200 至 1399 连成一段，所以跳到 1400。",
+    "knowledgeIds": [
+      "cn.trans.tcp_seq"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-71",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 571,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "发送窗口内还可发送多少",
+    "stemText": "TCP 发送端最早未确认序号为 5000，下一个待发序号为 8600。最新通告接收窗口为 5000 B，拥塞窗口为 6 MSS，MSS=800 B。无重传，允许不足一个 MSS 的段。最多还能新发多少字节？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1400"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1200"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "800"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4800"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "拥塞窗口为 4800 B，小于接收窗口，故有效窗口为 4800 B。已经发出尚未确认的字节数为 8600−5000=3600，剩余 1200 B。",
+    "knowledgeIds": [
+      "cn.trans.flow_control"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-72",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 572,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "慢开始跨入拥塞避免",
+    "stemText": "采用按轮次计算的教学模型，初始 cwnd=1 MSS，ssthresh=8 MSS。每轮发满且均被确认，低于门限时每轮翻倍，达到门限起每轮加 1 MSS。前 6 轮合计发送多少个 MSS？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "33"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "26"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "34"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "45"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "每轮发送量看轮初窗口，依次为 1、2、4、8、9、10。第 4 轮已经达到门限，下一轮只增 1。总和为 34，不能把第 6 轮结束后的窗口计入。",
+    "knowledgeIds": [
+      "cn.trans.congestion"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-73",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 573,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "Reno 快速恢复中的窗口膨胀",
+    "stemText": "TCP Reno 在途数据为 18 MSS，收到第 3 个重复 ACK 时令 ssthresh 为在途量的一半、cwnd 为 ssthresh+3 MSS。随后再收到两个重复 ACK，每个使 cwnd 增加 1 MSS。之后收到覆盖全部待恢复数据的新 ACK 并退出恢复。新 ACK 到达前后 cwnd 分别为多少 MSS？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "9，10"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "14，1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "12，9"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "14，9"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "门限为 9，进入快速恢复时窗口临时增至 12，两个额外重复确认使其增至 14。完全确认后窗口收回到门限 9。这里没有超时，不按超时方式重置到 1。",
+    "knowledgeIds": [
+      "cn.trans.congestion"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-74",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 574,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "平滑 RTT 的更新先后",
+    "stemText": "旧 SRTT=100 ms，旧 RTTVAR=20 ms，新样本为 140 ms。先以旧 SRTT 计算绝对偏差，RTTVAR 新样本权重 1/4，SRTT 新样本权重 1/8。忽略上下限及时钟粒度，RTO=SRTT+4×RTTVAR。新 RTO 为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "200 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "210 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "205 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "195 ms"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "偏差为 40 ms。新 RTTVAR=0.75×20+0.25×40=25 ms。新 SRTT=0.875×100+0.125×140=105 ms，所以 RTO=105+4×25=205 ms。",
+    "knowledgeIds": [
+      "cn.trans.rto"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-75",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 575,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "连续发送所需的最小序号位数",
+    "stemText": "回退 N 帧协议中，数据帧发送耗时 1 ms，单向传播 7 ms，确认发送和处理时间忽略。无差错，收完一帧立即确认。若要保持发送端不空闲，至少需要几位序号？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "5"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "6"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "首帧开始发送到其确认返回需 1+2×7=15 ms，发送窗口至少为 15 帧。回退 N 帧的窗口上限为 2ᵏ−1，取 k=4 恰好满足。",
+    "knowledgeIds": [
+      "cn.dll.arq"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-76",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 576,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "存储转发与瓶颈链路",
+    "stemText": "源与目的之间有两台存储转发路由器，三段链路速率依次为 8、4、16 Mbit/s。源连续发送 5 个等长的 1000 B 分组，忽略传播、处理及其他流量。最后一比特何时到达？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "12.5 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "11.5 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "17.5 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "10 ms"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "每段发送一包分别用 1、2、0.5 ms，第一包经历三段共 3.5 ms。随后瓶颈决定每隔 2 ms 交付一包。再经过 4×2 ms，最后一包到达。",
+    "knowledgeIds": [
+      "cn.intro.performance"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-77",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 577,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "路径 MTU 与 TCP 选项开销",
+    "stemText": "IPv4 路径 MTU 为 1500 B，IP 首部 20 B，TCP 固定首部 20 B，每个数据段还携带 12 B TCP 选项。对端通告 MSS=1460 B。禁止 IP 分片，发送 2900 B 应用数据至少需几个段，若前面都装满，末段载荷多少？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3 段，4 B"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2 段，1440 B"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2 段，1452 B"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "3 段，28 B"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "实际每段数据至多 min(1460,1500−20−20−12)=1448 B。两段只装 2896 B，尚有 4 B，故必须再发一段。",
+    "knowledgeIds": [
+      "cn.trans.tcp_mss"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-78",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 578,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "非流水化持久连接的 RTT 预算",
+    "stemText": "浏览器先串行完成两次 DNS 查询，每次 20 ms。再用同一条新建 TCP 连接以非流水化 HTTP/1.1 获取 HTML 和其中 3 个小对象。服务器 RTT 为 60 ms，建立连接用 1 RTT，每次请求到响应各用 1 RTT，无 TLS，忽略发送耗时。总耗时为？",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "520 ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "340 ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "280 ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "400 ms"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "DNS 共 40 ms。TCP 建连一次，HTML 一次请求，3 个对象还需顺序请求 3 次，因此共 5 个服务器 RTT。总耗时 40+5×60=340 ms。",
+    "knowledgeIds": [
+      "cn.app.http"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-79",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 579,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "VLSM 规划与跨链路分片",
+    "stemText": "用 10.20.4.0/23 按需求从大到小、从低地址紧凑划分三个互不重叠的传统 IPv4 子网，分别供 200、100、50 台主机，每个子网取最小可用规模。给出各网络前缀和剩余连续地址块。随后一个总长 3020 B 的 IPv4 数据报经过 MTU 1500 B 和 620 B 的两条链路。首部始终 20 B，允许分片，各次均从头尽量装满，中途不重组。按偏移递增列出第二条链路上每片的总长、偏移字段和 MF。",
+    "acceptedSolutions": [
+      {
+        "id": "sol-cdx-79",
+        "title": "前缀分配与按原报文定位",
+        "equivalenceRule": "前缀及剩余地址正确，7 个分片的长度、偏移与 MF 均正确。偏移必须按原载荷起点每 8 字节计数。",
+        "codeOrSteps": "各片按 (总长 B,偏移,MF) 顺序为 (620,0,1)、(620,75,1)、(300,150,1)、(620,185,1)、(620,260,1)、(300,335,1)、(60,370,0)。总载荷为 2×1480+40=3000 B。"
+      }
+    ],
+    "analysisMd": "子网依次占 256、128、64 个地址，得到 10.20.4.0/24、10.20.5.0/25、10.20.5.128/26，剩余 10.20.5.192/26。第一条链路把 3000 B 载荷切为 1480、1480、40 B。前两片再各切为 600、600、280 B，最后 40 B 不变。父片若 MF=1，其末个子片仍有后续数据。因此仅全报文最后一片的 MF 为 0。\n\n各片按 (总长 B,偏移,MF) 顺序为 (620,0,1)、(620,75,1)、(300,150,1)、(620,185,1)、(620,260,1)、(300,335,1)、(60,370,0)。总载荷为 2×1480+40=3000 B。",
+    "knowledgeIds": [
+      "cn.net.ipv4"
+    ],
+    "sources": []
+  },
+  {
+    "id": "408-cdx-80",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 580,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 8,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "窗口受限时的超时与重传",
+    "stemText": "教学模型中 MSS=1000 B，初始 cwnd=4 MSS、ssthresh=8 MSS，接收窗口始终为 6 MSS，首个数据序号为 1001。发送端始终有足量数据，每轮按两窗口中的较小值发满，每段载荷为 1 MSS。成功轮结束后，cwnd 低于门限则翻倍但不超过门限，否则加 1。第 1 轮全部确认，第 2 轮只丢首段，接收方缓存其余段，禁用快速重传，最终超时。超时后门限改为在途未累计确认量的一半，cwnd 置 1。第 3 轮只重传缺段并获得全部累计确认。求前三轮各发多少段、超时后门限、第三轮 ACK 号和第四轮可发的新数据量。",
+    "acceptedSolutions": [
+      {
+        "id": "sol-cdx-80",
+        "title": "区分实际在途量、累计确认与拥塞窗口",
+        "equivalenceRule": "按给定轮次模型计算，需区分 6 段在途与 8 段拥塞窗口。重传不占新序号，需给出完整累计 ACK 和下一轮窗口。",
+        "codeOrSteps": "发送段数为 4、6、1，第三轮重传已有字节；门限 3 MSS。确认号为 1001+(4+6)×1000=11001；下一轮 min(2,6)×1000=2000 B。"
+      }
+    ],
+    "analysisMd": "首轮发 4 段并收到 ACK 5001，cwnd 增至 8。第二轮受接收窗口限制只发 6 段。首段缺失使累计确认停在 5001，在途量为 6 MSS，故超时后的门限为 3 MSS。第三轮以 1 MSS 的窗口重传序号 5001 起的段，缓存的后 5 段随即连通，ACK 前进到 11001。该轮成功，窗口翻倍至 2 MSS，第四轮可发 2000 B。\n\n发送段数为 4、6、1，第三轮重传已有字节；门限 3 MSS。确认号为 1001+(4+6)×1000=11001；下一轮 min(2,6)×1000=2000 B。",
+    "knowledgeIds": [
+      "cn.trans.congestion"
+    ],
+    "sources": []
+  }
+]

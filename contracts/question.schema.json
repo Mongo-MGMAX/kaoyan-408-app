@@ -1,0 +1,528 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:408:question:0.2",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            "0.2"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384,
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "scope": {
+          "enum": [
+            "personal",
+            "friends-local"
+          ]
+        },
+        "examYear": {
+          "type": "integer",
+          "minimum": 2024,
+          "maximum": 2027
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 47
+        },
+        "subject": {
+          "enum": [
+            "ds",
+            "co",
+            "os",
+            "cn"
+          ]
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "origin": {
+          "enum": [
+            "recall",
+            "original",
+            "authorized"
+          ]
+        },
+        "reviewStatus": {
+          "enum": [
+            "pending",
+            "disputed",
+            "reviewed",
+            "withdrawn"
+          ]
+        },
+        "rightsStatus": {
+          "enum": [
+            "private-only",
+            "licensed",
+            "own"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "capturedAt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "format": "date-time"
+              },
+              "upstreamGroup": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+              },
+              "covers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "minItems": 1,
+                "maxItems": 512
+              }
+            },
+            "required": [
+              "url",
+              "locator",
+              "capturedAt",
+              "upstreamGroup",
+              "covers"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "stemBlocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "text",
+                  "math",
+                  "code",
+                  "figure"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "knowledgeIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384,
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "explanationOrigin": {
+          "enum": [
+            "original"
+          ]
+        },
+        "figureRef": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "kind": {
+          "enum": [
+            "single"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "correctOptionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384,
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "revision",
+        "scope",
+        "examYear",
+        "slot",
+        "subject",
+        "points",
+        "origin",
+        "reviewStatus",
+        "rightsStatus",
+        "sources",
+        "stemBlocks",
+        "knowledgeIds",
+        "explanation",
+        "explanationOrigin",
+        "kind",
+        "options",
+        "correctOptionId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            "0.2"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384,
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "scope": {
+          "enum": [
+            "personal",
+            "friends-local"
+          ]
+        },
+        "examYear": {
+          "type": "integer",
+          "minimum": 2024,
+          "maximum": 2027
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 47
+        },
+        "subject": {
+          "enum": [
+            "ds",
+            "co",
+            "os",
+            "cn"
+          ]
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "origin": {
+          "enum": [
+            "recall",
+            "original",
+            "authorized"
+          ]
+        },
+        "reviewStatus": {
+          "enum": [
+            "pending",
+            "disputed",
+            "reviewed",
+            "withdrawn"
+          ]
+        },
+        "rightsStatus": {
+          "enum": [
+            "private-only",
+            "licensed",
+            "own"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "capturedAt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "format": "date-time"
+              },
+              "upstreamGroup": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+              },
+              "covers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "minItems": 1,
+                "maxItems": 512
+              }
+            },
+            "required": [
+              "url",
+              "locator",
+              "capturedAt",
+              "upstreamGroup",
+              "covers"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "stemBlocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "text",
+                  "math",
+                  "code",
+                  "figure"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "knowledgeIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384,
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "explanationOrigin": {
+          "enum": [
+            "original"
+          ]
+        },
+        "figureRef": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384,
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "kind": {
+          "enum": [
+            "composite"
+          ]
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384,
+                "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "rubric": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "acceptedSolutions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "minItems": 1,
+                "maxItems": 512
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "points",
+              "rubric",
+              "acceptedSolutions"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "revision",
+        "scope",
+        "examYear",
+        "slot",
+        "subject",
+        "points",
+        "origin",
+        "reviewStatus",
+        "rightsStatus",
+        "sources",
+        "stemBlocks",
+        "knowledgeIds",
+        "explanation",
+        "explanationOrigin",
+        "kind",
+        "parts"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

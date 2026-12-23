@@ -1,0 +1,140 @@
+{
+  "figure": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "mux",
+    "family": "datapath",
+    "model": {
+      "anchors": [
+        "mux-alubsrc",
+        "bus-w"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><polygon id=\"mux-alubsrc\" points=\"10,10 80,30 80,70 10,90\" fill=\"#446688\"/><path id=\"bus-w\" d=\"M80 50 H190\" stroke=\"#334455\"/></svg>"
+    },
+    "alt": "二选一选择器同时选几路？"
+  },
+  "animation": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "mux",
+    "figureRef": {
+      "id": "mux",
+      "revision": 1
+    },
+    "startStep": "s0",
+    "steps": [
+      {
+        "id": "s0",
+        "kidText": "拨动岔路开关。",
+        "formalText": "控制位决定 MUX 选通哪一路输入。",
+        "ops": [
+          {
+            "op": "datapath-highlight.highlight",
+            "args": {
+              "anchor": "mux-alubsrc"
+            }
+          }
+        ],
+        "next": "s1",
+        "awaitingInput": {
+          "prompt": "二选一选择器同时选几路？",
+          "choices": [
+            "1",
+            "2"
+          ],
+          "answer": "1",
+          "onCorrect": {
+            "feedback": "答对了，继续观察。",
+            "next": "s1"
+          },
+          "onWrong": {
+            "feedback": "再观察一次变化。",
+            "next": "retry"
+          },
+          "scored": false,
+          "retries": "unlimited"
+        }
+      },
+      {
+        "id": "s1",
+        "kidText": "顺着亮线看出口。",
+        "formalText": "被选输入传到输出总线。",
+        "ops": [
+          {
+            "op": "datapath-highlight.highlight",
+            "args": {
+              "anchor": "bus-w"
+            }
+          }
+        ],
+        "next": null,
+        "analogyBoundary": {
+          "limit": "亮线只标位置，不模拟电信号传播。",
+          "formal": "被选输入传到输出总线。"
+        }
+      }
+    ]
+  },
+  "knowledge": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "mux",
+    "title": "二选一选择器同时选几路？",
+    "subject": "co",
+    "prerequisiteIds": [],
+    "tags": [
+      "datapath"
+    ],
+    "lessonRefs": [
+      {
+        "id": "mux",
+        "revision": 1
+      }
+    ],
+    "kidText": "拨动岔路开关。",
+    "formalText": "被选输入传到输出总线。",
+    "analogyLimit": "亮线只标位置，不模拟电信号传播。",
+    "exercise": "二选一选择器同时选几路？"
+  },
+  "question": {
+    "schemaVersion": "0.2",
+    "revision": 1,
+    "id": "mux",
+    "scope": "personal",
+    "examYear": 2027,
+    "slot": 1,
+    "subject": "co",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "own",
+    "sources": [],
+    "stemBlocks": [
+      {
+        "type": "text",
+        "value": "二选一选择器同时选几路？"
+      }
+    ],
+    "knowledgeIds": [
+      "mux"
+    ],
+    "explanation": "被选输入传到输出总线。",
+    "explanationOrigin": "original",
+    "figureRef": {
+      "id": "mux",
+      "revision": 1
+    },
+    "kind": "single",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      }
+    ],
+    "correctOptionId": "A"
+  }
+}

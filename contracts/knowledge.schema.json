@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:408:knowledge:0.2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        "0.2"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384,
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "subject": {
+      "enum": [
+        "ds",
+        "co",
+        "os",
+        "cn"
+      ]
+    },
+    "prerequisiteIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384,
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+      },
+      "minItems": 0,
+      "maxItems": 512
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "minItems": 1,
+      "maxItems": 512
+    },
+    "lessonRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384,
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 512
+    },
+    "kidText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "formalText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "analogyLimit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "exercise": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "title",
+    "subject",
+    "prerequisiteIds",
+    "tags",
+    "lessonRefs",
+    "kidText",
+    "formalText",
+    "analogyLimit",
+    "exercise"
+  ],
+  "additionalProperties": false
+}
