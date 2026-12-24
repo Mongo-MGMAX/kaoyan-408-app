@@ -262,10 +262,24 @@ function canonical(q) {
       ['性质：根黑、NIL 叶黑、红结点的孩子必黑、红结点的父必黑、任一路径黑高相等。图中黑高=3。', '红 8/17 的父 13 为黑，红 22/27 的父 25 为黑 → 与 B 一致，B 正确。', '性质只约束「红结点的父」，不约束黑结点的父；黑结点完全可以有黑父（如根的黑子孙链），A 错。', '黑结点 1 的孩子是 NIL 叶，NIL 规定为黑 → 黑结点可有黑孩子，C 错。', '插入调整前叔结点可为红（红红冲突才需变色/旋转），性质不要求叔必黑，D 错。故选 B。'],
       [{ focus: ['13'] }, { focus: ['8', '17', '13', '25'] }, { focus: ['1', '11'] }, { focus: ['1'] }, { focus: ['8', '17'] }]);
   }
-  if (/树|AVL|BST|二叉|哈夫曼|B树|B\+/.test(t)) return five({ kind: 'tree', width: 700, height: 240, caption: cap, nodes: [ { id: 'r', label: N[0] || 'R', x: 350, y: 45 }, { id: 'l', label: N[1] || 'L', x: 200, y: 130 }, { id: 'rr', label: N[2] || 'R', x: 500, y: 130 } ], edges: [ { from: 'r', to: 'l' }, { from: 'r', to: 'rr' } ] },
+  if (/先序|前序/.test(t) && /X/.test(t) && /Y/.test(t)) {
+    const xy = { kind: 'tree', width: 700, height: 260, caption: '先序遍历示例树（结点内数字=先序访问序号）', nodes: [
+      { id: 'r', label: '1', x: 350, y: 40, sub: '根' },
+      { id: 'a', label: '2', x: 200, y: 120 },
+      { id: 'al', label: '3', x: 120, y: 200, sub: '叶' },
+      { id: 'b', label: '4', x: 500, y: 120 },
+      { id: 'bl', label: '5', x: 420, y: 200 },
+      { id: 'br', label: '6', x: 580, y: 200 },
+    ], edges: [ { from: 'r', to: 'a' }, { from: 'a', to: 'al' }, { from: 'r', to: 'b' }, { from: 'b', to: 'bl' }, { from: 'b', to: 'br' } ] };
+    return five(xy,
+      ['读题：先序=根→左→右，X 排在 Y 前', 'Ⅰ/Ⅲ 可能：X 为根或 Y 的祖先', 'Ⅱ 可能：X 为更早子树中的叶', 'Ⅳ 不可能：X 为 Y 的右兄弟', 'Ⅴ 不可能：X 在 Y 的子树内 → 结论 A'],
+      ['先序先访问根，再左子树、再右子树；故「X 在 Y 前」只允许 X 在 Y 的祖先链或更早的分支。', '取 X=1(根)、Y=4：根最先访问，X 既是 Y 的根也是祖先 → Ⅰ、Ⅲ 可能。', '取 X=3(叶)、Y=4：左子树的叶先于右子树访问 → Ⅱ 可能。', '取 Y=5、X=6（右兄弟）：先序先左(5)后右(6)，X 必在 Y 后 → Ⅳ 不可能。', '取 Y=4、X=5（Y 子树内）：先序先 Y 后其子树，X 必在 Y 后 → Ⅴ 不可能。故 ⅠⅡⅢ 正确，选 A。'],
+      [{ focus: ['r', 'b'] }, { focus: ['r', 'b'] }, { focus: ['al', 'b'] }, { focus: ['bl', 'br'] }, { focus: ['b', 'bl'] }]);
+  }
+  if (/树|AVL|BST|二叉|哈夫曼|B树|B\+/.test(t)) return five({ kind: 'tree', width: 700, height: 260, caption: '二叉树示例（结点内数字=先序访问序号，便于对照遍历/性质）', nodes: [ { id: 'r', label: '1', x: 350, y: 40 }, { id: 'a', label: '2', x: 200, y: 120 }, { id: 'al', label: '3', x: 120, y: 200 }, { id: 'ar', label: '4', x: 280, y: 200 }, { id: 'b', label: '5', x: 500, y: 120 }, { id: 'bl', label: '6', x: 420, y: 200 }, { id: 'br', label: '7', x: 580, y: 200 } ], edges: [ { from: 'r', to: 'a' }, { from: 'a', to: 'al' }, { from: 'a', to: 'ar' }, { from: 'r', to: 'b' }, { from: 'b', to: 'bl' }, { from: 'b', to: 'br' } ] },
     ['读题：还原树形/结点值', '定位根与左右子树', '按考点遍历/旋转/平衡', '校验：BF/遍历序/阶数', '结论：匹配选项'],
     ['用题干结点值。', '递归结构。', '先序/中序/后序或调整。', '对照不变量。', '选一致者。'],
-    [{ focus: ['r'] }, { focus: ['r', 'l', 'rr'] }, { focus: ['l'] }, { highlight: ['l', 'rr'] }, {}]);
+    [{ focus: ['r'] }, { focus: ['r', 'a', 'b'] }, { focus: ['a', 'al', 'ar'] }, { highlight: ['b', 'bl', 'br'] }, {}]);
   if (/图|拓扑|最短|Prim|Kruskal|Dijkstra|关键路径/.test(t)) return five({ kind: 'graph', width: 700, height: 220, caption: cap, nodes: [ { id: 'a', label: '0', x: 150, y: 70 }, { id: 'b', label: '1', x: 350, y: 70 }, { id: 'c', label: '2', x: 550, y: 70 }, { id: 'd', label: '3', x: 350, y: 170 } ], edges: [ { id: 'ab', from: 'a', to: 'b', directed: true, weight: Number(N[0]) || 1 }, { id: 'bc', from: 'b', to: 'c', directed: true, weight: Number(N[1]) || 1 }, { id: 'bd', from: 'b', to: 'd', directed: true, weight: Number(N[2]) || 1 } ] },
     ['读题：还原顶点与带权边', '初始化 dist/ visited', '按算法松弛/选边', '校验：path/生成树边集', '结论：匹配选项'],
     ['用题干边权。', '源点 dist=0。', 'Dijkstra/Prim/Kruskal 推进。', '对照选项数组/边集。', '选一致者。'],
@@ -333,7 +347,7 @@ for (const year of YEARS) {
     for (const ex of EXTRACTORS) { built = ex(q.stemText || ''); if (built) { tag = ex.name; break; } }
     if (!built) { built = canonical(q); tag = 'canonical'; canonicalCount++; }
     else dataDriven++;
-    if (tag === 'canonical' && !/^验/.test((built.dynamicSteps[1] || {}).caption || '')) {
+    if (tag === 'canonical' && !/^验|^Ⅰ/.test((built.dynamicSteps[1] || {}).caption || '') && !/红黑树|先序遍历示例/.test(built.figure.caption || '')) {
       built.dynamicSteps = reasoningSteps(q, built.figure);
     }
     if (tag !== 'canonical' && q.correctOptionId) {

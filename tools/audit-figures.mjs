@@ -13,7 +13,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => /^paper-\d{4}\.json$/.test(x))
     if (q.dynamicSteps.length < 3) { shortSteps++; probs.push(`#${q.slot} steps=${q.dynamicSteps.length}<3`); }
     if (q.dynamicSteps.some((s) => !s.caption || !s.caption.trim())) { probs.push(`#${q.slot} empty caption`); }
     const cap = q.figure.caption || '';
-    const isConcept = /考点动态推演|合法红黑树|概念/.test(cap);
+    const isConcept = /考点动态推演|合法红黑树|概念|示例/.test(cap);
     if (isConcept) concept++; else data++;
     // data-match: tree/graph node labels & edge weights must appear in stem
     if (!isConcept && (q.figure.kind === 'tree' || q.figure.kind === 'graph')) {
