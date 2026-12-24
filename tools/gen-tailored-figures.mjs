@@ -291,6 +291,34 @@ function canonical(q) {
     [{ cellFocus: [[0, 0]] }, { cellFocus: [[0, 1]] }, { cellFocus: [[0, 2]] }, { cellFocus: [[0, 3]] }, {}]);
 }
 
+/* ---------- reasoning-driven steps for concept questions (uses own analysisMd) ---------- */
+function clean(s) { return (s || '').replace(/\*\*/g, '').replace(/`/g, '').replace(/^#+\s*/gm, '').trim(); }
+function reasoningSteps(q, figure) {
+  const stem = clean(q.stemText).split(/\n/)[0].slice(0, 60);
+  const sentences = clean(q.analysisMd).split(/。|；|\n/).map((x) => x.trim()).filter((x) => x.length > 6);
+  const a = sentences.length ? sentences : ['按考点定义逐项判断。'];
+  const opt = (q.options || []).find((o) => o.id === q.correctOptionId);
+  const label = opt ? opt.label : '';
+  const pick = (i) => a[Math.min(i, a.length - 1)];
+  const kind = figure.kind;
+  const nodeIds = (figure.nodes || []).map((n) => n.id);
+  const foc = (i) => {
+    if (kind === 'tree' || kind === 'graph') return { focus: nodeIds.slice(0, Math.max(1, Math.min(nodeIds.length, i + 1))) };
+    if (kind === 'table') return { cellFocus: [[0, Math.min((figure.cols || []).length - 1, i)]] };
+    if (kind === 'bits') return { bitFocus: [Math.min(7, i)] };
+    if (kind === 'timeline') return { stage: Math.min(2, i + 1) };
+    if (kind === 'stack') return { itemCount: Math.min(3, i + 1) };
+    return {};
+  };
+  return [
+    { id: 's1', caption: `读题：${stem.slice(0, 34)}`, detail: stem, ...foc(0) },
+    { id: 's2', caption: `分析①：${pick(0).slice(0, 30)}`, detail: pick(0), ...foc(1) },
+    { id: 's3', caption: `分析②：${pick(1).slice(0, 30)}`, detail: pick(1), ...foc(2) },
+    { id: 's4', caption: `分析③/避坑：${pick(2).slice(0, 28)}`, detail: pick(2), ...foc(3) },
+    { id: 's5', caption: `结论：选 ${label}`, detail: `${opt ? opt.textMd : ''}。${pick(a.length - 1)}`, ...foc(4) },
+  ];
+}
+
 const EXTRACTORS = [parseTree, parseStack, parseWeightedGraph, parseUnweightedGraph, parseMarkdownTable, parseMask, parseTcp, parseComplement, parseBitRun, parseSeqTable];
 
 let dataDriven = 0, canonicalCount = 0, skipped = 0;
@@ -305,6 +333,18 @@ for (const year of YEARS) {
     for (const ex of EXTRACTORS) { built = ex(q.stemText || ''); if (built) { tag = ex.name; break; } }
     if (!built) { built = canonical(q); tag = 'canonical'; canonicalCount++; }
     else dataDriven++;
+    if (tag === 'canonical' && !/^验/.test((built.dynamicSteps[1] || {}).caption || '')) {
+      built.dynamicSteps = reasoningSteps(q, built.figure);
+    }
+    if (tag !== 'canonical' && q.correctOptionId) {
+      const opt = (q.options || []).find((o) => o.id === q.correctOptionId);
+      const last = built.dynamicSteps[built.dynamicSteps.length - 1];
+      if (last && opt) last.detail = `${last.detail || ''} 结论：选 ${opt.label}（${opt.textMd}）。`;
+    }
+    if (built.dynamicSteps.length < 3) {
+      const rs = reasoningSteps(q, built.figure);
+      built.dynamicSteps = [...built.dynamicSteps, ...rs.slice(built.dynamicSteps.length)];
+    }
     q.figure = built.figure;
     q.dynamicSteps = built.dynamicSteps;
     changed++;

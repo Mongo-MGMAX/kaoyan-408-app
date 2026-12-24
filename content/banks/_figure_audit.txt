@@ -1,0 +1,8 @@
+paper-2021.json: n=47 data=9 concept=38 missing=0 shortSteps=0 mismatch=0
+paper-2022.json: n=47 data=8 concept=39 missing=0 shortSteps=0 mismatch=0
+paper-2023.json: n=47 data=4 concept=43 missing=0 shortSteps=0 mismatch=0
+paper-2024.json: n=47 data=4 concept=43 missing=0 shortSteps=0 mismatch=0
+paper-2025.json: n=47 data=5 concept=42 missing=0 shortSteps=0 mismatch=0
+paper-2026.json: n=47 data=4 concept=43 missing=0 shortSteps=0 mismatch=0
+paper-2027.json: n=47 data=8 concept=39 missing=0 shortSteps=0 mismatch=0
+TOTAL FIGURE PROBLEMS=0
