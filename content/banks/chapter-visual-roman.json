@@ -1,0 +1,586 @@
+[
+  {
+    "id": "408-VIS-01",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 1,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "二叉排序树查找路径（配图·动态高亮）",
+    "stemText": "给定二叉排序树如下图所示（根 50，左子树 30/20/40，右子树 70/60/80）。在该树中查找关键字 60，依次比较的关键字序列是（ ）。",
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 250,
+      "caption": "二叉排序树：查找 60 的比较路径将逐步高亮",
+      "nodes": [
+        { "id": "n50", "label": "50", "x": 350, "y": 45 },
+        { "id": "n30", "label": "30", "x": 200, "y": 120 },
+        { "id": "n70", "label": "70", "x": 500, "y": 120 },
+        { "id": "n20", "label": "20", "x": 120, "y": 195 },
+        { "id": "n40", "label": "40", "x": 280, "y": 195 },
+        { "id": "n60", "label": "60", "x": 420, "y": 195 },
+        { "id": "n80", "label": "80", "x": 580, "y": 195 }
+      ],
+      "edges": [
+        { "from": "n50", "to": "n30" },
+        { "from": "n50", "to": "n70" },
+        { "from": "n30", "to": "n20" },
+        { "from": "n30", "to": "n40" },
+        { "from": "n70", "to": "n60" },
+        { "from": "n70", "to": "n80" }
+      ]
+    },
+    "dynamicSteps": [
+      { "id": "s1", "caption": "从根 50 开始：60 > 50，向右子树走", "detail": "BST 查找自根向下：目标大于当前结点则进入右子树。", "focus": ["n50"], "dim": ["n30", "n20", "n40"] },
+      { "id": "s2", "caption": "到 70：60 < 70，向左子树走", "detail": "目标小于当前结点则进入左子树，比较序列追加 70。", "focus": ["n70"], "highlight": ["n50-n70"], "dim": ["n80"] },
+      { "id": "s3", "caption": "到 60：相等，查找成功", "detail": "比较序列为 50 → 70 → 60，共 3 次比较。", "added": ["n60"], "highlight": ["n70-n60"] }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "50, 70, 60" },
+      { "id": "opt-b", "label": "B", "textMd": "50, 30, 60" },
+      { "id": "opt-c", "label": "C", "textMd": "50, 70, 80, 60" },
+      { "id": "opt-d", "label": "D", "textMd": "70, 60" }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "BST 查找只沿一条根到目标的路径下行，不会回溯兄弟子树。\n60>50 进右子树到 70；60<70 进左子树到 60；相等命中。比较序列 50,70,60。\n避坑：B 误入左子树；C 多比较了 80（60<70 不可能再去 80）；D 漏掉根 50。",
+    "knowledgeIds": ["ds.bst.search"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研配图题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "figure", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-02",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 2,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "AOV 网拓扑排序合法性（配图·有向边高亮）",
+    "stemText": "有向图如下图所示（边：A→B、B→C、C→D、A→E、E→D）。下列序列中属于该图拓扑排序的是（ ）。",
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 240,
+      "caption": "AOV 网：拓扑序须保证每条有向边的起点先于终点",
+      "nodes": [
+        { "id": "A", "label": "A", "x": 110, "y": 60 },
+        { "id": "B", "label": "B", "x": 300, "y": 60 },
+        { "id": "C", "label": "C", "x": 490, "y": 60 },
+        { "id": "E", "label": "E", "x": 200, "y": 170 },
+        { "id": "D", "label": "D", "x": 420, "y": 170 }
+      ],
+      "edges": [
+        { "id": "eAB", "from": "A", "to": "B", "directed": true },
+        { "id": "eBC", "from": "B", "to": "C", "directed": true },
+        { "id": "eCD", "from": "C", "to": "D", "directed": true },
+        { "id": "eAE", "from": "A", "to": "E", "directed": true },
+        { "id": "eED", "from": "E", "to": "D", "directed": true }
+      ]
+    },
+    "dynamicSteps": [
+      { "id": "s1", "caption": "入度为 0 的只有 A，先输出 A", "detail": "拓扑排序每次取入度 0 顶点；初始仅 A 入度 0。", "focus": ["A"], "highlight": ["eAB", "eAE"] },
+      { "id": "s2", "caption": "删 A 后 B、E 入度 0，可任选；先 B 再 E", "detail": "移除 A 的出边后 B 与 E 均入度 0，体现拓扑序不唯一。", "focus": ["B", "E"], "highlight": ["eBC"] },
+      { "id": "s3", "caption": "接着 C（B 已出），最后 D（C、E 均已出）", "detail": "得 A,B,E,C,D；验证每条边起点先于终点。", "added": ["C", "D"], "highlight": ["eCD", "eED"] }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "A, B, E, C, D" },
+      { "id": "opt-b", "label": "B", "textMd": "A, E, B, D, C" },
+      { "id": "opt-c", "label": "C", "textMd": "A, B, C, D, E" },
+      { "id": "opt-d", "label": "D", "textMd": "E, A, B, C, D" }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "拓扑序要求每条有向边起点排在终点前。\nA：A,B,E,C,D 满足全部 5 条边，合法。\nB 中 D 先于 C 违反 C→D；C 中 E 晚于 D 违反 E→D；D 中 E 先于 A 违反 A→E。\n避坑：拓扑序不唯一，但任一合法序都必须尊重所有边方向。",
+    "knowledgeIds": ["ds.graph.toposort"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研配图题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "figure", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-03",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 3,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "栈的合法出栈序列（配图·栈顶动态）",
+    "stemText": "元素 1,2,3,4,5 依次入栈（入栈过程中可随时出栈）。下列不可能的出栈序列是（ ）。",
+    "figure": {
+      "kind": "stack",
+      "width": 700,
+      "height": 260,
+      "caption": "栈：后进先出，出栈只能从栈顶取",
+      "items": ["1", "2", "3", "4", "5"]
+    },
+    "dynamicSteps": [
+      { "id": "s1", "caption": "压入 1,2,3 后弹出 3", "detail": "出栈序列首元素 3 要求 1,2,3 先全部入栈。", "itemCount": 3, "focus": ["top"] },
+      { "id": "s2", "caption": "弹 3 后栈顶是 2", "detail": "此时栈内自底向上 1,2，栈顶=2。", "itemCount": 2, "focus": ["top"] },
+      { "id": "s3", "caption": "想接着弹 1？不行：1 被 2 压住", "detail": "选项 D 要求 3 之后出 1，但 2 仍在栈顶，违反 LIFO，故不可能。", "itemCount": 2, "highlight": ["top"] }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "3, 2, 1, 5, 4" },
+      { "id": "opt-b", "label": "B", "textMd": "1, 2, 3, 4, 5" },
+      { "id": "opt-c", "label": "C", "textMd": "4, 5, 3, 2, 1" },
+      { "id": "opt-d", "label": "D", "textMd": "3, 1, 2, 5, 4" }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "栈 LIFO：某元素出栈时，比它先入栈且尚未出栈的元素必须按逆序随后出栈。\nD 中 3 先出，说明 1,2 已入栈且 2 在 1 之上；接下来只能先出 2 再出 1，不可能先出 1。故 D 不可能。\nA、B、C 均可构造合法入出栈操作序列。",
+    "knowledgeIds": ["ds.stack.basic"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研配图题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "figure", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-04",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 4,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "8 位补码表示（配图·位段逐位高亮）",
+    "stemText": "十进制数 -5 的 8 位补码表示是（ ）。",
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 150,
+      "caption": "补码推导：原码取反加一（符号位参与）",
+      "bits": [
+        { "label": "+5 原码", "cells": ["0", "0", "0", "0", "0", "1", "0", "1"] },
+        { "label": "按位取反", "cells": ["1", "1", "1", "1", "1", "0", "1", "0"] },
+        { "label": "末位 +1", "cells": ["1", "1", "1", "1", "1", "0", "1", "1"] }
+      ]
+    },
+    "dynamicSteps": [
+      { "id": "s1", "caption": "先写 +5 的原码 00000101", "detail": "正数原码=补码=本身。", "bitFocus": [5, 7] },
+      { "id": "s2", "caption": "负数补码：各位取反得 11111010", "detail": "符号位也参与取反。", "bitFocus": [0, 1, 2, 3, 4, 6] },
+      { "id": "s3", "caption": "末位加 1 得 11111011", "detail": "[-5]补 = 11111011。", "bitFocus": [7] }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "11111011" },
+      { "id": "opt-b", "label": "B", "textMd": "10000101" },
+      { "id": "opt-c", "label": "C", "textMd": "11111010" },
+      { "id": "opt-d", "label": "D", "textMd": "00000101" }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "负数补码 = 对应正数原码按位取反后末位加 1。\n+5=00000101 → 取反 11111010 → +1 = 11111011。\n避坑：B 是 -5 的原码；C 是反码（漏加 1）；D 是 +5。",
+    "knowledgeIds": ["co.complement"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研配图题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "figure", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-05",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 5,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "直接映射 Cache 行号计算（配图·表格定位）",
+    "stemText": "某直接映射 Cache 共 4 行，主存块号对 4 取模决定 Cache 行号。主存第 13 块应装入 Cache 的第几行（ ）？",
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 260,
+      "caption": "直接映射：Cache 行号 = 主存块号 mod 行数",
+      "cols": ["主存块号", "mod 4", "Cache 行号"],
+      "rows": [
+        ["4", "0", "0"],
+        ["5", "1", "1"],
+        ["9", "1", "1"],
+        ["13", "1", "1"],
+        ["14", "2", "2"]
+      ]
+    },
+    "dynamicSteps": [
+      { "id": "s1", "caption": "直接映射规则：行号 = 块号 mod 4", "detail": "每个主存块只能放入唯一一行。", "cellFocus": [[0, 1]] },
+      { "id": "s2", "caption": "13 mod 4 = 1", "detail": "13 = 4×3 + 1，余数 1。", "cellFocus": [[3, 0], [3, 1]] },
+      { "id": "s3", "caption": "故装入第 1 行", "detail": "与块 5、9 冲突同一行（直接映射的冲突特点）。", "cellFocus": [[3, 2]] }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "0" },
+      { "id": "opt-b", "label": "B", "textMd": "1" },
+      { "id": "opt-c", "label": "C", "textMd": "2" },
+      { "id": "opt-d", "label": "D", "textMd": "3" }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "直接映射下 Cache 行号 = 主存块号 mod Cache 行数 = 13 mod 4 = 1。\n避坑：不要与全相联（可放任意行）或组相联（先 mod 组数再组内任选）混淆；本题行数=组数=4。",
+    "knowledgeIds": ["co.cache.mapping"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研配图题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "figure", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-06",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 6,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "页式存储地址转换（配图·页表定位）",
+    "stemText": "页式存储页面大小 1KB，页表如下（页号→块号）。逻辑地址 2500 对应的物理地址是（ ）。",
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 200,
+      "caption": "页表：物理地址 = 块号×页大小 + 页内偏移",
+      "cols": ["页号", "块号"],
+      "rows": [ ["0", "2"], ["1", "4"], ["2", "6"], ["3", "8"] ]
+    },
+    "dynamicSteps": [
+      { "id": "s1", "caption": "页号 = 2500 / 1024 = 2", "detail": "整除得页号，余数为页内偏移。", "cellFocus": [[2, 0]] },
+      { "id": "s2", "caption": "偏移 = 2500 mod 1024 = 452", "detail": "2500 = 2×1024 + 452。", "cellFocus": [[2, 0]] },
+      { "id": "s3", "caption": "查页表页 2→块 6，物理 = 6×1024+452 = 6596", "detail": "块号替换页号，偏移不变。", "cellFocus": [[2, 1]] }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "6596" },
+      { "id": "opt-b", "label": "B", "textMd": "452" },
+      { "id": "opt-c", "label": "C", "textMd": "2500" },
+      { "id": "opt-d", "label": "D", "textMd": "8644" }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "页号=⌊2500/1024⌋=2，偏移=2500-2×1024=452；查表页 2 对应块 6；物理地址=6×1024+452=6596。\n避坑：B 只是偏移；C 是逻辑地址本身；D 误用块 8。页式转换偏移量保持不变，只换页号→块号。",
+    "knowledgeIds": ["os.paging.address"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研配图题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "figure", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-07",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 7,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "停等协议丢包时接收方行为（配图·时序动态）",
+    "stemText": "停止-等待协议中，发送方发出的数据帧 1 在途中丢失。此时接收方会（ ）。",
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 280,
+      "caption": "时序：丢包不产生接收事件，靠发送方超时重传",
+      "lanes": ["发送方", "接收方"],
+      "events": [
+        { "from": 0, "to": 1, "y": 60, "label": "数据帧0", "kind": "ok" },
+        { "from": 1, "to": 0, "y": 92, "label": "ACK0", "kind": "ack" },
+        { "from": 0, "to": 1, "y": 130, "label": "数据帧1(丢失)", "kind": "loss" },
+        { "from": 0, "to": 1, "y": 190, "label": "超时重传帧1", "kind": "retry" },
+        { "from": 1, "to": 0, "y": 222, "label": "ACK1", "kind": "ack" }
+      ]
+    },
+    "dynamicSteps": [
+      { "id": "s1", "caption": "帧0 正常送达并确认", "detail": "停等：发一帧等一确认。", "stage": 2 },
+      { "id": "s2", "caption": "帧1 中途丢失：接收方根本没收到", "detail": "丢包不触发接收事件，接收方不会回 ACK 也不会回 NAK（停等无 NAK）。", "stage": 3 },
+      { "id": "s3", "caption": "发送方 RTO 超时后重传帧1", "detail": "可靠性由发送方超时重传保证，而非接收方主动索取。", "stage": 5 }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "立即返回 ACK1" },
+      { "id": "opt-b", "label": "B", "textMd": "不产生任何接收事件，静默等待" },
+      { "id": "opt-c", "label": "C", "textMd": "返回 NAK 要求重传" },
+      { "id": "opt-d", "label": "D", "textMd": "主动重传帧1" }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "帧在途中丢失意味着接收方未收到该帧，因此不会有任何接收事件，也不会发 ACK/NAK；停等协议靠发送方超时重传恢复。\n避坑：A 需先收到帧1；C 停等协议通常不用 NAK；D 重传是发送方职责。",
+    "knowledgeIds": ["cn.arq.stopwait"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研配图题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "figure", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-08",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 8,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "/26 子网可用主机数（配图·掩码位段）",
+    "stemText": "某子网掩码为 /26（第 4 字节高 2 位为 1）。该子网内可分配给主机的地址数为（ ）。",
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "/26：第 4 字节前 2 位网络位，后 6 位主机位",
+      "bits": [ { "label": "第4字节", "cells": ["1", "1", "0", "0", "0", "0", "0", "0"] } ]
+    },
+    "dynamicSteps": [
+      { "id": "s1", "caption": "/26 → 主机位 = 32-26 = 6", "detail": "掩码第 4 字节 11000000，后 6 位为主机位。", "bitFocus": [0, 1] },
+      { "id": "s2", "caption": "6 位主机位共 2^6 = 64 个地址", "detail": "含全 0 网络地址与全 1 广播地址。", "bitFocus": [2, 3, 4, 5, 6, 7] },
+      { "id": "s3", "caption": "去掉网络号与广播地址：64-2 = 62", "detail": "可分配主机地址 = 2^6 - 2 = 62。", "bitFocus": [2, 7] }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "62" },
+      { "id": "opt-b", "label": "B", "textMd": "64" },
+      { "id": "opt-c", "label": "C", "textMd": "30" },
+      { "id": "opt-d", "label": "D", "textMd": "126" }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "/26 主机位 6 位，地址总数 2^6=64；扣除全 0（网络地址）与全 1（广播地址）得 62。\n避坑：B 未扣两个保留地址；C 是 /27 的结果；D 是 /25 的结果。",
+    "knowledgeIds": ["cn.subnet.mask"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研配图题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "figure", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-09",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 9,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "栈与队列性质判断（罗马数字组合）",
+    "stemText": "下列关于栈与队列的叙述中，正确的是（ ）。\nⅠ. 栈是后进先出（LIFO）的线性表\nⅡ. 队列是先进先出（FIFO）的线性表\nⅢ. 栈只能顺序存储，队列只能链式存储\nⅣ. 循环队列是为克服顺序队列“假溢出”而设计的",
+    "dynamicSteps": [
+      { "id": "s1", "caption": "Ⅰ 正确：栈 LIFO", "detail": "栈限定表尾插入删除，后进先出。" },
+      { "id": "s2", "caption": "Ⅱ 正确：队列 FIFO", "detail": "队尾入、队头出，先进先出。" },
+      { "id": "s3", "caption": "Ⅲ 错误：两者都可顺序或链式", "detail": "存储结构与逻辑结构无关，栈/队列均可顺序或链式实现。" },
+      { "id": "s4", "caption": "Ⅳ 正确：循环队列解决假溢出", "detail": "取模复用队头空位，避免假溢出。" },
+      { "id": "s5", "caption": "结论：仅 Ⅰ、Ⅱ、Ⅳ 正确", "detail": "选含 ⅠⅡⅣ 的选项。" }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "仅 Ⅰ、Ⅱ、Ⅲ" },
+      { "id": "opt-b", "label": "B", "textMd": "仅 Ⅰ、Ⅱ、Ⅳ" },
+      { "id": "opt-c", "label": "C", "textMd": "仅 Ⅱ、Ⅲ、Ⅳ" },
+      { "id": "opt-d", "label": "D", "textMd": "Ⅰ、Ⅱ、Ⅲ、Ⅳ" }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "Ⅰ、Ⅱ 为栈/队列的基本定义，正确；Ⅳ 循环队列用取模复用空间克服假溢出，正确。\nⅢ 错：栈与队列都既可顺序也可链式存储，存储方式不受逻辑结构限制。\n故仅 Ⅰ、Ⅱ、Ⅳ 正确。",
+    "knowledgeIds": ["ds.stack.basic", "ds.queue.basic"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研罗马组合题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-10",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 10,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "Cache 与主存关系判断（罗马数字组合）",
+    "stemText": "下列关于 Cache 的叙述中，正确的是（ ）。\nⅠ. Cache 的作用是缓解 CPU 与主存的速度矛盾\nⅡ. Cache 命中时访问时间短于未命中\nⅢ. Cache 容量越大命中率一定越高，与替换算法无关\nⅣ. 写回法（write-back）只在块被替换时才写回主存",
+    "dynamicSteps": [
+      { "id": "s1", "caption": "Ⅰ 正确：速度缓冲", "detail": "Cache 利用局部性缓解 CPU-主存速度差。" },
+      { "id": "s2", "caption": "Ⅱ 正确：命中快", "detail": "命中访问 Cache 高速存储，未命中需访主存。" },
+      { "id": "s3", "caption": "Ⅲ 错误：命中率还受替换算法/映射影响", "detail": "容量增大通常提高命中率但非“一定”，且与算法、映射、块大小有关。" },
+      { "id": "s4", "caption": "Ⅳ 正确：写回法延迟写", "detail": "write-back 修改只改 Cache，替换时才写回。" },
+      { "id": "s5", "caption": "结论：仅 Ⅰ、Ⅱ、Ⅳ", "detail": "选 B 类组合。" }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "仅 Ⅰ、Ⅱ、Ⅲ" },
+      { "id": "opt-b", "label": "B", "textMd": "仅 Ⅰ、Ⅱ、Ⅳ" },
+      { "id": "opt-c", "label": "C", "textMd": "仅 Ⅰ、Ⅲ、Ⅳ" },
+      { "id": "opt-d", "label": "D", "textMd": "仅 Ⅱ、Ⅲ、Ⅳ" }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "Ⅰ、Ⅱ、Ⅳ 均正确。Ⅲ 的“一定”过于绝对：命中率还取决于映射方式、替换算法与块大小，且容量增大到一定程度后收益递减。\n故仅 Ⅰ、Ⅱ、Ⅳ。",
+    "knowledgeIds": ["co.cache.basic"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研罗马组合题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-11",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 11,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "死锁必要条件判断（罗马数字组合）",
+    "stemText": "下列属于死锁四个必要条件的是（ ）。\nⅠ. 互斥使用资源\nⅡ. 占有并等待\nⅢ. 可剥夺（抢占）\nⅣ. 循环等待",
+    "dynamicSteps": [
+      { "id": "s1", "caption": "Ⅰ 互斥：是必要条件", "detail": "资源一次仅一个进程使用。" },
+      { "id": "s2", "caption": "Ⅱ 占有并等待：是", "detail": "持有资源同时请求新资源。" },
+      { "id": "s3", "caption": "Ⅲ 可剥夺：不是（应为不可剥夺）", "detail": "必要条件是“不可剥夺”，可剥夺反而能破坏死锁。" },
+      { "id": "s4", "caption": "Ⅳ 循环等待：是", "detail": "存在进程-资源环形链。" },
+      { "id": "s5", "caption": "结论：Ⅰ、Ⅱ、Ⅳ", "detail": "选含 ⅠⅡⅣ 的选项。" }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "仅 Ⅰ、Ⅱ、Ⅲ" },
+      { "id": "opt-b", "label": "B", "textMd": "仅 Ⅰ、Ⅱ、Ⅳ" },
+      { "id": "opt-c", "label": "C", "textMd": "仅 Ⅰ、Ⅲ、Ⅳ" },
+      { "id": "opt-d", "label": "D", "textMd": "仅 Ⅱ、Ⅲ、Ⅳ" }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "死锁四必要条件：互斥、占有并等待、不可剥夺、循环等待。Ⅲ 写成“可剥夺”恰好相反，可剥夺是破坏死锁的手段而非条件。\n故 Ⅰ、Ⅱ、Ⅳ 正确。",
+    "knowledgeIds": ["os.deadlock.conditions"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研罗马组合题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-12",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 12,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "TCP 与 UDP 特性判断（罗马数字组合）",
+    "stemText": "下列关于 TCP 与 UDP 的叙述中，正确的是（ ）。\nⅠ. TCP 面向连接、提供可靠交付\nⅡ. UDP 无连接、不保证可靠交付\nⅢ. TCP 首部开销比 UDP 小\nⅣ. UDP 支持一对一、一对多、多对多通信",
+    "dynamicSteps": [
+      { "id": "s1", "caption": "Ⅰ 正确：TCP 面向连接可靠", "detail": "三次握手+确认重传保证可靠。" },
+      { "id": "s2", "caption": "Ⅱ 正确：UDP 无连接尽最大努力", "detail": "UDP 不保证顺序与到达。" },
+      { "id": "s3", "caption": "Ⅲ 错误：TCP 首部 20B+ > UDP 8B", "detail": "TCP 首部至少 20 字节，UDP 仅 8 字节。" },
+      { "id": "s4", "caption": "Ⅳ 正确：UDP 支持多播广播", "detail": "UDP 可一对多/多对多；TCP 仅点对点。" },
+      { "id": "s5", "caption": "结论：Ⅰ、Ⅱ、Ⅳ", "detail": "选 B。" }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "仅 Ⅰ、Ⅱ、Ⅲ" },
+      { "id": "opt-b", "label": "B", "textMd": "仅 Ⅰ、Ⅱ、Ⅳ" },
+      { "id": "opt-c", "label": "C", "textMd": "仅 Ⅰ、Ⅲ、Ⅳ" },
+      { "id": "opt-d", "label": "D", "textMd": "仅 Ⅱ、Ⅲ、Ⅳ" }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "Ⅰ、Ⅱ、Ⅳ 正确。Ⅲ 反了：TCP 首部最小 20 字节（含选项更大），UDP 固定 8 字节，TCP 开销更大。\n故仅 Ⅰ、Ⅱ、Ⅳ。",
+    "knowledgeIds": ["cn.tcp.udp"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研罗马组合题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-13",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 13,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "二叉树与 AVL 性质判断（罗马数字组合）",
+    "stemText": "下列关于二叉树的叙述中，正确的是（ ）。\nⅠ. 二叉树第 i 层至多有 2^(i-1) 个结点\nⅡ. 深度为 k 的二叉树至多有 2^k - 1 个结点\nⅢ. AVL 树任意结点左右子树高度差的绝对值不超过 1\nⅣ. 完全二叉树一定是满二叉树",
+    "dynamicSteps": [
+      { "id": "s1", "caption": "Ⅰ 正确：第 i 层至多 2^(i-1)", "detail": "二叉树每层结点数上限。" },
+      { "id": "s2", "caption": "Ⅱ 正确：深度 k 至多 2^k-1", "detail": "等比求和 1+2+...+2^(k-1)=2^k-1。" },
+      { "id": "s3", "caption": "Ⅲ 正确：AVL 平衡因子 |BF|≤1", "detail": "AVL 定义即平衡因子绝对值不超过 1。" },
+      { "id": "s4", "caption": "Ⅳ 错误：完全≠满", "detail": "满二叉树必完全，但完全二叉树最后一层可不满。" },
+      { "id": "s5", "caption": "结论：Ⅰ、Ⅱ、Ⅲ", "detail": "选 A。" }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "仅 Ⅰ、Ⅱ、Ⅲ" },
+      { "id": "opt-b", "label": "B", "textMd": "仅 Ⅰ、Ⅱ、Ⅳ" },
+      { "id": "opt-c", "label": "C", "textMd": "仅 Ⅰ、Ⅲ、Ⅳ" },
+      { "id": "opt-d", "label": "D", "textMd": "仅 Ⅱ、Ⅲ、Ⅳ" }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "Ⅰ、Ⅱ 为二叉树结点上限公式；Ⅲ 为 AVL 平衡条件，均正确。Ⅳ 反了：满二叉树一定是完全二叉树，但完全二叉树允许最后一层不满，故不一定是满二叉树。\n故仅 Ⅰ、Ⅱ、Ⅲ。",
+    "knowledgeIds": ["ds.tree.properties", "ds.avl.balance"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研罗马组合题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-14",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 14,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "指令流水线特性判断（罗马数字组合）",
+    "stemText": "下列关于指令流水线的叙述中，正确的是（ ）。\nⅠ. 流水线提高的是吞吐率而非单条指令的执行时间\nⅡ. 流水线各段时间应尽量相等以减少瓶颈\nⅢ. 数据相关可通过旁路（转发）完全消除所有停顿\nⅣ. 流水线深度增加会加大相关与断流开销",
+    "dynamicSteps": [
+      { "id": "s1", "caption": "Ⅰ 正确：吞吐率提升", "detail": "单条指令延迟不变甚至略增，单位时间完成指令数增加。" },
+      { "id": "s2", "caption": "Ⅱ 正确：段均衡", "detail": "最长段决定时钟周期，均衡可减少瓶颈。" },
+      { "id": "s3", "caption": "Ⅲ 错误：旁路不能消除所有停顿", "detail": "load-use 相关即使有旁路仍需停顿一拍。" },
+      { "id": "s4", "caption": "Ⅳ 正确：深流水代价", "detail": "深度增加使分支/相关惩罚与断流开销增大。" },
+      { "id": "s5", "caption": "结论：Ⅰ、Ⅱ、Ⅳ", "detail": "选 B。" }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "仅 Ⅰ、Ⅱ、Ⅲ" },
+      { "id": "opt-b", "label": "B", "textMd": "仅 Ⅰ、Ⅱ、Ⅳ" },
+      { "id": "opt-c", "label": "C", "textMd": "仅 Ⅰ、Ⅲ、Ⅳ" },
+      { "id": "opt-d", "label": "D", "textMd": "仅 Ⅱ、Ⅲ、Ⅳ" }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "Ⅰ、Ⅱ、Ⅳ 正确。Ⅲ 的“完全消除所有停顿”错误：load-use 数据相关即便有 forwarding 也需插入一个气泡。\n故仅 Ⅰ、Ⅱ、Ⅳ。",
+    "knowledgeIds": ["co.pipeline.basic"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研罗马组合题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-15",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 15,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "分页与分段区别判断（罗马数字组合）",
+    "stemText": "下列关于分页与分段的叙述中，正确的是（ ）。\nⅠ. 页是物理单位，段是逻辑单位\nⅡ. 页大小固定，段长度不固定\nⅢ. 分页存在外碎片，分段存在内碎片\nⅣ. 分段便于共享与保护",
+    "dynamicSteps": [
+      { "id": "s1", "caption": "Ⅰ 正确：页物理/段逻辑", "detail": "页为系统管理物理内存划分，段按用户逻辑划分。" },
+      { "id": "s2", "caption": "Ⅱ 正确：页定长/段变长", "detail": "页大小由系统定，段长由逻辑决定。" },
+      { "id": "s3", "caption": "Ⅲ 错误：说反了", "detail": "分页有内碎片（最后一页不满），分段有外碎片（段间空隙）。" },
+      { "id": "s4", "caption": "Ⅳ 正确：段便于共享保护", "detail": "段按逻辑整体共享/设权限更自然。" },
+      { "id": "s5", "caption": "结论：Ⅰ、Ⅱ、Ⅳ", "detail": "选 B。" }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "仅 Ⅰ、Ⅱ、Ⅲ" },
+      { "id": "opt-b", "label": "B", "textMd": "仅 Ⅰ、Ⅱ、Ⅳ" },
+      { "id": "opt-c", "label": "C", "textMd": "仅 Ⅰ、Ⅲ、Ⅳ" },
+      { "id": "opt-d", "label": "D", "textMd": "仅 Ⅱ、Ⅲ、Ⅳ" }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "Ⅰ、Ⅱ、Ⅳ 正确。Ⅲ 把碎片类型说反：分页产生内碎片（页内剩余），分段产生外碎片（段间难以利用的小空闲区）。\n故仅 Ⅰ、Ⅱ、Ⅳ。",
+    "knowledgeIds": ["os.paging.segment"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研罗马组合题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "answer"] } ]
+  },
+  {
+    "id": "408-VIS-16",
+    "revision": 1,
+    "examYear": 0,
+    "slot": 16,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "original",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "original_cleared",
+    "title": "IP 与 ARP 功能判断（罗马数字组合）",
+    "stemText": "下列关于网络层协议的叙述中，正确的是（ ）。\nⅠ. IP 提供尽最大努力交付的无连接服务\nⅡ. ARP 用于由 IP 地址解析 MAC 地址\nⅢ. ICMP 报文直接封装在 IP 数据报中\nⅣ. ARP 请求以广播方式发送",
+    "dynamicSteps": [
+      { "id": "s1", "caption": "Ⅰ 正确：IP 无连接尽最大努力", "detail": "IP 不保证可靠、顺序。" },
+      { "id": "s2", "caption": "Ⅱ 正确：ARP IP→MAC", "detail": "地址解析协议完成 IP 到硬件地址映射。" },
+      { "id": "s3", "caption": "Ⅲ 正确：ICMP 封装于 IP", "detail": "ICMP 作为 IP 载荷（协议号 1）。" },
+      { "id": "s4", "caption": "Ⅳ 正确：ARP 请求广播", "detail": "请求广播、应答单播。" },
+      { "id": "s5", "caption": "结论：Ⅰ、Ⅱ、Ⅲ、Ⅳ 全对", "detail": "选 D。" }
+    ],
+    "options": [
+      { "id": "opt-a", "label": "A", "textMd": "仅 Ⅰ、Ⅱ、Ⅲ" },
+      { "id": "opt-b", "label": "B", "textMd": "仅 Ⅰ、Ⅱ、Ⅳ" },
+      { "id": "opt-c", "label": "C", "textMd": "仅 Ⅱ、Ⅲ、Ⅳ" },
+      { "id": "opt-d", "label": "D", "textMd": "Ⅰ、Ⅱ、Ⅲ、Ⅳ" }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "四条均正确：IP 无连接尽最大努力；ARP 解析 IP→MAC 且请求广播、应答单播；ICMP 报文封装在 IP 数据报内（协议字段=1）。\n故全选 D。注意与“ICMP 封装在 TCP/UDP”这类常见错误区分。",
+    "knowledgeIds": ["cn.ip.arp.icmp"],
+    "sources": [ { "sourceId": "doubao-original-vis", "label": "豆包自研罗马组合题", "upstreamGroup": "original", "capturedAt": "2026-12-24T10:00:00+08:00", "covers": ["stem", "answer"] } ]
+  }
+]

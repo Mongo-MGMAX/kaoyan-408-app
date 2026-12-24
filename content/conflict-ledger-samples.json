@@ -1,0 +1,179 @@
+[
+  {
+    "questionId": "408-2024-46",
+    "examYear": 2024,
+    "slot": 46,
+    "subject": "OS",
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": {
+      "stem": "gray-recall-compilation",
+      "analysis": "self-written-required",
+      "note": "机构解析文字受著作权保护，本台账仅记录差异事实用于校对，APP 内解析一律自研重写；高校托管 PDF 不等于官方授权，仅作高置信参照"
+    },
+    "conflictField": "acceptedSolutions.structure",
+    "sources": [
+      {
+        "sourceId": "xit-pdf-2024",
+        "url": "https://www.xit.edu.cn/_upload/article/files/c1/ce/26986f79493495bbaacba9738587/a8cb9e6f-c4a0-4c42-a4b1-b1d78afc8e77.pdf",
+        "locator": "第46题【解析】(1)(2)(3)",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "upstreamGroup": "xit-edu",
+        "covers": ["answer", "analysis"]
+      },
+      {
+        "sourceId": "ezeroot-pdf-2024",
+        "url": "https://eze-root.github.io/408/_downloads/776a6d5e208c89f203b885b658c50a89/2024-408-answers.pdf",
+        "locator": "46. (8分) (1)(2)(3)",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "upstreamGroup": "eze-root",
+        "covers": ["answer", "analysis"]
+      },
+      {
+        "sourceId": "csgraduates-2024",
+        "url": "https://csgraduates.com/study_methods/408quiz/2024/",
+        "locator": "第46题 信号量解答段",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "upstreamGroup": "csgraduates",
+        "covers": ["stem", "answer", "analysis"]
+      }
+    ],
+    "candidates": [
+      {
+        "id": "A",
+        "summary": "分问处理：(2) 同步信号量 S=0，P1 执行 C1 写缓冲区 B 后 signal(S)，P2 执行 C2 前 wait(S)；(3) 互斥信号量 mutex=1，仅包裹临界区 C3",
+        "supportedBy": ["xit-pdf-2024", "ezeroot-pdf-2024"]
+      },
+      {
+        "id": "B",
+        "summary": "mutex+full 混合方案：将 wait(mutex) 置于 C1 之前，同步与互斥未按小问分离，临界区扩大",
+        "supportedBy": ["csgraduates-2024"]
+      }
+    ],
+    "resolution": "A",
+    "resolutionReason": "题目明确要求 (2) 写同步伪代码、(3) 写互斥伪代码且临界区尽可能小。B 方案混淆同步/互斥职责并把 C1 整体纳入互斥临界区，与题意不符；A 与机构托管 PDF 及独立答案 PDF 双源一致，判 A 为规范解。",
+    "acceptedSolutions": {
+      "equivalenceRule": "按职责结构判等价，不按变量名：(2) 必须存在初值 0 的同步信号量，P1 写 B 后 signal、P2 读 B 前 wait；(3) 必须存在初值 1 的互斥信号量且仅包裹 C3。信号量命名、P/V 与 wait/signal 记法、语句等价变形均视为同一解。",
+      "autoGrading": "structure-check-only",
+      "note": "综合题人工/结构判分，禁止按变量名字符串匹配判错"
+    },
+    "version": "1.0.0"
+  },
+  {
+    "questionId": "408-2024-47",
+    "examYear": 2024,
+    "slot": 47,
+    "subQuestion": "(3)",
+    "subject": "CN",
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": {
+      "stem": "gray-recall-compilation",
+      "analysis": "self-written-required",
+      "note": "同上"
+    },
+    "conflictField": "answer.completeness",
+    "sources": [
+      {
+        "sourceId": "ezeroot-pdf-2024",
+        "url": "https://eze-root.github.io/408/_downloads/776a6d5e208c89f203b885b658c50a89/2024-408-answers.pdf",
+        "locator": "47. (9分) (3)",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "upstreamGroup": "eze-root",
+        "covers": ["answer", "analysis"]
+      },
+      {
+        "sourceId": "brushup-2024",
+        "url": "https://bu.cnies.org/posts/graduate-entrance/408/real/2024-408/",
+        "locator": "题目47 解析（3）：210.2.3.0/24 与 210.2.4.0/24 分别推演",
+        "capturedAt": "2026-12-22T10:05:00+08:00",
+        "upstreamGroup": "brushup",
+        "covers": ["stem", "figure", "answer", "analysis"]
+      },
+      {
+        "sourceId": "noobdream-2024",
+        "url": "https://noobdream.com/Practice/exam_solution/13810/",
+        "locator": "第47题（3）解析段",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "upstreamGroup": "noobdream",
+        "covers": ["answer", "analysis"]
+      },
+      {
+        "sourceId": "pgcode-2024",
+        "url": "https://pgcode.cn/exams/408/years/2024/preview",
+        "locator": "第47题（3）",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "upstreamGroup": "shuatigo-pgcode-family(suspected)",
+        "covers": ["stem", "answer", "analysis"]
+      }
+    ],
+    "candidates": [
+      {
+        "id": "A",
+        "summary": "双值双网络：到 210.2.3.0/24 至少 30s（R14 直连，1 轮传播）；到 210.2.4.0/24 至少 60s（R11 距 R16 三跳，需 2 轮后续交换）",
+        "supportedBy": ["ezeroot-pdf-2024", "brushup-2024"]
+      },
+      {
+        "id": "B",
+        "summary": "仅给出『至少需要 60s』单值，未区分两个目的网络（覆盖不全/易被误读为两网络均 60s）",
+        "supportedBy": ["noobdream-2024", "pgcode-2024"]
+      }
+    ],
+    "resolution": "A",
+    "resolutionReason": "小问(3)原文并列询问两个网络，答案必须成对给出且映射正确。B 类来源只展开 210.2.4.0/24 的推演，属覆盖缺口而非数学错误；以双源完整推演 A 为准。RIP 每 30s 交换一轮：t=0 初始交换后，210.2.3.0/24 需再 1 轮（30s）覆盖 R11~R16，210.2.4.0/24 需再 2 轮（60s）。",
+    "acceptedSolutions": {
+      "equivalenceRule": "必须同时给出 30s 与 60s 且与网络前缀正确对应；推演路径表述可不同（按轮次或按路由器逐跳），结论一致即等价。只答单值判不完整，不得给满分。",
+      "autoGrading": "structure-check-only"
+    },
+    "version": "1.0.0"
+  },
+  {
+    "questionId": "408-2026-17",
+    "examYear": 2026,
+    "slot": 17,
+    "subject": "CO",
+    "origin": "recall",
+    "reviewStatus": "disputed",
+    "rightsStatus": {
+      "stem": "gray-recall-compilation",
+      "analysis": "self-written-required",
+      "note": "争议分析视频为第三方创作，仅引用其观点结论，不搬运视频文案"
+    },
+    "conflictField": "answer.validity",
+    "sources": [
+      {
+        "sourceId": "ezeroot-pdf-2026",
+        "url": "https://eze-root.github.io/408/_downloads/0f764295ea52b494feedf7f73bc11785/2026-408-answers.pdf",
+        "locator": "单项选择题答案表 第17题 = A",
+        "capturedAt": "2026-12-22T10:03:00+08:00",
+        "upstreamGroup": "eze-root",
+        "covers": ["answer"]
+      },
+      {
+        "sourceId": "bilibili-dispute-2026-17",
+        "url": "https://www.bilibili.com/video/BV1ZeUPzLEgr/",
+        "locator": "视频简介：『2026年考研408第17题的参考答案是A，仅Ⅰ、Ⅱ』；作者用 Z80 RET / RISC-V JALR / M68000 TRAPV 等真实 ISA 论证选项Ⅲ在特定实现下可成立，质疑命题严谨性（标签含『命题事故』）",
+        "capturedAt": "2026-12-22T10:03:00+08:00",
+        "upstreamGroup": "bilibili-independent-creator",
+        "covers": ["answer-dispute", "analysis"]
+      }
+    ],
+    "candidates": [
+      {
+        "id": "A",
+        "summary": "参考答案 A（仅Ⅰ、Ⅱ）：按 408 考纲模型机语境，『按存放顺序执行』不涵盖返回/跳转类指令行为",
+        "supportedBy": ["ezeroot-pdf-2026", "bilibili-dispute-2026-17(转述参考答案)"]
+      },
+      {
+        "id": "B",
+        "summary": "争议观点：选项Ⅲ在真实 ISA（如 Z80 CALL/RET 栈行为）下可构造成立情形，题目限定条件不足，参考答案所需前提未写明",
+        "supportedBy": ["bilibili-dispute-2026-17"]
+      }
+    ],
+    "resolution": "provisional-A",
+    "resolutionReason": "主流参考答案一致为 A，且考试语境按考纲模型机理解；但存在公开、可复核的命题严谨性异议（真实 ISA 反例）。无法由现有来源终裁，保留 A 为暂定答案，整题标记 disputed：禁自动判分，UI 争议抽屉双列展示 A 与异议论点，待教研复核或更多独立源出现后改判。改判时锁定旧卷版本、重评追加记录并保留原分。",
+    "acceptedSolutions": null,
+    "autoGrading": "disabled",
+    "version": "0.9.0-provisional"
+  }
+]

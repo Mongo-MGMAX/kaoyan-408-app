@@ -1,0 +1,4721 @@
+[
+  {
+    "id": "408-2025-01",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 1,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "双重循环的时间复杂度",
+    "stemText": "以下 C 代码的时间复杂度是（ ）。",
+    "codeSnippet": "int count = 0;\nfor (int i = 0; i*i < n; i++)\n    for (int j = 0; j < i; j++)\n        count++;",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "O(log2 n)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "O(n)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "O(n log2 n)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "O(n²)"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "外层条件 i²<n → i 最大约 √n；内层执行 i 次。总次数=0+1+2+…+(√n-1)≈(√n)²/2=n/2，即 O(n)。避坑：看到双重循环就选 O(n²) 是惯性错误，要把外层实际上界 √n 代入求和。",
+    "knowledgeIds": [
+      "ds.complexity"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "code",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-02",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 2,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "容量受限栈的括号匹配",
+    "stemText": "对于括号匹配问题，符号栈初始为空，容量为 3，下列表达式不能实现匹配的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "(a+[b+(c+d)e]+f)+g-h"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "[a*((b+c)/(d-e)+f/g)]-h"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "[a*(b-(c-d)*e/(f+g))-h]"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "[a-(b+[c*(d+e)-f]+g+h)]"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "栈深=扫描过程中未匹配左括号的最大个数。A/B/C 最深嵌套均为 3 层，恰好不超容量。D 中 [a-(b+[c*(d+e)… 出现 [ ( [ ( 四层同时未匹配，栈深达 4>3，无法实现。避坑：数的是『同时压栈』的最大深度，不是括号总数。",
+    "knowledgeIds": [
+      "ds.stack.bracket"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "stack",
+      "width": 700,
+      "height": 220,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "items": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "压入 a,b,c",
+        "detail": "LIFO。",
+        "itemCount": 3,
+        "focus": [
+          "top"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "弹出栈顶 c",
+        "detail": "后进先出。",
+        "itemCount": 2,
+        "highlight": [
+          "top"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-03",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 3,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "二叉树顺序存储的合法性",
+    "stemText": "若二叉树的节点值均为正整数，采用顺序存储方式保存在数组 R 中（下标从 0 开始），用 -1 表示节点不存在，则下列数组中，不能表示一棵二叉树的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "R[] = {20, 15, 40, -1, -1, 35}"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "R[] = {15, 40, 10, 18, 35, -1, -1}"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "R[] = {15, 40, 10, -1, -1, -1, 12}"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "R[] = {17, 20, 35, -1, 18, 45, -1, -1, 19, 27}"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "顺序存储规则：下标 i 的结点，其父结点下标为 ⌊(i-1)/2⌋；除根外，任何存在的结点其父结点必须存在。D 中下标 8 的值为 19，其父结点下标 ⌊7/2⌋=3 处是 -1（不存在），『孤儿结点』非法。A/B/C 逐项验证父结点均存在。避坑：C 选项下标 6 的 12 父结点是下标 2 的 10，合法——别被 -1 的个数迷惑。",
+    "knowledgeIds": [
+      "ds.tree.storage"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer",
+          "figure"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 240,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "r",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "id": "rr",
+          "label": "R",
+          "x": 500,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "l"
+        },
+        {
+          "from": "r",
+          "to": "rr"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "根与左右子树",
+        "detail": "递归结构。",
+        "focus": [
+          "r"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "平衡/遍历关注子树",
+        "detail": "按考点高亮。",
+        "focus": [
+          "l",
+          "rr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-04",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 4,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "二叉树与森林的性质辨析",
+    "stemText": "下列关于二叉树及森林的叙述中，正确的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "完全二叉树不存在度为 1 的结点"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "任意一个森林可以转换为一棵二叉树"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "二叉树的分支结点个数比叶结点个数少"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "链式树的根中保存的是最先计算的运算符"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "森林→二叉树有标准『左孩子右兄弟』转换法，任意森林都可转换，B 对。A：完全二叉树可以有 1 个度为 1 的结点（如只有 2 个结点时根的度为 1）；C：n0=n2+1，分支结点=n2+n1，当 n1 足够大时分支结点可多于叶子；D：表达式树的根是最后计算的运算符。避坑：完全二叉树度为1的结点『最多一个』而非『没有』。",
+    "knowledgeIds": [
+      "ds.tree.forest"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 240,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "r",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "id": "rr",
+          "label": "R",
+          "x": 500,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "l"
+        },
+        {
+          "from": "r",
+          "to": "rr"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "根与左右子树",
+        "detail": "递归结构。",
+        "focus": [
+          "r"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "平衡/遍历关注子树",
+        "detail": "按考点高亮。",
+        "focus": [
+          "l",
+          "rr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-05",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 5,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "哈夫曼编码长度统计",
+    "stemText": "设字符集 S 包含 7 个字符，各字符出现的频次分别是 2, 3, 4, 6, 8, 10, 11。为 S 中的各字符构造哈夫曼编码，编码长度不小于 3 的字符个数是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "4"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "5"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "构造过程：2+3=5；4+5=9；6+8=14；9+10=19；11+14=25；19+25=44。各字符深度：10、11 为 2；4、6、8 为 3；2、3 为 4。编码长度≥3 的字符是 2,3,4,6,8 共 5 个。避坑：每轮必须选当前最小的两个权值合并（5 产生后要参与下一轮与 4 合并），顺序错了树形就错。",
+    "knowledgeIds": [
+      "ds.tree.huffman"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-06",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 6,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "图的基本性质辨析",
+    "stemText": "下列关于图的叙述中，正确的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "有向图必定存在入度为 0 的顶点"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "有向无环图的拓扑排序有序序列存在且唯一"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "各顶点的度均大于等于 2 的无向图必有回路"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "可用 BFS 算法求出带权图中的每一对顶点的最短路径"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "C 反证：若无回路则是树/森林，必有度≤1 的叶子，与所有顶点度≥2 矛盾，故必有回路。A 反例：有向环每个顶点入度都是 1；B：DAG 拓扑序列存在但某轮多个入度0顶点时不唯一；D：BFS 只适用无权（或等权）图，带权最短路要 Dijkstra/Floyd。避坑：『存在且唯一』要拆开验证。",
+    "knowledgeIds": [
+      "ds.graph.concept"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 220,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "A",
+          "x": 150,
+          "y": 70
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "x": 350,
+          "y": 70
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "x": 550,
+          "y": 70
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "x": 350,
+          "y": 170
+        }
+      ],
+      "edges": [
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "directed": true
+        },
+        {
+          "id": "bc",
+          "from": "b",
+          "to": "c",
+          "directed": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "directed": true
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "顶点与有向边",
+        "detail": "图结构。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "按算法推进高亮边",
+        "detail": "遍历/最短路/生成树。",
+        "highlight": [
+          "ab",
+          "bc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-07",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 7,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "分块查找的最优块长",
+    "stemText": "已知查找表中有 400 个元素，查找元素概率相同。采用分块查找法且均匀分块。若采用顺序查找法确定元素所在块，且块内也采用顺序查找法，为效率最高，每块包含元素应为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "10"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "20"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "25"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "设块长 s，块数 400/s，两级都顺序查找的平均查找长度约 (400/s+s)/2+常数，由均值不等式在 s=√400=20 时最小。避坑：结论『双顺序分块最优块长=√n』可直接记；若索引表用折半则结论不同。",
+    "knowledgeIds": [
+      "ds.search.block"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-08",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 8,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "4 阶 B 树的形态计数",
+    "stemText": "给 7 个不同的关键字，能够构成不同 4 阶 B 树的个数为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "7"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "9"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "10"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "4阶B树：每结点最多3个关键字，非根结点至少1个，所有叶在同一层。7个关键字的合法形态：①三层满形态（根1+第二层2结点各1+第三层4结点各1）1种；②两层：根1个、两子结点各3个 1种；根2个、三子结点关键字数(2,2,1)的排列3种+(3,1,1)的排列3种 共6种；根3个、四子结点各1个 1种。合计1+1+6+1=9。避坑：关键字互不相同但B树形态只关心各结点关键字个数的分配，且必须满足阶约束与叶同层。",
+    "knowledgeIds": [
+      "ds.search.btree"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 240,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "r",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "id": "rr",
+          "label": "R",
+          "x": 500,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "l"
+        },
+        {
+          "from": "r",
+          "to": "rr"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "根与左右子树",
+        "detail": "递归结构。",
+        "focus": [
+          "r"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "平衡/遍历关注子树",
+        "detail": "按考点高亮。",
+        "focus": [
+          "l",
+          "rr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-09",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 9,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "开放定址法的冲突与探查性质",
+    "stemText": "下列关于散列法处理冲突的叙述中，正确的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "只要散列表不满，线性探查再散列一定能找到一个空闲位置"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "只要散列表不满，二次探查再散列一定能找到一个空闲位置"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "线性探查再散列处理的冲突，一定是发生在同义词之间"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "二次探查再散列处理的冲突，一定是发生在非同义词之间"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "线性探查逐个遍历全表，只要表不满必能遇到空位，A 对。二次探查的探测序列可能只覆盖部分地址（与表长/装载因子有关），表不满也可能探不到空位，B 错。堆积现象使非同义词也会争夺同一位置：线性探查的冲突可发生在非同义词之间（C 错），二次探查同样可能处理同义词冲突（D 错）。避坑：同义词=初始散列地址相同；冲突≠同义词。",
+    "knowledgeIds": [
+      "ds.search.hash"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-10",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 10,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "最坏情况下元素移动最少的排序",
+    "stemText": "下列排序算法中，最坏情况下元素移动最少的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "冒泡排序"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "直接插入排序"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "快速排序"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "简单选择排序"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "简单选择排序每趟选出最值后最多交换一次（3次移动），n-1 趟总移动 O(n)，与初始序列无关。冒泡/插入最坏（逆序）移动 O(n²)，快排最坏也有大量交换。避坑：选择排序『比较次数固定 O(n²)、移动次数 O(n)』——本题问移动不是比较。",
+    "knowledgeIds": [
+      "ds.sort.select"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-11",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 11,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "由趟结果识别希尔排序",
+    "stemText": "对含 9 个关键字的初始序列进行排序，若序列的变化情况如下表所示，则采用的排序算法是（ ）。\n初始序列：5, 25, 40, 30, 10, 20, 45, 15, 35\n第 1 趟排序后：5, 10, 20, 30, 15, 35, 45, 25, 40\n第 2 趟排序后：5, 10, 15, 25, 20, 30, 40, 35, 45",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "希尔排序"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "基数排序"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "归并排序"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "折半插入排序"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "验证增量分组：第1趟后下标差3的子序列各自有序（如位置1,4,7：5,30,45；位置2,5,8：10,15,25；位置3,6,9：20,35,40），对应增量 d=3；第2趟后下标差2的子序列有序，对应 d=2。这是希尔排序的典型指纹。归并第1趟应相邻两两有序（不符），基数第1趟按个位有序（不符），折半插入第1趟只动前两个元素（不符）。避坑：识别题用『增量分组检验』最快。",
+    "knowledgeIds": [
+      "ds.sort.shell"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "table",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "kuaiyizhi-2025",
+        "label": "快易知",
+        "upstreamGroup": "shuatigo-pgcode-family(suspected)",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "covers": [
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 90,
+      "caption": "题干给定序列",
+      "cols": [
+        "#1",
+        "#2",
+        "#3",
+        "#4",
+        "#5",
+        "#6",
+        "#7",
+        "#8",
+        "#9"
+      ],
+      "rows": [
+        [
+          "5",
+          "25",
+          "40",
+          "30",
+          "10",
+          "20",
+          "45",
+          "15",
+          "35"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "sq-0",
+        "caption": "第 1 个元素 = 5",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "sq-1",
+        "caption": "第 2 个元素 = 25",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "sq-2",
+        "caption": "第 3 个元素 = 40",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "sq-3",
+        "caption": "第 4 个元素 = 30",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "sq-4",
+        "caption": "第 5 个元素 = 10",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "sq-5",
+        "caption": "第 6 个元素 = 20",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "sq-6",
+        "caption": "第 7 个元素 = 45",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "sq-7",
+        "caption": "第 8 个元素 = 15",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "id": "sq-8",
+        "caption": "第 9 个元素 = 35",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-12",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 12,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "short 负数转 unsigned int 的真值",
+    "stemText": "在 32 位计算机上执行下列 C 语言代码：则 ui 的真值为（ ）。（short 为 16 位）",
+    "codeSnippet": "short si = -32767;\nunsigned int ui = si;",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2^15 − 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2^15 + 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2^32 − 2^15 − 1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2^32 − 2^15 + 1"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "-32767 的 16 位补码为 8001H（符号位1）。转 32 位先符号扩展为 FFFF8001H，再按无符号解释：FFFF8001H = 2^32 − 7FFFH = 2^32 − (2^15−1) = 2^32 − 2^15 + 1。避坑：负数转无符号先符号扩展再重新解释，结果是个接近 2^32 的大数，不是简单变号。",
+    "knowledgeIds": [
+      "co.data.typecast",
+      "co.data.complement"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "code",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-13",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 13,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "IEEE754 单精度机器数求真值",
+    "stemText": "已知 float 型变量用 IEEE754 单精度浮点数格式表示。若 float 型变量 x 的机器数为 4730 0000H，则 x 的值为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0.375×2^14"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1.375×2^14"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0.375×2^15"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1.375×2^15"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "47300000H=0 10001110 0110…0B：符号0；阶码10001110B=142，真值指数=142−127=15；尾数011…加隐藏位1得1.011B=1.375。故 x=1.375×2^15。避坑：规格化数尾数有隐藏的『1.』，写成 0.375 是忘了隐藏位；阶码要减偏置127。",
+    "knowledgeIds": [
+      "co.data.ieee754"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-14",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 14,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "8 位补码减法与 OF 标志",
+    "stemText": "假设 8 位字长的计算机中，两个带符号整数 x 和 y 的补码表示分别为 [x]补=A3H，[y]补=75H，则通过补码加减运算器得到的 x−y 的值及 OF 标志分别为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "24, 0"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "24, 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "46, 0"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "46, 1"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "x=A3H=−93，y=75H=+117，x−y=−210 超出 8 位补码范围 [−128,127]，必溢出 OF=1。机器运算：x−y=x+[−y]补=A3H+8BH=(1)2EH，截断得 2EH=46。故结果 46、OF=1。避坑：OF 判据是『最高位进位⊕次高位进位』或『负−正=正』，不是看有没有进位（那是CF）。",
+    "knowledgeIds": [
+      "co.alu.flags",
+      "co.data.complement"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:40:00+08:00",
+        "covers": [
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-15",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 15,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "结构体对齐与小端字节定位",
+    "stemText": "某 32 位计算机按字节编址，采用小端方式存放数据，编译器按边界对齐方式为下列 C 语言结构型数组变量 employee 分配存储空间。数组 employee 的起始地址为 0000A0B0H，employee[1].id 的机器数为 12345678H，问 56H 的地址是多少？（ ）",
+    "codeSnippet": "struct record {\n    int id;\n    char name[10];\n    int salary;\n} employee[200];",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0000 A0C3H"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0000 A0C4H"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0000 A0C5H"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "0000 A0C6H"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "对齐后结构体大小：id 4B + name 10B + 填充 2B（使 salary 按 4B 对齐）+ salary 4B = 20B。employee[1] 起始=A0B0H+20=A0C4H，即 id 的首地址。小端存放 12345678H：A0C4→78H、A0C5→56H、A0C6→34H、A0C7→12H，故 56H 在 0000A0C5H。避坑：①18B 要向上对齐到 20B；②小端『低位字节在低地址』，56H 是次低字节。",
+    "knowledgeIds": [
+      "co.data.alignment",
+      "co.data.endian"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "code",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-16",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 16,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "ISA 与微架构的分界",
+    "stemText": "下列选项中，由指令体系结构（ISA）规定的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "是否采用阵列乘法器"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "是否采用定长指令字格式"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "是否采用微程序控制器"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "是否采用单总线数据通路"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "ISA 是软硬件接口，规定指令格式（含定长/变长）、操作码、寻址方式、寄存器数量等软件可见属性。乘法器结构、控制器实现方式、数据通路组织都是微架构（实现）层面的自由，软件不可见。避坑：判断口诀『编译器/程序员看得见的归 ISA，看不见的归实现』。",
+    "knowledgeIds": [
+      "co.isa"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-17",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 17,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "RISC 的特点辨析",
+    "stemText": "下列关于 RISC 的叙述中，错误的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "多采用硬连线方式实现控制器"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "通常采用 Load/Store 型指令设计风格"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "难以采用流水线数据通路实现微架构"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "多采用寄存器传递过程调用时的参数"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "RISC 指令定长、格式规整、功能简单，恰恰是最适合流水线的风格，『难以流水』说反了。硬连线控制器（快）、Load/Store（只有访存指令碰内存）、寄存器传参都是 RISC 标配。避坑：CISC 才是『指令复杂、变长、难以高效流水』的一方。",
+    "knowledgeIds": [
+      "co.isa.risc-cisc"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-18",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 18,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "CPI 与时钟周期的影响因素",
+    "stemText": "下列关于 CPI 和 CPU 时钟周期的叙述中，错误的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "不同类型指令的 CPI 可能不一样"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "程序的 CPI 与 Cache 缺失率无关"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "单周期 CPU 的时钟周期以最耗时指令所用的时间为准"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "流水线 CPU 的时钟周期以最长流水段所用时间为准"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "Cache 缺失会插入等待周期，直接抬高访存指令的实际周期数，因此程序 CPI 与缺失率密切相关，B 错。A：复杂指令周期多；C：单周期 CPU 所有指令一个周期完成，周期长度必须容纳最慢指令（通常是 load）；D：流水段节拍由最慢段决定。避坑：CPI 是『平均』值，任何拖慢个别指令的因素都会影响它。",
+    "knowledgeIds": [
+      "co.performance.cpi"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-19",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 19,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "数据通路与控制器的组成辨析",
+    "stemText": "下列关于 CPU 中的数据通路和控制器的叙述中，错误的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "通用寄存器组中应该包含程序计数器"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "控制器中一定包含指令操作码的译码电路"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "单周期 CPU 中的控制器比多周期 CPU 中的更简单"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "流水线 CPU 需解决数据相关和控制相关等冒险问题"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "PC 是专用寄存器，不属于通用寄存器组（GPRs 供指令显式读写操作数，PC 由取指逻辑自动维护），A 错。B：译码是控制器核心职能；C：单周期控制器只需一套组合逻辑，多周期要状态机分步发信号，更复杂；D：流水线必须处理冒险。避坑：『CPU 里的寄存器』≠『通用寄存器』。",
+    "knowledgeIds": [
+      "co.cpu.datapath",
+      "co.cpu.controller"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:05:00+08:00",
+        "covers": [
+          "stem"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-20",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 20,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "工作频率与总线带宽（quad pumped）",
+    "stemText": "某处理器总线采用同步、并行传输方式，每个总线时钟周期传送 4 次数据（quad pumped 技术），若该总线的工作频率为 1333MHz（实际单位是 MT/s，表示每秒传送 1333M 次），总线宽度为 64 位，则总线带宽约为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "10.66 GB/s"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "42.66 GB/s"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "85.31 GB/s"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "341.25 GB/s"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "本题陷阱在『工作频率』三字：工作频率 1333MT/s 已经是每秒传输次数（=时钟频率×4），不能再乘 4。带宽=1333M次/s×8B=10.66GB/s。若题目给的是『时钟频率1333MHz』才需要×4 得 42.66GB/s（干扰项B）。避坑：带宽=时钟频率×每周期次数×宽度=工作频率×宽度，两个公式别混用。",
+    "knowledgeIds": [
+      "co.bus.bandwidth"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "figure",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-21",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 21,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "适合 DMA 的设备类型",
+    "stemText": "下列设备中，适合采用 DMA 输入输出的设备是（ ）。\nⅠ. 键盘  Ⅱ. 网卡  Ⅲ. 固态硬盘  Ⅳ. 针式打印机",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "Ⅰ、Ⅱ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Ⅱ、Ⅲ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "Ⅱ、Ⅳ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Ⅲ、Ⅳ"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "DMA 适合高速、成块传输的设备：网卡（数据包）、固态硬盘（磁盘块）都是批量大数据量，用 DMA 可解放 CPU。键盘每次一个字符、针式打印机低速逐字符输出，用中断方式即可，上 DMA 得不偿失。避坑：判断标准是『传输速率与批量』，不是『是不是外设』。",
+    "knowledgeIds": [
+      "co.io.dma"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-22",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 22,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "外部中断请求的来源",
+    "stemText": "下列选项中，会触发外部中断请求的事件是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "DMA 传送结束"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "总线事务结束"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "页故障处理结束"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "执行断点指令"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "外部中断来自 CPU 外部设备：DMA 控制器完成一批传送后向 CPU 发中断请求做后处理，是典型外部中断。总线事务结束是正常时序不产生中断；页故障本身是内部异常，其处理结束也不发外部中断；断点指令（陷阱指令）触发的是内部异常/软中断。避坑：按『请求源在 CPU 内还是外』分类。",
+    "knowledgeIds": [
+      "co.io.interrupt",
+      "os.interrupt.exception"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-23",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 23,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "上下文切换不需要更新的寄存器",
+    "stemText": "在采用页式虚拟存储管理方式的系统中，当发生上下文切换时，下列寄存器中操作系统不需要更新的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "通用寄存器"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "页表基址寄存器"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "程序计数器"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "内核中断向量表基址寄存器"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "上下文切换要换成新进程的现场：通用寄存器、PC 必须恢复为新进程的值，页表基址寄存器要指向新进程页表。中断向量表全系统共用一份，其基址寄存器是系统级状态，切换进程时不变。避坑：区分『进程级寄存器』与『系统级寄存器』。",
+    "knowledgeIds": [
+      "os.process.context-switch"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-24",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 24,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "虚拟化技术与 VMM 特权级",
+    "stemText": "关于虚拟化技术，下列说法错误的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "操作系统可以在虚拟机上运行"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "一台主机可以支持多个虚拟机"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "VMM 与操作系统特权级相同"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "通过虚拟机技术，可以用一台主机上模拟多种 ISA"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "VMM（虚拟机监控器）必须运行在比客户操作系统更高的特权级（如硬件虚拟化的 root 模式，俗称 Ring -1），才能截获客户 OS 的特权指令并管理硬件资源；同特权级则无法拦截，C 错。A/B 是虚拟化基本能力；D 借助仿真（如 QEMU）可在一种主机上模拟多种 ISA。避坑：客户 OS『自以为』在最高特权级，实际被 VMM 托管降级。",
+    "knowledgeIds": [
+      "os.virtualization"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:40:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-25",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 25,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "有序单链表就绪队列的插入与选择复杂度",
+    "stemText": "在优先权调度中，采用单链表保存进程就绪队列，高优先级进程在队头。若就绪队列长度为 n，则插入进程、选出进程的时间复杂度为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "O(1), O(1)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "O(1), O(n)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "O(n), O(1)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "O(n), O(n)"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "按优先级有序插入需从头遍历找位置，最坏 O(n)；最高优先级恒在队头，摘头结点 O(1)。避坑：『插入有序链表』与『头插法』不同，前者必须找位置；这正是有序链表『选快插慢』与无序链表『插快选慢』的对偶。",
+    "knowledgeIds": [
+      "os.sched.priority"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "noobdream-2025",
+        "label": "N诺",
+        "upstreamGroup": "noobdream",
+        "capturedAt": "2026-12-22T10:45:00+08:00",
+        "covers": [
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 90,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "队头",
+        "",
+        "",
+        "队尾"
+      ],
+      "rows": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "队尾入队",
+        "detail": "FIFO。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "队头出队",
+        "detail": "先进先出。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-26",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 26,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "LRU 置换的缺页次数（预调入页）",
+    "stemText": "现有一 LRU 算法，采用固定分配局部置换的页面置换策略，已为进程分配 3 个页框，页面访问序列为 {0,1,2,0,5,1,4,3,0,2,3,2,0}，其中 0,1,2 已调入内存。则缺页次数是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "6"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "7"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "8"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "0,1,2 已在内存不计缺页。逐步模拟（括号内为淘汰页）：0✓1✓2✓0✓；5缺(淘1)→{2,0,5}；1缺(淘2)→{0,5,1}；4缺(淘0)→{5,1,4}；3缺(淘5)→{1,4,3}；0缺(淘1)→{4,3,0}；2缺(淘4)→{3,0,2}；3✓2✓0✓。共 6 次缺页。避坑：①预调入的 3 页不算缺页；②LRU 淘汰『最久未被访问』页，每次命中也要刷新新旧次序。",
+    "knowledgeIds": [
+      "os.vm.lru"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-27",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 27,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "进程最少页框数的决定因素",
+    "stemText": "确定进程运行所需的最少页框数时，要考虑的指标是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "代码段长"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "虚拟地址空间大小"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "物理地址空间大小"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "指令系统支持的寻址方式"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "最少页框数必须保证『任何一条指令都能完整执行』：一条指令及其操作数可能跨页，间接寻址还会再引入一层访存，涉及的页数由指令格式与寻址方式决定。代码段长/虚存大小影响总需求而非下限，物理内存大小是外部约束。避坑：这是组成与 OS 的交叉考点——最少页框数由 ISA 决定，不是由内存大小决定。",
+    "knowledgeIds": [
+      "os.vm.min-frames"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-28",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 28,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "虚拟文件系统 VFS 的本质",
+    "stemText": "关于虚拟文件系统，下列说法正确的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "虚拟文件系统是运行在虚拟内存的文件系统"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "VFS 可以加快文件系统的访问速度"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "VFS 定义了可访问不同文件系统的统一接口"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "VFS 只能访问本地文件系统，不能访问网络文件系统"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "VFS 是抽象层：为 ext4/FAT/NTFS/NFS 等具体文件系统提供统一的 open/read/write 接口，应用程序无需关心底层实现。它与虚拟内存无关（A错），目的是统一接口而非提速（B错），也支持网络文件系统（D错）。避坑：VFS 的『虚拟』指抽象统一，不是『放在虚存里』。",
+    "knowledgeIds": [
+      "os.fs.vfs"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-29",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 29,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "索引节点方式下新建文件的操作",
+    "stemText": "某文件系统采用索引节点方式。用户在目录中新建文件 F 时，文件系统不会做的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "初始化文件 F 的索引节点"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "在目录文件中写入 F 的索引节点号"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "在目录文件中写入 F 的访问权限信息"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "在目录文件中增加一条文件 F 对应的目录项"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "索引节点机制下目录项只含『文件名+inode号』，权限、大小、盘块地址等元数据都在 inode 里。新建文件：分配并初始化 inode（A）、目录中加目录项（D）并写入 inode 号（B）都会做；权限信息写进 inode 而非目录文件，C 不会做。避坑：目录项瘦身正是 inode 机制的优点（检索目录更快）。",
+    "knowledgeIds": [
+      "os.fs.inode",
+      "os.fs.directory"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-30",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 30,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "内存映射文件 mmap 的性质",
+    "stemText": "关于内存映射文件，下列说法正确的是（ ）。\nⅠ. 可实现进程间通信\nⅡ. 实现了页面到磁盘块的映射\nⅢ. 将文件映射到进程的虚拟地址空间\nⅣ. 将文件映射到系统的物理地址空间",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "Ⅰ、Ⅲ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Ⅰ、Ⅳ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "Ⅱ、Ⅲ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Ⅰ、Ⅱ、Ⅲ"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "mmap 把文件映射进进程虚拟地址空间（Ⅲ对），多进程映射同一文件即可共享通信（Ⅰ对）；映射目标是虚存而非物理地址空间（Ⅳ错）。Ⅱ的表述有学理争议：按命题口径，映射语义是『磁盘块→页面』的调入方向，故Ⅱ判错，参考答案 A。避坑：本题Ⅱ在实现层面（MAP_SHARED 回写）确有双向性，考场按官方口径选 A，学习中可保留质疑。",
+    "knowledgeIds": [
+      "os.vm.mmap"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer",
+          "analysis"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-31",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 31,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "记录外存空间使用情况的结构",
+    "stemText": "下列选项中，可被文件系统用于记录外存空间使用情况的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "目录"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "系统打开文件表"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "文件分配表（FAT）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "文件控制块（FCB）"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "FAT 每个表项对应一个盘块/簇，记录『空闲/已分配/坏块/下一块号』，既是文件分配链也是外存使用情况总账。目录管名字→文件的映射，打开文件表管当前打开状态，FCB 只管单个文件的元数据，都不掌握全盘空闲情况。避坑：FAT 的『一项三用』（分配链+空闲标记+坏块标记）是常考点。",
+    "knowledgeIds": [
+      "os.fs.fat",
+      "os.fs.free-space"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-32",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 32,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "文件系统对 HDD 与 SSD 的共性功能",
+    "stemText": "下列选项中，文件系统能为温彻斯特硬盘和固态硬盘提供的功能是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "划分扇区"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "确定盘块大小"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "降低寻道时间"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "实现均衡磨损"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "逻辑格式化时由文件系统确定盘块（簇）大小，对 HDD/SSD 都适用。扇区由出厂物理格式化划分（A错）；寻道是 HDD 机械动作，文件系统只能通过调度间接影响且 SSD 无寻道（C错）；磨损均衡由 SSD 控制器固件实现（D错）。避坑：分清『物理层（厂商/固件）』与『逻辑层（文件系统）』的职责边界。",
+    "knowledgeIds": [
+      "os.fs.format",
+      "os.io.disk"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-33",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 33,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "电路/报文/分组交换的时间比较",
+    "stemText": "如下图所示，主机 H1 向 H2 发送一个 2MB（1MB=10^6 B）文件有三种方式：① 电路交换，建立时间为 32μs，速度为 10Mbps；② 分组交换，分组长度为 400B，忽略首部；③ 报文交换。电路交换的时间为 Tcs，报文交换的时间为 Tms，分组交换的时间为 Tps，则三者的大小关系是（ ）。\n【图的文字描述】H1 —10Mbps— R1 —100Mbps— R2 —1000Mbps— H2（三段链路两台转发设备）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "Tcs>Tms>Tps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Tms>Tps>Tcs"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "Tms>Tcs>Tps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Tps>Tms>Tcs"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "Tcs=32μs+2MB/10Mbps=1.600032s（电路建立后全程直通）。Tms=2MB/10M+2MB/100M+2MB/1000M=1.6+0.16+0.016=1.776s（整报文逐段存储转发）。Tps≈2MB/10M+400B/100M+400B/1000M≈1.6000352s（流水线，只多最后一个小分组的两跳转发）。故 Tms>Tps>Tcs。避坑：分组交换比电路交换只慢『最后一个分组的逐跳转发』这点零头，但本题建立时间 32μs 略小于该零头，顺序要看数值不能背结论。",
+    "knowledgeIds": [
+      "cn.switching"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "figure",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "noobdream-2025",
+        "label": "N诺",
+        "upstreamGroup": "noobdream",
+        "capturedAt": "2026-12-22T10:45:00+08:00",
+        "covers": [
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 220,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "A",
+          "x": 150,
+          "y": 70
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "x": 350,
+          "y": 70
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "x": 550,
+          "y": 70
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "x": 350,
+          "y": 170
+        }
+      ],
+      "edges": [
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "directed": true
+        },
+        {
+          "id": "bc",
+          "from": "b",
+          "to": "c",
+          "directed": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "directed": true
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "顶点与有向边",
+        "detail": "图结构。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "按算法推进高亮边",
+        "detail": "遍历/最短路/生成树。",
+        "highlight": [
+          "ab",
+          "bc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-34",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 34,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "码集海明距离与检错纠错能力",
+    "stemText": "某差错编码的编码集为 {10011010, 01011100, 11110000, 00001111}，其检错和纠错能力是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "可以检测不超过 2 位错，检错率 100%；可纠正不超过 1 位错"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "可以检测不超过 2 位错，检错率 100%；可纠正不超过 2 位错"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "可以检测不超过 3 位错，检错率 100%；可纠正不超过 1 位错"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "可以检测不超过 3 位错，检错率 100%；可纠正不超过 2 位错"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "两两求海明距离：前三个码字互相距离均为 4，与 00001111 的距离分别为 4、4、8，最小距离 d=4。检错能力 d−1=3 位（100%），纠错能力 ⌊(d−1)/2⌋=1 位。避坑：公式是『检 d−1、纠 ⌊(d−1)/2⌋』，纠 2 位错需要 d≥5。",
+    "knowledgeIds": [
+      "cn.datalink.hamming"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-35",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 35,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "截断二进制指数退避的最大等待",
+    "stemText": "现有一 10BaseT 以太网，甲乙处于同一个冲突域，连续发生 11 次冲突，甲再次发送的最大时间间隔为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0.512ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0.5632ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "52.3776ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "104.8064ms"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "截断二进制指数退避：第 k 次冲突后从 [0, 2^min(k,10)−1] 随机取 r，等待 r×争用期。k=11 时指数截断为 10，r 最大 1023；10Mbps 以太网争用期 51.2μs，最大等待=1023×51.2μs=52.3776ms。避坑：①『截断』指 k>10 后上限固定 1023；②争用期=512比特时间=51.2μs（10Mbps）。",
+    "knowledgeIds": [
+      "cn.datalink.csmacd",
+      "cn.datalink.backoff"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-36",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 36,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "DHCP REQUEST 报文的 IP 地址",
+    "stemText": "一台新接入网络的主机 H 通过 DHCP 服务器动态请求 IP 地址过程中，与 DHCP 服务器交换 DHCP 报文过程如下图所示（DISCOVER→OFFER→REQUEST→ACK 四步交互，服务器地址 192.168.5.1，OFFER 拟分配 192.168.5.9，P 为 H 发出的 REQUEST 报文）。封装 DHCP 的 REQUEST 报文的 P 数据报的目的 IP 地址和源 IP 地址分别是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "192.168.5.1, 0.0.0.0"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "192.168.5.1, 192.168.5.9"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "255.255.255.255, 0.0.0.0"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "255.255.255.255, 192.168.5.9"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "REQUEST（请求/选择阶段）主机尚未正式获得地址：源 IP 仍为 0.0.0.0；目的用受限广播 255.255.255.255——既让选中的服务器确认，也隐式告知其他 DHCP 服务器『我已另选，可收回预留』。避坑：虽然 OFFER 已给出服务器地址和拟分配地址，但此阶段仍不能用拟分配地址作源、也不单播给服务器。",
+    "knowledgeIds": [
+      "cn.app.dhcp"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "figure",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "covers": [
+          "stem"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 260,
+      "caption": "按题干边表还原的图",
+      "nodes": [
+        {
+          "id": "nR",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "nO",
+          "label": "O",
+          "x": 630,
+          "y": 130
+        },
+        {
+          "id": "nT",
+          "label": "T",
+          "x": 350,
+          "y": 215
+        },
+        {
+          "id": "nA",
+          "label": "A",
+          "x": 70,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "id": "eR-O",
+          "from": "nR",
+          "to": "nO",
+          "directed": true
+        },
+        {
+          "id": "eR-R",
+          "from": "nR",
+          "to": "nR",
+          "directed": true
+        },
+        {
+          "id": "eT-A",
+          "from": "nT",
+          "to": "nA",
+          "directed": true
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "g-nodes",
+        "caption": "顶点集：R, O, T, A",
+        "detail": "先看清顶点。",
+        "focus": [
+          "nR",
+          "nO",
+          "nT",
+          "nA"
+        ]
+      },
+      {
+        "id": "g-e0",
+        "caption": "边 R→O",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eR-O"
+        ]
+      },
+      {
+        "id": "g-e1",
+        "caption": "边 R→R",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eR-R"
+        ]
+      },
+      {
+        "id": "g-e2",
+        "caption": "边 T→A",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eT-A"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-37",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 37,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "NAT 转发 UDP 报文时被修改的首部字段",
+    "stemText": "假设路由器实现 NAT 功能，内网中主机 H 的 IP 地址为 192.168.1.5/24。若 H 运行某应用向 Internet 发送一个 UDP 报文段，则路由器在转发封装该 UDP 报文段的 IP 数据报的过程中，UDP 报文的首部字段会被修改的是（ ）。\nⅠ. 源端口号  Ⅱ. 目的端口号  Ⅲ. 总长度  Ⅳ. 校验和",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅Ⅰ、Ⅲ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅Ⅰ、Ⅳ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅Ⅱ、Ⅲ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "仅Ⅱ、Ⅳ"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "NAPT 用『公网IP+新源端口』区分内网不同会话，故源端口号会被改写（Ⅰ）；UDP 校验和覆盖伪首部（含IP地址）与端口，地址/端口变了必须重算（Ⅳ）。目的端口标识对端应用不变（Ⅱ），数据长度不变故总长度不变（Ⅲ）。避坑：UDP 校验和涉及伪首部，NAT 改 IP 地址也会牵连 UDP 校验和。",
+    "knowledgeIds": [
+      "cn.network.nat",
+      "cn.transport.udp"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "子网掩码 /24 第 4 字节",
+      "bits": [
+        {
+          "label": "第4字节",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "mk-1",
+        "caption": "掩码 /24：网络位 24、主机位 8",
+        "detail": "第 4 字节高位置 1。",
+        "bitFocus": []
+      },
+      {
+        "id": "mk-2",
+        "caption": "主机位 8 位 → 2^8 个地址",
+        "detail": "含网络号与广播地址。",
+        "bitFocus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "mk-3",
+        "caption": "可分配主机 = 2^8 - 2 = 254",
+        "detail": "扣除全 0 / 全 1。",
+        "bitFocus": [
+          0,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2025-38",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 38,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "慢开始阶段还可发送的 TCP 段数",
+    "stemText": "主机甲通过 TCP 向主机乙发送数据的部分过程如下图，seq 为序号，ack_seq 为确认序号，rcwnd 为接收窗口。甲在 t0 时刻的拥塞窗口和发送窗口均为 2000B，拥塞控制阈值为 8000B，MSS=1000B。甲始终以 MSS 发送 TCP 段。若甲在 t1 时刻收到如图所示的确认段，则甲在未收到新的确认段之前，还可以继续向乙发送的 TCP 段数是（ ）。\n【图的文字描述】t0 起甲先后发出 seq=2001（1000B 数据）与 seq=3001（1000B 数据）两个段；t1 时刻甲收到乙的段：seq=4001，ack_seq=3001，rcwnd=4000B。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "4"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "5"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "ack_seq=3001 确认了第一个段；cwnd 2000B<ssthresh 8000B 仍在慢开始，每收一个 ACK 加 1MSS → cwnd=3000B；swnd=min(cwnd, rwnd)=min(3000,4000)=3000B。已发未确认还有 seq=3001 的 1 个段占着窗口，故还能发 3−1=2 个段。避坑：『还能发』=发送窗口−在途未确认字节，别把已发未确认的算进可用额度。",
+    "knowledgeIds": [
+      "cn.transport.tcp-window",
+      "cn.transport.congestion"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "figure",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T09:48:00+08:00",
+        "covers": [
+          "figure",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 226,
+      "caption": "题干 seq/ack 时序",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "seq=2001",
+          "kind": "ok"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "y": 94,
+          "label": "seq=3001",
+          "kind": "ok"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "y": 128,
+          "label": "seq=4001",
+          "kind": "ok"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "y": 162,
+          "label": "seq=3001",
+          "kind": "ok"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "tcp-0",
+        "caption": "seq=2001",
+        "detail": "数据段发送。",
+        "stage": 1
+      },
+      {
+        "id": "tcp-1",
+        "caption": "seq=3001",
+        "detail": "数据段发送。",
+        "stage": 2
+      },
+      {
+        "id": "tcp-2",
+        "caption": "seq=4001",
+        "detail": "数据段发送。",
+        "stage": 3
+      },
+      {
+        "id": "tcp-3",
+        "caption": "seq=3001",
+        "detail": "数据段发送。",
+        "stage": 4
+      }
+    ]
+  },
+  {
+    "id": "408-2025-39",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 39,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "UDP 与 TCP 请求服务的最少时间",
+    "stemText": "Time 是一个提供时间查询服务的 C/S 架构网络应用，支持客户通过 UDP 和 TCP 向 Time 服务器请求时间。若某客户与 Time 服务器通信往返时间为 8ms，则该客户分别通过 UDP 和 TCP 向该服务器请求服务，所需的最少时间分别是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8ms，8ms"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "8ms，16ms"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "16ms，8ms"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "16ms，16ms"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "UDP 无连接：请求+响应 1 个 RTT=8ms。TCP 先三次握手（前两次握手耗 1 个 RTT，第三次握手可与请求同发），再请求+响应 1 个 RTT，共 2 RTT=16ms。避坑：TCP 最少时间=2RTT 不是 3RTT——第三次握手可以捎带数据请求。",
+    "knowledgeIds": [
+      "cn.transport.tcp-connection",
+      "cn.transport.udp"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-40",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 40,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "POP3 协议的功能边界",
+    "stemText": "关于 POP3，正确的是（ ）。\nⅠ. 支持用户代理从邮件服务器读取邮件\nⅡ. 支持用户代理向邮件服务器发送邮件\nⅢ. 支持邮件服务器之间发送与接收邮件\nⅣ. 支持一条 TCP 连接收取多封邮件",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "Ⅰ、Ⅳ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Ⅱ、Ⅲ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "Ⅰ、Ⅱ、Ⅲ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Ⅰ、Ⅲ、Ⅳ"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "POP3 是『拉』协议：用户代理从自己的邮件服务器下载邮件（Ⅰ对），一次 TCP 会话可连续收多封（Ⅳ对）。发送（用户→服务器、服务器→服务器）都走 SMTP『推』协议（Ⅱ、Ⅲ错）。避坑：邮件系统口诀『发邮件 SMTP、收邮件 POP3/IMAP』，服务器间中转也是 SMTP。",
+    "knowledgeIds": [
+      "cn.app.email"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:40:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2025-41",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 41,
+    "subject": "DS",
+    "kind": "composite",
+    "points": 13,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "后缀极值求最大乘积算法 calMulMax",
+    "stemText": "设有两个长度均为 n 的一维整型数组 A 和 res，对数组 A 中的每个元素 A[i]，计算 A[i] 与 A[j]（0≤i≤j≤n-1）乘积的最大值，并将其保存到 res[i] 中。例如，若 A={1,4,-9,6}，则得到 res={6,24,81,36}。现给定数组 A，请设计一个时间和空间上尽可能高效的算法 calMulMax，求 res 中各元素的值。函数原型为：void calMulMax(int A[], int res[], int n)。要求：\n(1) 给出算法的基本设计思想。（4分）\n(2) 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。（7分）\n(3) 说明你所设计算法的时间复杂度和空间复杂度。（2分）",
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "标准自研解：从右向左维护后缀最大/最小值",
+        "equivalenceRule": "采分点：①指出 A[i]≥0 时应乘后缀 A[i..n-1] 的最大值、A[i]<0 时应乘后缀最小值（负负得正），且 j 可等于 i（4分）；②代码从右往左一趟扫描，先将 A[i] 并入后缀极值再计算 res[i]（保证 j=i 情形），分支处理正负（7分，变量名/写法可等价替换，先算后缀数组再算 res 的两趟写法同样满分但空间 O(n) 按③扣相应分）；③时间 O(n)、辅助空间 O(1)（2分）。双重循环 O(n²) 解思想正确但效率不达标，按官方口径扣 2 分。",
+        "codeOrSteps": "(1) 设计思想：res[i] 要在 A[i..n-1] 中挑一个数与 A[i] 相乘取最大。若 A[i]≥0，挑后缀最大值；若 A[i]<0，负负得正，挑后缀最小值。从右向左扫描，边走边把 A[i] 并入后缀最大/最小值（这样 j=i 的情形天然包含），每个位置 O(1) 决策。\n(2) 代码：\nvoid calMulMax(int A[], int res[], int n) {\n    int mx = A[n-1], mn = A[n-1];      /* 后缀最大/最小值，先含最后一个元素 */\n    for (int i = n-1; i >= 0; i--) {\n        if (A[i] > mx) mx = A[i];      /* 先把 A[i] 并入后缀，保证 j>=i */\n        if (A[i] < mn) mn = A[i];\n        res[i] = (A[i] >= 0) ? A[i]*mx : A[i]*mn;  /* 正乘最大，负乘最小 */\n    }\n}\n验证 A={1,4,-9,6}：i=3:mx=mn=6,res=36；i=2:mn=-9,res=(-9)(-9)=81；i=1:mx=6,res=24；i=0:res=6。与题目示例一致。\n(3) 时间复杂度 O(n)（单趟扫描），辅助空间 O(1)（仅两个极值变量）。"
+      }
+    ],
+    "knowledgeIds": [
+      "ds.linear.suffix-extreme"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "noobdream-2025",
+        "label": "N诺",
+        "upstreamGroup": "noobdream",
+        "capturedAt": "2026-12-22T10:45:00+08:00",
+        "covers": [
+          "stem",
+          "points",
+          "grading"
+        ]
+      },
+      {
+        "sourceId": "eze-root-2025-ans",
+        "label": "408答案整理PDF",
+        "upstreamGroup": "eze-root",
+        "capturedAt": "2026-12-22T10:50:00+08:00",
+        "covers": [
+          "points"
+        ]
+      }
+    ],
+    "analysisMd": "【核心解法】标准自研解：从右向左维护后缀最大/最小值\n\n【采分与等价规则】采分点：①指出 A[i]≥0 时应乘后缀 A[i..n-1] 的最大值、A[i]<0 时应乘后缀最小值（负负得正），且 j 可等于 i（4分）；②代码从右往左一趟扫描，先将 A[i] 并入后缀极值再计算 res[i]（保证 j=i 情形），分支处理正负（7分，变量名/写法可等价替换，先算后缀数组再算 res 的两趟写法同样满分但空间 O(n) 按③扣相应分）；③时间 O(n)、辅助空间 O(1)（2分）。双重循环 O(n²) 解思想正确但效率不达标，按官方口径扣 2 分。\n\n【详细步骤与参考解答】\n(1) 设计思想：res[i] 要在 A[i..n-1] 中挑一个数与 A[i] 相乘取最大。若 A[i]≥0，挑后缀最大值；若 A[i]<0，负负得正，挑后缀最小值。从右向左扫描，边走边把 A[i] 并入后缀最大/最小值（这样 j=i 的情形天然包含），每个位置 O(1) 决策。\n(2) 代码：\nvoid calMulMax(int A[], int res[], int n) {\n    int mx = A[n-1], mn = A[n-1];      /* 后缀最大/最小值，先含最后一个元素 */\n    for (int i = n-1; i >= 0; i--) {\n        if (A[i] > mx) mx = A[i];      /* 先把 A[i] 并入后缀，保证 j>=i */\n        if (A[i] < mn) mn = A[i];\n        res[i] = (A[i] >= 0) ? A[i]*mx : A[i]*mn;  /* 正乘最大，负乘最小 */\n    }\n}\n验证 A={1,4,-9,6}：i=3:mx=mn=6,res=36；i=2:mn=-9,res=(-9)(-9)=81；i=1:mx=6,res=24；i=0:res=6。与题目示例一致。\n(3) 时间复杂度 O(n)（单趟扫描），辅助空间 O(1)（仅两个极值变量）。"
+  },
+  {
+    "id": "408-2025-42",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 42,
+    "subject": "DS",
+    "kind": "composite",
+    "points": 10,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "AOE 网关键路径、并行活动与工期调整",
+    "stemText": "某工程包含 12 个活动，使用下图所示的 AOE 网描述，图中各边上标注了活动及其持续时间。\n【图的文字描述】顶点 1~7；边（活动=持续时间）：1→2: b=5；1→3: a=2；1→4: d=3；3→4: e=3；3→6: c=1；4→2: f=4；4→5: j=1；4→6: g=1；4→7: m=4；2→5: k=2；6→7: h=1；7→5: n=3。顶点 1 为源点、顶点 5 为汇点。\n请回答下列问题：\n(1) 完成该工程的最短时间是多少？哪些活动是关键活动？（3分）\n(2) 若以最短时间完成工程，则与活动 e 同时进行的活动可能有哪些？（3分）\n(3) 时间余量最大的活动是哪个？其时间余量是多少？（2分）\n(4) 假设工程从时刻 0 启动，因某种原因，活动 b 在时刻 6 开始。为了保证工程不延期，在其他活动持续时间均不变的情况下，b 的持续时间最多是多少？若不改变 b 的持续时间，则压缩哪个活动的持续时间也能保证工程不延期？（2分）",
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "标准自研解：ve/vl 表驱动",
+        "equivalenceRule": "采分点：(1) 最短时间 12 + 关键活动 a、e、m、n（3分，关键路径写 1→3→4→7→5 等价）；(2) b、c、d（3分，顺序不限，多写/漏写不满分）；(3) j、余量 6（2分）；(4) b 最多 4 + 压缩 k（2分，说明 k 由 2 压为 1 更佳）。ve/vl 中间表不要求列出，答案对即给分。",
+        "codeOrSteps": "(1) 最早发生时间 ve：1:0, 3:2, 4:max(0+3,2+3)=5, 2:max(0+5,5+4)=9, 6:max(2+1,5+1)=6, 7:max(5+4,6+1)=9, 5:max(9+2,5+1,9+3)=12。最短工期 12。最迟发生时间 vl（从汇点回推）：5:12, 7:12−3=9, 6:9−1=8, 2:12−2=10, 4:min(10−4,12−1,8−1,9−4)=5, 3:min(5−3,8−1)=2, 1:0。ve=vl 的顶点 1,3,4,7,5 构成关键路径 1→3→4→7→5，关键活动 a、e、m、n（2+3+4+3=12）。\n(2) e 只能在时刻 2~5 进行。各活动可安排窗口：b[0,10]、c[2,8]、d[0,5] 均可挪到与 2~5 重叠；f/g/j 最早 5 开始、h 最早 6、k 最早 9，均无法与 e 重叠。故可能同时进行的是 b、c、d。\n(3) 余量=vl(终点)−ve(起点)−时长：j 的余量=vl(5)−ve(4)−1=12−5−1=6，为全表最大（其余非关键活动：b:5, c:5, d:2, f:1, g:2, h:2, k:1）。\n(4) b 推迟到 6 开始后，路径 1→2→5 长 6+b+k=6+b+2≤12 → b≤4。若 b 保持 5，该路径长 13，需把其上的 k 由 2 压缩为 1 才能拉回 12。"
+      }
+    ],
+    "knowledgeIds": [
+      "ds.graph.aoe"
+    ],
+    "sources": [
+      {
+        "sourceId": "noobdream-2025",
+        "label": "N诺",
+        "upstreamGroup": "noobdream",
+        "capturedAt": "2026-12-22T10:45:00+08:00",
+        "covers": [
+          "stem",
+          "figure",
+          "points",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "eze-root-2025-ans",
+        "label": "408答案整理PDF",
+        "upstreamGroup": "eze-root",
+        "capturedAt": "2026-12-22T10:50:00+08:00",
+        "covers": [
+          "solution",
+          "points"
+        ]
+      }
+    ],
+    "analysisMd": "【核心解法】标准自研解：ve/vl 表驱动\n\n【采分与等价规则】采分点：(1) 最短时间 12 + 关键活动 a、e、m、n（3分，关键路径写 1→3→4→7→5 等价）；(2) b、c、d（3分，顺序不限，多写/漏写不满分）；(3) j、余量 6（2分）；(4) b 最多 4 + 压缩 k（2分，说明 k 由 2 压为 1 更佳）。ve/vl 中间表不要求列出，答案对即给分。\n\n【详细步骤与参考解答】\n(1) 最早发生时间 ve：1:0, 3:2, 4:max(0+3,2+3)=5, 2:max(0+5,5+4)=9, 6:max(2+1,5+1)=6, 7:max(5+4,6+1)=9, 5:max(9+2,5+1,9+3)=12。最短工期 12。最迟发生时间 vl（从汇点回推）：5:12, 7:12−3=9, 6:9−1=8, 2:12−2=10, 4:min(10−4,12−1,8−1,9−4)=5, 3:min(5−3,8−1)=2, 1:0。ve=vl 的顶点 1,3,4,7,5 构成关键路径 1→3→4→7→5，关键活动 a、e、m、n（2+3+4+3=12）。\n(2) e 只能在时刻 2~5 进行。各活动可安排窗口：b[0,10]、c[2,8]、d[0,5] 均可挪到与 2~5 重叠；f/g/j 最早 5 开始、h 最早 6、k 最早 9，均无法与 e 重叠。故可能同时进行的是 b、c、d。\n(3) 余量=vl(终点)−ve(起点)−时长：j 的余量=vl(5)−ve(4)−1=12−5−1=6，为全表最大（其余非关键活动：b:5, c:5, d:2, f:1, g:2, h:2, k:1）。\n(4) b 推迟到 6 开始后，路径 1→2→5 长 6+b+k=6+b+2≤12 → b≤4。若 b 保持 5，该路径长 13，需把其上的 k 由 2 压缩为 1 才能拉回 12。"
+  },
+  {
+    "id": "408-2025-43",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 43,
+    "subject": "CO",
+    "kind": "composite",
+    "points": 12,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "组相联 Cache 与虚存下的数组访存分析",
+    "stemText": "计算机 M 字长为 32 位，按字节编址，数据 Cache 的数据区大小为 32KB，采用 8 路组相联，主存块大小为 64B，Cache 命中时间为 2 个时钟周期，缺失损失为 200 个时钟周期，采用页式虚拟存储，页大小为 4KB。数组 d 的起始地址为 0180 0020H（VA31~VA0）。有程序段：\nint x, d[2048], i;\nfor (i = 0; i < 2048; i++)\n    d[i] = d[i]/x;\n(1) 主存地址中的 Cache 组号、块内地址分别占几位？VA 中哪些位可以作为 Cache 索引？\n(2) d[100] 的 VA 是多少？d[100] 所在主存块对应的 Cache 组号是多少？\n(3) 设代码已在 Cache 中，i、x 已装入寄存器。d[0] 在其主存块内的偏移量是多少？执行 for 的过程中，访问 d 的 Cache 缺失率和数组元素的平均访问时间分别是多少？（缺失率用百分比表示，保留两位小数）\n(4) d 分布在几个页中？若代码已在主存，d 不在主存，则执行 for 的过程中，访问 d 所引起的缺页次数是？",
+    "codeSnippet": "int x, d[2048], i;\nfor (i = 0; i < 2048; i++)\n    d[i] = d[i]/x;",
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "标准自研解",
+        "equivalenceRule": "采分点：(1) 组号 6 位、块内 6 位、VA11~VA6 可作索引；(2) 0180 01B0H、组号 6（000110B）；(3) 偏移 20H=32、缺失率 129/4096≈3.15%、平均访问时间 2+200×3.15%≈8.30 个时钟周期（写 8.3 等价；若按『缺失也含2周期命中』口径得 8.30 一致）；(4) 3 个页、3 次缺页。读写各算一次访存（共4096次）是(3)的关键口径，只按 2048 次算的缺失率 6.30% 不给分。",
+        "codeOrSteps": "(1) 块 64B → 块内地址 6 位；组数=32KB/(64B×8路)=64 → 组号 6 位。页 4KB → 页内偏移 12 位，虚实地址低 12 位相同，而组号+块内=12 位恰落在页内，故 VA11~VA6 可直接作 Cache 索引（无需等地址翻译）。\n(2) &d[100]=01800020H+100×4=01800020H+190H=018001B0H。低 12 位 1B0H=0001 1011 0000B，其中 bit11~6=000110B=6，即组号 6。\n(3) d[0] 地址低 6 位=100000B → 块内偏移 20H=32。数组 8KB 从块中间开始，共跨 ⌈(32+8192)/64⌉=129 个主存块。每个块首次『读』缺失并整块调入，随后该块的写及其余元素读写全命中：缺失 129 次，总访存 2048×2=4096 次（每元素一读一写），缺失率=129/4096≈3.15%。平均访问时间=命中时间+缺失率×缺失损失=2+0.0315×200≈8.30 个时钟周期。\n(4) 页 4KB，d 起始页内偏移 020H：8KB 数组从某页中部开始，跨 3 个页（01800/01801/01802 页）。d 不在主存，每页首次访问缺页一次，共 3 次缺页。"
+      }
+    ],
+    "knowledgeIds": [
+      "co.cache.mapping",
+      "co.cache.performance",
+      "os.vm.paging"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "code",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "noobdream-2025",
+        "label": "N诺",
+        "upstreamGroup": "noobdream",
+        "capturedAt": "2026-12-22T10:45:00+08:00",
+        "covers": [
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "eze-root-2025-ans",
+        "label": "408答案整理PDF",
+        "upstreamGroup": "eze-root",
+        "capturedAt": "2026-12-22T10:50:00+08:00",
+        "covers": [
+          "solution",
+          "points"
+        ]
+      }
+    ],
+    "analysisMd": "【核心解法】标准自研解\n\n【采分与等价规则】采分点：(1) 组号 6 位、块内 6 位、VA11~VA6 可作索引；(2) 0180 01B0H、组号 6（000110B）；(3) 偏移 20H=32、缺失率 129/4096≈3.15%、平均访问时间 2+200×3.15%≈8.30 个时钟周期（写 8.3 等价；若按『缺失也含2周期命中』口径得 8.30 一致）；(4) 3 个页、3 次缺页。读写各算一次访存（共4096次）是(3)的关键口径，只按 2048 次算的缺失率 6.30% 不给分。\n\n【详细步骤与参考解答】\n(1) 块 64B → 块内地址 6 位；组数=32KB/(64B×8路)=64 → 组号 6 位。页 4KB → 页内偏移 12 位，虚实地址低 12 位相同，而组号+块内=12 位恰落在页内，故 VA11~VA6 可直接作 Cache 索引（无需等地址翻译）。\n(2) &d[100]=01800020H+100×4=01800020H+190H=018001B0H。低 12 位 1B0H=0001 1011 0000B，其中 bit11~6=000110B=6，即组号 6。\n(3) d[0] 地址低 6 位=100000B → 块内偏移 20H=32。数组 8KB 从块中间开始，共跨 ⌈(32+8192)/64⌉=129 个主存块。每个块首次『读』缺失并整块调入，随后该块的写及其余元素读写全命中：缺失 129 次，总访存 2048×2=4096 次（每元素一读一写），缺失率=129/4096≈3.15%。平均访问时间=命中时间+缺失率×缺失损失=2+0.0315×200≈8.30 个时钟周期。\n(4) 页 4KB，d 起始页内偏移 020H：8KB 数组从某页中部开始，跨 3 个页（01800/01801/01802 页）。d 不在主存，每页首次访问缺页一次，共 3 次缺页。"
+  },
+  {
+    "id": "408-2025-44",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 44,
+    "subject": "CO",
+    "kind": "composite",
+    "points": 11,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "补码除法器的初值、控制与除法异常",
+    "stemText": "【承第 43 题材料】计算机 M 字长 32 位。R0~R4 为通用寄存器，SEXT 表示按符号扩展。M 中补码除法器的逻辑结构如图 b 所示：32 位 ALU（受 ALUop 控制）、除数寄存器 Y（32位）、余数寄存器 R（32位）、被除数/商寄存器 Q（32位，支持左移与写使能），R 与 Q 拼成 64 位被除数/中间结果，另有控制逻辑与计数器 Cn。\n执行 idiv 相关的机器级代码为：\nmov R1,(R3+R4*4)   // R1 ← d[i]（x 在 R2 中，i 在 R4 中，数组 d 首地址在 R3 中）\nscov R1            // {R0,R1} ← SEXT(R1)\nidiv R1            // R1 ← ({R0,R1}/R2)\n(1) 若执行 idiv 指令时，d[i]=0x87654321，x=0xff，则补码除法器中 R、Q、Y 的初始值分别为多少（用十六进制表示）？图 b 中哪个部分包含计数器？在补码除法器执行过程中，ALUop 所控制的 ALU 运算有哪几种？\n(2) 假设 idiv 执行过程中会检测并触发除法异常，则执行 idiv 指令时，哪些情况下会发生除法异常（要求给出此时 d[i] 和 x 的十六进制机器数）？发生除法异常时，在异常响应过程中，CPU 需要完成哪些操作？",
+    "codeSnippet": "// x 在 R2 中，i 在 R4 中，数组 d 的首地址在 R3 中\nmov R1,(R3+R4*4)   // R1 <- d[i]\nscov R1            // {R0,R1} <- SEXT(R1)\nidiv R1            // R1 <- ({R0,R1}/R2)",
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "标准自研解",
+        "equivalenceRule": "采分点：(1) R=FFFFFFFFH、Q=87654321H、Y=000000FFH 三个初值；计数器在控制逻辑中；ALU 运算为加法与减法（加减交替法）。(2) 除0异常：x=00000000H（d[i] 任意）；溢出异常：d[i]=80000000H 且 x=FFFFFFFFH（−2^31÷−1 商溢出）。异常响应：关中断、保存断点（PC）与程序状态字（PSW）、切换到内核态、转入异常处理程序（识别中断/异常源并取入口地址）。各要点表述可等价替换，『保存现场』写保存 PC+PSWR 即视为达标。",
+        "codeOrSteps": "(1) d[i]=87654321H 最高位为 1（负数），scov 符号扩展成 64 位 FFFFFFFF 87654321H：高 32 位送余数寄存器 R=FFFFFFFFH，低 32 位送被除数/商寄存器 Q=87654321H；除数 x=0xff 即十进制 255（正数），零扩展送 Y=000000FFH。计数器 Cn 位于控制逻辑内，控制 32 轮迭代。补码除法用加减交替法：ALUop 控制 ALU 做加法（R+Y）与减法（R−Y）两种运算。\n(2) 两类除法异常：①除数为 0：x=00000000H，d[i] 为任意机器数；②商溢出：d[i]=80000000H（−2^31）且 x=FFFFFFFFH（−1），商 +2^31 超出 32 位补码最大值 2^31−1。\n异常响应过程中 CPU 完成：关中断（防止响应过程被打断）；保存断点（PC）和程序状态字 PSW；将 CPU 状态切换为内核态；识别异常类型并把对应异常处理程序入口装入 PC，转入处理程序。（通用寄存器等现场由处理程序软件保存，不属于响应阶段硬件必做动作。）"
+      }
+    ],
+    "knowledgeIds": [
+      "co.alu.divider",
+      "co.io.exception-response"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "code",
+          "figure",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "eze-root-2025-ans",
+        "label": "408答案整理PDF",
+        "upstreamGroup": "eze-root",
+        "capturedAt": "2026-12-22T10:50:00+08:00",
+        "covers": [
+          "solution",
+          "points"
+        ]
+      }
+    ],
+    "analysisMd": "【核心解法】标准自研解\n\n【采分与等价规则】采分点：(1) R=FFFFFFFFH、Q=87654321H、Y=000000FFH 三个初值；计数器在控制逻辑中；ALU 运算为加法与减法（加减交替法）。(2) 除0异常：x=00000000H（d[i] 任意）；溢出异常：d[i]=80000000H 且 x=FFFFFFFFH（−2^31÷−1 商溢出）。异常响应：关中断、保存断点（PC）与程序状态字（PSW）、切换到内核态、转入异常处理程序（识别中断/异常源并取入口地址）。各要点表述可等价替换，『保存现场』写保存 PC+PSWR 即视为达标。\n\n【详细步骤与参考解答】\n(1) d[i]=87654321H 最高位为 1（负数），scov 符号扩展成 64 位 FFFFFFFF 87654321H：高 32 位送余数寄存器 R=FFFFFFFFH，低 32 位送被除数/商寄存器 Q=87654321H；除数 x=0xff 即十进制 255（正数），零扩展送 Y=000000FFH。计数器 Cn 位于控制逻辑内，控制 32 轮迭代。补码除法用加减交替法：ALUop 控制 ALU 做加法（R+Y）与减法（R−Y）两种运算。\n(2) 两类除法异常：①除数为 0：x=00000000H，d[i] 为任意机器数；②商溢出：d[i]=80000000H（−2^31）且 x=FFFFFFFFH（−1），商 +2^31 超出 32 位补码最大值 2^31−1。\n异常响应过程中 CPU 完成：关中断（防止响应过程被打断）；保存断点（PC）和程序状态字 PSW；将 CPU 状态切换为内核态；识别异常类型并把对应异常处理程序入口装入 PC，转入处理程序。（通用寄存器等现场由处理程序软件保存，不属于响应阶段硬件必做动作。）"
+  },
+  {
+    "id": "408-2025-45",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 45,
+    "subject": "OS",
+    "kind": "composite",
+    "points": 7,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "三人植树的同步互斥（带坑数上限与工具互斥）",
+    "stemText": "三个人一起植树，甲挖坑，乙放树苗入坑并填土，丙负责为新种树苗浇水。步骤依次为：挖树坑，放树苗，填土和浇水。现在有铁锹和水桶各一个，铁锹用于挖树坑、填土，水桶用于浇水。当树坑数量小于 3 时，甲才可以挖树坑。设初始坑数=0，铁锹水桶均可用。定义尽可能少的信号量，用 wait() 和 signal() 操作描述植树过程中三人的同步互斥关系，并说明所用信号量的作用及其初值。",
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "标准自研解：4 个信号量",
+        "equivalenceRule": "采分点：①quota/position=3（限制未处理坑数<3）；②pit/ready=0（挖好可放苗的坑数，甲→乙同步）；③tree/water=0（填好待浇水树苗数，乙→丙同步）；④shovel/mutex=1（铁锹互斥，甲乙共用）。水桶仅丙一人使用无需互斥信号量，多设不扣『尽可能少』之外的分但标准答案为4个。代码中 wait(quota) 在挖坑前、signal(quota) 在乙填土后；wait(pit) 在乙取坑前；wait(tree) 在丙浇水前；铁锹的 wait/signal 成对夹住挖坑与填土。信号量命名可任意，语义与初值对即可。把『放树苗』与『填土』拆成两个同步信号量的 5 信号量方案若逻辑正确亦可等价给分。",
+        "codeOrSteps": "semaphore quota = 3;   /* 还可挖的坑数：保证未处理坑数<3 */\nsemaphore pit   = 0;   /* 已挖好待放苗填土的坑数（甲→乙） */\nsemaphore tree  = 0;   /* 已填土待浇水的树苗数（乙→丙） */\nsemaphore shovel= 1;   /* 铁锹互斥（甲挖坑、乙填土共用） */\n\n甲() {                          乙() {                          丙() {\n  while(1){                       while(1){                       while(1){\n    wait(quota);   /* 坑<3才可挖 */   wait(pit);    /* 有挖好的坑 */     wait(tree);  /* 有填好的树 */\n    wait(shovel);  /* 拿铁锹 */       放树苗入坑;                        浇水;  /* 独占水桶，无需互斥 */\n    挖树坑;                          wait(shovel); /* 拿铁锹 */        }\n    signal(shovel);                填土;                          }\n    signal(pit);   /* 通知乙 */       signal(shovel);\n  }                                signal(quota); /* 坑已处理，甲可再挖 */\n}                                  signal(tree);  /* 通知丙 */\n                                 }\n                               }\n说明：quota 实现『坑数小于3才可挖』的数量约束；pit、tree 是两条前驱同步链；shovel 保证一把铁锹不被甲乙同时使用；水桶只有丙使用，天然互斥。"
+      }
+    ],
+    "knowledgeIds": [
+      "os.sync.semaphore-design"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "noobdream-2025",
+        "label": "N诺",
+        "upstreamGroup": "noobdream",
+        "capturedAt": "2026-12-22T10:45:00+08:00",
+        "covers": [
+          "points",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "eze-root-2025-ans",
+        "label": "408答案整理PDF",
+        "upstreamGroup": "eze-root",
+        "capturedAt": "2026-12-22T10:50:00+08:00",
+        "covers": [
+          "solution",
+          "points"
+        ]
+      }
+    ],
+    "analysisMd": "【核心解法】标准自研解：4 个信号量\n\n【采分与等价规则】采分点：①quota/position=3（限制未处理坑数<3）；②pit/ready=0（挖好可放苗的坑数，甲→乙同步）；③tree/water=0（填好待浇水树苗数，乙→丙同步）；④shovel/mutex=1（铁锹互斥，甲乙共用）。水桶仅丙一人使用无需互斥信号量，多设不扣『尽可能少』之外的分但标准答案为4个。代码中 wait(quota) 在挖坑前、signal(quota) 在乙填土后；wait(pit) 在乙取坑前；wait(tree) 在丙浇水前；铁锹的 wait/signal 成对夹住挖坑与填土。信号量命名可任意，语义与初值对即可。把『放树苗』与『填土』拆成两个同步信号量的 5 信号量方案若逻辑正确亦可等价给分。\n\n【详细步骤与参考解答】\nsemaphore quota = 3;   /* 还可挖的坑数：保证未处理坑数<3 */\nsemaphore pit   = 0;   /* 已挖好待放苗填土的坑数（甲→乙） */\nsemaphore tree  = 0;   /* 已填土待浇水的树苗数（乙→丙） */\nsemaphore shovel= 1;   /* 铁锹互斥（甲挖坑、乙填土共用） */\n\n甲() {                          乙() {                          丙() {\n  while(1){                       while(1){                       while(1){\n    wait(quota);   /* 坑<3才可挖 */   wait(pit);    /* 有挖好的坑 */     wait(tree);  /* 有填好的树 */\n    wait(shovel);  /* 拿铁锹 */       放树苗入坑;                        浇水;  /* 独占水桶，无需互斥 */\n    挖树坑;                          wait(shovel); /* 拿铁锹 */        }\n    signal(shovel);                填土;                          }\n    signal(pit);   /* 通知乙 */       signal(shovel);\n  }                                signal(quota); /* 坑已处理，甲可再挖 */\n}                                  signal(tree);  /* 通知丙 */\n                                 }\n                               }\n说明：quota 实现『坑数小于3才可挖』的数量约束；pit、tree 是两条前驱同步链；shovel 保证一把铁锹不被甲乙同时使用；水桶只有丙使用，天然互斥。"
+  },
+  {
+    "id": "408-2025-46",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 46,
+    "subject": "OS",
+    "kind": "composite",
+    "points": 8,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "进程虚拟地址空间布局与变量归属",
+    "stemText": "某进程的虚拟地址空间如图，阴影部分为未占用区域。\n【图的文字描述】从高地址到低地址依次为：操作系统内核区、用户栈、共享库的存储映射区、动态生成的堆（运行时由 malloc 创建）、读/写数据段、只读代码段、未使用区（低地址端）。\n有 C 程序：\nchar *ptr;\nvoid main() {\n    int length;\n    ptr = (char*)malloc(100);\n    scanf(\"%s\", ptr);\n    length = strlen(ptr);\n    printf(\"length=%d\\n\", length);\n    free(ptr);\n}\n(1) 上述程序执行时，PCB 位于哪个区域？执行 scanf() 等待键盘输入时，该进程处于什么状态？\n(2) main() 函数的代码位于哪个区域？其直接调用的哪些函数的功能需要通过执行驱动程序实现？\n(3) 变量 ptr 被分配在哪个区域？若变量 length 没有被分配在寄存器中，则会被分配在哪个区域？ptr 指向的字符串位于哪个区域？",
+    "codeSnippet": "char *ptr;\nvoid main() {\n    int length;\n    ptr = (char*)malloc(100);\n    scanf(\"%s\", ptr);\n    length = strlen(ptr);\n    printf(\"length=%d\\n\", length);\n    free(ptr);\n}",
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "标准自研解",
+        "equivalenceRule": "采分点：(1) PCB 在操作系统内核区；等待键盘输入时为阻塞态（等待态）。(2) main 代码在只读代码段；scanf 与 printf 需要驱动程序（键盘/显示设备），malloc/free/strlen 不需要。(3) ptr 是全局变量在读/写数据段；length 是局部变量在用户栈；ptr 指向的字符串由 malloc 分配在堆。区域名称等价表述（如『代码段』『数据段』『堆区』）均可。",
+        "codeOrSteps": "(1) PCB 是操作系统管理进程的数据结构，位于操作系统内核区。scanf() 等待键盘输入时进程在等待 I/O 完成，处于阻塞态。\n(2) main() 的机器代码位于只读代码段。直接调用的函数中，scanf()（键盘输入）与 printf()（屏幕输出）最终要通过设备驱动程序完成 I/O；malloc/free 是库函数内存管理（经系统调用但不涉及设备驱动），strlen 纯计算，均不需要驱动程序。\n(3) ptr 在函数外定义，是全局变量，分配在读/写数据段；length 是 main 的局部变量，若不驻留寄存器则分配在用户栈；ptr 指向的 100B 缓冲区由 malloc 动态分配，位于堆区。"
+      }
+    ],
+    "knowledgeIds": [
+      "os.process.address-space"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "code",
+          "figure",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:40:00+08:00",
+        "covers": [
+          "figure",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "noobdream-2025",
+        "label": "N诺",
+        "upstreamGroup": "noobdream",
+        "capturedAt": "2026-12-22T10:45:00+08:00",
+        "covers": [
+          "points"
+        ]
+      }
+    ],
+    "analysisMd": "【核心解法】标准自研解\n\n【采分与等价规则】采分点：(1) PCB 在操作系统内核区；等待键盘输入时为阻塞态（等待态）。(2) main 代码在只读代码段；scanf 与 printf 需要驱动程序（键盘/显示设备），malloc/free/strlen 不需要。(3) ptr 是全局变量在读/写数据段；length 是局部变量在用户栈；ptr 指向的字符串由 malloc 分配在堆。区域名称等价表述（如『代码段』『数据段』『堆区』）均可。\n\n【详细步骤与参考解答】\n(1) PCB 是操作系统管理进程的数据结构，位于操作系统内核区。scanf() 等待键盘输入时进程在等待 I/O 完成，处于阻塞态。\n(2) main() 的机器代码位于只读代码段。直接调用的函数中，scanf()（键盘输入）与 printf()（屏幕输出）最终要通过设备驱动程序完成 I/O；malloc/free 是库函数内存管理（经系统调用但不涉及设备驱动），strlen 纯计算，均不需要驱动程序。\n(3) ptr 在函数外定义，是全局变量，分配在读/写数据段；length 是 main 的局部变量，若不驻留寄存器则分配在用户栈；ptr 指向的 100B 缓冲区由 malloc 动态分配，位于堆区。"
+  },
+  {
+    "id": "408-2025-47",
+    "revision": 1,
+    "examYear": 2025,
+    "slot": 47,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "recall",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "personal_local_pack",
+    "title": "卫星链路时延吞吐量、GBN 窗口设计与变长子网划分",
+    "stemText": "某工程部网络通过卫星链路接入互联网，拓扑如图所示。\n【图的文字描述】工程部网络含管理区子网（主机 H，IP=10.10.10.33/26，经千兆交换机 S1 接入）、作业区子网、生活区子网，三者经路由器 R1 互联；R1 接 TR1，经卫星链路（轨道高度 36000km，电磁波速度 300000km/s）到 TR2，TR2 接路由器 R2，R2 连总部服务器。TR1、TR2 为全双工调制解调设备；卫星链路为 R1、R2 之间提供对称全双工信道，每个方向数据传输速率为 200kbps。\n(1) 忽略卫星信号中继、TR1/TR2 调制解调开销，则 R1 到 R2 之间的卫星链路单向传播时延是多少？主机 H 向总部服务器传输数据时可达到的最大吞吐量是多少？若忽略各层协议首部开销以及以太网的传播时延，则 H→服务器上传一个 4000B 的文件至少需要多长时间？\n(2) 基于 GBN 为卫星链路设计单向可靠的链路层协议 SLP，支持 R1→R2 发送数据。SLP 数据帧长 1500B，忽略 ACK 帧长度，要求 SLP 单向信道利用率不低于 80%，则发送窗口至少为多少？SLP 帧序号至少为多少比特？\n(3) 总部给工程部分配 IP 地址空间 10.10.10.0/24，再划分为 3 个子网：管理区子网、生活区子网、作业区子网。已知管理区子网地址为 10.10.10.33/26（所在子网 10.10.10.0/26），若生活区子网 IP 不少于 120 个，作业区子网、管理区子网 IP 均不少于 60 个，H 已正确配置 IP。请问作业区子网和生活区子网地址各是多少？",
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "标准自研解",
+        "equivalenceRule": "采分点：(1) 单向传播时延=2×36000/300000=0.24s（必须×2：地面→卫星→地面）；最大吞吐量 200kbps；4000B 文件时间=0.16s+0.24s=0.4s。(2) Td=1500×8/200000=0.06s，RTT=0.48s，忽略ACK长度 Ta=0，U=N×0.06/(0.06+0.48)≥0.8 → N≥7.2 → 窗口至少 8；GBN 序号位数 k 满足 2^k−1≥8 → k=4。(3) 生活区 10.10.10.128/25（126可用≥120）、作业区 10.10.10.64/26（62可用≥60）。窗口写 8、序号写 4 比特即达标；若考生按 Ta=Td 口径列式但结果同为 8/4 亦给分。",
+        "codeOrSteps": "(1) 单向传播时延：信号走『地面→卫星→地面』两段，2×36000km ÷ 300000km/s = 0.24s。最大吞吐量受最慢链路（卫星 200kbps）限制，为 200kbps。上传 4000B：发送时延=4000×8bit/200000bps=0.16s，加单向传播 0.24s（千兆段发送时延 0.032ms 级可忽略/以太网传播忽略），至少 0.4s。\n(2) 数据帧发送时延 Td=1500B×8/200kbps=0.06s；RTT=2×0.24=0.48s；忽略 ACK 帧长度 → Ta=0。一个周期 Td+RTT=0.54s 内连发 N 帧：U=N×0.06/0.54≥0.8 → N≥7.2，发送窗口至少 8。GBN 接收窗口为 1，须满足 W_T≤2^k−1：2^k≥9 → 帧序号至少 4 比特。\n(3) 管理区已占 10.10.10.0/26（.33 在其中，62 个可用 IP≥60 满足）。生活区需≥120：2^h−2≥120 → h=7 → /25，剩余空间中取 10.10.10.128/25（可用 .129~.254 共 126 个）。作业区需≥60：h=6 → /26，取 10.10.10.64/26（可用 .65~.126 共 62 个）。三子网恰好无重叠覆盖 10.10.10.0/24。"
+      }
+    ],
+    "knowledgeIds": [
+      "cn.physical.delay",
+      "cn.datalink.gbn",
+      "cn.network.subnet"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2025",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T10:35:00+08:00",
+        "covers": [
+          "stem",
+          "figure",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "brushup-2025",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T10:40:00+08:00",
+        "covers": [
+          "figure",
+          "solution"
+        ]
+      },
+      {
+        "sourceId": "eze-root-2025-ans",
+        "label": "408答案整理PDF",
+        "upstreamGroup": "eze-root",
+        "capturedAt": "2026-12-22T10:50:00+08:00",
+        "covers": [
+          "points"
+        ]
+      }
+    ],
+    "analysisMd": "【核心解法】标准自研解\n\n【采分与等价规则】采分点：(1) 单向传播时延=2×36000/300000=0.24s（必须×2：地面→卫星→地面）；最大吞吐量 200kbps；4000B 文件时间=0.16s+0.24s=0.4s。(2) Td=1500×8/200000=0.06s，RTT=0.48s，忽略ACK长度 Ta=0，U=N×0.06/(0.06+0.48)≥0.8 → N≥7.2 → 窗口至少 8；GBN 序号位数 k 满足 2^k−1≥8 → k=4。(3) 生活区 10.10.10.128/25（126可用≥120）、作业区 10.10.10.64/26（62可用≥60）。窗口写 8、序号写 4 比特即达标；若考生按 Ta=Td 口径列式但结果同为 8/4 亦给分。\n\n【详细步骤与参考解答】\n(1) 单向传播时延：信号走『地面→卫星→地面』两段，2×36000km ÷ 300000km/s = 0.24s。最大吞吐量受最慢链路（卫星 200kbps）限制，为 200kbps。上传 4000B：发送时延=4000×8bit/200000bps=0.16s，加单向传播 0.24s（千兆段发送时延 0.032ms 级可忽略/以太网传播忽略），至少 0.4s。\n(2) 数据帧发送时延 Td=1500B×8/200kbps=0.06s；RTT=2×0.24=0.48s；忽略 ACK 帧长度 → Ta=0。一个周期 Td+RTT=0.54s 内连发 N 帧：U=N×0.06/0.54≥0.8 → N≥7.2，发送窗口至少 8。GBN 接收窗口为 1，须满足 W_T≤2^k−1：2^k≥9 → 帧序号至少 4 比特。\n(3) 管理区已占 10.10.10.0/26（.33 在其中，62 个可用 IP≥60 满足）。生活区需≥120：2^h−2≥120 → h=7 → /25，剩余空间中取 10.10.10.128/25（可用 .129~.254 共 126 个）。作业区需≥60：h=6 → /26，取 10.10.10.64/26（可用 .65~.126 共 62 个）。三子网恰好无重叠覆盖 10.10.10.0/24。"
+  }
+]

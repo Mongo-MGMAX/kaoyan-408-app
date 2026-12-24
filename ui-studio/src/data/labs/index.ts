@@ -41,6 +41,14 @@ export const KNOWLEDGE_TO_LAB: Record<string, string> = {
   "os.sync.producer_consumer": "os-lab-sched-pv",
   "os.deadlock.prevention": "os-lab-sched-pv",
   "ds.tree.avl": "avl-delete",
+  "ds.tree.properties": "avl-delete",
+  "ds.avl.balance": "avl-delete",
+  "ds.bst.search": "avl-delete",
+  // hyphenated aliases used by real-exam / visual packs -> linear-list labs
+  "ds.linear.seq-list": "ds-lab-02",
+  "ds.linear.linked-list": "ds-lab-03",
+  "ds.stack.basic": "ds-lab-04",
+  "ds.queue.basic": "ds-lab-05",
   "cn.trans.rto": "tcp-loss-rto",
   "cn.trans.congestion": "tcp-loss-rto",
 };

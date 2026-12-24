@@ -6,9 +6,292 @@ import type {
   RegradeDiffItem,
 } from '../types/uiBridge';
 
-export const PAPER_SUMMARIES: PaperSummary[] = [];
+export const PAPER_SUMMARIES: PaperSummary[] = [
+  {
+    year: 2027,
+    title: '2027 年全国统考 408 真题卷',
+    examDate: '2026-12-20',
+    origin: 'recall',
+    packVersion: '2027.0.2-recall',
+    totalSlots: 47,
+    verifiedCount: 19,
+    pendingCount: 25,
+    disputedCount: 3,
+  },
+  {
+    year: 2026,
+    title: '2026 年全国统考 408 真题卷',
+    examDate: '2025-12-21',
+    origin: 'recall',
+    packVersion: '2026.1.4',
+    totalSlots: 47,
+    verifiedCount: 45,
+    pendingCount: 2,
+    disputedCount: 0,
+  },
+  {
+    year: 2025,
+    title: '2025 年全国统考 408 真题卷',
+    examDate: '2024-12-22',
+    origin: 'recall',
+    packVersion: '2025.2.1',
+    totalSlots: 47,
+    verifiedCount: 46,
+    pendingCount: 0,
+    disputedCount: 1,
+  },
+  {
+    year: 2024,
+    title: '2024 年全国统考 408 真题卷',
+    examDate: '2023-12-24',
+    origin: 'recall',
+    packVersion: '2024.3.0',
+    totalSlots: 47,
+    verifiedCount: 45,
+    pendingCount: 0,
+    disputedCount: 2,
+  },
+];
 
-export const SAMPLE_QUESTIONS: QuestionItem[] = [];
+export const SAMPLE_QUESTIONS: QuestionItem[] = [
+  {
+    id: '408-2027-03',
+    revision: 2,
+    examYear: 2027,
+    slot: 3,
+    subject: 'DS',
+    kind: 'single',
+    points: 2,
+    origin: 'recall',
+    reviewStatus: 'pending',
+    rightsStatus: 'personal_local_pack',
+    title: 'AVL 树删除叶结点后的最小不平衡子树与旋转调整',
+    stemText:
+      '已知一棵平衡二叉树（AVL 树）以关键字 4 为根，其左子树根为 2（左孩子为 1、右孩子为 3），右孩子为 5。若删除关键字 5 后再进行平衡调整，则调整后的树根与中序遍历序列分别为：',
+    mathLatex: 'BF(v) = h(v.\\text{left}) - h(v.\\text{right}),\\quad |BF(v)| \\le 1',
+    options: [
+      { id: 'opt-a', label: 'A', textMd: '根为 2，中序序列为 1, 2, 3, 4' },
+      { id: 'opt-b', label: 'B', textMd: '根为 3，中序序列为 1, 2, 3, 4' },
+      { id: 'opt-c', label: 'C', textMd: '根为 2，中序序列为 1, 3, 2, 4' },
+      { id: 'opt-d', label: 'D', textMd: '根为 4，无需旋转' },
+    ],
+    correctOptionId: 'opt-a',
+    analysisMd:
+      '删除结点 5 后，结点 4 的左子树高度为 2、右子树高度为 0，平衡因子 BF(4) = +2（发生失衡），其左孩子结点 2 的平衡因子 BF(2) = 0。属于 LL 型（或单右旋可修复情形）：对结点 4 执行右旋（tree.rotateRight），结点 2 上升为新根，结点 4 变为 2 的右孩子，原结点 2 的右孩子 3 改挂为结点 4 的左孩子。旋转严格保持二叉排序树中序不变（1, 2, 3, 4）。',
+    knowledgeIds: ['ds.tree.avl-delete'],
+    linkedLessonId: 'lesson-avl-delete',
+    sources: [
+      {
+        sourceId: 'src-xdf-2027',
+        label: '新东方 2027 考后回忆汇总',
+        upstreamGroup: 'ug-2027-xdf',
+        capturedAt: '2026-12-21T14:20:00+08:00',
+        covers: ['stem', 'answer'],
+      },
+      {
+        sourceId: 'src-wd-2027',
+        label: '王道社区回忆对照',
+        upstreamGroup: 'ug-2027-wd',
+        capturedAt: '2026-12-21T19:05:00+08:00',
+        covers: ['stem'],
+      },
+    ],
+  },
+  {
+    id: '408-2027-37',
+    revision: 1,
+    examYear: 2027,
+    slot: 37,
+    subject: 'CN',
+    kind: 'single',
+    points: 2,
+    origin: 'recall',
+    reviewStatus: 'pending',
+    rightsStatus: 'personal_local_pack',
+    title: 'TCP 数据段丢失与超时重传序列号变化',
+    stemText:
+      '主机 A 向主机 B 连续发送两个 TCP 报文段，首字节序号分别为 seq=101（载荷 100B）和 seq=201（载荷 100B）。第一个报文段正常到达 B 且 B 回复确认，第二个报文段在网络中丢失。若此前无其他冗余 ACK，主机 A 接下来触发的动作是：',
+    mathLatex: '\\text{ACK}_1 = 101 + 100 = 201',
+    options: [
+      { id: 'opt-a', label: 'A', textMd: '立即重传 seq=201，且载荷长度不变' },
+      { id: 'opt-b', label: 'B', textMd: '等待重传计时器超时后，重传 seq=201（载荷 100B）' },
+      { id: 'opt-c', label: 'C', textMd: '等待超时后，从 seq=301 开始继续发送新数据' },
+      { id: 'opt-d', label: 'D', textMd: '主机 B 主动发送 seq=201 的重传请求包' },
+    ],
+    correctOptionId: 'opt-b',
+    analysisMd:
+      '由于第二个报文段丢失，接收端 B 不会产生任何接收事件。发送端 A 未收到针对 201 的确认且没有收到 3 个冗余 ACK，因此必须等到重传计时器（RTO）超时后，重传原序号 seq=201、载荷 100B 的报文段，绝不能当作新数据发送 seq=301。',
+    knowledgeIds: ['cn.tcp.retransmit'],
+    linkedLessonId: 'lesson-tcp-retransmit',
+    sources: [
+      {
+        sourceId: 'src-xdf-2027',
+        label: '新东方 2027 考后回忆汇总',
+        upstreamGroup: 'ug-2027-xdf',
+        capturedAt: '2026-12-21T14:20:00+08:00',
+        covers: ['stem', 'figure', 'answer'],
+      },
+    ],
+  },
+  {
+    id: '408-2027-19',
+    revision: 3,
+    examYear: 2027,
+    slot: 19,
+    subject: 'CO',
+    kind: 'single',
+    points: 2,
+    origin: 'recall',
+    reviewStatus: 'withdrawn',
+    rightsStatus: 'personal_local_pack',
+    title: 'Cache 组相联映射位段计算（本题因回忆数字冲突已暂撤）',
+    stemText: '该题位回忆题干中主存容量与块大小在不同来源存在相互矛盾（64MB vs 256MB），当前已从自动计分中撤回，待二次复核后随新内容包恢复。',
+    withdrawnNote:
+      '本卷保留你的非正文作答时间统计，不计入扣分；后续导入更高版本本地题库包后，不会自动复活旧错题。',
+    analysisMd: '等待独立双源确认主存地址总位数后再恢复发布。',
+    knowledgeIds: ['co.memory.cache-mapping'],
+    sources: [],
+  },
+  {
+    id: '408-2026-44',
+    revision: 4,
+    examYear: 2026,
+    slot: 44,
+    subject: 'CO',
+    kind: 'composite',
+    points: 13,
+    origin: 'recall',
+    reviewStatus: 'reviewed',
+    rightsStatus: 'personal_local_pack',
+    title: '单周期 CPU 数据通路与多路选择器（MUX）控制信号分析',
+    stemText:
+      '给定单周期 RISC-V 风格处理器数据通路，ALU 的第二操作数入口由多路选择器 mux-alubsrc 控制（0 通道来自寄存器堆读口 B，1 通道来自立即数符号扩展单元）。当执行立即数加法指令 addi x5, x6, 12 时：\n(1) 控制信号 ALUSrc 应取 0 还是 1？说明数据流经的总线路径；\n(2) 若 ALUSrc 误固定为 0，会对结果产生什么影响？',
+    codeSnippet: 'addi x5, x6, 12   # x5 <- Reg[x6] + SignExt(12)',
+    acceptedSolutions: [
+      {
+        id: 'sol-1',
+        title: '标准通路分析解',
+        equivalenceRule: '明确 ALUSrc=1、指明 SignExt → mux-alubsrc → alu-main 路径，并说明误置为 0 会误读 Reg[rs2]',
+        codeOrSteps: '(1) ALUSrc = 1。路径：RegFile[rs1] → bus-a → ALU；ImmGen(12) → bus-imm → mux-alubsrc(1) → bus-b → ALU → bus-w → RegFile[rd]。\n(2) 若固定为 0，ALU 第二输入端误取寄存器堆读口 2 的值而非立即数 12，导致运算结果错误。',
+      },
+    ],
+    analysisMd:
+      '立即数指令的第二个操作数不是寄存器，而是指令编码中切出来的立即数。因此控制单元必须把 mux-alubsrc 拨到 1 号通道。你可以点击下方按钮，在「CPU 数据通路交互实验台」里亲手拨动开关观察信号流动。',
+    knowledgeIds: ['co.cpu.datapath'],
+    linkedLessonId: 'lesson-cpu-mux-overlay',
+    sources: [
+      {
+        sourceId: 'src-brushup-2026',
+        label: 'BrushUP 2026 完整卷',
+        upstreamGroup: 'ug-2026-community',
+        capturedAt: '2026-03-12T10:00:00+08:00',
+        covers: ['stem', 'figure', 'answer'],
+      },
+      {
+        sourceId: 'src-wd-2026',
+        label: '王道 2026 打印核对版',
+        upstreamGroup: 'ug-2026-wd',
+        capturedAt: '2026-04-02T11:30:00+08:00',
+        covers: ['stem', 'figure'],
+      },
+    ],
+  },
+  {
+    id: '408-2025-41',
+    revision: 2,
+    examYear: 2025,
+    slot: 41,
+    subject: 'DS',
+    kind: 'composite',
+    points: 13,
+    origin: 'recall',
+    reviewStatus: 'reviewed',
+    rightsStatus: 'personal_local_pack',
+    title: '数组后缀最值乘积算法设计（时空复杂度最优）',
+    stemText:
+      '给定长度为 n 的整数数组 A，要求计算每个位置 i 满足 i ≤ j < n 的 A[i] × A[j] 的最大值并存入 res[i]。请设计时间与空间尽可能高效的 C 算法，并给出复杂度分析。',
+    mathLatex: '\\text{res}[i] = \\max_{i \\le j < n} (A[i] \\cdot A[j]),\\quad T(n) = O(n),\\; S(n) = O(1)',
+    codeSnippet: `void calMulMax(int A[], int res[], int n) {
+    int maxVal = A[n - 1], minVal = A[n - 1];
+    for (int i = n - 1; i >= 0; --i) {
+        if (A[i] > maxVal) maxVal = A[i];
+        if (A[i] < minVal) minVal = A[i];
+        long long p1 = 1LL * A[i] * maxVal;
+        long long p2 = 1LL * A[i] * minVal;
+        res[i] = (int)(p1 > p2 ? p1 : p2);
+    }
+}`,
+    acceptedSolutions: [
+      {
+        id: 'sol-suffix',
+        title: '逆序扫描维护后缀最大/最小值（满分最优）',
+        equivalenceRule: '必须同时维护后缀 max 与 min（应对负负得正），逆序单趟扫描 O(n)，额外空间 O(1)',
+        codeOrSteps: '从右向左扫描一次，动态更新后缀最大值 maxVal 与后缀最小值 minVal，对每个 A[i] 取 A[i]*maxVal 与 A[i]*minVal 的较大值。',
+      },
+    ],
+    analysisMd: '经典陷阱在于负数：当 A[i] < 0 时，乘以后缀最小值才会得到最大乘积！逆序单趟同时维护 maxVal 与 minVal 即可在 O(n) 时间与 O(1) 辅助空间内拿满 13 分。',
+    knowledgeIds: ['ds.array.suffix-scan'],
+    sources: [
+      {
+        sourceId: 'src-nnuo-2025',
+        label: 'N诺 2025 核对版',
+        upstreamGroup: 'ug-2025-nnuo',
+        capturedAt: '2025-05-10T09:00:00+08:00',
+        covers: ['stem', 'answer'],
+      },
+    ],
+  },
+  {
+    id: '408-2024-46',
+    revision: 5,
+    examYear: 2024,
+    slot: 46,
+    subject: 'OS',
+    kind: 'composite',
+    points: 7,
+    origin: 'recall',
+    reviewStatus: 'disputed',
+    rightsStatus: 'personal_local_pack',
+    title: '进程同步与互斥：信号量 P/V 操作设计（存在跨站等价解争议）',
+    stemText:
+      '系统中有生产与消费两类并发协作进程共享临界缓冲区，要求严格满足先生产后消费的前驱同步约束，且对共享资源区互斥访问。请定义所需信号量及初值，并用 P/V 原语描述协作流程。',
+    disputeNote:
+      '多源核查发现跨站参考解法结构存在表述分歧（杂货铺版采用 mutex+full，厦门工学院 PDF 版采用同步信号量 S + 互斥信号量 mutex 分离）。根据三方契约：本题禁用自动判分，提供等价类判定规则供对照自评。',
+    acceptedSolutions: [
+      {
+        id: 'sol-xit',
+        title: '等价解 A（同步信号量 S + 互斥信号量 mutex 分离）',
+        equivalenceRule: '同步职责（初值 0，前驱后 V、后继前 P）与互斥职责（初值 1，临界区外 P 内 V）分离，且不会产生 P 嵌套死锁',
+        codeOrSteps: 'semaphore S = 0, mutex = 1;\n// Producer: P(mutex); 写入缓冲; V(mutex); V(S);\n// Consumer: P(S); P(mutex); 读取缓冲; V(mutex);',
+      },
+      {
+        id: 'sol-community',
+        title: '等价解 B（资源计数 full/empty + mutex 经典结构）',
+        equivalenceRule: '当缓冲区容量显式为 N 时，先申请资源信号量 P(empty)/P(full) 再申请 P(mutex)，顺序不可颠倒',
+        codeOrSteps: 'semaphore empty = N, full = 0, mutex = 1;\n// Producer: P(empty); P(mutex); put(); V(mutex); V(full);\n// Consumer: P(full); P(mutex); get(); V(mutex); V(empty);',
+      },
+    ],
+    analysisMd:
+      '切忌死记信号量变量名！408 阅卷看重四点：① 信号量语义与初值是否匹配；② 同步前驱与互斥临界区是否各自闭合；③ P 操作顺序是否引发死锁；④ 临界区是否最小化。',
+    knowledgeIds: ['os.sync.semaphore'],
+    sources: [
+      {
+        sourceId: 'src-xit-2024',
+        label: '厦门工学院官网 2024 参考 PDF',
+        upstreamGroup: 'ug-2024-xit',
+        capturedAt: '2026-12-22T09:47:00+08:00',
+        covers: ['stem', 'answer'],
+      },
+      {
+        sourceId: 'src-zhp-2024',
+        label: '计算机考研杂货铺',
+        upstreamGroup: 'ug-2024-community',
+        capturedAt: '2026-12-22T09:47:00+08:00',
+        covers: ['stem', 'answer'],
+      },
+    ],
+  },
+];
 
 export const INTERACTIVE_LESSONS: InteractiveLesson[] = [
   {
@@ -304,7 +587,38 @@ export const INTERACTIVE_LESSONS: InteractiveLesson[] = [
   },
 ];
 
-export const SAMPLE_REGRADE_DIFFS: RegradeDiffItem[] = [];
+export const SAMPLE_REGRADE_DIFFS: RegradeDiffItem[] = [
+  {
+    questionId: '408-2027-08',
+    examYear: 2027,
+    slot: 8,
+    title: 'B 树插入分裂后最小关键字个数（回忆数字修订）',
+    oldPackVersion: '2027.0.1-recall',
+    newPackVersion: '2027.0.2-recall',
+    userSelectedLabel: 'A',
+    oldAnswerLabel: 'B',
+    newAnswerLabel: 'A',
+    originalScore: 0,
+    proposedNewScore: 2,
+    reason: '原回忆版误将 5 阶 B 树记为 4 阶，经三独立源复核修正为 5 阶，正确选项由 B 改判为 A。',
+    regradeConfirmed: false,
+  },
+  {
+    questionId: '408-2027-33',
+    examYear: 2027,
+    slot: 33,
+    title: 'CIDR 最长前缀匹配下一跳（选项顺序修订）',
+    oldPackVersion: '2027.0.1-recall',
+    newPackVersion: '2027.0.2-recall',
+    userSelectedLabel: 'C',
+    oldAnswerLabel: 'C',
+    newAnswerLabel: 'D',
+    originalScore: 2,
+    proposedNewScore: 0,
+    reason: '新增独立源发现路由表掩码为 /22 而非 /21，路由匹配结果变更为选项 D。原得分 2 分仍为您保留记录。',
+    regradeConfirmed: false,
+  },
+];
 
 export const KNOWLEDGE_NODES: KnowledgeNode[] = [
   {

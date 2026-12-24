@@ -44,6 +44,70 @@ export interface RubricItem {
   objective?: boolean;
 }
 
+/* ---------- Per-question Figure & Dynamic Step Demo (Doubao visual pack) ---------- */
+
+export type QuestionFigureKind = 'tree' | 'graph' | 'table' | 'timeline' | 'bits' | 'stack';
+
+export interface FigureNodeSpec {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  sub?: string;
+}
+
+export interface FigureEdgeSpec {
+  id?: string;
+  from: string;
+  to: string;
+  label?: string;
+  directed?: boolean;
+}
+
+export interface FigureTimelineEvent {
+  from: number;
+  to: number;
+  y: number;
+  label: string;
+  kind?: 'ok' | 'loss' | 'ack' | 'retry';
+}
+
+export interface FigureBitRow {
+  label: string;
+  cells: string[];
+}
+
+export interface QuestionFigureSpec {
+  kind: QuestionFigureKind;
+  width?: number;
+  height?: number;
+  caption?: string;
+  nodes?: FigureNodeSpec[];
+  edges?: FigureEdgeSpec[];
+  cols?: string[];
+  rows?: string[][];
+  lanes?: string[];
+  events?: FigureTimelineEvent[];
+  bits?: FigureBitRow[];
+  /** stack / queue bottom->top items */
+  items?: string[];
+}
+
+export interface QuestionDynamicStep {
+  id: string;
+  caption: string;
+  detail?: string;
+  highlight?: string[];
+  focus?: string[];
+  dim?: string[];
+  added?: string[];
+  removed?: string[];
+  cellFocus?: Array<[number, number]>;
+  stage?: number;
+  bitFocus?: number[];
+  itemCount?: number;
+}
+
 export interface QuestionItem {
   id: string;
   revision: number;
@@ -60,6 +124,10 @@ export interface QuestionItem {
   stemText: string;
   mathLatex?: string;
   codeSnippet?: string;
+  /** Declarative figure rendered as real SVG below the stem (visual pack) */
+  figure?: QuestionFigureSpec;
+  /** Ordered dynamic step demo driving the right-side animation panel */
+  dynamicSteps?: QuestionDynamicStep[];
   options?: QuestionOption[];
   /** Hidden in UI during exam mode until submitted */
   correctOptionId?: string;

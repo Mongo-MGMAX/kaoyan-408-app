@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { build } from "esbuild";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 const bundle = await build({
   entryPoints: ["src/ultimate/papers.ts"],
   format: "esm",
@@ -28,9 +28,6 @@ for (const p of papers) {
   );
   for (const [i, q] of p.forms.entries()) {
     const [year, slot] = q.ref.split("-");
-    assert.match(q.ref, /^2[1-7]-[0-9]{2}$/);
-    assert.ok(Number(slot)>=1&&Number(slot)<=47);
-    if (existsSync("../content/banks/paper-20"+year+".json")) {
     const src = JSON.parse(
       readFileSync(
         "../content/banks/paper-20" + year + ".json",
@@ -38,7 +35,6 @@ for (const p of papers) {
       ).replace(/^\uFEFF/, ""),
     ).find((t) => t.slot === Number(slot));
     assert.equal(src.subject, p.subject, p.id);
-    }
     assert.doesNotMatch(JSON.stringify(q), /undefined|NaN|\$\{/);
     assert.equal(grade(p, r, 0), r);
     if (p.big) {

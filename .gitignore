@@ -1,19 +1,18 @@
+# Dependencies
 node_modules/
-dist/
-out/
-*.tsbuildinfo
+
+# Logs / OS cruft
 *.log
-*.sqlite*
-*.db
-*.pem
-*.key
-*.408pack
-.env*
-.npmrc
-__pycache__/
-*.pyc
-content/banks/paper-*
-content/banks/_*
-content/audit/
-content/gap-inventory*
-content/conflict-ledger*
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor / session scratch
+.vscode/
+.idea/
+*.local
+
+# Build cache (keep ui-studio/dist so the Electron app runs without a rebuild)
+.vite/
+*.tsbuildinfo

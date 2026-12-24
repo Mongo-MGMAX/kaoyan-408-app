@@ -1,7 +1,8 @@
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Ban,
+  Bookmark,
   BookOpenCheck,
   CheckCircle2,
   ChevronLeft,
@@ -21,9 +22,22 @@ import {
 } from 'lucide-react';
 import { CODE_TEMPLATES } from '../data/codeTemplates';
 import { findLabForQuestion } from '../data/labs';
+import {
+  clearManual,
+  getScope,
+  listPositions,
+  scopeKeyOf,
+  setManual,
+  writeScope,
+  type ManualMark,
+  type PositionedRecord,
+} from '../data/progressMemory';
 import { recordExternalPractice } from '../data/sprint';
 import type { PaperSummary, QuestionItem, SubjectCode } from '../types/uiBridge';
 import { MathText } from './MathText';
+import { MemoryPanel } from './MemoryPanel';
+import { QuestionFigure } from './QuestionFigure';
+import { DynamicStepsPanel } from './DynamicStepsPanel';
 import { ReviewStatusBadge, SubjectBadge } from './SubjectBadge';
 
 interface PaperViewProps {
@@ -36,6 +50,10 @@ interface PaperViewProps {
   onOpenLesson: (lessonId: string) => void;
   onOpenCodeFile: (fileId: string) => void;
   onOpenRegradeDrawer: () => void;
+  /** Global manual "save position" bookmark captured at app boot (auto-resume). */
+  resumeMark?: ManualMark | null;
+  /** Switch app route when the manual bookmark lives in the other mode. */
+  onCrossModeResume?: (mark: ManualMark) => void;
 }
 
 function renderInlineMd(text: string) {
@@ -74,10 +92,18 @@ export function PaperView({
   onOpenLesson,
   onOpenCodeFile,
   onOpenRegradeDrawer,
+  resumeMark = null,
+  onCrossModeResume,
 }: PaperViewProps) {
-  const [selectedYear, setSelectedYear] = useState<number>(2027);
-  const [selectedSubject, setSelectedSubject] = useState<'ALL' | SubjectCode>('ALL');
-  const [subjectSourceScope, setSubjectSourceScope] = useState<'all' | 'specialty' | 'real'>('all');
+  const [selectedYear, setSelectedYear] = useState<number>(
+    resumeMark && resumeMark.mode === 'papers' ? resumeMark.year : 2027
+  );
+  const [selectedSubject, setSelectedSubject] = useState<'ALL' | SubjectCode>(
+    resumeMark && resumeMark.mode === 'subjects' ? resumeMark.subject : 'ALL'
+  );
+  const [subjectSourceScope, setSubjectSourceScope] = useState<'all' | 'specialty' | 'real'>(
+    resumeMark && resumeMark.mode === 'subjects' ? resumeMark.sourceScope : 'all'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   /** 'practice' = instant explanation right after answering each question (DEFAULT); 'exam' = strict mock exam until submit */
   const [studyMode, setStudyMode] = useState<'practice' | 'exam'>('practice');
@@ -151,7 +177,9 @@ export function PaperView({
     );
   }, [mode, questions, scopedSubjectPool, selectedYear, selectedSubject, searchQuery]);
 
-  const [currentQuestionId, setCurrentQuestionId] = useState<string>(questions[0]?.id ?? '');
+  const [currentQuestionId, setCurrentQuestionId] = useState<string>(
+    resumeMark?.questionId ?? questions[0]?.id ?? ''
+  );
 
   const currentIdx = Math.max(
     0,
@@ -159,8 +187,161 @@ export function PaperView({
   );
   const currentQuestion = filteredQuestions[currentIdx] ?? filteredQuestions[0];
 
+  /* ---- Memory position: persist & resume last question per scope ---- */
+  const scopeKey = useMemo(
+    () => scopeKeyOf(mode, selectedYear, selectedSubject, subjectSourceScope),
+    [mode, selectedYear, selectedSubject, subjectSourceScope]
+  );
+  const [positions, setPositions] = useState<PositionedRecord[]>(() => listPositions(mode));
+  const [manualMark, setManualMark] = useState<ManualMark | null>(resumeMark);
+  const [saveFlash, setSaveFlash] = useState(false);
+  const bootRef = useRef(true);
+
+  useEffect(() => {
+    const rec = getScope(scopeKey);
+    const preferManual =
+      bootRef.current &&
+      !!resumeMark &&
+      resumeMark.mode === mode &&
+      scopeKey ===
+        scopeKeyOf(resumeMark.mode, resumeMark.year, resumeMark.subject, resumeMark.sourceScope);
+    if (rec) {
+      setAnswers(rec.answers ?? {});
+      setDrafts(rec.drafts ?? {});
+      setRevealedIds(rec.revealed ?? {});
+      const id = preferManual ? resumeMark!.questionId : rec.currentId;
+      if (id) setCurrentQuestionId(id);
+    } else {
+      setAnswers({});
+      setDrafts({});
+      setRevealedIds({});
+      if (preferManual) {
+        setCurrentQuestionId(resumeMark!.questionId);
+      } else {
+        const first = filteredQuestions[0];
+        if (first) setCurrentQuestionId(first.id);
+      }
+    }
+    bootRef.current = false;
+    setPositions(listPositions(mode));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scopeKey]);
+
+  // If the manual bookmark lives in the other route, hand off to App to switch.
+  useEffect(() => {
+    if (resumeMark && resumeMark.mode !== mode && onCrossModeResume) onCrossModeResume(resumeMark);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!currentQuestion) return;
+    const t = window.setTimeout(() => {
+      writeScope(scopeKey, {
+        mode,
+        year: selectedYear,
+        subject: selectedSubject,
+        sourceScope: subjectSourceScope,
+        currentId: currentQuestion.id,
+        answers,
+        drafts,
+        revealed: revealedIds,
+        slot: currentQuestion.slot,
+        examYear: currentQuestion.examYear,
+        subjectCode: currentQuestion.subject,
+        title: currentQuestion.title,
+        answered: Object.keys(answers).length,
+        total: filteredQuestions.length,
+        updatedAt: Date.now(),
+      });
+      setPositions(listPositions(mode));
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [
+    scopeKey,
+    currentQuestion,
+    answers,
+    drafts,
+    revealedIds,
+    filteredQuestions.length,
+    mode,
+    selectedYear,
+    selectedSubject,
+    subjectSourceScope,
+  ]);
+
+  const handleJumpScope = (key: string) => {
+    const rec = getScope(key);
+    if (!rec) return;
+    if (rec.mode === 'papers') {
+      setSelectedYear(rec.year);
+    } else {
+      setSelectedSubject(rec.subject);
+      setSubjectSourceScope(rec.sourceScope);
+    }
+    setCurrentQuestionId(rec.currentId);
+  };
+
+  /* ---- Manual "save position" button ---- */
+  const handleManualSave = () => {
+    if (!currentQuestion) return;
+    const now = Date.now();
+    const mark: ManualMark = {
+      mode,
+      year: selectedYear,
+      subject: selectedSubject,
+      sourceScope: subjectSourceScope,
+      questionId: currentQuestion.id,
+      slot: currentQuestion.slot,
+      examYear: currentQuestion.examYear,
+      subjectCode: currentQuestion.subject,
+      title: currentQuestion.title,
+      savedAt: now,
+    };
+    setManual(mark);
+    setManualMark(mark);
+    writeScope(scopeKey, {
+      mode,
+      year: selectedYear,
+      subject: selectedSubject,
+      sourceScope: subjectSourceScope,
+      currentId: currentQuestion.id,
+      answers,
+      drafts,
+      revealed: revealedIds,
+      slot: currentQuestion.slot,
+      examYear: currentQuestion.examYear,
+      subjectCode: currentQuestion.subject,
+      title: currentQuestion.title,
+      answered: Object.keys(answers).length,
+      total: filteredQuestions.length,
+      updatedAt: now,
+    });
+    setPositions(listPositions(mode));
+    setSaveFlash(true);
+    window.setTimeout(() => setSaveFlash(false), 1600);
+  };
+
+  const handleJumpManual = () => {
+    if (!manualMark) return;
+    if (manualMark.mode !== mode) {
+      onCrossModeResume?.(manualMark);
+      return;
+    }
+    if (manualMark.mode === 'papers') setSelectedYear(manualMark.year);
+    else {
+      setSelectedSubject(manualMark.subject);
+      setSubjectSourceScope(manualMark.sourceScope);
+    }
+    setCurrentQuestionId(manualMark.questionId);
+  };
+
+  const handleClearManual = () => {
+    clearManual();
+    setManualMark(null);
+  };
+
   const activePaper =
-    papers.find((p) => p.year === (currentQuestion?.examYear ?? selectedYear)) ;
+    papers.find((p) => p.year === (currentQuestion?.examYear ?? selectedYear)) ?? papers[0];
   const userChoice = currentQuestion ? answers[currentQuestion.id] : undefined;
 
   const isCurrentRevealed = Boolean(
@@ -213,6 +394,18 @@ export function PaperView({
 
   return (
     <div className="paper-layout">
+      <MemoryPanel
+        positions={positions}
+        currentKey={scopeKey}
+        currentSlot={currentQuestion?.slot ?? 0}
+        currentTotal={filteredQuestions.length}
+        currentAnswered={Object.keys(answers).length}
+        currentTitle={currentQuestion?.title ?? ''}
+        onJump={handleJumpScope}
+        manualMark={manualMark}
+        onJumpManual={handleJumpManual}
+        onClearManual={handleClearManual}
+      />
       <div className="paper-stage">
         {/* Top Mode & Year / Subject Switcher */}
         <div className="paper-topbar">
@@ -389,10 +582,20 @@ export function PaperView({
                     {currentQuestion.points} 分
                   </span>
                   <ReviewStatusBadge status={currentQuestion.reviewStatus} />
+                  <button
+                    type="button"
+                    className="mem-save-btn"
+                    data-flash={saveFlash}
+                    onClick={handleManualSave}
+                    title="主动保存当前题位；下次启动 APP 自动跳到此处"
+                  >
+                    <Bookmark size={13} />
+                    {saveFlash ? '已保存位置' : '保存位置'}
+                  </button>
                 </div>
 
                 <div className="mono" style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
-                  {activePaper?.packVersion ?? (currentQuestion.examYear ? '本地卷' : '原创专项')} · rev.{currentQuestion.revision}
+                  {activePaper.packVersion} · rev.{currentQuestion.revision}
                 </div>
               </header>
 
@@ -448,6 +651,15 @@ export function PaperView({
                 <pre className="q-code-block">
                   <code>{currentQuestion.codeSnippet}</code>
                 </pre>
+              )}
+
+              {/* Real declarative figure (visual pack): base layer always, highlights after reveal */}
+              {currentQuestion.figure && (
+                <QuestionFigure
+                  spec={currentQuestion.figure}
+                  step={isCurrentRevealed ? currentQuestion.dynamicSteps?.[0] : undefined}
+                  mute={!isCurrentRevealed}
+                />
               )}
 
               {/* Single Choice Options */}
@@ -592,6 +804,9 @@ export function PaperView({
                       currentQuestion.analysisMd || '本题解析整理中，可先参考下方等价解或来源核对。'
                     )}
                   </p>
+
+                  {/* Per-question dynamic step demo right below the explanation */}
+                  <DynamicStepsPanel question={currentQuestion} compact />
 
                   {currentQuestion.acceptedSolutions && currentQuestion.acceptedSolutions.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -765,6 +980,9 @@ export function PaperView({
 
       {/* Right Answer Sheet Sidebar */}
       <aside className="sheet-sidebar" aria-label="答题卡与交卷控制">
+        {currentQuestion && (
+          <DynamicStepsPanel question={currentQuestion} mute={!isCurrentRevealed} />
+        )}
         <div className="sheet-timer-box">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600 }}>
             <Clock size={15} color="var(--subj-ds)" />

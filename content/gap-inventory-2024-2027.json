@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "0.2-draft-r1",
+  "artifact": "gap-inventory-2024-2027",
+  "generatedAt": "2026-12-22T10:10:00+08:00",
+  "scope": { "years": [2024, 2025, 2026, 2027], "slotsPerYear": 47, "totalSlots": 188 },
+  "auditMethod": {
+    "level": "spot-checked",
+    "note": "textStatus=full-available 表示存在宣称全卷的独立来源且已抽查关键题位；confirmedFigureSlots 为本次实测确认含图题号（非穷尽清单）；未逐题核验的题位统一标 pendingAudit，第2周逐题审计补全。独立源计数按 upstreamGroup 聚类后统计，多站转载同一稿只算一源。",
+    "subjectSlotMap": { "DS": "1-11", "CO": "12-22", "OS": "23-32", "CN": "33-40", "comprehensive": "41-47" }
+  },
+  "sourceGroupRegistry": [
+    { "group": "xdf", "members": ["xdf.cn", "kaoyan.xdf.cn"], "independent": true },
+    { "group": "wangdao", "members": ["王道官方微博", "sina.cn 转载"], "independent": true, "note": "sina 转载与微博同稿，计一源" },
+    { "group": "brushup", "members": ["bu.cnies.org"], "independent": true, "note": "部分解析注明引自皮皮灰，图题附结构文字版" },
+    { "group": "noobdream", "members": ["noobdream.com"], "independent": true },
+    { "group": "eze-root", "members": ["eze-root.github.io"], "independent": true },
+    { "group": "csgraduates", "members": ["csgraduates.com"], "independent": true },
+    { "group": "xit-edu", "members": ["xit.edu.cn 托管PDF"], "independent": true, "note": "高校托管≠官方授权，仅作高置信参照" },
+    { "group": "shuatigo-pgcode-family(suspected)", "members": ["shuatigo.com", "pgcode.cn", "kuaiyizhi.cn(疑似)"], "independent": true, "note": "三站版式高度同源，暂合并计一源，待指纹比对确认" }
+  ],
+  "years": {
+    "2024": {
+      "examDate": "2023-12-24",
+      "origin": "recall",
+      "singleChoice": [
+        { "subject": "DS", "slots": "1-11", "textStatus": "full-available", "confirmedFigureSlots": [4], "figureNotes": { "4": "无向图邻接多重表（指针链结构图）" }, "pendingAudit": "其余题位含图情况未逐一核验" },
+        { "subject": "CO", "slots": "12-22", "textStatus": "full-available", "confirmedFigureSlots": [], "pendingAudit": "全部题位含图情况待审计（浮点/指令格式题疑似有位段表）" },
+        { "subject": "OS", "slots": "23-32", "textStatus": "full-available", "confirmedFigureSlots": [], "pendingAudit": "全部题位待审计" },
+        { "subject": "CN", "slots": "33-40", "textStatus": "full-available", "confirmedFigureSlots": [35], "figureNotes": { "35": "三 VLAN 交换机端口/IP/MAC 图（ARP 表题）" }, "pendingAudit": "其余题位待审计" }
+      ],
+      "comprehensive": [
+        { "slot": 41, "topic": "拓扑排序算法设计（神舟十七号工程背景，邻接矩阵存储，入度减一法）", "assets": { "figure": false, "code": true, "table": false }, "score": 13, "independentSourceGroups": ["xit-edu", "brushup", "noobdream", "csgraduates", "eze-root"], "independentSourceCount": 5, "missing": [], "confidence": "verified" },
+        { "slot": 42, "topic": "散列表构造与查找（H(key)=(key×3) mod 11，平方探测 Hk=(H0+k²) mod 11，装填因子/比较序列/失败地址）", "assets": { "figure": false, "code": false, "table": true }, "score": 10, "independentSourceGroups": ["brushup", "noobdream", "csgraduates", "shuatigo-pgcode-family(suspected)"], "independentSourceCount": 4, "missing": ["答案需自绘 HT 表，需转写为结构化表格资产"], "confidence": "verified" },
+        { "slot": 43, "topic": "指令格式与数据通路（寄存器数量上限、shamt 5位、addi/slli/lw 控制信号取值）", "assets": { "figure": true, "code": false, "table": true }, "score": 13, "scoreNote": "由全卷70分及各题分值推得，待核", "independentSourceGroups": ["brushup", "xit-edu", "noobdream"], "independentSourceCount": 3, "missing": ["指令格式表/数据通路图的结构化转写"], "confidence": "verified" },
+        { "slot": 44, "topic": "通用寄存器与 C 语句指令序列（机器码解析，slli r4,r2,2 = 00212213H）", "assets": { "figure": false, "code": true, "table": true }, "score": 10, "independentSourceGroups": ["eze-root", "xit-edu", "brushup"], "independentSourceCount": 3, "missing": [], "confidence": "verified" },
+        { "slot": 45, "topic": "两级页表地址变换（页表基址 B8C00000H/65400000H，虚拟地址 12345678H/BAB45678H）", "assets": { "figure": false, "code": false, "table": true }, "score": 7, "independentSourceGroups": ["eze-root", "xit-edu", "brushup"], "independentSourceCount": 3, "missing": [], "confidence": "verified" },
+        { "slot": 46, "topic": "信号量同步与互斥（临界区判定、共享缓冲区 B、C1/C2/C3）", "assets": { "figure": false, "code": true, "table": false }, "score": 8, "independentSourceGroups": ["xit-edu", "eze-root", "csgraduates", "brushup"], "independentSourceCount": 4, "missing": [], "confidence": "verified", "conflictRef": "408-2024-46（多源解法结构分歧，已裁决，见冲突台账）" },
+        { "slot": 47, "topic": "RIP/OSPF/BGP 综合（4 自治系统拓扑、TTL、距离向量收敛时间、eBGP/iBGP、热土豆路由）", "assets": { "figure": true, "code": false, "table": true }, "score": 9, "independentSourceGroups": ["brushup", "eze-root", "xit-edu", "noobdream", "shuatigo-pgcode-family(suspected)"], "independentSourceCount": 5, "missing": ["AS 拓扑图结构化转写（graph schema）"], "confidence": "verified", "conflictRef": "408-2024-47(3)（30s/60s 覆盖度分歧，已裁决，见冲突台账）" }
+      ],
+      "yearSummary": { "slotsTextAvailable": 47, "slotsFullyAudited": 0, "confirmedFigureAssets": ["SC-4", "SC-35", "C-43", "C-47"], "knownConflicts": 2, "priorityGaps": ["单选含图题位穷尽审计", "43/47 图题结构化转写"] }
+    },
+    "2025": {
+      "examDate": "2024-12-22",
+      "origin": "recall",
+      "singleChoice": [
+        { "subject": "DS", "slots": "1-11", "textStatus": "full-available", "confirmedFigureSlots": [], "pendingAudit": "全部题位待审计（1题含C代码已确认：双重循环复杂度）", "confirmedCodeSlots": [1] },
+        { "subject": "CO", "slots": "12-22", "textStatus": "full-available", "confirmedFigureSlots": [], "pendingAudit": "全部题位待审计" },
+        { "subject": "OS", "slots": "23-32", "textStatus": "full-available", "confirmedFigureSlots": [], "pendingAudit": "全部题位待审计" },
+        { "subject": "CN", "slots": "33-40", "textStatus": "full-available", "confirmedFigureSlots": [36, 38], "figureNotes": { "36": "DHCP 报文交换过程图", "38": "TCP 时序图（seq/ack_seq/rcvwnd，窗口计算）" }, "suspectedFigureSlots": [37], "pendingAudit": "37(NAT) 疑似含图待确认；其余待审计" }
+      ],
+      "comprehensive": [
+        { "slot": 41, "topic": "后缀最小/最大值乘积算法（res[i]=max(A[i]×A[j]), i≤j，双向后缀扫描）", "assets": { "figure": false, "code": true, "table": false }, "score": 13, "independentSourceGroups": ["eze-root", "brushup", "csgraduates", "noobdream"], "independentSourceCount": 4, "missing": [], "confidence": "verified" },
+        { "slot": 42, "topic": "AOE 网关键路径（12 活动，最早/最晚发生时间、时间余量、工期压缩）", "assets": { "figure": true, "code": false, "table": true }, "score": 10, "independentSourceGroups": ["noobdream", "brushup", "csgraduates"], "independentSourceCount": 3, "missing": ["AOE 网图结构化转写（graph schema，含活动边权表）"], "confidence": "verified" },
+        { "slot": 43, "topic": "Cache 8路组相联+页式虚存（32KB/64B块，数组 d[2048]，缺失率/平均访问时间/缺页次数）", "assets": { "figure": false, "code": true, "table": false }, "score": null, "scoreNote": "分值待核", "independentSourceGroups": ["brushup", "csgraduates", "noobdream", "shuatigo-pgcode-family(suspected)"], "independentSourceCount": 4, "missing": ["与44题共享材料，需建立 sharedStem 引用关系"], "confidence": "verified" },
+        { "slot": 44, "topic": "补码除法器逻辑结构与除法异常（R/Q/Y 初值、除0/溢出异常、机器级代码，承43题材料）", "assets": { "figure": true, "code": true, "table": false }, "score": 11, "independentSourceGroups": ["brushup", "eze-root"], "independentSourceCount": 2, "missing": ["除法器逻辑结构图结构化转写（datapath schema）", "第三独立源交叉"], "confidence": "verified" },
+        { "slot": 45, "topic": "三人植树信号量同步互斥（挖坑/种树/填土，坑数≤3，铁锹互斥，4信号量方案）", "assets": { "figure": false, "code": true, "table": false }, "score": null, "independentSourceGroups": ["brushup"], "independentSourceCount": 1, "missing": ["第二独立源交叉校对（当前仅 brushup 完整捕获）"], "confidence": "single-source-pending" },
+        { "slot": 46, "topic": "进程虚拟地址空间布局（PCB/内核区、阻塞态、代码段/堆/栈/共享库映射、驱动程序）", "assets": { "figure": true, "code": true, "table": false }, "score": null, "independentSourceGroups": ["brushup", "eze-root"], "independentSourceCount": 2, "missing": ["内存布局图结构化转写（memory-layout schema，brushup 已有文字版可参照）"], "confidence": "verified" },
+        { "slot": 47, "topic": "卫星链路网络综合（36000km 轨道、200kbps、传播时延/吞吐量/4000B 文件传输时间、GBN 设计）", "assets": { "figure": true, "code": false, "table": false }, "score": null, "independentSourceGroups": ["brushup"], "independentSourceCount": 1, "missing": ["第二独立源交叉校对", "拓扑图结构化转写（brushup 已有文字版）"], "confidence": "single-source-pending" }
+      ],
+      "yearSummary": { "slotsTextAvailable": 47, "slotsFullyAudited": 0, "confirmedFigureAssets": ["SC-36", "SC-38", "C-42", "C-44", "C-46", "C-47"], "knownConflicts": 0, "priorityGaps": ["45/47 补第二独立源", "单选含图穷尽审计", "43↔44 共享题干引用建模"] }
+    },
+    "2026": {
+      "examDate": "2025-12-21",
+      "origin": "recall",
+      "singleChoice": [
+        { "subject": "DS", "slots": "1-11", "textStatus": "full-available", "confirmedFigureSlots": [4], "figureNotes": { "4": "5 棵树森林 F（紫根/红最深结点标注图）" }, "pendingAudit": "其余题位待审计（9题插入排序比较次数含数据序列，无图）" },
+        { "subject": "CO", "slots": "12-22", "textStatus": "full-available", "confirmedFigureSlots": [], "disputedSlots": [17], "disputedNotes": { "17": "参考答案 A（仅Ⅰ、Ⅱ）存在公开命题严谨性异议，禁自动判分，见冲突台账" }, "pendingAudit": "其余题位待审计" },
+        { "subject": "OS", "slots": "23-32", "textStatus": "full-available", "confirmedFigureSlots": [28], "figureNotes": { "28": "三级页式虚拟地址位段结构图（25+9+9+9+12）" }, "highDifficultySlots": [23], "highDifficultyNotes": { "23": "装入程序内核态题，N诺正确率仅51%，答案 C 各源一致，非争议但需加强解析" }, "pendingAudit": "其余题位待审计" },
+        { "subject": "CN", "slots": "33-40", "textStatus": "full-available", "confirmedFigureSlots": [36, 37], "figureNotes": { "36": "双 VLAN 24口交换机端口/MAC 图", "37": "链路状态路由拓扑图+R1路由表（t1断链聚合）" }, "pendingAudit": "其余题位待审计" }
+      ],
+      "comprehensive": [
+        { "slot": 41, "topic": "二叉搜索树二叉链表算法设计（BSTNode/BTree 类型定义）", "assets": { "figure": false, "code": true, "table": false }, "score": 13, "independentSourceGroups": ["brushup", "noobdream", "eze-root", "shuatigo-pgcode-family(suspected)"], "independentSourceCount": 4, "missing": [], "confidence": "verified" },
+        { "slot": 42, "topic": "栈出栈序列合法性（n=9 两序列判定 + 312 模式一般性条件）", "assets": { "figure": false, "code": false, "table": false }, "score": 10, "independentSourceGroups": ["brushup", "eze-root", "noobdream"], "independentSourceCount": 3, "missing": [], "confidence": "verified" },
+        { "slot": 43, "topic": "定长指令字与机器码（主存单元/寄存器宽度、操作码编码冲突、R型加法、y=16x+5 指令填空）", "assets": { "figure": false, "code": true, "table": true }, "score": 10, "independentSourceGroups": ["brushup", "eze-root", "noobdream"], "independentSourceCount": 3, "missing": ["指令格式表结构化转写（bitfield schema）"], "confidence": "verified" },
+        { "slot": 44, "topic": "单总线数据通路（MUX部件识别、ExtOp位数、取指/左移周期控制信号、ExtOp复用）", "assets": { "figure": true, "code": false, "table": false }, "score": 13, "independentSourceGroups": ["brushup", "eze-root", "noobdream", "wangdao"], "independentSourceCount": 4, "missing": ["数据通路大图：走白名单 SVG 底图+锚点 Overlay 路线（打样样例3即此题简化版）"], "confidence": "verified" },
+        { "slot": 45, "topic": "抢占式优先权+时间片轮转调度推演（10ms时钟中断、50ms时间片、P1~P4，调度次数/首次执行时刻）", "assets": { "figure": false, "code": false, "table": true }, "score": 7, "independentSourceGroups": ["brushup", "eze-root"], "independentSourceCount": 2, "missing": ["逐时钟中断推演表的结构化转写（timeline schema，可直接复用为教学动画）"], "confidence": "verified" },
+        { "slot": 46, "topic": "inode 文件系统（索引节点盘块定位、一次间接索引访盘次数、最大文件数、删除时位图/目录项修改）", "assets": { "figure": true, "code": false, "table": true }, "score": 8, "independentSourceGroups": ["brushup", "eze-root", "noobdream"], "independentSourceCount": 3, "missing": ["目录树图+文件名/ inode 号表转写"], "confidence": "verified" },
+        { "slot": 47, "topic": "算力调度平台 TCP 综合（三次握手/四次挥手 seq/ack、慢开始、rwnd=1000B、RTT=5ms、2000B 上传耗时）", "assets": { "figure": true, "code": false, "table": false }, "score": 9, "independentSourceGroups": ["brushup", "eze-root", "noobdream"], "independentSourceCount": 3, "missing": ["算力场景图转写（graph schema）"], "confidence": "verified" }
+      ],
+      "yearSummary": { "slotsTextAvailable": 47, "slotsFullyAudited": 0, "confirmedFigureAssets": ["SC-4", "SC-28", "SC-36", "SC-37", "C-44", "C-46", "C-47"], "knownConflicts": 1, "priorityGaps": ["17题争议跟踪", "44题 SVG 底图+锚点清单（打样依赖）", "单选含图穷尽审计"] }
+    },
+    "2027": {
+      "examDate": "2026-12-20",
+      "origin": "recall-pending",
+      "captureNote": "考后48小时内捕获。新东方宣称47题全（本次捕获46/47题位，47题待补抓）；王道答案表覆盖全部40单选并与新东方已捕获答案交叉一致（1-10题逐一比对通过）。全卷置信度 recall-pending，预计2-4周内持续修订。",
+      "singleChoice": [
+        { "subject": "DS", "slots": "1-11", "textStatus": "recall-full-captured", "confirmedFigureSlots": [4, 8], "figureNotes": { "4": "Dijkstra 有向带权图（6顶点）", "8": "AVL 删除35调整题树图（根38）" }, "answerCrossCheck": "新东方 vs 王道答案表 1-11 全部一致（B B A B A C A C B C B）", "pendingAudit": "5/6/7/9/10/11 题干细节待第二源全文比对" },
+        { "subject": "CO", "slots": "12-22", "textStatus": "recall-answers-only", "confirmedFigureSlots": [], "pendingAudit": "仅王道答案表（D B A A D B D C C C A）+新东方12题题干已捕获，13-22 题干待补抓比对" },
+        { "subject": "OS", "slots": "23-32", "textStatus": "recall-answers-only", "confirmedFigureSlots": [], "disputedSlots": [32], "disputedNotes": { "32": "王道答案表标 C*（星号注：涉及CPU与整机性能），机构间口径待比对，列观察名单" }, "pendingAudit": "23-32 题干待补抓" },
+        { "subject": "CN", "slots": "33-40", "textStatus": "recall-partial-captured", "confirmedFigureSlots": [38], "figureNotes": { "38": "TCP 建连+数据传输时序图（求x,y）" }, "capturedSlots": [38, 39, 40], "answerCrossCheck": "38C/39D/40D 两源一致", "pendingAudit": "33-37 题干待补抓" }
+      ],
+      "comprehensive": [
+        { "slot": 41, "topic": "滑动窗口最短覆盖子序列（S={0..m-1}, m≤10，int myfunc(int A[],int n,int m)，O(n) 双指针）", "assets": { "figure": false, "code": true, "table": false }, "score": 13, "scoreNote": "4+9分，题干明示", "independentSourceGroups": ["xdf"], "secondaryPartial": ["wangdao(仅答案表)"], "independentSourceCount": 1, "missing": ["第二独立源全文", "回忆版题干数字核验"], "confidence": "recall-pending" },
+        { "slot": 42, "topic": "Prim 最小生成树+邻接矩阵上三角行优先压缩（7顶点，B[21]，DFS/BFS 生成树重合边）", "assets": { "figure": true, "code": false, "table": false }, "score": 10, "scoreNote": "3+3+1+3分，题干明示", "independentSourceGroups": ["xdf", "wangdao"], "independentSourceCount": 2, "missing": ["带权图结构化转写", "两源答案细节比对（王道微博解析图已捕获部分）"], "confidence": "recall-pending" },
+        { "slot": 43, "topic": "TLB全相联+4路组相联Cache+LRU+页式虚存（char a[1100]，P1两遍循环 vs P2合并循环，命中率/缺失次数/性能归因）", "assets": { "figure": true, "code": true, "table": true }, "score": 14, "scoreNote": "4+2+3+3+2分推得，待核", "independentSourceGroups": ["xdf"], "independentSourceCount": 1, "missing": ["页表截图转写（table schema）", "第二独立源（命中率96.8%等数值为高频争议点，重点比对）"], "confidence": "recall-pending" },
+        { "slot": 44, "topic": "独占查询 vs 中断 I/O（1GHz/CPI4/2MB/s，读状态端口125次、CPU占用100% vs 5.25%）", "assets": { "figure": false, "code": true, "table": false }, "score": 9, "scoreNote": "2+3+4分推得，待核", "independentSourceGroups": ["xdf"], "independentSourceCount": 1, "missing": ["第二独立源数值比对"], "confidence": "recall-pending" },
+        { "slot": 45, "topic": "两级页表（10+10+12位，页表项4B，一级页表基址 F83E0000H，本次捕获截断）", "assets": { "figure": false, "code": false, "table": true }, "score": null, "independentSourceGroups": ["xdf"], "independentSourceCount": 1, "missing": ["完整题干+小问+解析补抓", "第二独立源"], "confidence": "recall-pending-partial" },
+        { "slot": 46, "topic": "售票线程信号量（Count=1000，Ta/Tb/Tc，mutex=1+done=0，临界区最小化）", "assets": { "figure": false, "code": true, "table": false }, "score": null, "independentSourceGroups": ["xdf"], "independentSourceCount": 1, "missing": ["完整分值/小问补抓", "第二独立源（信号量方案易出现等价解分歧，参照2024-46等价规则）"], "confidence": "recall-pending" },
+        { "slot": 47, "topic": null, "topicNote": "本次捕获未覆盖47题正文（新东方宣称全47题；按历年惯例47为计算机网络综合，不作臆断）", "assets": { "figure": null, "code": null, "table": null }, "score": null, "independentSourceGroups": [], "independentSourceCount": 0, "missing": ["题干/小问/解析/全部资产", "第一优先补抓项"], "confidence": "pending-capture" }
+      ],
+      "yearSummary": { "slotsTextAvailable": "46/47 已捕获（另40单选答案双源齐）", "slotsFullyAudited": 0, "confirmedFigureAssets": ["SC-4", "SC-8", "SC-38", "C-42", "C-43"], "knownConflicts": 0, "watchlist": ["SC-32（王道C*星号）", "C-43命中率数值"], "priorityGaps": ["47题补抓", "13-37题干补抓", "全卷第二独立源比对", "每周修订快照直至 reviewed"] }
+    }
+  },
+  "totals": {
+    "slotsTotal": 188,
+    "slotsTextCaptured": 187,
+    "slotsPendingCapture": 1,
+    "slotsPendingCaptureList": ["408-2027-47"],
+    "confirmedFigureAssetsCount": 20,
+    "figureAuditCoverage": "confirmed-non-exhaustive（穷尽审计列第2周）",
+    "knownConflictsReviewed": 2,
+    "knownConflictsDisputed": 1,
+    "watchlist": ["408-2027-32"],
+    "singleSourcePending": ["408-2025-45", "408-2025-47", "408-2027-41", "408-2027-43", "408-2027-44", "408-2027-45", "408-2027-46"]
+  },
+  "nextActions": [
+    "P0：补抓 2027-47 与 2027 单选 13-37 题干（新东方完整版页/王道PDF）",
+    "P0：2027 全卷第二独立源比对，建立每周修订快照（capturedAt 版本链）",
+    "P1：2025-45/47 补第二独立源；2026-17 争议跟踪",
+    "P1：四年单选含图题位穷尽审计，产出完整 figureSlots 清单",
+    "P2：20 项已确认图资产按 figure.schema（tree/graph/datapath/timeline/bitfield/memory-layout）结构化转写，2026-44 优先（打样依赖）"
+  ]
+}

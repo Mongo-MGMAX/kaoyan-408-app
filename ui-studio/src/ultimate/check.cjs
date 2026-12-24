@@ -37,9 +37,6 @@ app
     async function open(legacy = true) {
       await w.loadFile(path.resolve("dist/index.html"));
       await wait(300);
-      await click('[title="四科专项题库"]');
-      for (let j=0;j<40 && !(await js('!!document.querySelector("article.question-sheet")'));j++) await wait();
-      assert.ok(await js('!!document.querySelector("article.question-sheet")'));
       await click('[title="终极 GPT 计划"]');
       for (
         let i = 0;

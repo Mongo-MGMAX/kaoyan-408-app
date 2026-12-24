@@ -24,6 +24,7 @@ import { EXPANDED_BASELINE_QUESTIONS } from './data/expandedBank';
 import { CodeStudioView } from './components/CodeStudioView';
 import { LessonPlayer } from './components/LessonPlayer';
 import { PaperView } from './components/PaperView';
+import { getManual } from './data/progressMemory';
 import { RegradeDrawer, ReviewUpdateView } from './components/ReviewUpdateView';
 import type {
   LearningTrack,
@@ -62,7 +63,11 @@ function mergeQuestionBanks(
 }
 
 export function App() {
-  const [route, setRoute] = useState<ActiveRoute>('lab');
+  const [route, setRoute] = useState<ActiveRoute>(() => {
+    const m = getManual();
+    return m ? m.mode : 'lab';
+  });
+  const [bootMark] = useState(() => getManual());
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [motion, setMotion] = useState<MotionMode>('normal');
   const [railCollapsed, setRailCollapsed] = useState(false);
@@ -397,6 +402,8 @@ export function App() {
               onOpenLesson={handleOpenLesson}
               onOpenCodeFile={handleOpenCodeFile}
               onOpenRegradeDrawer={() => setDrawerOpen(true)}
+              resumeMark={bootMark}
+              onCrossModeResume={(m) => setRoute(m.mode)}
             />
           )}
 

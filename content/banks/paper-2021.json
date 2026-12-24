@@ -1,0 +1,5369 @@
+[
+  {
+    "id": "408-2021-01",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 1,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "带头结点单循环链表删除首元素",
+    "stemText": "已知头指针 h 指向一个带头结点的非空单循环链表，结点结构为 (data, next)，其中 next 是指向直接后继结点的指针，p 是尾指针，q 是临时指针。现要删除该链表的第一个元素，正确的语句序列是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "h->next = h->next->next; q = h->next; free(q);"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "q = h->next; h->next = h->next->next; free(q);"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "q = h->next; h->next = q->next; if (p != q) p = h; free(q);"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "q = h->next; h->next = q->next; if (p == q) p = h; free(q);"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D。** 删除头结点后第一个结点的标准流程：q=h->next; h->next=q->next; free(q)。本题特殊在「单循环链表 + 尾指针 p」：若链表只有一个元素结点，被删结点恰是尾结点（p==q），删除后须把尾指针改指头结点（p=h），否则 p 悬空。D 完整正确。\n\n**避坑**：A 先改链再取 q，释放的是新首元结点（删错了）；B 漏掉单元素时修正尾指针；C 的判断条件 p!=q 写反了。",
+    "knowledgeIds": [
+      "ds.linkedlist.circular",
+      "ds.linkedlist.delete"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2021-02",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 2,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "双端入队单端出队的出队序列判定",
+    "stemText": "已知初始为空的队列 Q 的一端仅能进行入队操作，另外一端既能进行入队操作又能进行出队操作。若 Q 的入队序列是 1, 2, 3, 4, 5，则不能得到的出队序列是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5, 4, 3, 1, 2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "5, 3, 1, 2, 4"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "4, 2, 1, 3, 5"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4, 1, 3, 2, 5"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D。** 两端都可入队、只有一端可出队。关键不变量：2 入队时队中只有 1，故 2 必与 1 相邻；出队只能从固定一端逐个取。D 要求出队 4,1,3,2,5：1 出队后下一个是 3 而非 2，但 2 与 1 相邻且 1 已从出队端离开，2 必紧随 1 之后出队（3 不可能插到 1、2 之间），矛盾。A、B、C 均可构造出入队端选择方案实现。\n\n**避坑**：这类题抓「相邻不变量」——后入队元素若入队时队中仅一个元素，则二者必相邻，出队顺序受此约束。",
+    "knowledgeIds": [
+      "ds.queue.deque"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 90,
+      "caption": "题干给定序列",
+      "cols": [
+        "#1",
+        "#2",
+        "#3",
+        "#4",
+        "#5"
+      ],
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "sq-0",
+        "caption": "第 1 个元素 = 1",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "sq-1",
+        "caption": "第 2 个元素 = 2",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "sq-2",
+        "caption": "第 3 个元素 = 3",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "sq-3",
+        "caption": "第 4 个元素 = 4",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "sq-4",
+        "caption": "第 5 个元素 = 5",
+        "detail": "逐个定位题干序列元素。",
+        "cellFocus": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-03",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 3,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "按行优先存储的二维数组地址计算",
+    "stemText": "已知二维数组 A 按行优先方式存储，每个元素占用 1 个存储单元。若元素 A[0][0] 的存储地址是 100，A[3][3] 的存储地址是 220，则元素 A[5][5] 的存储地址是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "295"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "300"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "301"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "306"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 设每行 n 列。按行优先：&A[3][3]=100+3n+3=220，解得 3n=117，n=39。故 &A[5][5]=100+5×39+5=100+195+5=300。\n\n**避坑**：先由已知两点反推列数 n，再代入目标下标；不要想当然按方阵或固定列数计算。",
+    "knowledgeIds": [
+      "ds.array.storage"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2021-04",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 4,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "由先序中序还原二叉树再求森林树数",
+    "stemText": "某森林 F 对应的二叉树为 T，若 T 的先序遍历序列是 a, b, d, c, e, g, f，中序遍历序列是 b, d, a, e, g, c, f，则 F 中树的棵数是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** 先由先序+中序重建 T：根 a；左子树（先序 b,d，中序 b,d）→ b 为根、d 为其右孩子；右子树（先序 c,e,g,f，中序 e,g,c,f）→ c 为根，左子树 e（g 为 e 的右孩子），右孩子 f。森林转二叉树时「根的右链」上的每个结点对应森林中一棵树的根：a→c→f 共 3 个，故森林有 3 棵树。\n\n**避坑**：森林树的棵数 = 二叉树根结点沿右孩子链的结点个数（含根），不是右子树总结点数。",
+    "knowledgeIds": [
+      "ds.tree.rebuild",
+      "ds.forest.conversion"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 240,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "r",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "id": "rr",
+          "label": "R",
+          "x": 500,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "l"
+        },
+        {
+          "from": "r",
+          "to": "rr"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "根与左右子树",
+        "detail": "递归结构。",
+        "focus": [
+          "r"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "平衡/遍历关注子树",
+        "detail": "按考点高亮。",
+        "focus": [
+          "l",
+          "rr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-05",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 5,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "哈夫曼树的最小带权路径长度",
+    "stemText": "若某二叉树有 5 个叶结点，其权值分别为 10、12、16、21、30，则其最小的带权路径长度（WPL）是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "89"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "200"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "208"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "289"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** WPL 最小即哈夫曼树。合并过程：10+12=22；16+21=37；22+30=52；37+52=89。叶结点深度：10、12 在第 3 层，16、21、30 在第 2 层。WPL=(10+12)×3+(16+21+30)×2=66+134=200。\n\n**避坑**：89 是根结点权值（所有合并值之和的中间量），不是 WPL；WPL 只算叶结点「权值×路径长度」之和。也可用「所有非叶结点权值之和」验证：22+37+52+89=200。",
+    "knowledgeIds": [
+      "ds.tree.huffman",
+      "ds.tree.wpl"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 240,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "r",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "id": "rr",
+          "label": "R",
+          "x": 500,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "l"
+        },
+        {
+          "from": "r",
+          "to": "rr"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "根与左右子树",
+        "detail": "递归结构。",
+        "focus": [
+          "r"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "平衡/遍历关注子树",
+        "detail": "按考点高亮。",
+        "focus": [
+          "l",
+          "rr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-06",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 6,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "AVL 树插入后的 RL 旋转",
+    "stemText": "给定平衡二叉树如下图所示，插入关键字 23 后，根中的关键字是（ ）。\n\n【图的文字还原】根 20；左孩子 16（叶）；右孩子 30，30 的左孩子 25（叶）、右孩子 40（叶）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "16"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "20"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "23"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "25"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D。** 23 插入为 25 的左孩子。此时根 20 的左子树高 1、右子树高 3，平衡因子 −2，失衡路径为 20→30→25→23，属 RL 型（右孩子的左子树插入）。RL 旋转后 25 上升为根：25 的左孩子 20（20 的左 16、右 23），右孩子 30（30 的右 40）。根关键字为 25。\n\n**避坑**：RL 型旋转后「中间关键字」（插入路径上的拐点结点 25）成为新根，不是插入的 23 也不是原根 20。",
+    "knowledgeIds": [
+      "ds.avl.rotation"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "figure",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 240,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "r",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "id": "rr",
+          "label": "R",
+          "x": 500,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "l"
+        },
+        {
+          "from": "r",
+          "to": "rr"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "根与左右子树",
+        "detail": "递归结构。",
+        "focus": [
+          "r"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "平衡/遍历关注子树",
+        "detail": "按考点高亮。",
+        "focus": [
+          "l",
+          "rr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-07",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 7,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "有向图拓扑有序序列的个数",
+    "stemText": "给定如下有向图，该图的拓扑有序序列的个数是（ ）。\n\n【图的文字还原】顶点 A、B、C、D、E、F，有向边：A→B，A→F，B→C，B→D，B→F，C→D，D→E，D→F，E→F。各顶点入度：A=0，B=1，C=1，D=2，E=1，F=4。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "**答案 A。** 拓扑排序每次选入度为 0 的顶点：初始仅 A（入度 0）→ 输出 A 后仅 B 入度变 0 → 输出 B 后仅 C 入度变 0（D 还需 C）→ 输出 C 后 D 入度变 0 → 输出 D 后 E 入度变 0（F 还需 E）→ 输出 E 后 F 入度变 0。每一步入度为 0 的顶点都唯一，故拓扑序列只有 A,B,C,D,E,F 一种。\n\n**避坑**：拓扑序列个数取决于「每步可选的入度 0 顶点是否唯一」；只要某步有 ≥2 个入度 0 顶点就会产生分支。",
+    "knowledgeIds": [
+      "ds.graph.topological-sort"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "figure",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 260,
+      "caption": "按题干边表还原的图",
+      "nodes": [
+        {
+          "id": "nA",
+          "label": "A",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "nB",
+          "label": "B",
+          "x": 592,
+          "y": 88
+        },
+        {
+          "id": "nF",
+          "label": "F",
+          "x": 592,
+          "y": 173
+        },
+        {
+          "id": "nC",
+          "label": "C",
+          "x": 350,
+          "y": 215
+        },
+        {
+          "id": "nD",
+          "label": "D",
+          "x": 108,
+          "y": 173
+        },
+        {
+          "id": "nE",
+          "label": "E",
+          "x": 108,
+          "y": 88
+        }
+      ],
+      "edges": [
+        {
+          "id": "eA-B",
+          "from": "nA",
+          "to": "nB",
+          "directed": true
+        },
+        {
+          "id": "eA-F",
+          "from": "nA",
+          "to": "nF",
+          "directed": true
+        },
+        {
+          "id": "eB-C",
+          "from": "nB",
+          "to": "nC",
+          "directed": true
+        },
+        {
+          "id": "eB-D",
+          "from": "nB",
+          "to": "nD",
+          "directed": true
+        },
+        {
+          "id": "eB-F",
+          "from": "nB",
+          "to": "nF",
+          "directed": true
+        },
+        {
+          "id": "eC-D",
+          "from": "nC",
+          "to": "nD",
+          "directed": true
+        },
+        {
+          "id": "eD-E",
+          "from": "nD",
+          "to": "nE",
+          "directed": true
+        },
+        {
+          "id": "eD-F",
+          "from": "nD",
+          "to": "nF",
+          "directed": true
+        },
+        {
+          "id": "eE-F",
+          "from": "nE",
+          "to": "nF",
+          "directed": true
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "g-nodes",
+        "caption": "顶点集：A, B, F, C, D, E",
+        "detail": "先看清顶点。",
+        "focus": [
+          "nA",
+          "nB",
+          "nF",
+          "nC",
+          "nD",
+          "nE"
+        ]
+      },
+      {
+        "id": "g-e0",
+        "caption": "边 A→B",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eA-B"
+        ]
+      },
+      {
+        "id": "g-e1",
+        "caption": "边 A→F",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eA-F"
+        ]
+      },
+      {
+        "id": "g-e2",
+        "caption": "边 B→C",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eB-C"
+        ]
+      },
+      {
+        "id": "g-e3",
+        "caption": "边 B→D",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eB-D"
+        ]
+      },
+      {
+        "id": "g-e4",
+        "caption": "边 B→F",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eB-F"
+        ]
+      },
+      {
+        "id": "g-e5",
+        "caption": "边 C→D",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eC-D"
+        ]
+      },
+      {
+        "id": "g-e6",
+        "caption": "边 D→E",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eD-E"
+        ]
+      },
+      {
+        "id": "g-e7",
+        "caption": "边 D→F",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eD-F"
+        ]
+      },
+      {
+        "id": "g-e8",
+        "caption": "边 E→F",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "eE-F"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-08",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 8,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "Dijkstra 算法 dist 数组的更新",
+    "stemText": "使用 Dijkstra 算法求下图中从顶点 1 到其余各顶点的最短路径，将当前找到的从顶点 1 到顶点 2, 3, 4, 5 的最短路径长保存在数组 dist 中，求出第二条最短路径后，dist 中的内容更新为（ ）。\n\n【图的文字还原】带权有向边：1→2 权 26，1→3 权 3，1→5 权 6，3→2 权 22，5→2 权 15，5→4 权 8，5→3 权 6，4→3 权 6，4→2 权 1。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "26, 3, 14, 6"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "25, 3, 14, 6"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "21, 3, 14, 6"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "15, 3, 14, 6"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** 初始 dist[2..5]=[26,3,∞,6]。第一条最短路径：选最小 dist 的顶点 3（=3），松弛 3→2：dist[2]=min(26,3+22)=25 → [25,3,∞,6]。第二条最短路径：在剩余顶点中选最小 dist 的顶点 5（=6），松弛 5→2：dist[2]=min(25,6+15)=21；5→4：dist[4]=min(∞,6+8)=14 → [21,3,14,6]。\n\n**避坑**：「求出第二条最短路径后」指第二个顶点（5）被选定并完成松弛之后；已确定的顶点 3 的 dist 不再变；不要提前把 4→2 的权 1 算进去（4 尚未选定）。",
+    "knowledgeIds": [
+      "ds.graph.dijkstra"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "figure",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 260,
+      "caption": "按题干边表还原的带权图",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "1",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "n2",
+          "label": "2",
+          "x": 616,
+          "y": 104
+        },
+        {
+          "id": "n3",
+          "label": "3",
+          "x": 515,
+          "y": 199
+        },
+        {
+          "id": "n4",
+          "label": "4",
+          "x": 185,
+          "y": 199
+        },
+        {
+          "id": "n5",
+          "label": "5",
+          "x": 84,
+          "y": 104
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1-2",
+          "from": "n1",
+          "to": "n2",
+          "label": "26",
+          "directed": true
+        },
+        {
+          "id": "e1-3",
+          "from": "n1",
+          "to": "n3",
+          "label": "3",
+          "directed": true
+        },
+        {
+          "id": "e1-5",
+          "from": "n1",
+          "to": "n5",
+          "label": "6",
+          "directed": true
+        },
+        {
+          "id": "e3-2",
+          "from": "n3",
+          "to": "n2",
+          "label": "22",
+          "directed": true
+        },
+        {
+          "id": "e5-2",
+          "from": "n5",
+          "to": "n2",
+          "label": "15",
+          "directed": true
+        },
+        {
+          "id": "e5-4",
+          "from": "n5",
+          "to": "n4",
+          "label": "8",
+          "directed": true
+        },
+        {
+          "id": "e5-3",
+          "from": "n5",
+          "to": "n3",
+          "label": "6",
+          "directed": true
+        },
+        {
+          "id": "e4-3",
+          "from": "n4",
+          "to": "n3",
+          "label": "6",
+          "directed": true
+        },
+        {
+          "id": "e4-2",
+          "from": "n4",
+          "to": "n2",
+          "label": "1",
+          "directed": true
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "g-nodes",
+        "caption": "顶点集：1, 2, 3, 4, 5",
+        "detail": "先看清顶点。",
+        "focus": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ]
+      },
+      {
+        "id": "g-e0",
+        "caption": "边 1→2（26）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e1-2"
+        ]
+      },
+      {
+        "id": "g-e1",
+        "caption": "边 1→3（3）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e1-3"
+        ]
+      },
+      {
+        "id": "g-e2",
+        "caption": "边 1→5（6）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e1-5"
+        ]
+      },
+      {
+        "id": "g-e3",
+        "caption": "边 3→2（22）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e3-2"
+        ]
+      },
+      {
+        "id": "g-e4",
+        "caption": "边 5→2（15）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e5-2"
+        ]
+      },
+      {
+        "id": "g-e5",
+        "caption": "边 5→4（8）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e5-4"
+        ]
+      },
+      {
+        "id": "g-e6",
+        "caption": "边 5→3（6）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e5-3"
+        ]
+      },
+      {
+        "id": "g-e7",
+        "caption": "边 4→3（6）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e4-3"
+        ]
+      },
+      {
+        "id": "g-e8",
+        "caption": "边 4→2（1）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e4-2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-09",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 9,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "3 阶 B 树的最多结点个数",
+    "stemText": "在一棵高度为 3 的 3 阶 B 树中，根为第 1 层，若第 2 层中有 4 个关键字，则该树的结点个数最多是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "11"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "10"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "9"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "8"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "**答案 A。** 3 阶 B 树每结点最多 2 个关键字、3 个孩子。要使结点最多：根取 2 关键字 3 孩子（第 2 层最多 3 个结点）；第 2 层 4 个关键字分配到 3 个结点（2+1+1），孩子数分别为 3+2+2=7，即第 3 层最多 7 个结点。总结点数 1+3+7=11。\n\n**避坑**：第 2 层结点数受根的孩子数上限 3 约束，不能为凑 4 个关键字摆 4 个结点（那需要根有 4 个孩子，超阶）；关键字少的结点孩子也少（k 关键字→k+1 孩子）。",
+    "knowledgeIds": [
+      "ds.btree.concept"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 240,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "r",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "id": "rr",
+          "label": "R",
+          "x": 500,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "l"
+        },
+        {
+          "from": "r",
+          "to": "rr"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "根与左右子树",
+        "detail": "递归结构。",
+        "focus": [
+          "r"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "平衡/遍历关注子树",
+        "detail": "按考点高亮。",
+        "focus": [
+          "l",
+          "rr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-10",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 10,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "LSD 基数排序第一趟分配收集",
+    "stemText": "设数组 S[] = {93, 946, 372, 9, 146, 151, 301, 485, 236, 327, 43, 892}，采用最低位优先（LSD）基数排序将 S 排列成升序序列。第 1 趟分配、收集后，元素 372 之前、之后紧邻的元素分别是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "43, 892"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "236, 301"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "301, 892"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "485, 301"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** 第 1 趟按个位分配（保持原相对顺序入桶）：桶1：151,301；桶2：372,892；桶3：93,43；桶5：485；桶6：946,146,236；桶7：327；桶9：9。按桶号 0→9 收集：151,301,372,892,93,43,485,946,146,236,327,9。372 前邻 301、后邻 892。\n\n**避坑**：LSD 第一趟只看个位；同桶内保持入桶先后（稳定性）；9 的个位是 9 排最后，不要按数值大小排。",
+    "knowledgeIds": [
+      "ds.sort.radix"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2021-11",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 11,
+    "subject": "DS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "逐个插入构造大根堆",
+    "stemText": "将关键字 6, 9, 1, 5, 8, 4, 7 依次插入到初始为空的大根堆 H 中，得到的 H 是（ ）。（按完全二叉树层序写出数组）",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "9, 8, 7, 6, 5, 4, 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "9, 8, 7, 5, 6, 1, 4"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "9, 8, 7, 5, 6, 4, 1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "9, 6, 7, 5, 8, 4, 1"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 逐个插入并上浮：6→[6]；9→[9,6]；1→[9,6,1]；5→[9,6,1,5]；8 插到 6 的右孩子位，8>6 上浮→[9,8,1,5,6]；4 插到 1 的左孩子位，4>1 上浮→[9,8,4,5,6,1]；7 插到 4 的右孩子位，7>4 上浮→[9,8,7,5,6,1,4]。\n\n**避坑**：「依次插入」是每次新元素放末尾再上浮，与「一次性建堆（自底向下筛选）」结果可能不同；本题必须按插入法逐步模拟。",
+    "knowledgeIds": [
+      "ds.heap.insert"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "tree",
+      "width": 700,
+      "height": 240,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "r",
+          "label": "R",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "l",
+          "label": "L",
+          "x": 200,
+          "y": 130
+        },
+        {
+          "id": "rr",
+          "label": "R",
+          "x": 500,
+          "y": 130
+        }
+      ],
+      "edges": [
+        {
+          "from": "r",
+          "to": "l"
+        },
+        {
+          "from": "r",
+          "to": "rr"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "根与左右子树",
+        "detail": "递归结构。",
+        "focus": [
+          "r"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "平衡/遍历关注子树",
+        "detail": "按考点高亮。",
+        "focus": [
+          "l",
+          "rr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-12",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 12,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "PFLOPS 的数量级换算",
+    "stemText": "2017 年公布的全球超级计算机 TOP500 排名中，我国“神威·太湖之光”超级计算机蝉联第一，其浮点运算速度为 93.0146PFLOPS，说明该计算机每秒钟完成的浮点操作次数为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "9.3×10¹³ 次"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "9.3×10¹⁵ 次"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "9.3 千万亿次"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "9.3 亿亿次"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D。** 1PFLOPS=10¹⁵ FLOPS，93.0146PFLOPS≈9.3×10¹⁶ 次/秒。1 亿=10⁸，1 亿亿=10¹⁶，故为 9.3 亿亿次。\n\n**避坑**：93×10¹⁵=9.3×10¹⁶，小数点左移一位指数加 1；「千万亿」=10¹⁵，「亿亿」=10¹⁶，B、C 都差一个数量级。",
+    "knowledgeIds": [
+      "co.performance.flops"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-13",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 13,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "补码机器数的有符号/无符号比较",
+    "stemText": "已知带符号整数用补码表示，变量 x，y，z 的机器数分别为 FFFDH，FFDFH，7FFCH，下列结论中，正确的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "若 x、y 和 z 为无符号整数，则 z < x < y"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "若 x、y 和 z 为无符号整数，则 x < y < z"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "若 x、y 和 z 为带符号整数，则 x < y < z"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "若 x、y 和 z 为带符号整数，则 y < x < z"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D。** 按无符号直接比大小：7FFCH(32764) < FFDFH(65503) < FFFDH(65533)，即 z<y<x，A、B 均错。按带符号补码：最高位 1 为负，x=−3、y=−33（取反加一得 21H=33），z=+32764，故 y<x<z，D 对 C 错。\n\n**避坑**：同一机器数按无符号与带符号解释的大小关系可能完全不同；负数补码「绝对值越大机器数越小」。",
+    "knowledgeIds": [
+      "co.data.twos-complement",
+      "co.data.signed-unsigned"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-14",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 14,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "IEEE754 不能精确表示的十进制数",
+    "stemText": "下列数值中，不能用 IEEE754 浮点格式精确表示的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1.2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1.25"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2.0"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2.5"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "**答案 A。** IEEE754 用二进制小数表示：1.25=1.01B×2⁰、2.0=1.0B×2¹、2.5=1.01B×2¹ 均为有限位二进制，可精确表示。1.2 转二进制为无限循环小数 1.00110011…B，尾数位数有限必被截断，无法精确表示。\n\n**避坑**：十进制小数能否精确表示，看其小数部分能否写成有限个 2 的负幂之和（分母只含因子 2）；0.2、0.1 这类都不能。",
+    "knowledgeIds": [
+      "co.data.ieee754"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-15",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 15,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "按字编址的 RAM 芯片扩展",
+    "stemText": "某计算机的存储器总线中有 24 位地址线和 32 位数据线，按字编址，字长为 32 位。若 000000H~3FFFFFH 为 RAM 区，则需要 512K×8 位的 RAM 芯片数为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "16"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "32"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "64"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** RAM 区地址数 = 3FFFFFH−000000H+1 = 400000H = 2²² = 4M 个字，每字 32 位。位扩展：32/8=4 片凑一个字宽；字扩展：4M/512K=8 组。共 8×4=32 片。\n\n**避坑**：按字编址时每个地址对应 32 位（不是 8 位），容量=地址数×字长；先算位扩展再算字扩展，两个方向都要乘。",
+    "knowledgeIds": [
+      "co.memory.expansion"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-16",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 16,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "直接映射回写 Cache 行的位数",
+    "stemText": "若计算机主存地址为 32 位，按字节编址，Cache 数据区大小为 32KB，主存块大小为 32B，采用直接映射方式和回写（Write Back）策略，则 Cache 行的位数至少是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "275"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "274"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "258"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "257"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "**答案 A。** Cache 行数=32KB/32B=1024=2¹⁰，块内偏移 5 位（32B=2⁵），Tag=32−10−5=17 位。回写策略需修改位（dirty）1 位，另需有效位 1 位。每行总位数=Tag17+有效1+修改1+数据32×8=17+1+1+256=275。\n\n**避坑**：回写必带 dirty 位（全写法才不需要）；「至少」指有效位+修改位+Tag+数据，别漏掉控制位；数据区按位算（32B=256bit）。",
+    "knowledgeIds": [
+      "co.cache.mapping",
+      "co.cache.write-policy"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-17",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 17,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "汇编程序员可见的寄存器",
+    "stemText": "下列存储器中，汇编语言程序员可见的是（ ）。\nⅠ. 指令寄存器\nⅡ. 微指令寄存器\nⅢ. 基址寄存器\nⅣ. 标志状态寄存器",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅Ⅰ、Ⅱ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅Ⅰ、Ⅳ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅Ⅱ、Ⅳ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "仅Ⅲ、Ⅳ"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D。** 汇编程序员可见=能通过指令直接读写或影响：基址寄存器（Ⅲ，寻址用）、标志状态寄存器（Ⅳ，条件转移依据）可见。指令寄存器 IR（Ⅰ）、微指令寄存器（Ⅱ）由 CPU 内部控制使用，程序员无法直接操作，不可见。\n\n**避坑**：PC、PSW、通用寄存器、基址/变址寄存器可见；IR、MAR、MDR、微指令寄存器、Cache 对程序员透明。",
+    "knowledgeIds": [
+      "co.cpu.registers"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-18",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 18,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "数据通路的组成",
+    "stemText": "下列关于数据通路的叙述中，错误的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "数据通路包含 ALU 等组合逻辑（操作）元件"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "数据通路包含寄存器等时序逻辑（状态）元件"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "数据通路不包含用于异常事件检测及响应的电路"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "数据通路中的数据流动路径由控制信号进行控制"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C（错误）。** 数据通路是指令执行过程中数据流经的路径及部件，既含 ALU 等组合逻辑（A 对），也含寄存器等状态元件（B 对），数据流向由控制部件产生的控制信号控制（D 对）。异常和中断的检测与响应逻辑也属于数据通路的一部分，C 说「不包含」错误。\n\n**避坑**：数据通路≠只有运算部件；异常/中断处理逻辑、MMU 等都在数据通路内。",
+    "knowledgeIds": [
+      "co.datapath.concept"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-19",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 19,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "总线定时与突发传送",
+    "stemText": "下列关于总线的叙述中，错误的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "总线是在两个或多个部件之间进行数据交换的传输介质"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "同步总线由时钟信号定时，时钟频率不一定等于工作频率"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "异步总线由握手信号定时，一次握手过程完成一位数据交换"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "突发（Burst）传送总线事务可以在总线上连续传送多个数据"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C（错误）。** 异步总线用握手信号定时，一次握手完成的是「一次数据传送」（通常是多位/一个字），不是「一位」，C 错。A 是总线定义；B 对：一次总线事务可跨多个时钟周期，时钟频率≠工作频率；D 对：突发传送传完地址后连续传多个数据。\n\n**避坑**：握手对应一次通信（一批数据），不是逐位握手；逐位传送效率极低，不符合总线设计。",
+    "knowledgeIds": [
+      "co.bus.timing",
+      "co.bus.burst"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-20",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 20,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "I/O 接口的判定",
+    "stemText": "下列选项中不属于 I/O 接口的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "磁盘驱动器"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "打印机适配器"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "网络控制器"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "可编程中断控制器"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "**答案 A。** I/O 接口位于主机与外设之间，负责接收主机控制信号、实现信息交换：打印机适配器、网络控制器、可编程中断控制器都是接口。磁盘驱动器是磁盘设备本身的组成部分（驱动盘片转动、移动磁头的机构），不在主机与外设之间充当接口。\n\n**避坑**：「驱动器 drive」是设备部件，「控制器/适配器 controller/adapter」才是接口；磁盘控制器是接口，磁盘驱动器不是。",
+    "knowledgeIds": [
+      "co.io.interface"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-21",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 21,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "处理后须重新执行当前指令的事件",
+    "stemText": "异常事件在当前指令执行过程中进行检测，中断请求则在当前指令执行后进行检测。下列事件中，相应处理程序执行后，必须回到当前指令重新执行的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "系统调用"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "页缺失"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "DMA 传送结束"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "打印机缺纸"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 缺页异常发生在指令执行中途（取指/取数访存时），指令尚未完成，调页完成后必须回到该指令重新执行以重新访存。系统调用执行后返回下一条指令；DMA 结束、打印机缺纸属外部中断，在当前指令完成后响应，返回下一条指令。\n\n**避坑**：「故障 fault」（缺页、越界、段错误可恢复类）返回当前指令重执行；「陷阱 trap」（系统调用）与外部中断返回下一条指令。",
+    "knowledgeIds": [
+      "co.interrupt.exception",
+      "os.memory.page-fault"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-22",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 22,
+    "subject": "CO",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "多重中断系统的中断响应条件",
+    "stemText": "下列是关于多重中断系统中 CPU 响应中断的叙述，其中错误的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅在用户态（执行用户程序）下，CPU 才能检测和响应中断"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "CPU 只有在检测到中断请求信号后，才会进入中断响应周期"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "进入中断响应周期时，CPU 一定处于中断允许（开中断）状态"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "若 CPU 检测到中断请求信号，则一定存在未被屏蔽的中断源请求信号"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "**答案 A（错误）。** 多重中断（中断嵌套）要求在中断服务程序（内核态）执行期间也能响应更高优先级中断，故内核态同样能检测和响应中断，A 错。B 对：检测到请求才进入响应周期；C 对：开中断是响应的前提；D 对：被屏蔽的中断源请求不会被 CPU 检测到。\n\n**避坑**：「用户态才能响应中断」混淆了「中断多发生在用户态」与「响应条件」；嵌套中断恰恰发生在内核态。",
+    "knowledgeIds": [
+      "co.interrupt.nested"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "符号/数值位",
+        "detail": "按考点逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "数值位",
+        "detail": "编码/运算。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-23",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 23,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "只能在内核态执行的指令",
+    "stemText": "下列指令中，只能在内核态执行的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "trap 指令"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "I/O 指令"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "数据传送指令"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "设置断点指令"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 特权指令只能在内核态执行，I/O 指令直接操作外设属特权指令。trap（访管）指令正是用户态主动陷入内核的入口，必须在用户态可执行；数据传送、设置断点都是普通用户指令。\n\n**避坑**：trap 是「用户态→内核态」的桥梁，若它也只能内核态执行，用户程序就无法请求系统服务了。",
+    "knowledgeIds": [
+      "os.concept.privileged-instruction"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-24",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 24,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "创建新进程必须完成的操作",
+    "stemText": "下列操作中，操作系统在创建新进程时，必须完成的是（ ）。\nⅠ. 申请空白的进程控制块\nⅡ. 初始化进程控制块\nⅢ. 设置进程状态为执行态",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅Ⅰ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅Ⅰ、Ⅱ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅Ⅰ、Ⅲ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "仅Ⅱ、Ⅲ"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 创建进程必做：申请空白 PCB（Ⅰ，OS 感知进程的唯一载体）并初始化进程标识、处理机状态、优先级等信息（Ⅱ）。新进程一般置为就绪态等待调度，不能直接设为执行态（Ⅲ错）——CPU 正被当前进程占用。\n\n**避坑**：创建≠立即运行；新进程初始状态是就绪（或就绪挂起），由调度程序决定何时上 CPU。",
+    "knowledgeIds": [
+      "os.process.creation",
+      "os.process.pcb"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-25",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 25,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "时间片轮转调度所需的内核结构",
+    "stemText": "下列内核的数据结构或程序中，分时系统实现时间片轮转调度需要使用的是（ ）。\nⅠ. 进程控制块\nⅡ. 时钟中断处理程序\nⅢ. 进程就绪队列\nⅣ. 进程阻塞队列",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅Ⅱ、Ⅲ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅Ⅰ、Ⅳ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅Ⅰ、Ⅱ、Ⅲ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "仅Ⅰ、Ⅱ、Ⅳ"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** 时间片轮转：时钟中断（Ⅱ）触发调度，从就绪队列（Ⅲ）选队首进程运行，修改其 PCB（Ⅰ）中的状态/时间片信息，时间片用完的进程放回就绪队列尾。阻塞队列（Ⅳ）中的进程不参与调度，须先被唤醒进就绪队列，故轮转调度本身不使用它。\n\n**避坑**：阻塞队列服务于「等待事件」的进程，与「轮流上 CPU」的调度机制无直接关系。",
+    "knowledgeIds": [
+      "os.scheduling.round-robin"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 90,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "队头",
+        "",
+        "",
+        "队尾"
+      ],
+      "rows": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "队尾入队",
+        "detail": "FIFO。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "队头出队",
+        "detail": "先进先出。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-26",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 26,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "SSTF 磁盘调度的磁头移动距离",
+    "stemText": "某系统中磁盘的磁道数为 200（0~199），磁头当前在 184 号磁道上。用户进程提出的磁盘访问请求对应的磁道号依次为 184, 187, 176, 182, 199。若采用最短寻道时间优先调度算法（SSTF）完成磁盘访问，则磁头移动的距离（磁道数）是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "37"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "38"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "41"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "42"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** SSTF 每次选距当前磁头最近的请求：184（当前，距离 0）→182（2）→187（5）→176（11）→199（23）。总移动 0+2+5+11+23=41。\n\n**避坑**：184 请求就在当前磁道，移动 0 但仍要服务；每步都重新比较剩余请求的距离，不要按请求原始顺序或单向扫描（那是 SCAN）计算。",
+    "knowledgeIds": [
+      "os.io.disk-scheduling"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 220,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "A",
+          "x": 150,
+          "y": 70
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "x": 350,
+          "y": 70
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "x": 550,
+          "y": 70
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "x": 350,
+          "y": 170
+        }
+      ],
+      "edges": [
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "directed": true
+        },
+        {
+          "id": "bc",
+          "from": "b",
+          "to": "c",
+          "directed": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "directed": true
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "顶点与有向边",
+        "detail": "图结构。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "按算法推进高亮边",
+        "detail": "遍历/最短路/生成树。",
+        "highlight": [
+          "ab",
+          "bc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-27",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 27,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "可能引起进程调度的事件",
+    "stemText": "下列事件中，可能引起进程调度程序执行的是（ ）。\nⅠ. 中断处理结束\nⅡ. 进程阻塞\nⅢ. 进程执行结束\nⅣ. 进程的时间片用完",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅Ⅰ、Ⅲ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅Ⅱ、Ⅳ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅Ⅲ、Ⅳ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D（全选）。** Ⅰ中断处理结束可能唤醒了更高优先级进程或发现时间片用完，可触发调度；Ⅱ当前进程阻塞让出 CPU，需调度新进程；Ⅲ进程结束释放 CPU，需调度；Ⅳ时间片用完让出 CPU，需调度。四者都可能引起调度。\n\n**避坑**：题目问「可能」而非「必然」；中断返回是常见的调度时机（内核检查是否需要重新调度）。",
+    "knowledgeIds": [
+      "os.scheduling.trigger"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-28",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 28,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "改进型 CLOCK 置换与地址变换",
+    "stemText": "某请求分页存储系统的页大小为 4KB，按字节编址。系统给进程 P 分配 2 个固定的页框并采用改进型 CLOCK 置换算法，进程 P 页表的部分内容如下表所示。若 P 访问虚拟地址为 02A01H 的存储单元，则经地址变换后得到的物理地址是（ ）。\n\n| 页号 | 页框号 | 存在位 | 访问位 | 修改位 |\n|---|---|---|---|---|\n| 2 | 20H | 0 | 0 | 0 |\n| 3 | 60H | 1 | 1 | 0 |\n| 4 | 80H | 1 | 1 | 1 |",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "00A01H"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "20A01H"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "60A01H"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "80A01H"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** 页 4KB→低 12 位为页内偏移。02A01H 的页号=02H=2、偏移=A01H。页 2 存在位 0 缺页；进程固定 2 个页框已被页 3（60H）、页 4（80H）占满，须置换。改进型 CLOCK 优先淘汰「未修改」页：页 3（访问1,修改0）与页 4（访问1,修改1）中，扫描清访问位后页 3 变为（0,0）优先淘汰（页 4 修改过，写回代价高）。页 2 装入 60H 页框，物理地址=60A01H。\n\n**避坑**：20H 是页 2 页表项里的旧页框号（存在位 0 无效），不能直接拼；改进型 CLOCK 先看修改位再看访问位，未修改页优先淘汰。",
+    "knowledgeIds": [
+      "os.memory.clock",
+      "os.memory.address-translation"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "table",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 158,
+      "caption": "题干表格",
+      "cols": [
+        "页号",
+        "页框号",
+        "存在位",
+        "访问位",
+        "修改位"
+      ],
+      "rows": [
+        [
+          "2",
+          "20H",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "60H",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "4",
+          "80H",
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "tb-0",
+        "caption": "行 1：2 / 20H / 0 / 0 / 0",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "tb-1",
+        "caption": "行 2：3 / 60H / 1 / 1 / 0",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "tb-2",
+        "caption": "行 3：4 / 80H / 1 / 1 / 1",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-29",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 29,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "二级页表的页表基址寄存器内容",
+    "stemText": "在采用二级页表的分页系统中，CPU 页表基址寄存器中的内容是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "当前进程的一级页表的起始虚拟地址"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "当前进程的一级页表的起始物理地址"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "当前进程的二级页表的起始虚拟地址"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "当前进程的二级页表的起始物理地址"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 页表基址寄存器 PTBR 存放当前进程一级页表（页目录）的起始物理地址。地址变换从一级页表开始逐级查表，硬件直接用物理地址访存，不能是虚拟地址（否则还需再翻译，陷入循环）；也不是二级页表地址（二级页表位置由一级页表项给出）。\n\n**避坑**：PTBR=「一级/顶层页表」+「物理地址」，两个限定缺一不可。",
+    "knowledgeIds": [
+      "os.memory.page-table",
+      "os.memory.multilevel-paging"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-30",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 30,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "删除文件时内核不必完成的工作",
+    "stemText": "若目录 dir 下有文件 file1，则为删除该文件内核不必完成的工作是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "删除 file1 的快捷方式"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "释放 file1 的文件控制块"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "释放 file1 占用的磁盘空间"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "删除目录 dir 中与 file1 对应的目录项"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "**答案 A。** 删除文件时内核必做：删除目录项（D）、释放 FCB/inode（B）、释放数据块（C）（后两者在硬链接计数归零时）。快捷方式（软链接）是独立文件，仅记录目标路径；删除原文件不会去删除这些快捷方式，它们变成悬空链接。\n\n**避坑**：硬链接共享 inode，删到最后一个链接才释放 inode 与数据；软链接不受原文件删除影响，内核不负责清理。",
+    "knowledgeIds": [
+      "os.file.delete",
+      "os.file.link"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-31",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 31,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "不死锁所需的最少资源数",
+    "stemText": "若系统中有 n（n≥2）个进程，每个进程均需要使用某类临界资源 2 个，则系统不会发生死锁所需的该类资源总数至少是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "n"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "n+1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2n"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** 最坏情形：每个进程各占 1 个资源并等待第 2 个。若总数=n，恰好每进程 1 个、无剩余，全部等待→死锁。若总数=n+1，则至少有一个进程能拿到第 2 个资源，运行完释放后其他进程依次完成，不死锁。故至少 n+1。\n\n**避坑**：通用公式「m 个进程各需 k 个资源，不死锁至少 m(k−1)+1」；本题 m=n、k=2 → n+1。2n 是充分但非最少。",
+    "knowledgeIds": [
+      "os.deadlock.resource-bound"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-32",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 32,
+    "subject": "OS",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "通过系统调用完成的操作",
+    "stemText": "下列选项中，通过系统调用完成的操作是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "页置换"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "进程调度"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "创建新进程"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "生成随机整数"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** 系统调用是用户进程主动请求 OS 服务的接口：创建新进程用 fork 等系统调用（C）。页置换（A）、进程调度（B）由 OS 内核自主完成，用户无法通过系统调用直接触发；生成随机整数（D）是普通库函数（如 rand），不请求 OS 服务。\n\n**避坑**：区分「OS 内部自动机制」（置换、调度）与「用户主动请求的服务」（创建进程、读写文件、申请内存）。",
+    "knowledgeIds": [
+      "os.syscall.concept"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "查表命中",
+        "detail": "地址转换。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "缺页中断",
+        "detail": "调页。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-33",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 33,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "TCP/IP 网际层的主要功能",
+    "stemText": "在 TCP/IP 参考模型中，由传输层相邻的下一层实现的主要功能是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "对话管理"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "路由选择"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "端到端报文段传输"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "结点到结点流量控制"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** TCP/IP 模型中传输层的下一层是网际层（IP 层），核心功能是为分组独立选择路由（B）。对话管理、端到端报文段传输属传输层（A、C 错）；TCP/IP 网际层提供无连接不可靠服务，不做结点到结点流量控制（D 错，那是 OSI 网络层/数据链路层的功能描述）。\n\n**避坑**：TCP/IP 四层与 OSI 七层功能划分不同；网际层「尽力而为」，可靠性交给传输层端到端解决。",
+    "knowledgeIds": [
+      "cn.architecture.tcpip",
+      "cn.network.routing"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2021-34",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 34,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "差分曼彻斯特编码波形译码",
+    "stemText": "若下图为一段差分曼彻斯特编码信号波形，则其编码的二进制位串是（ ）。\n\n【图的文字还原】共 8 个码元，每个码元中点均有一次电平跳变；按「前半码元电平, 后半码元电平」记（H=高、L=低），8 个码元依次为：HL、HL、LH、HL、LH、LH、LH、HL。即第 2、6、7 个码元的起始边界有跳变，第 3、4、5、8 个码元的起始边界无跳变。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1011 1001"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1101 0001"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0010 1110"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1011 0110"
+      }
+    ],
+    "correctOptionId": "opt-a",
+    "analysisMd": "**答案 A。** 差分曼彻斯特规则：码元起始处「有跳变=0，无跳变=1」（每位中点必跳变，仅作同步）。第 2~8 位起始边界跳变情况为：跳、无、无、无、跳、跳、无 → 0,1,1,1,0,0,1。第 1 位因缺少前一码元波形无法独立判定，结合选项首位取 1，得 1011 1001。\n\n**避坑**：差分曼彻斯特看「边界是否跳变」而非电平高低；首位需约定或结合选项确定；别与普通曼彻斯特（位内跳变方向表 0/1）混淆。",
+    "knowledgeIds": [
+      "cn.physical.encoding"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "figure",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 220,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "A",
+          "x": 150,
+          "y": 70
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "x": 350,
+          "y": 70
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "x": 550,
+          "y": 70
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "x": 350,
+          "y": 170
+        }
+      ],
+      "edges": [
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "directed": true
+        },
+        {
+          "id": "bc",
+          "from": "b",
+          "to": "c",
+          "directed": true
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "directed": true
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "顶点与有向边",
+        "detail": "图结构。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "c2",
+        "caption": "按算法推进高亮边",
+        "detail": "遍历/最短路/生成树。",
+        "highlight": [
+          "ab",
+          "bc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-35",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 35,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "子网划分的可行性判定",
+    "stemText": "现将一个 IP 网络划分为 3 个子网，若其中一个子网是 192.168.9.128/26，则下列网络中，不可能是另外两个子网之一的是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "192.168.9.0/25"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "192.168.9.0/26"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "192.168.9.192/26"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "192.168.9.192/27"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 已知子网 192.168.9.128/26 占第 4 段前缀 10（128~191）。A：0/25 占 00~01（0~127），与 10、11（192/26）恰成 3 个不重叠子网，可行；C：192/26 占 11，配 0/25 可行；D：192/27 占 110，配 224/27（111）可行。B：0/26 只占 00，剩下 01、11 两段无法再合成一个子网，至少需划成 4 个（00、01、10、11），与「共 3 个」矛盾，不可能。\n\n**避坑**：子网划分要求地址空间不重叠且恰好铺满；用二进制前缀（0/1 树）检查能否用 3 块覆盖整个空间。",
+    "knowledgeIds": [
+      "cn.network.subnet"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "子网掩码 /26 第 4 字节",
+      "bits": [
+        {
+          "label": "第4字节",
+          "cells": [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "mk-1",
+        "caption": "掩码 /26：网络位 26、主机位 6",
+        "detail": "第 4 字节高位置 1。",
+        "bitFocus": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "mk-2",
+        "caption": "主机位 6 位 → 2^6 个地址",
+        "detail": "含网络号与广播地址。",
+        "bitFocus": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "mk-3",
+        "caption": "可分配主机 = 2^6 - 2 = 62",
+        "detail": "扣除全 0 / 全 1。",
+        "bitFocus": [
+          0,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-36",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 36,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "IP 数据报分片的总长度与 MF",
+    "stemText": "若路由器向 MTU=800B 的链路转发一个总长度为 1580B 的 IP 数据报（首部长度为 20B）时，进行了分片，且每个分片尽可能大，则第 2 个分片的总长度字段和 MF 标志位的值分别是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "796, 0"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "796, 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "800, 0"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "800, 1"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 数据部分=1580−20=1560B。每片数据须为 8B 整数倍（片偏移单位 8B）且 ≤MTU−20=780B，故最大数据片=776B。分片：776+776+8=1560，共 3 片。第 2 片总长度=776+20=796B，其后还有第 3 片，MF=1。\n\n**避坑**：780 不是 8 的倍数，须下取到 776；总长度字段含 20B 首部；非末片 MF=1，末片 MF=0。",
+    "knowledgeIds": [
+      "cn.network.ip-fragmentation"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2021-37",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 37,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "距离向量路由算法的路由更新",
+    "stemText": "某网络中的所有路由器均采用距离向量路由算法计算路由。若路由器 E 与邻居路由器 A、B、C 和 D 之间的直接链路距离分别是 8、10、12 和 6，且 E 收到邻居路由器的距离向量如下表所示，则路由器 E 更新后的到达目的网络 Net1~Net4 的距离分别是（ ）。\n\n| 目的网络 | A 的距离向量 | B 的距离向量 | C 的距离向量 | D 的距离向量 |\n|---|---|---|---|---|\n| Net1 | 1 | 23 | 20 | 22 |\n| Net2 | 12 | 35 | 30 | 28 |\n| Net3 | 24 | 18 | 16 | 36 |\n| Net4 | 36 | 30 | 8 | 24 |",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "9, 10, 12, 6"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "9, 10, 28, 20"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "9, 20, 12, 20"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "9, 20, 28, 20"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D。** E 经邻居 X 到 Net 的距离 = d(E,X)+X 到 Net 的距离，逐网络取最小：\n- Net1：经 A 8+1=9，经 B 10+23=33，经 C 12+20=32，经 D 6+22=28 → 9；\n- Net2：20、45、42、34 → 20；\n- Net3：32、28、28、42 → 28；\n- Net4：44、40、20、30 → 20。\n故 9, 20, 28, 20。\n\n**避坑**：必须加上 E 到邻居的链路距离再比较；A 选项是直接链路距离（未加邻居向量），B/C 混入了未加偏移或取错列的值。",
+    "knowledgeIds": [
+      "cn.network.distance-vector"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "table",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 192,
+      "caption": "题干表格",
+      "cols": [
+        "目的网络",
+        "A 的距离向量",
+        "B 的距离向量",
+        "C 的距离向量",
+        "D 的距离向量"
+      ],
+      "rows": [
+        [
+          "Net1",
+          "1",
+          "23",
+          "20",
+          "22"
+        ],
+        [
+          "Net2",
+          "12",
+          "35",
+          "30",
+          "28"
+        ],
+        [
+          "Net3",
+          "24",
+          "18",
+          "16",
+          "36"
+        ],
+        [
+          "Net4",
+          "36",
+          "30",
+          "8",
+          "24"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "tb-0",
+        "caption": "行 1：Net1 / 1 / 23 / 20 / 22",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "tb-1",
+        "caption": "行 2：Net2 / 12 / 35 / 30 / 28",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "tb-2",
+        "caption": "行 3：Net3 / 24 / 18 / 16 / 36",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "tb-3",
+        "caption": "行 4：Net4 / 36 / 30 / 8 / 24",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-38",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 38,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "TCP 四次挥手的状态转换",
+    "stemText": "若客户首先向服务器发送 FIN 段请求断开 TCP 连接，则当客户收到服务器发送的 FIN 段并向服务器发送了 ACK 段后，客户的 TCP 状态转换为（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "CLOSE_WAIT"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "TIME_WAIT"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "FIN_WAIT_1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "FIN_WAIT_2"
+      }
+    ],
+    "correctOptionId": "opt-b",
+    "analysisMd": "**答案 B。** 主动关闭方状态链：发 FIN→FIN_WAIT_1；收 ACK→FIN_WAIT_2；收对方 FIN 并回 ACK→TIME_WAIT；等 2MSL 后→CLOSED。题述时刻恰为「收到服务器 FIN 且已发出 ACK」，进入 TIME_WAIT。\n\n**避坑**：CLOSE_WAIT 是被动关闭方收到 FIN 后的状态；FIN_WAIT_2 是只收到 ACK 还没收到对方 FIN 的中间态。",
+    "knowledgeIds": [
+      "cn.transport.tcp-close"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2021-39",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 39,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "UDP 与 TCP 的最大传输效率",
+    "stemText": "若大小为 12B 的应用层数据分别通过 1 个 UDP 数据报和 1 个 TCP 段传输，则该 UDP 数据报和 TCP 段实现的有效载荷（应用层数据）最大传输效率分别是（ ）。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "37.5%, 16.7%"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "37.5%, 37.5%"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "60.0%, 16.7%"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "60.0%, 37.5%"
+      }
+    ],
+    "correctOptionId": "opt-d",
+    "analysisMd": "**答案 D。** 传输效率=应用数据/传输层报文总长。UDP 首部固定 8B：12/(12+8)=60%；TCP 首部最短 20B（无选项）：12/(12+20)=37.5%。取「最大」效率即 TCP 用最短首部。\n\n**避坑**：UDP 首部 8B、TCP 最短 20B 要记牢；16.7% 对应把 TCP 首部当 60B（最大首部）的误算。",
+    "knowledgeIds": [
+      "cn.transport.udp-header",
+      "cn.transport.tcp-header"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 200,
+      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "数据",
+          "kind": "ok"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "y": 100,
+          "label": "ACK",
+          "kind": "ack"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "c1",
+        "caption": "发送数据",
+        "detail": "协议交互。",
+        "stage": 1
+      },
+      {
+        "id": "c2",
+        "caption": "返回确认",
+        "detail": "可靠交付。",
+        "stage": 2
+      }
+    ]
+  },
+  {
+    "id": "408-2021-40",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 40,
+    "subject": "CN",
+    "kind": "single",
+    "points": 2,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "TCP 滑动窗口的可发送序号范围",
+    "stemText": "设主机甲通过 TCP 向主机乙发送数据，部分过程如下图所示。甲在 t0 时刻发送一个序号 seq=501、封装 200B 数据的段，在 t1 时刻收到乙发送的序号 seq=601、确认序号 ack_seq=501、接收窗口 rcvwnd=500B 的段，则甲在未收到新的确认段之前，可以继续向乙发送的数据序号范围是（ ）。\n\n【图的文字还原】时间轴 t0→t1：t0 甲→乙发送「seq=501, 200B 数据」；t1 乙→甲发送「seq=601, ack_seq=501, rcvwnd=500B」。",
+    "options": [
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "501 ~ 1000"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "601 ~ 1100"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "701 ~ 1000"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "801 ~ 1100"
+      }
+    ],
+    "correctOptionId": "opt-c",
+    "analysisMd": "**答案 C。** 甲已发 seq=501 起的 200B（501~700），下一待发序号 701。乙的 ack_seq=501 表示 501 之前的字节已确认、501 起的 200B 尚未确认；接收窗口 500B 从 501 算起，覆盖 501~1000。扣除已发未确认的 200B，甲还能发 500−200=300B，序号 701~1000。\n\n**避坑**：ack_seq=501 是「期望收到 501」，不是确认了 501 段；可用窗口=rcvwnd−已发未确认字节；发送序号从 701 接续。",
+    "knowledgeIds": [
+      "cn.transport.tcp-sliding-window"
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "figure",
+          "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "timeline",
+      "width": 700,
+      "height": 226,
+      "caption": "题干 seq/ack 时序",
+      "lanes": [
+        "发送方",
+        "接收方"
+      ],
+      "events": [
+        {
+          "from": 0,
+          "to": 1,
+          "y": 60,
+          "label": "seq=501",
+          "kind": "ok"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "y": 94,
+          "label": "seq=601",
+          "kind": "ok"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "y": 128,
+          "label": "seq=501",
+          "kind": "ok"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "y": 162,
+          "label": "seq=501",
+          "kind": "ok"
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "tcp-0",
+        "caption": "seq=501",
+        "detail": "数据段发送。",
+        "stage": 1
+      },
+      {
+        "id": "tcp-1",
+        "caption": "seq=601",
+        "detail": "数据段发送。",
+        "stage": 2
+      },
+      {
+        "id": "tcp-2",
+        "caption": "seq=501",
+        "detail": "数据段发送。",
+        "stage": 3
+      },
+      {
+        "id": "tcp-3",
+        "caption": "seq=501",
+        "detail": "数据段发送。",
+        "stage": 4
+      }
+    ]
+  },
+  {
+    "id": "408-2021-41",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 41,
+    "subject": "DS",
+    "kind": "composite",
+    "points": 15,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "邻接矩阵判定无向图是否存在 EL 路径",
+    "stemText": "已知无向连通图 G 由顶点集 V 和边集 E 组成，|E|>0，当 G 中度为奇数的顶点个数为不大于 2 的偶数时，G 存在包含所有边且长度为 |E| 的路径（称为 EL 路径）。设图 G 采用邻接矩阵存储，类型定义如下：\n\ntypedef struct {\n    int numVertices, numEdges;   // 图中实际的顶点数和边数\n    char VerticesList[MAXV];     // 顶点表，MAXV 为已定义常量\n    int Edge[MAXV][MAXV];        // 邻接矩阵\n} MGraph;\n\n请设计算法 int IsExistEL(MGraph G)，判断 G 是否存在 EL 路径，若存在返回 1，否则返回 0。要求：\n（1）给出算法的基本设计思想。\n（2）根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。\n（3）说明你所设计算法的时间复杂度和空间复杂度。",
+    "codeSnippet": "typedef struct {\n    int numVertices, numEdges;\n    char VerticesList[MAXV];\n    int Edge[MAXV][MAXV];\n} MGraph;",
+    "analysisMd": "**核心思路**：题干已给出判定条件——奇度顶点个数为 0 或 2（不大于 2 的偶数）即存在 EL 路径（欧拉路径）。邻接矩阵中第 v 行非零元素个数就是顶点 v 的度。逐行统计度，累计奇度顶点个数 count，最后判断 count==0 或 count==2。\n\n**复杂度**：遍历整个 n×n 矩阵，时间 O(n²)（n=numVertices）；只用常数个变量，空间 O(1)。\n\n**避坑**：①内层循环上界是 numVertices（顶点数）而非 numEdges（边数），矩阵按顶点索引；②无向图邻接矩阵对称，行和=列和=度；③判定是「0 或 2」，不是「≤2」（1 个奇度顶点不可能，但逻辑上须精确匹配偶数条件）。",
+    "knowledgeIds": [
+      "ds.graph.adjacency-matrix",
+      "ds.graph.euler-path"
+    ],
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "统计奇度顶点个数（标准自研解）",
+        "equivalenceRule": "采分点：①指出邻接矩阵行（列）非零元素个数=顶点度；②遍历各顶点求度并统计奇度顶点个数；③count==0||count==2 返回 1 否则 0；④时间 O(n²)、空间 O(1)。用列统计或先求度数组再判奇偶等等价实现均给分；循环上界误用 numEdges 扣实现分。",
+        "codeOrSteps": "（1）设计思想：EL 路径存在 ⟺ 奇度顶点个数为 0 或 2。邻接矩阵第 v 行非零元素个数即顶点 v 的度，依次统计各顶点度，记录奇度顶点个数 count，若 count 为 0 或 2 返回 1，否则返回 0。\n\n（2）C 语言实现：\n```c\nint IsExistEL(MGraph G) {\n    int count = 0;                  // 奇度顶点个数\n    for (int v = 0; v < G.numVertices; v++) {\n        int degree = 0;\n        for (int e = 0; e < G.numVertices; e++)\n            if (G.Edge[v][e] != 0)  // 非零即有边\n                degree++;\n        if (degree % 2 == 1)        // 奇度\n            count++;\n    }\n    return (count == 0 || count == 2) ? 1 : 0;\n}\n```\n（3）时间复杂度 O(n²)（n 为顶点数，遍历整个邻接矩阵）；空间复杂度 O(1)（仅用常数个辅助变量）。"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-42",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 42,
+    "subject": "DS",
+    "kind": "composite",
+    "points": 8,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "cmpCountSort 计数排序的结果、比较次数与稳定性",
+    "stemText": "已知某排序算法如下：\n\nvoid cmpCountSort(int a[], int b[], int n) {\n    int i, j, *count;\n    count = (int *)malloc(sizeof(int) * n);  // C++：count = new int[n];\n    for (i = 0; i < n; i++) count[i] = 0;\n    for (i = 0; i < n - 1; i++)\n        for (j = i + 1; j < n; j++)\n            if (a[i] < a[j]) count[j]++;\n            else count[i]++;\n    for (i = 0; i < n; i++) b[count[i]] = a[i];\n    free(count);  // C++：delete count;\n}\n\n请回答下列问题。\n（1）若有 int a[] = {25, -10, 25, 10, 11, 19}, b[6];，则调用 cmpCountSort(a, b, 6) 后数组 b 中的内容是什么？\n（2）若 a 中含有 n 个元素，则算法执行过程中，元素之间的比较次数是多少？\n（3）该算法是稳定的吗？若是，请阐述理由；否则，修改为稳定排序算法。",
+    "codeSnippet": "void cmpCountSort(int a[], int b[], int n) {\n    int i, j, *count;\n    count = (int *)malloc(sizeof(int) * n);\n    for (i = 0; i < n; i++) count[i] = 0;\n    for (i = 0; i < n - 1; i++)\n        for (j = i + 1; j < n; j++)\n            if (a[i] < a[j]) count[j]++;\n            else count[i]++;\n    for (i = 0; i < n; i++) b[count[i]] = a[i];\n    free(count);\n}",
+    "analysisMd": "**逐问要点**：count[i] 记录「比 a[i] 大的元素个数」，即 a[i] 的名次（升序下标）。两两比较时较小者的 count 加 1。\n（1）a={25,-10,25,10,11,19}，各元素名次：-10→0，10→1，11→2，19→3，两个 25→4、5。b={-10,10,11,19,25,25}。\n（2）每对元素恰比较一次，共 C(n,2)=n(n−1)/2 次。\n（3）不稳定。原代码相等时走 else 使 count[i]++（靠前元素名次被推后），导致两个相等元素相对顺序颠倒。改为 if(a[i]<=a[j]) count[j]++; else count[i]++; ——相等时让靠后元素 j 的名次加 1，靠前元素保持在前，即稳定。\n\n**避坑**：①count 是「比它大的个数」不是「比它小的个数」，名次直接作升序下标；②比较次数是两两组合 n(n−1)/2，不是 n²；③稳定性修改的关键是把 < 改成 <=，使相等时靠后者后移。",
+    "knowledgeIds": [
+      "ds.sort.counting",
+      "ds.sort.stability"
+    ],
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "三问标准自研解",
+        "equivalenceRule": "采分点：(1) b={-10,10,11,19,25,25}；(2) n(n−1)/2；(3) 判定不稳定 + 指出相等时 else 分支使靠前元素后移 + 将 if 条件改为 a[i]<=a[j]（相等时 count[j]++）。修改方案等价（如相等时按原始下标先后决定名次）亦给分。",
+        "codeOrSteps": "（1）count[i] 为比 a[i] 大的元素个数（升序名次）。计算得 b[6] = {-10, 10, 11, 19, 25, 25}。\n\n（2）外层 i 从 0 到 n−2，内层 j 从 i+1 到 n−1，每对元素比较一次，总比较次数 = (n−1)+(n−2)+…+1 = n(n−1)/2。\n\n（3）不稳定。原代码中 a[i]==a[j] 时执行 else 使 count[i]++，靠前元素 i 的名次被推后，排序后相等元素相对顺序颠倒。修改为：\n```c\nif (a[i] <= a[j]) count[j]++;\nelse count[i]++;\n```\n相等时让靠后元素 j 的名次加 1，靠前元素 i 名次不变，从而保持相等元素的原始先后顺序，算法稳定。"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-43",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 43,
+    "subject": "CO",
+    "kind": "composite",
+    "points": 15,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "16 位定长指令格式分析与执行",
+    "stemText": "假定计算机 M 字长为 16 位，按字节编址，连接 CPU 和主存的系统总线中地址线为 20 位、数据线为 8 位，采用 16 位定长指令字，指令格式及其说明如下：\n\n| 格式 | 字段划分（高位→低位） | 指令功能/类型 |\n|---|---|---|\n| R 型 | 000000(6位) rs(2位) rt(2位) rd(2位) op1(4位) | R[rd]←R[rs] op1 R[rt]，含 ALU 运算、条件转移和访存操作三种指令 |\n| I 型 | op2(6位) rs(2位) rt(2位) imm(4位) | 含立即数操作 |\n| J 型 | op3(6位) target(10位) | PC 的低 10 位←target |\n\n其中 op1~op3 为操作码，rs、rt、rd 为通用寄存器编号，R[r] 表示寄存器 r 的内容，imm 为立即数，target 为转移目标的形式地址。请回答下列问题。\n（1）ALU 的宽度是多少位？可寻址主存空间大小为多少字节？指令寄存器、主存地址寄存器（MAR）和主存数据寄存器（MDR）分别应有多少位？\n（2）R 型格式最多可定义多少种操作？I 型和 J 型格式总共最多可定义多少种操作？通用寄存器最多有多少个？\n（3）假定 op1 为 0010 和 0011 时分别表示带符号整数减法和带符号整数乘法指令，则指令 01B2H 的功能是什么（参考指令功能说明的格式描述）？若 1、2、3 号通用寄存器当前内容分别为 B052H、0008H、0020H，则分别执行指令 01B2H 和 01B3H 后，3 号通用寄存器内容各是什么？各自结果是否溢出？\n（4）若采用 I 型格式的访存指令中 imm（偏移量）为带符号整数，则地址计算时应对 imm 进行零扩展还是符号扩展？\n（5）无条件转移指令可以采用上述哪种指令格式？",
+    "analysisMd": "**逐问要点**：\n（1）ALU 宽度=字长 16 位；地址线 20 位按字节编址→寻址 2²⁰B=1MB；IR=指令字长 16 位；MAR=地址线 20 位；MDR=数据线 8 位。\n（2）R 型 op1 4 位→2⁴=16 种；I/J 型共用高 6 位操作码空间，全 0（000000）已被 R 型占用→2⁶−1=63 种；寄存器编号 2 位→2²=4 个 GPR。\n（3）01B2H=000000 01 10 11 0010B：rs=1、rt=2、rd=3、op1=0010（减法）→R[3]←R[1]−R[2]=B052H−0008H=B04AH，未溢出。01B3H 末位 0011（乘法）→R[3]←R[1]×R[2]=B052H×0008H，取低 16 位=8290H，溢出（B052H 为负数 −20398，乘 8 远超 16 位带符号范围）。\n（4）偏移量带符号、可正可负→符号扩展。\n（5）J 型（target 写入 PC 低 10 位实现跳转）。\n\n**避坑**：①MDR 跟数据线（8 位）不是字长（16 位）；②I/J 共享 6 位操作码须扣除 R 型占用的全 0 编码；③乘法结果取低 16 位且判溢出要看带符号真值，B052H 是负数。",
+    "knowledgeIds": [
+      "co.instruction.format",
+      "co.instruction.opcode",
+      "co.alu.overflow"
+    ],
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "五问标准自研解",
+        "equivalenceRule": "采分点：(1) ALU16、寻址 2²⁰B/1MB、IR16、MAR20、MDR8；(2) R 型 16、I+J 共 63、GPR4；(3) 01B2H 功能 R[3]←R[1]−R[2]、结果 B04AH 不溢出，01B3H 结果 8290H 溢出；(4) 符号扩展；(5) J 型。数值与理由各占分。",
+        "codeOrSteps": "（1）ALU 宽度=字长=16 位。地址线 20 位、按字节编址，可寻址主存 2²⁰B=1MB。指令寄存器 IR=16 位（定长指令字）；MAR=20 位（地址线）；MDR=8 位（数据线）。\n\n（2）R 型 op1 占 4 位，最多 2⁴=16 种操作。I 型与 J 型操作码均占高 6 位、共享编码空间，其中 000000 已被 R 型占用，故 I+J 最多 2⁶−1=63 种。寄存器编号 2 位，通用寄存器最多 2²=4 个。\n\n（3）01B2H=0000 0001 1011 0010B=000000|01|10|11|0010，为 R 型，rs=1、rt=2、rd=3、op1=0010（减法），功能 R[3]←R[1]−R[2]。执行后 R[3]=B052H−0008H=B04AH，未溢出。\n01B3H=…|0011，op1=0011（乘法），R[3]←R[1]×R[2]=B052H×0008H，结果低 16 位=8290H，溢出（B052H 为带符号负数，乘积超出 16 位表示范围）。\n\n（4）imm 为带符号偏移量，可正可负，地址计算时应进行符号扩展。\n\n（5）无条件转移指令可采用 J 型格式，将 target 写入 PC 的低 10 位完成跳转。"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-44",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 44,
+    "subject": "CO",
+    "kind": "composite",
+    "points": 8,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "分页虚存与 2 路组相联 TLB",
+    "stemText": "假设计算机 M 的主存地址为 24 位，按字节编址；采用分页存储管理方式，虚拟地址为 30 位，页大小为 4KB；TLB 采用 2 路组相联方式和 LRU 替换策略，共 8 组。请回答下列问题。\n（1）虚拟地址中哪几位表示虚页号？哪几位表示页内地址？\n（2）已知访问 TLB 时虚页号高位部分用作 TLB 标记，低位部分用作 TLB 组号，M 的虚拟地址中哪几位是 TLB 标记？哪几位是 TLB 组号？\n（3）假设 TLB 初始时为空，访问的虚页号依次为 10、12、16、7、26、4、12 和 20，在此过程中，哪一个虚页号对应的 TLB 表项被替换？说明理由。\n（4）若将 M 中的虚拟地址位数增加到 32 位，则 TLB 表项的位数增加几位？",
+    "analysisMd": "**逐问要点**：\n（1）页 4KB=2¹²B→页内地址低 12 位；虚页号=高 30−12=18 位。\n（2）TLB 8 组=2³→组号取虚页号低 3 位（即虚拟地址第 12~14 位）；标记=虚页号高 18−3=15 位（虚拟地址第 15~29 位）。\n（3）组号=虚页号 mod 8：10→2、12→4、16→0、7→7、26→2、4→4、12→4、20→4。仅 4 号组访问超过 2 路：依次 12、4、12、20。访问 20 时组内已有 12（刚访问）、4，LRU 淘汰最久未用的 4。故虚页号 4 的表项被替换。\n（4）虚地址 30→32 位，虚页号增 2 位，组号位数不变（仍 8 组），标记增 2 位→TLB 表项增 2 位。\n\n**避坑**：①TLB 按「虚页号」而非整个虚地址分组，组号取虚页号低位；②LRU 看最近访问顺序，12 在 20 之前刚被访问故保留、4 最久未用被淘汰；③虚地址增位只影响标记字段，组号/页内偏移不变。",
+    "knowledgeIds": [
+      "co.memory.tlb",
+      "co.cache.mapping",
+      "co.memory.paging"
+    ],
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "四问标准自研解",
+        "equivalenceRule": "采分点：(1) 虚页号高 18 位、页内低 12 位；(2) 标记高 15 位、组号随后 3 位（虚页号低 3 位）；(3) 虚页号 4 被替换 + mod8 分组 + 4 号组 12/4/12/20 的 LRU 推理；(4) 增 2 位。位段表述用「第几位到第几位」或「高/低多少位」均可。",
+        "codeOrSteps": "（1）页大小 4KB=2¹²B，页内地址占低 12 位；虚拟地址 30 位，虚页号占高 30−12=18 位。\n\n（2）TLB 共 8=2³ 组，组号占 3 位，取虚页号低 3 位（虚拟地址第 12~14 位）；TLB 标记占虚页号高 18−3=15 位（虚拟地址第 15~29 位）。\n\n（3）虚页号 4 对应的 TLB 表项被替换。TLB 组号=虚页号 mod 8，访问序列映射组号依次为 2,4,0,7,2,4,4,4。只有 4 号组的访问次数超过 2 路，映射到 4 号组的虚页号依次为 12、4、12、20。2 路组相联下，访问 20 时组内已存 12 和 4，按 LRU 策略，12 刚被访问、4 最久未用，故淘汰虚页号 4 的表项。\n\n（4）虚拟地址增至 32 位，虚页号增加 32−30=2 位；组数不变（组号仍 3 位），故标记字段增加 2 位，每个 TLB 表项位数增加 2 位。"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-45",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 45,
+    "subject": "OS",
+    "kind": "composite",
+    "points": 7,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "开关中断实现信号量操作互斥的正确性",
+    "stemText": "下表给出了整型信号量 S 的 wait() 和 signal() 操作的功能描述，以及采用开/关中断指令实现信号量操作互斥的两种方法。\n\n功能描述：\nSemaphore S;\nwait(S) { while (S <= 0); S = S - 1; }\nsignal(S) { S = S + 1; }\n\n方法 1：\nwait(S) { 关中断; while (S <= 0); S = S - 1; 开中断; }\nsignal(S) { 关中断; S = S + 1; 开中断; }\n\n方法 2：\nwait(S) { 关中断; while (S <= 0) { 开中断; 关中断; } S = S - 1; 开中断; }\nsignal(S) { 关中断; S = S + 1; 开中断; }\n\n请回答下列问题。\n（1）为什么在 wait() 和 signal() 操作中对信号量 S 的访问必须互斥执行？\n（2）分别说明方法 1 和方法 2 是否正确。若不正确，请说明理由。\n（3）用户程序能否使用开/关中断指令实现临界区互斥？为什么？",
+    "analysisMd": "**逐问要点**：\n（1）S 是多进程共享变量，wait/signal 都含「读—改—写」，若并发交错执行会破坏 S 的一致性（如两个 wait 同时读到 S=1 都减 1 得 −1，或 signal 的加 1 被覆盖），故对 S 的访问必须互斥（原子）。\n（2）方法 1 错误：wait 中关中断后 while(S<=0) 空转，期间无法响应时钟中断、不能切换进程，其他进程永远没机会执行 signal 修改 S，陷入死循环。方法 2 正确：循环体内先开中断再关中断，开中断窗口允许时钟中断发生、调度其他进程执行 signal 使 S>0，从而退出循环。\n（3）不能。开/关中断是特权指令，只能在内核态执行，用户态执行会引发异常。\n\n**避坑**：①关中断实现互斥的代价是「不能进程切换」，忙等+关中断=死锁；②方法 2 的精髓是循环内短暂开中断让出调度机会；③用户态无权开关中断。",
+    "knowledgeIds": [
+      "os.sync.semaphore",
+      "os.sync.interrupt-disable",
+      "os.concept.privileged-instruction"
+    ],
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "三问标准自研解",
+        "equivalenceRule": "采分点：(1) S 共享 + 读写需原子/互斥；(2) 方法1错（关中断下 while 空转无法切换进程执行 signal，死循环）、方法2对（循环内开中断允许调度其他进程修改 S）；(3) 不能 + 开关中断是特权指令仅内核态可执行。理由表述等价即可。",
+        "codeOrSteps": "（1）信号量 S 是被多个进程共享的变量，wait() 与 signal() 都要对 S 进行读、改、写。若这些操作并发交错执行，会破坏 S 值的一致性（丢失更新、错误判断），因此对 S 的访问必须互斥（原子）执行。\n\n（2）方法 1 不正确：wait() 中关中断后执行 while(S<=0) 忙等，关中断期间 CPU 不响应时钟中断、无法进行进程切换，其他进程得不到运行机会去执行 signal() 修改 S，S 永远 ≤0，陷入死循环。方法 2 正确：在 while 循环体内插入「开中断; 关中断;」，开中断的短暂窗口允许时钟中断发生并调度其他进程运行 signal() 使 S>0，从而能退出循环，同时 S 的修改仍在关中断保护下互斥进行。\n\n（3）不能。开中断和关中断都是特权指令，只能在内核态执行，用户程序运行在用户态，无权执行这些指令（执行会引发异常），故不能用开/关中断实现临界区互斥。"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-46",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 46,
+    "subject": "OS",
+    "kind": "composite",
+    "points": 8,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "系统引导流程与启动盘制作顺序",
+    "stemText": "某计算机用硬盘作为启动盘，硬盘第一个扇区存放主引导记录，其中包含磁盘引导程序和分区表。磁盘引导程序用于选择要引导哪个分区的操作系统，分区表记录硬盘上各分区的位置等描述信息。硬盘被划分成若干个分区，每个分区的第一个扇区存放分区引导程序，用于引导该分区中的操作系统。系统采用多阶段引导方式，除了执行磁盘引导程序和分区引导程序外，还需要执行 ROM 中的引导程序。请回答下列问题。\n（1）系统启动过程中操作系统的初始化程序、分区引导程序、ROM 中的引导程序、磁盘引导程序的执行顺序是什么？\n（2）把硬盘制作为启动盘时，需要完成操作系统的安装、磁盘的物理格式化、逻辑格式化、对磁盘进行分区，执行这 4 个操作的正确顺序是什么？\n（3）磁盘扇区的划分和文件系统根目录的建立分别是在第（2）问的哪个操作中完成的？",
+    "analysisMd": "**逐问要点**：\n（1）多阶段引导：ROM 引导程序（上电自检后首先运行）→磁盘引导程序（MBR，选择活动分区）→分区引导程序（引导该分区 OS）→操作系统初始化程序。\n（2）制作启动盘：物理格式化（划分扇区）→分区→逻辑格式化（建文件系统）→安装操作系统。\n（3）磁盘扇区划分在物理格式化（低级格式化）中完成；文件系统根目录建立在逻辑格式化（高级格式化）中完成。\n\n**避坑**：①引导顺序「ROM→MBR→分区→OS」逐级移交控制权；②制作顺序「物理格式化→分区→逻辑格式化→装系统」，分区在逻辑格式化之前；③扇区=物理格式化、根目录=逻辑格式化，两者不要混淆。",
+    "knowledgeIds": [
+      "os.boot.process",
+      "os.io.disk-format"
+    ],
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "三问标准自研解",
+        "equivalenceRule": "采分点：(1) ROM 引导→磁盘引导→分区引导→OS 初始化；(2) 物理格式化→分区→逻辑格式化→安装 OS；(3) 扇区划分=物理格式化、根目录建立=逻辑格式化。顺序完全正确才给满分。",
+        "codeOrSteps": "（1）执行顺序：ROM 中的引导程序 → 磁盘引导程序 → 分区引导程序 → 操作系统的初始化程序。上电后先运行 ROM 引导代码，再由磁盘引导程序（主引导记录）选择要引导的分区，接着执行该分区的分区引导程序，最后加载并执行操作系统初始化程序。\n\n（2）正确顺序：磁盘的物理格式化 → 对磁盘进行分区 → 逻辑格式化 → 操作系统的安装。物理格式化划分扇区，分区将磁盘划分为独立区域，逻辑格式化建立文件系统，最后安装操作系统。\n\n（3）磁盘扇区的划分在「物理格式化」（低级格式化）中完成；文件系统根目录的建立在「逻辑格式化」（高级格式化）中完成。"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "408-2021-47",
+    "revision": 1,
+    "examYear": 2021,
+    "slot": 47,
+    "subject": "CN",
+    "kind": "composite",
+    "points": 9,
+    "origin": "real_exam",
+    "reviewStatus": "reviewed",
+    "rightsStatus": "user_local_only",
+    "title": "Web 访问中的 DNS/ARP 封装与交换机自学习",
+    "stemText": "某网络拓扑如题 47 图所示，以太网交换机 S 通过路由器 R 与 Internet 互联。路由器部分接口、本地域名服务器、H1、H2 的 IP 地址和 MAC 地址如图中所示。在 t0 时刻 H1 的 ARP 表和 S 的交换表均为空，H1 在此刻利用浏览器通过域名 www.abc.com 请求访问 Web 服务器，在 t1 时刻（t1>t0）S 第一次收到了封装 HTTP 请求报文的以太网帧，假设从 t0 到 t1 期间网络未发生任何与此次 Web 访问无关的网络通信。\n\n【图的文字还原】S 的端口：1 接本地域名服务器（192.168.1.126/25，MAC 00-11-22-33-44-bb），2 接路由器 R 的局域网接口（192.168.1.1/25，MAC 00-11-22-33-44-aa），3 接 H2（192.168.1.3/25，MAC 00-11-22-33-44-dd），4 接 H1（192.168.1.2/25，MAC 00-11-22-33-44-cc）；R 经另一接口连 Internet，Web 服务器 www.abc.com 位于 Internet。\n\n请回答下列问题。\n（1）从 t0 到 t1 期间，H1 除了 HTTP 之外还运行了哪个应用层协议？从应用层到数据链路层，该应用层协议报文是通过哪些协议进行逐层封装的？\n（2）若 S 的交换表结构为 <MAC 地址，端口>，则 t1 时刻 S 交换表的内容是什么？\n（3）从 t0 到 t1 期间，H2 至少会接收到几个与此次 Web 访问相关的帧？接收到的是什么帧？帧的目的 MAC 地址是什么？",
+    "analysisMd": "**逐问要点**：\n（1）还需 DNS 解析域名。DNS 基于 UDP：DNS 报文→UDP 数据报→IP 数据报→以太网（CSMA/CD）帧。\n（2）交换机自学习记录「源 MAC→入端口」：H1 发 ARP 请求（源 cc，端口 4）→记 cc/4；域名服务器回 ARP 响应（源 bb，端口 1）→记 bb/1；R 回 ARP 响应（源 aa，端口 2）→记 aa/2。H2 全程未发帧，不记录。t1 时刻交换表：cc→4、bb→1、aa→2。\n（3）H2 至少收到 2 个帧：H1 为查询域名服务器 MAC、路由器 R 的 MAC 各广播一次 ARP 请求，交换机对广播帧向所有其他端口转发，H2（端口 3）均收到。两帧都是封装 ARP 请求的以太网帧，目的 MAC 均为广播地址 FF-FF-FF-FF-FF-FF。\n\n**避坑**：①交换机按「源 MAC」学习，H2 只收不发故不入表；②ARP 请求是广播（目的全 1），ARP 响应是单播；③访问外网需两次 ARP（先 DNS 服务器、再默认网关），故 H2 收到 2 个广播帧。",
+    "knowledgeIds": [
+      "cn.application.dns",
+      "cn.network.arp",
+      "cn.datalink.switch-learning"
+    ],
+    "acceptedSolutions": [
+      {
+        "id": "sol-1",
+        "title": "三问标准自研解",
+        "equivalenceRule": "采分点：(1) DNS + 封装链 DNS→UDP→IP→以太网/CSMA-CD 帧；(2) 交换表三条 cc/4、bb/1、aa/2（H2 不在表中）；(3) 2 个帧 + 均为 ARP 请求广播帧 + 目的 MAC FF-FF-FF-FF-FF-FF。封装层次与 MAC/端口对应正确即给分。",
+        "codeOrSteps": "（1）H1 还运行了 DNS 协议（将 www.abc.com 解析为 IP 地址）。DNS 报文运行在 UDP 之上，逐层封装为：DNS 报文 → UDP 数据报 → IP 数据报 → 以太网（CSMA/CD）帧。\n\n（2）t1 时刻 S 的交换表：\n| MAC 地址 | 端口 |\n|---|---|\n| 00-11-22-33-44-cc | 4 |\n| 00-11-22-33-44-bb | 1 |\n| 00-11-22-33-44-aa | 2 |\n（H1 发 ARP 请求学习 cc/4；域名服务器 ARP 响应学习 bb/1；路由器 ARP 响应学习 aa/2；H2 未发送帧，不记录。）\n\n（3）H2 至少接收到 2 个与此次 Web 访问相关的帧，均为封装 ARP 请求（查询）报文的以太网帧，目的 MAC 地址都是广播地址 FF-FF-FF-FF-FF-FF。这两次 ARP 请求分别用于查询本地域名服务器的 MAC 地址和路由器 R（默认网关）的 MAC 地址，交换机将广播帧从除入端口外的所有端口转发，H2 均能收到。"
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "csgraduates-2021",
+        "label": "计算机考研杂货铺",
+        "upstreamGroup": "csgraduates",
+        "capturedAt": "2026-12-22T12:00:00+08:00",
+        "covers": [
+          "stem",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "brushup-2021",
+        "label": "BrushUP",
+        "upstreamGroup": "brushup",
+        "capturedAt": "2026-12-22T12:05:00+08:00",
+        "covers": [
+          "figure",
+          "answer"
+        ]
+      }
+    ]
+  }
+]
