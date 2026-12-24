@@ -344,6 +344,20 @@ export function PaperView({
     papers.find((p) => p.year === (currentQuestion?.examYear ?? selectedYear)) ?? papers[0];
   const userChoice = currentQuestion ? answers[currentQuestion.id] : undefined;
 
+  // Data-integrity guard: duplicated option texts = corrupted/stale pack.
+  // Never auto-grade such a question; surface a warning instead.
+  const hasDuplicateOptions = useMemo(() => {
+    const opts = currentQuestion?.options;
+    if (!opts || opts.length < 2) return false;
+    const seen = new Set<string>();
+    for (const o of opts) {
+      const t = (o.textMd ?? '').trim();
+      if (seen.has(t)) return true;
+      seen.add(t);
+    }
+    return false;
+  }, [currentQuestion]);
+
   const isCurrentRevealed = Boolean(
     currentQuestion &&
       (submitted ||
@@ -355,6 +369,7 @@ export function PaperView({
     currentQuestion &&
       currentQuestion.kind === 'single' &&
       currentQuestion.reviewStatus !== 'disputed' &&
+      !hasDuplicateOptions &&
       userChoice &&
       userChoice === currentQuestion.correctOptionId
   );
@@ -372,7 +387,7 @@ export function PaperView({
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionId }));
     if (studyMode === 'practice') {
       setRevealedIds((prev) => ({ ...prev, [currentQuestion.id]: true }));
-      if (currentQuestion.kind === 'single' && currentQuestion.reviewStatus !== 'disputed') {
+      if (currentQuestion.kind === 'single' && currentQuestion.reviewStatus !== 'disputed' && !hasDuplicateOptions) {
         recordExternalPractice({
           questionId: currentQuestion.id,
           subject: currentQuestion.subject,
@@ -640,6 +655,19 @@ export function PaperView({
                 </div>
               )}
 
+              {hasDuplicateOptions && (
+                <div className="q-callout" data-tone="disputed">
+                  <AlertTriangle
+                    size={17}
+                    style={{ flexShrink: 0, marginTop: 2, color: 'var(--status-disputed)' }}
+                  />
+                  <div>
+                    <strong>选项重复保护：</strong>
+                    检测到本题存在文字完全相同的选项（数据异常或旧版题库残留），已禁用自动判分。请点右上角「刷新」加载最新题库包，或重启 APP 更新内置基线。
+                  </div>
+                </div>
+              )}
+
               {/* Stem Text + Offline KaTeX + Code */}
               <div className="q-stem" style={{ whiteSpace: 'pre-line' }}>
                 {currentQuestion.stemText}
@@ -668,7 +696,7 @@ export function PaperView({
                   {currentQuestion.options.map((opt) => {
                     const selected = userChoice === opt.id;
                     let resultState: 'correct' | 'wrong' | undefined;
-                    if (isCurrentRevealed && currentQuestion.reviewStatus !== 'disputed') {
+                    if (isCurrentRevealed && currentQuestion.reviewStatus !== 'disputed' && !hasDuplicateOptions) {
                       if (opt.id === currentQuestion.correctOptionId) resultState = 'correct';
                       else if (selected) resultState = 'wrong';
                     }
@@ -754,7 +782,7 @@ export function PaperView({
                   }}
                 >
                   {/* Instant Correct/Wrong Banner for Single Choice */}
-                  {currentQuestion.kind === 'single' && currentQuestion.reviewStatus !== 'disputed' && (
+                  {currentQuestion.kind === 'single' && currentQuestion.reviewStatus !== 'disputed' && !hasDuplicateOptions && (
                     <div
                       style={{
                         display: 'flex',
