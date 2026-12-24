@@ -84,14 +84,17 @@ function NodeGraph({ spec, step, mute }: QuestionFigureProps) {
       {nodes.map((n) => {
         const st = statusOf(n.id, step, mute);
         const c = PALETTE[st];
+        const fill = n.tone === 'red' ? '#e5484d' : n.tone === 'black' ? '#2b2b33' : c.fill;
+        const stroke = n.tone === 'red' ? '#b3261e' : n.tone === 'black' ? '#0c0c10' : c.stroke;
+        const text = n.tone ? '#ffffff' : c.text;
         return (
           <g key={n.id} className="svg-anim-node" style={{ transform: `translate(${n.x}px, ${n.y}px)`, opacity: st === 'ghost' ? 0.45 : st === 'dim' ? 0.55 : 1 }}>
             {isTree ? (
-              <circle r={24} fill={c.fill} stroke={c.stroke} strokeWidth={st === 'alert' || st === 'pivot' ? 3 : 2.2} strokeDasharray={st === 'ghost' ? '5 4' : undefined} />
+              <circle r={24} fill={fill} stroke={stroke} strokeWidth={st === 'alert' || st === 'pivot' ? 3 : 2.2} strokeDasharray={st === 'ghost' ? '5 4' : undefined} />
             ) : (
-              <rect x={-26} y={-20} width={52} height={40} rx={9} fill={c.fill} stroke={c.stroke} strokeWidth={st === 'alert' || st === 'pivot' ? 3 : 2.2} strokeDasharray={st === 'ghost' ? '5 4' : undefined} />
+              <rect x={-26} y={-20} width={52} height={40} rx={9} fill={fill} stroke={stroke} strokeWidth={st === 'alert' || st === 'pivot' ? 3 : 2.2} strokeDasharray={st === 'ghost' ? '5 4' : undefined} />
             )}
-            <text textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="700" fontFamily="var(--font-mono)" fill={c.text}>
+            <text textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="700" fontFamily="var(--font-mono)" fill={text}>
               {n.label}
             </text>
             {n.sub && (

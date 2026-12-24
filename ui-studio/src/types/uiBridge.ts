@@ -54,6 +54,8 @@ export interface FigureNodeSpec {
   x: number;
   y: number;
   sub?: string;
+  /** Optional semantic node color (e.g. red-black tree node color) */
+  tone?: 'red' | 'black';
 }
 
 export interface FigureEdgeSpec {
