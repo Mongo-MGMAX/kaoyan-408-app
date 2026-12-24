@@ -35,7 +35,8 @@ import {
 import { recordExternalPractice } from '../data/sprint';
 import type { PaperSummary, QuestionItem, SubjectCode } from '../types/uiBridge';
 import { MathText } from './MathText';
-import { MemoryPanel } from './MemoryPanel';
+import { MemoryPanel, type CompositeEntry } from './MemoryPanel';
+import { CompositeCodeLab } from './CompositeCodeLab';
 import { QuestionFigure } from './QuestionFigure';
 import { DynamicStepsPanel } from './DynamicStepsPanel';
 import { ReviewStatusBadge, SubjectBadge } from './SubjectBadge';
@@ -80,6 +81,21 @@ function renderInlineMd(text: string) {
     }
     return <Fragment key={i}>{tok}</Fragment>;
   });
+}
+
+/* ---- composite code-lab helpers ---- */
+function compositeCodeText(q: { acceptedSolutions?: { codeOrSteps?: string }[]; codeSnippet?: string }): string {
+  return ((q.acceptedSolutions || []).map((s) => s.codeOrSteps || '').join('\n') + '\n' + (q.codeSnippet || ''));
+}
+function compositeNeedsCode(q: { acceptedSolutions?: { codeOrSteps?: string }[]; codeSnippet?: string }): boolean {
+  return /#include|int\s+\w+\s*\([^;)]*\)\s*\{|for\s*\(|while\s*\(/.test(compositeCodeText(q));
+}
+function extractRefCode(q: { acceptedSolutions?: { codeOrSteps?: string }[]; codeSnippet?: string }): string {
+  const all = compositeCodeText(q);
+  const inc = all.indexOf('#include');
+  if (inc >= 0) return all.slice(inc).trim();
+  const fn = all.match(/(?:int|void|char|double)\s+\w+\s*\([^)]*\)\s*\{[\s\S]*?\n\}/);
+  return fn ? fn[0] : all.trim();
 }
 
 export function PaperView({
@@ -281,6 +297,21 @@ export function PaperView({
     setCurrentQuestionId(rec.currentId);
   };
 
+  /* ---- 26/27 composite application quick nav (left column) ---- */
+  const composites = useMemo<CompositeEntry[]>(
+    () =>
+      questions
+        .filter((q) => (q.examYear === 2026 || q.examYear === 2027) && q.kind === 'composite')
+        .sort((a, b) => a.examYear - b.examYear || a.slot - b.slot)
+        .map((q) => ({ year: q.examYear, slot: q.slot, title: q.title, needsCode: compositeNeedsCode(q) })),
+    [questions]
+  );
+  const handleJumpComposite = (year: number, slot: number) => {
+    setSelectedYear(year);
+    const q = questions.find((x) => x.examYear === year && x.slot === slot && x.kind === 'composite');
+    if (q) setCurrentQuestionId(q.id);
+  };
+
   /* ---- Manual "save position" button ---- */
   const handleManualSave = () => {
     if (!currentQuestion) return;
@@ -420,6 +451,8 @@ export function PaperView({
         manualMark={manualMark}
         onJumpManual={handleJumpManual}
         onClearManual={handleClearManual}
+        composites={mode === 'papers' ? composites : []}
+        onJumpComposite={handleJumpComposite}
       />
       <div className="paper-stage">
         {/* Top Mode & Year / Subject Switcher */}
@@ -741,6 +774,13 @@ export function PaperView({
                       setDrafts((prev) => ({ ...prev, [currentQuestion.id]: e.target.value }))
                     }
                   />
+                  {compositeNeedsCode(currentQuestion) && (
+                    <CompositeCodeLab
+                      questionId={currentQuestion.id}
+                      referenceCode={extractRefCode(currentQuestion)}
+                      language="c"
+                    />
+                  )}
                   {studyMode === 'practice' && (
                     <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 10 }}>
                       <button

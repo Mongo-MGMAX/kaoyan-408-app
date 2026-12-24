@@ -1,5 +1,12 @@
-import { Bookmark, BookmarkCheck, History, PlayCircle, Trash2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck, History, PlayCircle, Trash2, Code2 } from 'lucide-react';
 import { relTime, scopeLabel, type ManualMark, type PositionedRecord } from '../data/progressMemory';
+
+export interface CompositeEntry {
+  year: number;
+  slot: number;
+  title: string;
+  needsCode: boolean;
+}
 
 interface MemoryPanelProps {
   positions: PositionedRecord[];
@@ -12,6 +19,8 @@ interface MemoryPanelProps {
   manualMark: ManualMark | null;
   onJumpManual: () => void;
   onClearManual: () => void;
+  composites?: CompositeEntry[];
+  onJumpComposite?: (year: number, slot: number) => void;
 }
 
 export function MemoryPanel({
@@ -25,6 +34,8 @@ export function MemoryPanel({
   manualMark,
   onJumpManual,
   onClearManual,
+  composites = [],
+  onJumpComposite,
 }: MemoryPanelProps) {
   const last = positions[0];
   const pct = currentTotal > 0 ? Math.round((currentAnswered / currentTotal) * 100) : 0;
@@ -119,6 +130,37 @@ export function MemoryPanel({
           </button>
         ))}
       </div>
+
+      {/* 26/27 composite application questions quick nav */}
+      {composites.length > 0 && onJumpComposite && (
+        <>
+          <div className="mem-comp-head">
+            <Code2 size={13} /> 26/27 综合应用题
+          </div>
+          {[2026, 2027].map((yr) => {
+            const items = composites.filter((c) => c.year === yr);
+            if (!items.length) return null;
+            return (
+              <div className="mem-comp-group" key={yr}>
+                <div className="mem-comp-year">{yr} 年 · 41–47</div>
+                {items.map((c) => (
+                  <button
+                    key={`${yr}-${c.slot}`}
+                    type="button"
+                    className="mem-comp-item"
+                    onClick={() => onJumpComposite(yr, c.slot)}
+                    title={`${yr} 年第 ${c.slot} 题 · ${c.title}`}
+                  >
+                    <span className="mono">#{c.slot}</span>
+                    <span className="mem-comp-item-title">{c.title}</span>
+                    {c.needsCode && <span className="mem-comp-code">代码</span>}
+                  </button>
+                ))}
+              </div>
+            );
+          })}
+        </>
+      )}
 
       <p className="mem-foot">进度存于本机 localStorage，刷新 / 重启 APP 后自动回到上次题位。</p>
     </aside>
