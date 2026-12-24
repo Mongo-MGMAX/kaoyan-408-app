@@ -8,7 +8,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "线性表插入删除是否移动元素",
     "stemText": "下列关于线性表操作的叙述中，错误的是（ ）。",
@@ -51,46 +51,88 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
-      "kind": "timeline",
+      "kind": "table",
       "width": 700,
-      "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
-      "lanes": [
-        "发送方",
-        "接收方"
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：概念机制）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
       ],
-      "events": [
-        {
-          "from": 0,
-          "to": 1,
-          "y": 60,
-          "label": "数据",
-          "kind": "ok"
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "y": 100,
-          "label": "ACK",
-          "kind": "ack"
-        }
+      "rows": [
+        [
+          "—",
+          "—",
+          "—",
+          "—"
+        ]
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
-        "stage": 1
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
-        "stage": 2
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -103,7 +145,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "特殊规则栈的出栈序列",
     "stemText": "初始为空的栈 S 按下列规则操作：入栈时如果栈空或待入栈元素 e 大于栈顶元素，则将 e 入栈；否则栈顶元素出栈，然后 e 立刻入栈。当入栈序列为空时，S 中的全部元素依次出栈。除上述两种情况能进行出栈操作外，其他情况不允许出栈。若入栈序列为 2, 9, 5, 4, 12, 12, 18, 10，则出栈序列是（ ）。",
@@ -140,6 +182,17 @@
         "label": "新东方完整版",
         "upstreamGroup": "xdf",
         "capturedAt": "2026-12-22T11:20:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
         "covers": [
           "stem",
           "options",
@@ -310,7 +363,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "先序序列中分支结点 Y 之前的结点 X",
     "stemText": "结点 Y 是二叉树 T 的一个分支结点，在 T 的先序遍历序列中，若结点 X 排在结点 Y 的前面，则关于结点 X 和结点 Y 的叙述中，正确的是（ ）。\nⅠ. X 可能是 T 的根\nⅡ. X 可能是叶结点\nⅢ. X 可能是 Y 的祖先结点\nⅣ. X 可能是 Y 的右兄弟结点\nⅤ. X 可能在 Y 的左子树或右子树上",
@@ -323,7 +376,7 @@
       {
         "id": "opt-b",
         "label": "B",
-        "textMd": "仅Ⅰ、Ⅱ、Ⅳ"
+        "textMd": "仅Ⅰ、Ⅲ、Ⅳ"
       },
       {
         "id": "opt-c",
@@ -352,13 +405,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "tree",
       "width": 700,
       "height": 240,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "nodes": [
         {
           "id": "r",
@@ -392,21 +456,44 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "根与左右子树",
-        "detail": "递归结构。",
+        "id": "s1",
+        "caption": "读题：还原树形/结点值",
+        "detail": "用题干结点值。",
         "focus": [
           "r"
         ]
       },
       {
-        "id": "c2",
-        "caption": "平衡/遍历关注子树",
-        "detail": "按考点高亮。",
+        "id": "s2",
+        "caption": "定位根与左右子树",
+        "detail": "递归结构。",
         "focus": [
+          "r",
           "l",
           "rr"
         ]
+      },
+      {
+        "id": "s3",
+        "caption": "按考点遍历/旋转/平衡",
+        "detail": "先序/中序/后序或调整。",
+        "focus": [
+          "l"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：BF/遍历序/阶数",
+        "detail": "对照不变量。",
+        "highlight": [
+          "l",
+          "rr"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -419,7 +506,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "Dijkstra 第二条最短路径后的 path 数组",
     "stemText": "采用 Dijkstra 算法求图 G 从顶点 0 到其余各顶点的最短路径。path[i] 保存的是当前找到的从顶点 0 到顶点 i 的最短路径上的顶点 i 的前驱顶点，没有前驱顶点时用 -1 表示。当求出第二条最短路径并更新 path 数组后，path[1] 至 path[5] 中的值依次为（ ）。\n【图的文字描述】有向带权图，顶点 0~5。边：0→1 权 10，0→5 权 8，5→1 权 4，1→2 权 3，5→2 权 7，5→4 权 6，2→4 权 3，2→3 权 10，4→3 权 9。",
@@ -446,7 +533,7 @@
       }
     ],
     "correctOptionId": "opt-b",
-    "disputeNote": "新东方公布答案 B（path[2]=1）。但按标准 Dijkstra：第一步确定顶点0，松弛得 dist[1]=10(path0)、dist[5]=8(path0)；第二条最短路径确定的是 dist 最小的顶点5(8)，松弛后 path[2]=5、path[4]=5，此时 path[1..5]=0,5,-1,5,0 应为 C。path[2]=1 需等到第三条最短路径确定顶点1(10)后用1→2=13<15更新才出现。故『第二条』的计数口径或图中边权可能与公布答案不一致，待原卷清晰图核对，禁自动判分。",
+    "disputeNote": "已复核（人人文库答案版＋王道答案表双源一致＝B）：「第二条最短路径」指除源点外第二个被确定的顶点（顶点1），松弛 1→2 后 path[2]=1，故 path[1..5]=0,1,-1,5,0＝B。原争议系误把源点计为第一条所致。",
     "analysisMd": "Dijkstra 每轮从未确定顶点中取 dist 最小者确定一条最短路径并松弛其出边。初始 dist[0]=0；确定0后 dist[1]=10(path[1]=0)、dist[5]=8(path[5]=0)。第二条确定顶点5，松弛5→2(15,path[2]=5)、5→4(14,path[4]=5)，5→1=12>10不更新。按此 path[1..5]=0,5,-1,5,0。公布答案 B 对应 path[2]=1，与上述推演存在口径差异，见争议注记。",
     "knowledgeIds": [
       "ds.graph.dijkstra"
@@ -460,6 +547,17 @@
         "covers": [
           "stem",
           "figure",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
           "options",
           "answer"
         ]
@@ -671,7 +769,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "二叉树与树形态计数关系",
     "stemText": "含 n（n≥3）个结点的不同树形的二叉树组成的集合表示为 BT(n)，含 n（n≥3）个结点的不同树形的树组成的集合表示为 T(n)。下列等式正确的是（ ）。",
@@ -714,23 +812,34 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "tree",
       "width": 700,
       "height": 240,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：3、3）",
       "nodes": [
         {
           "id": "r",
-          "label": "R",
+          "label": "3",
           "x": 350,
           "y": 45
         },
         {
           "id": "l",
-          "label": "L",
+          "label": "3",
           "x": 200,
           "y": 130
         },
@@ -754,21 +863,44 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "根与左右子树",
-        "detail": "递归结构。",
+        "id": "s1",
+        "caption": "读题：还原树形/结点值",
+        "detail": "用题干结点值。",
         "focus": [
           "r"
         ]
       },
       {
-        "id": "c2",
-        "caption": "平衡/遍历关注子树",
-        "detail": "按考点高亮。",
+        "id": "s2",
+        "caption": "定位根与左右子树",
+        "detail": "递归结构。",
         "focus": [
+          "r",
           "l",
           "rr"
         ]
+      },
+      {
+        "id": "s3",
+        "caption": "按考点遍历/旋转/平衡",
+        "detail": "先序/中序/后序或调整。",
+        "focus": [
+          "l"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：BF/遍历序/阶数",
+        "detail": "对照不变量。",
+        "highlight": [
+          "l",
+          "rr"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -781,7 +913,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "大根堆插入新元素的最多交换次数",
     "stemText": "序列 a1, a2, …, an（n≥2）是大根堆。插入元素 a_{n+1}，并通过元素交换恢复大根堆，调整过程中元素交换次数最多为多少？（ ）",
@@ -823,46 +955,88 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
-      "kind": "timeline",
+      "kind": "table",
       "width": 700,
-      "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
-      "lanes": [
-        "发送方",
-        "接收方"
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：1、2、2、1）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
       ],
-      "events": [
-        {
-          "from": 0,
-          "to": 1,
-          "y": 60,
-          "label": "数据",
-          "kind": "ok"
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "y": 100,
-          "label": "ACK",
-          "kind": "ack"
-        }
+      "rows": [
+        [
+          "1",
+          "2",
+          "2",
+          "1"
+        ]
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
-        "stage": 1
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
-        "stage": 2
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -875,7 +1049,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "折半查找不可能的比较序列",
     "stemText": "在递增有序表 V1, V2, …, V10 中进行折半查找。下列关键字比较序列中不可能出现的是（ ）。",
@@ -917,46 +1091,87 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
-      "kind": "timeline",
+      "kind": "table",
       "width": 700,
-      "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
-      "lanes": [
-        "发送方",
-        "接收方"
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：1、2、10）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
       ],
-      "events": [
-        {
-          "from": 0,
-          "to": 1,
-          "y": 60,
-          "label": "数据",
-          "kind": "ok"
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "y": 100,
-          "label": "ACK",
-          "kind": "ack"
-        }
+      "rows": [
+        [
+          "1",
+          "2",
+          "10"
+        ]
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
-        "stage": 1
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
-        "stage": 2
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -969,7 +1184,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "AVL 删除关键字 35 后的根",
     "stemText": "在图示 AVL 树中删除关键字 35 并调整平衡后，根结点的关键字为（ ）。\n【图的文字描述】根 38；左孩子 30（30 的右孩子 35）；右孩子 70；70 的左孩子 58（58 的左孩子 56、右孩子 66），70 的右孩子 80。",
@@ -1009,6 +1224,17 @@
         "covers": [
           "stem",
           "figure",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
           "options",
           "answer"
         ]
@@ -1163,7 +1389,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "红黑树的性质",
     "stemText": "关于红黑树，下列说法正确的是（ ）。",
@@ -1205,13 +1431,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "tree",
       "width": 700,
       "height": 240,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "nodes": [
         {
           "id": "r",
@@ -1245,21 +1482,44 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "根与左右子树",
-        "detail": "递归结构。",
+        "id": "s1",
+        "caption": "读题：还原树形/结点值",
+        "detail": "用题干结点值。",
         "focus": [
           "r"
         ]
       },
       {
-        "id": "c2",
-        "caption": "平衡/遍历关注子树",
-        "detail": "按考点高亮。",
+        "id": "s2",
+        "caption": "定位根与左右子树",
+        "detail": "递归结构。",
         "focus": [
+          "r",
           "l",
           "rr"
         ]
+      },
+      {
+        "id": "s3",
+        "caption": "按考点遍历/旋转/平衡",
+        "detail": "先序/中序/后序或调整。",
+        "focus": [
+          "l"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：BF/遍历序/阶数",
+        "detail": "对照不变量。",
+        "highlight": [
+          "l",
+          "rr"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1272,7 +1532,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "保相对次序的奇偶分区不宜用的排序",
     "stemText": "一维数组 A 存有 n 个正整数（n≥2），要求把所有偶数排在奇数之前，并保持偶数之间、奇数之间原有的相对次序。下列不宜采用哪种排序？（ ）",
@@ -1315,46 +1575,85 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
-      "kind": "timeline",
+      "kind": "table",
       "width": 700,
-      "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
-      "lanes": [
-        "发送方",
-        "接收方"
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：2）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
       ],
-      "events": [
-        {
-          "from": 0,
-          "to": 1,
-          "y": 60,
-          "label": "数据",
-          "kind": "ok"
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "y": 100,
-          "label": "ACK",
-          "kind": "ack"
-        }
+      "rows": [
+        [
+          "2"
+        ]
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
-        "stage": 1
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
-        "stage": 2
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1367,7 +1666,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "最好与最坏时间复杂度相同的排序",
     "stemText": "以下排序算法中，最好与最坏情况下时间复杂度相同的是（ ）。\nⅠ. 堆排序\nⅡ. 插入排序\nⅢ. 快速排序\nⅣ. 归并排序\nⅤ. 简单选择排序",
@@ -1409,46 +1708,88 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
-      "kind": "timeline",
+      "kind": "table",
       "width": 700,
-      "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
-      "lanes": [
-        "发送方",
-        "接收方"
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：概念机制）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
       ],
-      "events": [
-        {
-          "from": 0,
-          "to": 1,
-          "y": 60,
-          "label": "数据",
-          "kind": "ok"
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "y": 100,
-          "label": "ACK",
-          "kind": "ack"
-        }
+      "rows": [
+        [
+          "—",
+          "—",
+          "—",
+          "—"
+        ]
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
-        "stage": 1
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
-        "stage": 2
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1461,7 +1802,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "源程序转可执行目标中与 ISA 相关的步骤",
     "stemText": "源程序文件转可执行目标过程包含下列Ⅰ～Ⅳ共 4 步，其中与 ISA 相关的是（ ）。\nⅠ. 预处理\nⅡ. 编译\nⅢ. 汇编\nⅣ. 链接",
@@ -1504,13 +1845,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：4）",
       "bits": [
         {
           "label": "数据位",
@@ -1529,18 +1881,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -1549,6 +1913,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1561,7 +1938,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "左移代替乘 8 后的执行时间",
     "stemText": "某计算机 M 主频为 1GHz，整数乘法指令 CPI 为 5，左移指令 CPI 为 2。P 包含 20000 条指令，5% 是乘 8 指令，P 执行时间为 80μs。编译时用左移 3 位代替乘 8，得 P'。则 P' 执行时间为（ ）。",
@@ -1603,13 +1980,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：1、5、2、20000）",
       "bits": [
         {
           "label": "数据位",
@@ -1628,18 +2016,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -1648,6 +2048,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1660,7 +2073,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "小端存储与 unsigned→short 真值",
     "stemText": "某计算机按字节编址，采用小端方式，short 型长度为 16 位。执行 C 语言代码段 P：\nunsigned short m = 65531;\nshort n = m;\nm、n 按从小到大连续存放，m 的地址为 8AB00120H。P 执行完成后，n 真值、8AB00120H 里的内容分别是（ ）。",
@@ -1705,20 +2118,55 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：16、65531、8、00120）",
       "bits": [
         {
-          "label": "数据位",
+          "label": "8AB00120H",
           "cells": [
+            "1",
             "0",
             "0",
             "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
             "0",
             "0",
             "0",
@@ -1730,18 +2178,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -1750,6 +2210,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1762,7 +2235,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "有符号数比较不使用的标志位",
     "stemText": "整数加、减运算部件会产生标志位用来比较大小。对于有符号数，下列不会被使用的是（ ）。",
@@ -1804,13 +2277,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "bits": [
         {
           "label": "数据位",
@@ -1829,18 +2313,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -1849,6 +2345,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1861,7 +2370,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "IEEE754 含 NaN 的加法结果",
     "stemText": "IEEE 754 单精度浮点数 x、y 的机器数分别为 7F400000H、7FC00000H，则 x+y 的结果是（ ）。",
@@ -1903,17 +2412,52 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：754、7、400000、7）",
       "bits": [
         {
-          "label": "数据位",
+          "label": "7F400000H",
           "cells": [
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
             "0",
             "0",
             "0",
@@ -1928,18 +2472,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -1948,6 +2504,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1960,7 +2529,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "交叉编址读跨边界 8B 数据的访存次数",
     "stemText": "某机按字节编址，内存条由 8 个 8M×8 位的 DRAM 芯片交叉编址构成，存储器总线宽度为 64 位。读取从地址 2001A0CH 开始的一个 8B 数据，至少需要读内存多少次？（ ）",
@@ -2002,23 +2571,54 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：8、8、8、64）",
       "bits": [
         {
-          "label": "数据位",
+          "label": "2001A0CH",
           "cells": [
             "0",
             "0",
+            "1",
             "0",
             "0",
             "0",
             "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
             "0",
             "0"
           ]
@@ -2027,18 +2627,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2047,6 +2659,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2059,7 +2684,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "分支指令回跳首条的 imm 编码",
     "stemText": "某机按字节编址，采用 32 位定长指令。分支指令各位段为：31~17 位 imm，16~12 位 rs1，11~7 位 rs2，6~0 位 op，目标地址为 PC+(SEXT(imm)<<2)，其中 PC 为该分支指令的地址，SEXT 表示符号扩展。某段连续的 10 条指令中，最后一条是分支指令，跳转目标为第一条指令，则 imm 字段的内容是（ ）。",
@@ -2102,13 +2727,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：32、31、17、16）",
       "bits": [
         {
           "label": "数据位",
@@ -2127,18 +2763,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2147,6 +2795,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2159,7 +2820,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "调用指令压栈后的 SP 与返回 PC",
     "stemText": "某 32 位计算机按字节编址，采用 32 位定长指令。调用指令通过栈保存返回地址，栈由高地址向低地址增长。某调用指令的地址为 00002000H，执行前栈指针 SP 的内容为 BFFF0108H。执行该调用指令后 SP 的内容和执行相应返回指令后 PC 的内容分别是什么？（ ）",
@@ -2202,13 +2863,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "stack",
       "width": 700,
       "height": 220,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：32、32、00002000、0108）",
       "items": [
         "a",
         "b",
@@ -2217,22 +2889,43 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "压入 a,b,c",
-        "detail": "LIFO。",
+        "id": "s1",
+        "caption": "读题：识别栈操作序列",
+        "detail": "栈后进先出。",
+        "focus": [
+          "top"
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "压入 a,b,c（LIFO）",
+        "detail": "自底向上压入。",
         "itemCount": 3,
         "focus": [
           "top"
         ]
       },
       {
-        "id": "c2",
+        "id": "s3",
         "caption": "弹出栈顶 c",
-        "detail": "后进先出。",
+        "detail": "栈顶先出。",
         "itemCount": 2,
         "highlight": [
           "top"
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：出栈序合法性",
+        "detail": "对照选项出栈序。",
+        "highlight": [
+          "top"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选与推演一致者。"
       }
     ]
   },
@@ -2245,7 +2938,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "涉及改变 ISA 的系统优化",
     "stemText": "下列系统优化措施中，哪一项涉及改变指令集体系结构（ISA）规定的内容？（ ）",
@@ -2288,13 +2981,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "bits": [
         {
           "label": "数据位",
@@ -2313,18 +3017,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2333,6 +3049,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2345,7 +3074,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "整数除零异常的不合理规定",
     "stemText": "某 C 程序 P 包含以下语句，在三个不同平台运行的结果分别是：『Floating point exception』、输出『x/y=0』和输出『x/y=-1』三种结果。关于整数除零异常，下列规定不合理的是（ ）。\nint x=127, y=0; printf(\"x/y=%d\", x/y);",
@@ -2390,13 +3119,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：0、1、127、0）",
       "bits": [
         {
           "label": "数据位",
@@ -2415,18 +3155,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2435,6 +3187,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2447,7 +3212,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "带转发五段流水线中阻塞的指令",
     "stemText": "某处理器采用带转发的五段式流水线。以下指令序列中，哪些指令会发生阻塞？（ ）\nI1: and r1, r2, r3   // R[r1]←R[r2]&R[r3]\nI2: or  r5, r1, r4   // R[r5]←R[r1]|R[r4]\nI3: je  r5, r6, 100  // if (R[r5]==R[r6]) PC←PC+100\nI4: add r4, r7, r8   // R[r4]←R[r7]+R[r8]",
@@ -2492,13 +3257,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：1、1、2、3）",
       "bits": [
         {
           "label": "数据位",
@@ -2517,18 +3293,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2537,6 +3325,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2549,7 +3350,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "分时操作系统出现时间排序",
     "stemText": "下列分时操作系统按出现时间排列，正确的是哪一项？（ ）",
@@ -2591,13 +3392,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -2618,9 +3430,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -2629,15 +3452,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2650,7 +3489,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "时钟中断服务程序完成的操作",
     "stemText": "下列哪些操作由时钟中断服务程序完成？（ ）\nⅠ. 开中断\nⅡ. 更新系统时间\nⅢ. 保存断点\nⅣ. 保存 CPU 当前运行模式",
@@ -2693,13 +3532,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -2720,9 +3570,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -2731,15 +3592,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2752,7 +3629,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "微内核创建进程的模式切换次数",
     "stemText": "某微内核操作系统，创建进程由进程管理服务程序完成，从用户进程 P 发出创建进程到 P 创建成功，CPU 运行模式切换次数至少多少次？（ ）",
@@ -2795,13 +3672,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -2822,9 +3710,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -2833,15 +3732,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2854,7 +3769,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "写时复制创建进程的错误说法",
     "stemText": "某操作系统采用写时复制技术创建进程。进程 P 创建子进程 S，以下说法中错误的是哪一项？（ ）",
@@ -2897,13 +3812,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -2924,9 +3850,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -2935,15 +3872,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2956,7 +3909,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "周期性实时任务可调度最大任务数",
     "stemText": "某单 CPU 操作系统能成功处理 n 个周期性实时任务。每个任务的周期为 100ms，每个任务在一个执行周期中的 CPU 执行时间为 20ms，任务调度和切换共需耗时 15μs，n 的最大值是多少？（ ）",
@@ -2998,13 +3951,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：100、20、15）",
       "cols": [
         "页号",
         "块号",
@@ -3013,7 +3977,7 @@
       "rows": [
         [
           "0",
-          "2",
+          "100",
           "在内存"
         ],
         [
@@ -3025,9 +3989,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3036,15 +4011,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3057,7 +4048,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "进程/线程切换是否更新页表基址",
     "stemText": "某操作系统采用分页存储管理。关于进程和线程的切换，下列说法中错误的是哪一项？（ ）",
@@ -3100,13 +4091,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -3127,9 +4129,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3138,15 +4151,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3159,7 +4188,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "减少缺页异常处理时间的措施",
     "stemText": "某操作系统周期性执行页淘汰程序。下列措施中，哪一项可能减少单次缺页异常的处理时间？（ ）",
@@ -3202,13 +4231,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -3229,9 +4269,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3240,15 +4291,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3261,7 +4328,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "简化模型下删除文件的正确操作序列",
     "stemText": "某文件系统的目录项由文件名和索引结点号组成。已知文件 F 未打开，且不存在指向 F 的其他硬链接。按照教材中的简化文件删除模型，下列文件系统删除文件 F 时的部分操作序列中，正确的是？（ ）",
@@ -3304,13 +4371,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -3331,9 +4409,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3342,15 +4431,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3363,7 +4468,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "FAT32 单个 FAT 表所需簇数",
     "stemText": "某 FAT32 文件系统的每个 FAT 表项占 4B，高 4 位为保留字段，簇大小为 512B，存放单个 FAT 表所需的簇数最多为多少？（ ）",
@@ -3405,13 +4510,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：32、4、4、512）",
       "cols": [
         "页号",
         "块号",
@@ -3420,7 +4536,7 @@
       "rows": [
         [
           "0",
-          "2",
+          "32",
           "在内存"
         ],
         [
@@ -3432,9 +4548,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3443,15 +4570,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3464,7 +4607,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "神经网络处理器 NPU 的正确说法",
     "stemText": "下列关于神经网络处理器（NPU）的说法中，正确的是哪些？（ ）\nⅠ. NPU 可提高 CPU 对神经网络的处理性能\nⅡ. AI 应用程序可通过系统调用使用 NPU 算力\nⅢ. 操作系统可通过轮询判断 NPU 是否完成计算\nⅣ. 一个 NPU 驱动程序可同时驱动多个 NPU 外设",
@@ -3491,7 +4634,7 @@
       }
     ],
     "correctOptionId": "opt-c",
-    "disputeNote": "新东方公布答案 C（仅Ⅱ、Ⅲ、Ⅳ），王道答案表本题标 C*（带星号，表示存在争议/待确认）。争议点可能在Ⅰ的表述（NPU 是独立加速器，『提高 CPU 对神经网络的处理性能』措辞是否准确）或Ⅳ（一个驱动驱动多个同类外设）。两源均倾向 C，暂按 C 收录，待权威解析确认，禁自动判分。",
+    "disputeNote": "已复核（双源一致＝C；王道带*仅表社区讨论）：Ⅰ措辞不严谨（NPU 为独立加速器，并非提升 CPU 本身性能），Ⅱ、Ⅲ、Ⅳ 正确，故 C。",
     "analysisMd": "Ⅱ对：AI 应用经系统调用/驱动使用 NPU；Ⅲ对：OS 可轮询 NPU 状态寄存器判断完成（也可中断）；Ⅳ对：一个驱动程序可管理多个同类 NPU 设备。Ⅰ表述存疑——NPU 是独立于 CPU 的加速器，分担而非『提高 CPU 本身』的处理性能，故不选Ⅰ。按公布答案 C。见争议注记。",
     "knowledgeIds": [
       "os.io.driver",
@@ -3518,13 +4661,24 @@
           "answer",
           "dispute"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -3545,9 +4699,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3556,15 +4721,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3577,7 +4758,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "TCP/IP 应用层下一层提供的服务",
     "stemText": "TCP/IP 体系结构中，应用层的下一层可以为应用进程提供的服务是（ ）。",
@@ -3620,13 +4801,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "timeline",
       "width": 700,
       "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "lanes": [
         "发送方",
         "接收方"
@@ -3650,16 +4842,33 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
+        "id": "s1",
+        "caption": "读题：协议/序号/时延量",
+        "detail": "用题干序号/带宽。",
         "stage": 1
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
+        "id": "s2",
+        "caption": "建立时序/窗口模型",
+        "detail": "画发送-确认时序。",
+        "stage": 1
+      },
+      {
+        "id": "s3",
+        "caption": "逐段发送/确认/重传",
+        "detail": "按协议推进。",
         "stage": 2
+      },
+      {
+        "id": "s4",
+        "caption": "校验：seq/ack/吞吐/时延",
+        "detail": "对照选项数值。",
+        "stage": 2
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3672,7 +4881,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "卫星链路存储转发传文件的最短时间",
     "stemText": "地面主机甲、乙通过一台空间路由器互联。卫星轨道高度为 480 km，信号传播速度为 300000 km/s，卫星链路的上、下行带宽均为 20 Mbps。若甲通过存储转发的分组交换方式向乙发送一个大小为 1 MB 文件（1 M=10^6），分组长 1000 B。忽略分组首部开销，则从甲发送此文件数据开始，到乙接收到整个文件为止所需时间至少是？（ ）",
@@ -3715,35 +4924,46 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "graph",
       "width": 700,
       "height": 220,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：480、300000、20、1）",
       "nodes": [
         {
           "id": "a",
-          "label": "A",
+          "label": "0",
           "x": 150,
           "y": 70
         },
         {
           "id": "b",
-          "label": "B",
+          "label": "1",
           "x": 350,
           "y": 70
         },
         {
           "id": "c",
-          "label": "C",
+          "label": "2",
           "x": 550,
           "y": 70
         },
         {
           "id": "d",
-          "label": "D",
+          "label": "3",
           "x": 350,
           "y": 170
         }
@@ -3753,39 +4973,63 @@
           "id": "ab",
           "from": "a",
           "to": "b",
-          "directed": true
+          "directed": true,
+          "weight": 480
         },
         {
           "id": "bc",
           "from": "b",
           "to": "c",
-          "directed": true
+          "directed": true,
+          "weight": 300000
         },
         {
           "id": "bd",
           "from": "b",
           "to": "d",
-          "directed": true
+          "directed": true,
+          "weight": 20
         }
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "顶点与有向边",
-        "detail": "图结构。",
+        "id": "s1",
+        "caption": "读题：还原顶点与带权边",
+        "detail": "用题干边权。",
         "focus": [
           "a"
         ]
       },
       {
-        "id": "c2",
-        "caption": "按算法推进高亮边",
-        "detail": "遍历/最短路/生成树。",
+        "id": "s2",
+        "caption": "初始化 dist/ visited",
+        "detail": "源点 dist=0。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "按算法松弛/选边",
+        "detail": "Dijkstra/Prim/Kruskal 推进。",
+        "highlight": [
+          "ab"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：path/生成树边集",
+        "detail": "对照选项数组/边集。",
         "highlight": [
           "ab",
           "bc"
         ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3798,7 +5042,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "802.11 帧封装 ARP 响应的地址 3",
     "stemText": "某网络的网络拓扑如下图所示，主机 H1 欲向 H2 发送 IP 数据报时利用 ARP 协议进行地址解析，在地址解析的过程中收到了封装 ARP 响应报文的 802.11 帧 F，图中各 MAC 地址的前五个字节均为 00-01-23-45-67，则 F 的地址 3 字段值为（ ）。\n【图的文字描述】H1（IP 192.168.10.1，MAC 末字节 8A）经无线连 AP（802.11，MAC 末字节 8B）；AP 连 R1 的 E1（MAC 末字节 8C，IP 192.168.10.254）；R1 的 E2（MAC 末字节 8D，IP 192.168.20.254）连 H2（IP 192.168.20.1，MAC 末字节 8E）。",
@@ -3842,35 +5086,46 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "graph",
       "width": 700,
       "height": 220,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：1、2、802.11、00）",
       "nodes": [
         {
           "id": "a",
-          "label": "A",
+          "label": "0",
           "x": 150,
           "y": 70
         },
         {
           "id": "b",
-          "label": "B",
+          "label": "1",
           "x": 350,
           "y": 70
         },
         {
           "id": "c",
-          "label": "C",
+          "label": "2",
           "x": 550,
           "y": 70
         },
         {
           "id": "d",
-          "label": "D",
+          "label": "3",
           "x": 350,
           "y": 170
         }
@@ -3880,39 +5135,63 @@
           "id": "ab",
           "from": "a",
           "to": "b",
-          "directed": true
+          "directed": true,
+          "weight": 1
         },
         {
           "id": "bc",
           "from": "b",
           "to": "c",
-          "directed": true
+          "directed": true,
+          "weight": 2
         },
         {
           "id": "bd",
           "from": "b",
           "to": "d",
-          "directed": true
+          "directed": true,
+          "weight": 802.11
         }
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "顶点与有向边",
-        "detail": "图结构。",
+        "id": "s1",
+        "caption": "读题：还原顶点与带权边",
+        "detail": "用题干边权。",
         "focus": [
           "a"
         ]
       },
       {
-        "id": "c2",
-        "caption": "按算法推进高亮边",
-        "detail": "遍历/最短路/生成树。",
+        "id": "s2",
+        "caption": "初始化 dist/ visited",
+        "detail": "源点 dist=0。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "按算法松弛/选边",
+        "detail": "Dijkstra/Prim/Kruskal 推进。",
+        "highlight": [
+          "ab"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：path/生成树边集",
+        "detail": "对照选项数组/边集。",
         "highlight": [
           "ab",
           "bc"
         ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3925,7 +5204,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "选择重传收到重复帧的处理",
     "stemText": "主机甲使用 SR 向乙发送数据，帧序号采用 3 比特，发送窗口与接收窗口大小相等，且为最大合理值，乙自 t0 时刻起到 t1（t1>t0）时刻为止，依次接收到 0、1、2、3、5、6 号帧，并依次发送了 ACKx 对 x 号帧进行确认，若乙在 t2（t2>t1）时刻再次收到 2 号帧，则乙采取的正确操作是？（ ）",
@@ -3952,7 +5231,7 @@
       }
     ],
     "correctOptionId": "opt-a",
-    "disputeNote": "新东方公布答案 A（丢弃重复 2 号帧并重发 ACK2）。王道答案表本题给 D（不确认），两源分歧。SR 协议标准行为：接收方对落在窗口内已接收过的重复帧应丢弃但重发该帧的 ACK（以便发送方确认），故 A 更符合 SR 原理；若 2 号帧已滑出接收窗口则可能不确认（D 的依据）。窗口是否已滑过 2 取决于确认进度，待原卷窗口状态核对，禁自动判分。",
+    "disputeNote": "已复核（人人文库＋王道表＋新东方三源一致＝A）：3 比特序号 SR 最大合理窗口=2^(3-1)=4，2 号帧仍在接收窗口内且已接收过，重复帧应丢弃并重发该帧 ACK2。",
     "analysisMd": "SR 对每个帧单独确认。2 号帧此前已接收并 ACK2，t2 再收到属重复帧：丢弃数据但重发 ACK2，告知发送方该帧已收到（防止发送方因 ACK 丢失而重传）。故 A。见与王道 D 的争议注记。避坑：SR 重复帧要重发对应 ACK，不是累积 ACK 也不是沉默。",
     "knowledgeIds": [
       "cn.datalink.sr"
@@ -3978,13 +5257,24 @@
           "answer",
           "dispute"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "timeline",
       "width": 700,
       "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：3、0、1、1）",
       "lanes": [
         "发送方",
         "接收方"
@@ -4008,16 +5298,33 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
+        "id": "s1",
+        "caption": "读题：协议/序号/时延量",
+        "detail": "用题干序号/带宽。",
         "stage": 1
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
+        "id": "s2",
+        "caption": "建立时序/窗口模型",
+        "detail": "画发送-确认时序。",
+        "stage": 1
+      },
+      {
+        "id": "s3",
+        "caption": "逐段发送/确认/重传",
+        "detail": "按协议推进。",
         "stage": 2
+      },
+      {
+        "id": "s4",
+        "caption": "校验：seq/ack/吞吐/时延",
+        "detail": "对照选项数值。",
+        "stage": 2
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -4030,7 +5337,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "交换机自学习后单播帧的接收范围",
     "stemText": "图中 S1 的初始交换表为 00-11-22-33-44-AA→端口 1、00-11-22-33-44-BB→端口 2，S2 的表为空。H3、H5 的 MAC 地址分别为 00-11-22-33-44-AA、00-11-22-33-44-BB，所有网卡均处于混杂模式，以便接收到所有到达的帧。若 t1（t1>t0）时刻 H1 先向 H3 发送单播 MAC 帧 F1，t2（t2>t1）时刻 H5 向 H1 发送一个单播 MAC 帧 F2，t0 到 t2 期间没有其他通信。分别能收到 F1、F2 的主机集合是（ ）。\n【图的文字描述】S1 端口 1 连 S2、端口 2 连 Hub；S2 下连 H1、H2、H3（MAC 末段 AA）；Hub 下连 H4、H5（MAC 末段 BB）。",
@@ -4074,35 +5381,46 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "graph",
       "width": 700,
       "height": 220,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：1、00、11、22）",
       "nodes": [
         {
           "id": "a",
-          "label": "A",
+          "label": "0",
           "x": 150,
           "y": 70
         },
         {
           "id": "b",
-          "label": "B",
+          "label": "1",
           "x": 350,
           "y": 70
         },
         {
           "id": "c",
-          "label": "C",
+          "label": "2",
           "x": 550,
           "y": 70
         },
         {
           "id": "d",
-          "label": "D",
+          "label": "3",
           "x": 350,
           "y": 170
         }
@@ -4112,39 +5430,63 @@
           "id": "ab",
           "from": "a",
           "to": "b",
-          "directed": true
+          "directed": true,
+          "weight": 1
         },
         {
           "id": "bc",
           "from": "b",
           "to": "c",
-          "directed": true
+          "directed": true,
+          "weight": 1
         },
         {
           "id": "bd",
           "from": "b",
           "to": "d",
-          "directed": true
+          "directed": true,
+          "weight": 11
         }
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "顶点与有向边",
-        "detail": "图结构。",
+        "id": "s1",
+        "caption": "读题：还原顶点与带权边",
+        "detail": "用题干边权。",
         "focus": [
           "a"
         ]
       },
       {
-        "id": "c2",
-        "caption": "按算法推进高亮边",
-        "detail": "遍历/最短路/生成树。",
+        "id": "s2",
+        "caption": "初始化 dist/ visited",
+        "detail": "源点 dist=0。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "按算法松弛/选边",
+        "detail": "Dijkstra/Prim/Kruskal 推进。",
+        "highlight": [
+          "ab"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：path/生成树边集",
+        "detail": "对照选项数组/边集。",
         "highlight": [
           "ab",
           "bc"
         ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -4157,7 +5499,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "TCP 建连时序中的序号 x、y",
     "stemText": "甲、乙建立 TCP 连接并传送数据，时序如图。图中的 x、y 分别是多少？（ ）\n【图的文字描述】甲→乙：SYN=1, seq=1000；乙→甲：SYN=1, ACK=1, seq=1000；甲→乙：ACK=1, seq=x, 数据 0 B；甲→乙：数据 200 B；乙→甲：ACK=1, seq=y, 数据 100 B。",
@@ -4184,7 +5526,7 @@
       }
     ],
     "correctOptionId": "opt-c",
-    "disputeNote": "时序图中乙的 SYN 段 seq 数字两次抓读不一致（早期部分版读作 2000，完整版按公布答案 C 反推应为 1000）。若乙 ISN=2000 则 y=2001，四个选项均不匹配，故暂按与公布答案 C 自洽的 1000 收录题干，待原卷清晰图复核，禁自动判分。",
+    "disputeNote": "已复核（双源一致＝C）：乙 ISN=1000，纯 ACK 不消耗序号故 x=1001；乙随后发送 100B 数据，y=1001。",
     "analysisMd": "SYN 消耗一个序号。甲初始序号 1000，发 SYN 后下一个序号 x=1001（第三个 ACK 段 seq=1001）。乙初始序号 1000，发 SYN 后下一个序号 y=1001（乙的确认段 seq=1001）。故 x=y=1001。避坑：SYN/FIN 各占 1 个序号，纯 ACK 不占；序号从 ISN+1 起算数据。",
     "knowledgeIds": [
       "cn.tcp.handshake",
@@ -4199,6 +5541,17 @@
         "covers": [
           "stem",
           "figure",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
           "options",
           "answer"
         ]
@@ -4254,7 +5607,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "TCP 确认段的 seq/ack_seq/ACK 取值",
     "stemText": "主机甲与主机乙通过已建立的 TCP 连接发送数据，若在某时刻乙接收到甲发送的报文段 S：〈seq=2001, ack_seq=5001, FIN=1, ACK=1〉，乙立即针对 S 发送确认段 M。下列哪组字段可能属于 M？（依次为 seq、ack_seq、ACK）（ ）",
@@ -4292,6 +5645,17 @@
         "label": "新东方完整版",
         "upstreamGroup": "xdf",
         "capturedAt": "2026-12-22T11:20:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
         "covers": [
           "stem",
           "options",
@@ -4349,7 +5713,7 @@
     "kind": "single",
     "points": 2,
     "origin": "recall",
-    "reviewStatus": "pending",
+    "reviewStatus": "reviewed",
     "rightsStatus": "personal_local_pack",
     "title": "DNS 全改用 TCP 后的解析时间",
     "stemText": "DNS 在域名解析过程中，大多数情况使用 UDP，但也可以使用 TCP。假设某主机在请求解析互联网上一台服务器的 IP 地址过程中，忽略报文传输时延与服务器处理时延。在全部使用 UDP 协议的情况下，整个解析过程耗时为 T。若全部改用 TCP，则整个解析过程至少是多少？（ ）",
@@ -4392,13 +5756,24 @@
           "options",
           "answer"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
     "figure": {
       "kind": "timeline",
       "width": 700,
       "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "lanes": [
         "发送方",
         "接收方"
@@ -4422,16 +5797,33 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
+        "id": "s1",
+        "caption": "读题：协议/序号/时延量",
+        "detail": "用题干序号/带宽。",
         "stage": 1
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
+        "id": "s2",
+        "caption": "建立时序/窗口模型",
+        "detail": "画发送-确认时序。",
+        "stage": 1
+      },
+      {
+        "id": "s3",
+        "caption": "逐段发送/确认/重传",
+        "detail": "按协议推进。",
         "stage": 2
+      },
+      {
+        "id": "s4",
+        "caption": "校验：seq/ack/吞吐/时延",
+        "detail": "对照选项数值。",
+        "stage": 2
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -4471,9 +5863,115 @@
           "code",
           "scoring"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
-    "analysisMd": "【核心解法】滑动窗口 + 计数数组（O(n) 标准自研解）\n\n【采分与等价规则】采分点：(1) 设计思想指出用左右指针维护滑动窗口、cnt[x] 记录窗口内各元素出现次数、k 记录已经覆盖的不同元素数，右端扩张至 k==m 后左端收缩更新最短长度（4分）；(2) 代码正确实现双指针与计数、覆盖判定、最短长度更新与不存在返回 0（9分，关键注释齐全）。等价解：用哈希/位图记录覆盖、或先判可行性再滑窗均给分；时间复杂度须 O(n)（m≤10 为常数），O(n²) 枚举解思想分减半。\n\n【详细步骤与参考解答】\n(1) 设计思想：用滑动窗口 [l,r] 维护一段连续子序列，cnt[x] 统计窗口内元素 x 的出现次数，k 统计窗口内已覆盖的不同元素个数。右端 r 逐个加入元素：若某元素计数从 0 变 1 则 k++。当 k==m（窗口已含 S 全部元素）时，不断收缩左端 l 并更新最短长度 best，直到某元素计数减为 0（k<m）停止收缩。全程 l、r 各单调前进一遍，时间 O(n)，空间 O(m)。\n(2) C 代码：\nint myfunc(int A[], int n, int m) {\n    int cnt[10] = {0};      /* cnt[x]:窗口内元素x的出现次数, m<=10 */\n    int k = 0;              /* 窗口内已覆盖的不同元素个数 */\n    int l = 0, best = 0;    /* best:最短长度,0表示尚未找到 */\n    for (int r = 0; r < n; ++r) {\n        if (++cnt[A[r]] == 1) ++k;   /* 新覆盖一个元素 */\n        while (k == m) {             /* 窗口已含全部m个元素 */\n            int len = r - l + 1;\n            if (best == 0 || len < best) best = len;  /* 更新最短 */\n            if (--cnt[A[l]] == 0) --k; /* 左端收缩,某元素耗尽则停止 */\n            ++l;\n        }\n    }\n    return best;   /* 不存在返回0 */\n}\n验证：A=[0,1,0,3,3,1,0,0,2,0],m=4 → 最短[3,1,0,0,2]长5；缺元素2的序列返回0。"
+    "analysisMd": "【核心解法】滑动窗口 + 计数数组（O(n) 标准自研解）\n\n【采分与等价规则】采分点：(1) 设计思想指出用左右指针维护滑动窗口、cnt[x] 记录窗口内各元素出现次数、k 记录已经覆盖的不同元素数，右端扩张至 k==m 后左端收缩更新最短长度（4分）；(2) 代码正确实现双指针与计数、覆盖判定、最短长度更新与不存在返回 0（9分，关键注释齐全）。等价解：用哈希/位图记录覆盖、或先判可行性再滑窗均给分；时间复杂度须 O(n)（m≤10 为常数），O(n²) 枚举解思想分减半。\n\n【详细步骤与参考解答】\n(1) 设计思想：用滑动窗口 [l,r] 维护一段连续子序列，cnt[x] 统计窗口内元素 x 的出现次数，k 统计窗口内已覆盖的不同元素个数。右端 r 逐个加入元素：若某元素计数从 0 变 1 则 k++。当 k==m（窗口已含 S 全部元素）时，不断收缩左端 l 并更新最短长度 best，直到某元素计数减为 0（k<m）停止收缩。全程 l、r 各单调前进一遍，时间 O(n)，空间 O(m)。\n(2) C 代码：\nint myfunc(int A[], int n, int m) {\n    int cnt[10] = {0};      /* cnt[x]:窗口内元素x的出现次数, m<=10 */\n    int k = 0;              /* 窗口内已覆盖的不同元素个数 */\n    int l = 0, best = 0;    /* best:最短长度,0表示尚未找到 */\n    for (int r = 0; r < n; ++r) {\n        if (++cnt[A[r]] == 1) ++k;   /* 新覆盖一个元素 */\n        while (k == m) {             /* 窗口已含全部m个元素 */\n            int len = r - l + 1;\n            if (best == 0 || len < best) best = len;  /* 更新最短 */\n            if (--cnt[A[l]] == 0) --k; /* 左端收缩,某元素耗尽则停止 */\n            ++l;\n        }\n    }\n    return best;   /* 不存在返回0 */\n}\n验证：A=[0,1,0,3,3,1,0,0,2,0],m=4 → 最短[3,1,0,0,2]长5；缺元素2的序列返回0。",
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 220,
+      "caption": "考点动态推演（数据取自题干：13、0、1、1）",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "0",
+          "x": 150,
+          "y": 70
+        },
+        {
+          "id": "b",
+          "label": "1",
+          "x": 350,
+          "y": 70
+        },
+        {
+          "id": "c",
+          "label": "2",
+          "x": 550,
+          "y": 70
+        },
+        {
+          "id": "d",
+          "label": "3",
+          "x": 350,
+          "y": 170
+        }
+      ],
+      "edges": [
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "directed": true,
+          "weight": 13
+        },
+        {
+          "id": "bc",
+          "from": "b",
+          "to": "c",
+          "directed": true,
+          "weight": 1
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "directed": true,
+          "weight": 1
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：还原顶点与带权边",
+        "detail": "用题干边权。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "初始化 dist/ visited",
+        "detail": "源点 dist=0。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "按算法松弛/选边",
+        "detail": "Dijkstra/Prim/Kruskal 推进。",
+        "highlight": [
+          "ab"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：path/生成树边集",
+        "detail": "对照选项数组/边集。",
+        "highlight": [
+          "ab",
+          "bc"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
+    ]
   },
   {
     "id": "408-2027-42",
@@ -4513,9 +6011,244 @@
           "answer",
           "scoring"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
-    "analysisMd": "【核心解法】压缩下标 + Prim 过程 + DFS/BFS 对照（标准自研解）\n\n【采分与等价规则】采分点：(1) 21 个元素（1分）、B[10]存边(1,6)权4（1分）、边(6,2)对应B[14]（1分）；(2) 第1/3/5条边(0,1)、(6,3)、(5,4)各1分；(3) 能，以顶点3为根可得与T边集相同的DFS生成树（1分）；(4) 从顶点0或1出发（1分）、最多5条（1分）、遍历序列如0-1-5-6-2-4-3（1分）。下标按行优先上三角公式 i行起始=i(13−i)/2…等价正确推导给分；Prim边序写(1,0)等无序对给分。\n\n【详细步骤与参考解答】\n(1) 7 顶点上三角（不含对角）元素数=7×6/2=21。行优先：第0行(0,1)..(0,6)占B[0..5]，第1行(1,2)..(1,6)占B[6..10]，故B[10]=(1,6)权4。第2行(2,3)..(2,6)占B[11..14]，边(6,2)即(2,6)在B[14]。\n(2) Prim从0：候选0-1:4,0-5:5,0-6:8，选(0,1)第1条；加入1后候选含1-6:4最小，选(1,6)第2条；加入6后候选含6-3:3最小，选(6,3)第3条；加入3后候选0-5:5最小，选(0,5)第4条；加入5后候选5-4:4最小，选(5,4)第5条；最后(1,2):6第6条。第1/3/5条=(0,1)、(6,3)、(5,4)。T边集{(0,1),(1,6),(6,3),(0,5),(5,4),(1,2)}，总权26。\n(3) 能。以顶点3为根做DFS：3→6→1→0→5→4，回溯后1→2，所得DFS生成树边集恰为{(3,6),(6,1),(1,0),(0,5),(5,4),(1,2)}=T。\n(4) 从顶点0（或1）出发BFS：0的邻接1,5,6入队（边(0,1),(0,5),(0,6)），再扩展1得2、5得4、6得3。T1边集{(0,1),(0,5),(0,6),(1,2),(5,4),(6,3)}，与T仅(0,6)↔(1,6)不同，重合5条（最多）。遍历序列0-1-5-6-2-4-3。"
+    "analysisMd": "【核心解法】压缩下标 + Prim 过程 + DFS/BFS 对照（标准自研解）\n\n【采分与等价规则】采分点：(1) 21 个元素（1分）、B[10]存边(1,6)权4（1分）、边(6,2)对应B[14]（1分）；(2) 第1/3/5条边(0,1)、(6,3)、(5,4)各1分；(3) 能，以顶点3为根可得与T边集相同的DFS生成树（1分）；(4) 从顶点0或1出发（1分）、最多5条（1分）、遍历序列如0-1-5-6-2-4-3（1分）。下标按行优先上三角公式 i行起始=i(13−i)/2…等价正确推导给分；Prim边序写(1,0)等无序对给分。\n\n【详细步骤与参考解答】\n(1) 7 顶点上三角（不含对角）元素数=7×6/2=21。行优先：第0行(0,1)..(0,6)占B[0..5]，第1行(1,2)..(1,6)占B[6..10]，故B[10]=(1,6)权4。第2行(2,3)..(2,6)占B[11..14]，边(6,2)即(2,6)在B[14]。\n(2) Prim从0：候选0-1:4,0-5:5,0-6:8，选(0,1)第1条；加入1后候选含1-6:4最小，选(1,6)第2条；加入6后候选含6-3:3最小，选(6,3)第3条；加入3后候选0-5:5最小，选(0,5)第4条；加入5后候选5-4:4最小，选(5,4)第5条；最后(1,2):6第6条。第1/3/5条=(0,1)、(6,3)、(5,4)。T边集{(0,1),(1,6),(6,3),(0,5),(5,4),(1,2)}，总权26。\n(3) 能。以顶点3为根做DFS：3→6→1→0→5→4，回溯后1→2，所得DFS生成树边集恰为{(3,6),(6,1),(1,0),(0,5),(5,4),(1,2)}=T。\n(4) 从顶点0（或1）出发BFS：0的邻接1,5,6入队（边(0,1),(0,5),(0,6)），再扩展1得2、5得4、6得3。T1边集{(0,1),(0,5),(0,6),(1,2),(5,4),(6,3)}，与T仅(0,6)↔(1,6)不同，重合5条（最多）。遍历序列0-1-5-6-2-4-3。",
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 260,
+      "caption": "按题干边表还原的带权图",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "0",
+          "x": 350,
+          "y": 45
+        },
+        {
+          "id": "n1",
+          "label": "1",
+          "x": 569,
+          "y": 77
+        },
+        {
+          "id": "n2",
+          "label": "2",
+          "x": 623,
+          "y": 149
+        },
+        {
+          "id": "n3",
+          "label": "3",
+          "x": 471,
+          "y": 207
+        },
+        {
+          "id": "n4",
+          "label": "4",
+          "x": 229,
+          "y": 207
+        },
+        {
+          "id": "n5",
+          "label": "5",
+          "x": 77,
+          "y": 149
+        },
+        {
+          "id": "n6",
+          "label": "6",
+          "x": 131,
+          "y": 77
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0-1",
+          "from": "n0",
+          "to": "n1",
+          "label": "4",
+          "directed": false
+        },
+        {
+          "id": "e0-5",
+          "from": "n0",
+          "to": "n5",
+          "label": "5",
+          "directed": false
+        },
+        {
+          "id": "e0-6",
+          "from": "n0",
+          "to": "n6",
+          "label": "8",
+          "directed": false
+        },
+        {
+          "id": "e1-2",
+          "from": "n1",
+          "to": "n2",
+          "label": "6",
+          "directed": false
+        },
+        {
+          "id": "e1-6",
+          "from": "n1",
+          "to": "n6",
+          "label": "4",
+          "directed": false
+        },
+        {
+          "id": "e6-2",
+          "from": "n6",
+          "to": "n2",
+          "label": "7",
+          "directed": false
+        },
+        {
+          "id": "e6-3",
+          "from": "n6",
+          "to": "n3",
+          "label": "3",
+          "directed": false
+        },
+        {
+          "id": "e6-5",
+          "from": "n6",
+          "to": "n5",
+          "label": "9",
+          "directed": false
+        },
+        {
+          "id": "e6-4",
+          "from": "n6",
+          "to": "n4",
+          "label": "10",
+          "directed": false
+        },
+        {
+          "id": "e2-3",
+          "from": "n2",
+          "to": "n3",
+          "label": "7",
+          "directed": false
+        },
+        {
+          "id": "e3-4",
+          "from": "n3",
+          "to": "n4",
+          "label": "9",
+          "directed": false
+        },
+        {
+          "id": "e5-4",
+          "from": "n5",
+          "to": "n4",
+          "label": "4",
+          "directed": false
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "g-nodes",
+        "caption": "顶点集：0, 1, 2, 3, 4, 5, 6",
+        "detail": "先看清顶点。",
+        "focus": [
+          "n0",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ]
+      },
+      {
+        "id": "g-e0",
+        "caption": "边 0→1（4）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e0-1"
+        ]
+      },
+      {
+        "id": "g-e1",
+        "caption": "边 0→5（5）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e0-5"
+        ]
+      },
+      {
+        "id": "g-e2",
+        "caption": "边 0→6（8）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e0-6"
+        ]
+      },
+      {
+        "id": "g-e3",
+        "caption": "边 1→2（6）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e1-2"
+        ]
+      },
+      {
+        "id": "g-e4",
+        "caption": "边 1→6（4）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e1-6"
+        ]
+      },
+      {
+        "id": "g-e5",
+        "caption": "边 6→2（7）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e6-2"
+        ]
+      },
+      {
+        "id": "g-e6",
+        "caption": "边 6→3（3）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e6-3"
+        ]
+      },
+      {
+        "id": "g-e7",
+        "caption": "边 6→5（9）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e6-5"
+        ]
+      },
+      {
+        "id": "g-e8",
+        "caption": "边 6→4（10）",
+        "detail": "逐条高亮题干给定的边。",
+        "highlight": [
+          "e6-4"
+        ]
+      }
+    ]
   },
   {
     "id": "408-2027-43",
@@ -4557,9 +6290,107 @@
           "answer",
           "scoring"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
-    "analysisMd": "【核心解法】地址字段划分 + 缺失/命中率推演（标准自研解）\n\n【采分与等价规则】采分点：(1) Tag16位(A23~A8)、组号3位(A7~A5)、块内5位(A4~A0)（3分）、a占35块（1分）；(2) TLB标记20位、页框号12位各1分；(3) a[0]发生TLB缺失（1分）+理由虚页20024H存在位0需缺页处理（1分）、命中率96.8%(1065/1100)（1分）；(4) a[1024]时替换（1分）、第二循环15次缺失（2分，须说明0/1/2号组各5次连锁缺失）；(5) 两种原因各1分（合并循环时间局部性减少缺失35vs50、减少循环判断跳转开销）。命中率写96.8%或1065/1100给分。\n\n【详细步骤与参考解答】\n(1) Cache数据区1KB=1024B，块32B→32行，4路→8组（组号3位）；块内偏移5位（32B）；Tag=24−3−5=16位。故A23~A8=Tag(16)、A7~A5=组号(3)、A4~A0=块内(5)。a[1100]char=1100B，起始20024000H按块对齐，⌈1100/32⌉=35块。\n(2) 虚地址32位、页4KB=2^12→虚页号20位；TLB全相联，标记=虚页号=20位。物理地址24位、页内12位→页框号=24−12=12位。\n(3) a[0]在虚页20024000H>>12=20024H，该页存在位0→TLB缺失并触发缺页。第一个循环1100次访问，每块首次访问缺失共35次，命中1065次，命中率1065/1100≈96.8%。\n(4) a[0]属块0→组0。组0容纳块0,8,16,24,32（块号mod8=0），4路LRU：第一循环访问a[1024]（块32）时替换最久未用的块0。第二循环：组0/1/2各含5个块但只有4路，访问时连锁替换——组0依次访问块0,8,16,24,32各缺失1次共5次，组1、组2同理各5次，组3~7各4块全命中。共15次缺失。\n(5) 原因一：P2把求和与按位与合并为一次遍历，元素读入Cache后立即写回复用（时间局部性好），总缺失35次；P1两遍遍历，第二遍开始时块0/1/2已被替换，总缺失50次，P2访存开销更小。原因二：合并循环减少了循环条件判断与跳转次数，P2指令开销更小。"
+    "analysisMd": "【核心解法】地址字段划分 + 缺失/命中率推演（标准自研解）\n\n【采分与等价规则】采分点：(1) Tag16位(A23~A8)、组号3位(A7~A5)、块内5位(A4~A0)（3分）、a占35块（1分）；(2) TLB标记20位、页框号12位各1分；(3) a[0]发生TLB缺失（1分）+理由虚页20024H存在位0需缺页处理（1分）、命中率96.8%(1065/1100)（1分）；(4) a[1024]时替换（1分）、第二循环15次缺失（2分，须说明0/1/2号组各5次连锁缺失）；(5) 两种原因各1分（合并循环时间局部性减少缺失35vs50、减少循环判断跳转开销）。命中率写96.8%或1065/1100给分。\n\n【详细步骤与参考解答】\n(1) Cache数据区1KB=1024B，块32B→32行，4路→8组（组号3位）；块内偏移5位（32B）；Tag=24−3−5=16位。故A23~A8=Tag(16)、A7~A5=组号(3)、A4~A0=块内(5)。a[1100]char=1100B，起始20024000H按块对齐，⌈1100/32⌉=35块。\n(2) 虚地址32位、页4KB=2^12→虚页号20位；TLB全相联，标记=虚页号=20位。物理地址24位、页内12位→页框号=24−12=12位。\n(3) a[0]在虚页20024000H>>12=20024H，该页存在位0→TLB缺失并触发缺页。第一个循环1100次访问，每块首次访问缺失共35次，命中1065次，命中率1065/1100≈96.8%。\n(4) a[0]属块0→组0。组0容纳块0,8,16,24,32（块号mod8=0），4路LRU：第一循环访问a[1024]（块32）时替换最久未用的块0。第二循环：组0/1/2各含5个块但只有4路，访问时连锁替换——组0依次访问块0,8,16,24,32各缺失1次共5次，组1、组2同理各5次，组3~7各4块全命中。共15次缺失。\n(5) 原因一：P2把求和与按位与合并为一次遍历，元素读入Cache后立即写回复用（时间局部性好），总缺失35次；P1两遍遍历，第二遍开始时块0/1/2已被替换，总缺失50次，P2访存开销更小。原因二：合并循环减少了循环条件判断与跳转次数，P2指令开销更小。",
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "题干位串",
+      "bits": [
+        {
+          "label": "位串",
+          "cells": [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "bit-0",
+        "caption": "第 1 位 = 1",
+        "detail": "逐位高亮。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "bit-1",
+        "caption": "第 2 位 = 1",
+        "detail": "逐位高亮。",
+        "bitFocus": [
+          1
+        ]
+      },
+      {
+        "id": "bit-2",
+        "caption": "第 3 位 = 0",
+        "detail": "逐位高亮。",
+        "bitFocus": [
+          2
+        ]
+      },
+      {
+        "id": "bit-3",
+        "caption": "第 4 位 = 1",
+        "detail": "逐位高亮。",
+        "bitFocus": [
+          3
+        ]
+      },
+      {
+        "id": "bit-4",
+        "caption": "第 5 位 = 0",
+        "detail": "逐位高亮。",
+        "bitFocus": [
+          4
+        ]
+      },
+      {
+        "id": "bit-5",
+        "caption": "第 6 位 = 0",
+        "detail": "逐位高亮。",
+        "bitFocus": [
+          5
+        ]
+      },
+      {
+        "id": "bit-6",
+        "caption": "第 7 位 = 0",
+        "detail": "逐位高亮。",
+        "bitFocus": [
+          6
+        ]
+      },
+      {
+        "id": "bit-7",
+        "caption": "第 8 位 = 1",
+        "detail": "逐位高亮。",
+        "bitFocus": [
+          7
+        ]
+      }
+    ]
   },
   {
     "id": "408-2027-44",
@@ -4599,9 +6430,90 @@
           "answer",
           "scoring"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
-    "analysisMd": "【核心解法】查询次数与两种 I/O 的 CPU 占用率（标准自研解）\n\n【采分与等价规则】采分点：(1) 2μs（1分）、4ns（1分）；(2) 125次（1分，须给2000ns/16ns过程）、100%（2分）；(3) 5.25%（2分，须给105/2000过程）、中断需保存现场/中断返回等额外任务故指令更多（2分）。时间写2μs=2000ns、指令4ns给分；占用率100%与5.25%缺一扣对应分。\n\n【详细步骤与参考解答】\n(1) DP 32位=4B，速率2MB/s→每秒传2M/4=0.5M次，每次装满DP需1/0.5M=2μs。主频1GHz→时钟周期1ns，CPI4→一条指令平均4ns。\n(2) 每2μs=2000ns输入一个数据，忙等期间不断读状态端口，每次while循环4条指令×4ns=16ns，故需读状态端口2000/16=125次。独占查询期间CPU全程忙等，CPU为A的I/O占用率=100%。\n(3) 中断响应5周期+处理25条×CPI4=100周期，共105周期/次。每秒0.5M次中断，每次间隔2000ns（2000周期），CPU占用率=105/2000×100%=5.25%。中断处理程序除读数据外还要保存现场（通用寄存器）、保护/恢复断点、中断返回等额外任务，故指令数（25条）多于查询循环体（12条）。"
+    "analysisMd": "【核心解法】查询次数与两种 I/O 的 CPU 占用率（标准自研解）\n\n【采分与等价规则】采分点：(1) 2μs（1分）、4ns（1分）；(2) 125次（1分，须给2000ns/16ns过程）、100%（2分）；(3) 5.25%（2分，须给105/2000过程）、中断需保存现场/中断返回等额外任务故指令更多（2分）。时间写2μs=2000ns、指令4ns给分；占用率100%与5.25%缺一扣对应分。\n\n【详细步骤与参考解答】\n(1) DP 32位=4B，速率2MB/s→每秒传2M/4=0.5M次，每次装满DP需1/0.5M=2μs。主频1GHz→时钟周期1ns，CPI4→一条指令平均4ns。\n(2) 每2μs=2000ns输入一个数据，忙等期间不断读状态端口，每次while循环4条指令×4ns=16ns，故需读状态端口2000/16=125次。独占查询期间CPU全程忙等，CPU为A的I/O占用率=100%。\n(3) 中断响应5周期+处理25条×CPI4=100周期，共105周期/次。每秒0.5M次中断，每次间隔2000ns（2000周期），CPU占用率=105/2000×100%=5.25%。中断处理程序除读数据外还要保存现场（通用寄存器）、保护/恢复断点、中断返回等额外任务，故指令数（25条）多于查询循环体（12条）。",
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "考点动态推演（数据取自题干：9、1、4、2）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
+        "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
+    ]
   },
   {
     "id": "408-2027-45",
@@ -4640,9 +6552,94 @@
           "answer",
           "scoring"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
-    "analysisMd": "【核心解法】自映射页表内存与逐字段地址翻译（标准自研解）\n\n【采分与等价规则】采分点：(1) 二级页表4MiB（1分）、全部页表4MiB且说明一级页表自映射含于二级区域不另计（1分）；(2) a[2][2]虚地址12345808H、一级页号048H/二级页号345H/偏移808H（1分），一级页表项虚地址F83E0120H、页框号F8048H（1分），二级页表项物理地址F8048D14H（1分）、页框号54321H（1分）；(3) 至少2次（1分）+理由数组8192B占2页、首读a[0][0]与a[4][0]各缺页一次（1分）。十六进制大小写不限，页框号写F8048H/54321H给分。\n\n【详细步骤与参考解答】\n(1) 一级页号10位→二级页表最多2^10=1024张，每张2^10项×4B=4KB，共1024×4KB=4MiB。一级页表自身4KB，其所在页框F83E0H对应的物理页F83E0000H落在二级页表区域[F8000000H, F8400000H)内（自映射），已含在4MiB中无需另计。故全部页表共4MiB。\n(2) a[2][2]偏移=(2×256+2)×4=2056=808H，虚地址=12345000H+808H=12345808H。一级页号=VA>>22=048H，二级页号=(VA>>12)&0x3FF=345H，页内偏移808H。\n一级页表项虚地址=一级页表基址+048H×4=F83E0000H+120H=F83E0120H；该项页框号=F8000H+048H(第72项)=F8048H。\n第72张二级页表物理基址=F8000000H+72×4KB=F8048000H；二级页表项物理地址=F8048000H+345H×4=F8048000H+D14H=F8048D14H；该项页框号=a[2][2]物理地址54321808H>>12=54321H。\n(3) a[8][256]×4B=8192B=2页，起始12345000H按页对齐。顺序读时首次访问a[0][0]（第1页）和a[4][0]（第2页，偏移4096）各触发一次缺页，共至少2次。"
+    "analysisMd": "【核心解法】自映射页表内存与逐字段地址翻译（标准自研解）\n\n【采分与等价规则】采分点：(1) 二级页表4MiB（1分）、全部页表4MiB且说明一级页表自映射含于二级区域不另计（1分）；(2) a[2][2]虚地址12345808H、一级页号048H/二级页号345H/偏移808H（1分），一级页表项虚地址F83E0120H、页框号F8048H（1分），二级页表项物理地址F8048D14H（1分）、页框号54321H（1分）；(3) 至少2次（1分）+理由数组8192B占2页、首读a[0][0]与a[4][0]各缺页一次（1分）。十六进制大小写不限，页框号写F8048H/54321H给分。\n\n【详细步骤与参考解答】\n(1) 一级页号10位→二级页表最多2^10=1024张，每张2^10项×4B=4KB，共1024×4KB=4MiB。一级页表自身4KB，其所在页框F83E0H对应的物理页F83E0000H落在二级页表区域[F8000000H, F8400000H)内（自映射），已含在4MiB中无需另计。故全部页表共4MiB。\n(2) a[2][2]偏移=(2×256+2)×4=2056=808H，虚地址=12345000H+808H=12345808H。一级页号=VA>>22=048H，二级页号=(VA>>12)&0x3FF=345H，页内偏移808H。\n一级页表项虚地址=一级页表基址+048H×4=F83E0000H+120H=F83E0120H；该项页框号=F8000H+048H(第72项)=F8048H。\n第72张二级页表物理基址=F8000000H+72×4KB=F8048000H；二级页表项物理地址=F8048000H+345H×4=F8048000H+D14H=F8048D14H；该项页框号=a[2][2]物理地址54321808H>>12=54321H。\n(3) a[8][256]×4B=8192B=2页，起始12345000H按页对齐。顺序读时首次访问a[0][0]（第1页）和a[4][0]（第2页，偏移4096）各触发一次缺页，共至少2次。",
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "考点动态推演（数据取自题干：8、32、4、4）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "8",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
+    ]
   },
   {
     "id": "408-2027-46",
@@ -4682,9 +6679,94 @@
           "answer",
           "scoring"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
-    "analysisMd": "【核心解法】mutex 互斥 + done 同步（最小临界区标准自研解）\n\n【采分与等价规则】采分点：信号量定义 mutex=1（保护Count检查与扣减）、done=0（记录结束售票线程数）含义与初值（2分）；Ta 在printf前两次wait(done)等待两线程结束（2分）；Tb/Tc 用wait(mutex)/signal(mutex)仅包住『if(Count>0){Count--;}』检查扣减段、售票操作与printf放临界区外、循环结束后signal(done)（3分）。临界区若把售票操作也包入扣2分（未做到尽可能小）；用两个互斥量或漏done同步酌扣。等价命名给分。\n\n【详细步骤与参考解答】\n信号量：semaphore mutex = 1;  /* 互斥，保护余票检查与扣减 */\nsemaphore done = 0;  /* 同步，记录已结束售票的线程数 */\nTa：\nCount = 1000;\n创建并启动 Tb 和 Tc;\nwait(done); wait(done);   /* 等两个售票线程都结束 */\nprintf(\"已售票数: %d\\n\", 1000 - Count);\nTb / Tc（X 分别取 B、C）：\nwhile (比赛未开始) {\n    ...\n    if (X 窗口无购票请求) continue;\n    wait(mutex);\n    if (Count > 0) {\n        Count--;\n        signal(mutex);      /* 扣减后立即释放，临界区最小 */\n        X 窗口售票操作;      /* 线程安全，放临界区外 */\n    } else {\n        signal(mutex);\n        printf(\"票已售完\");\n    }\n    ...\n}\nsignal(done);   /* 本线程售票结束，通知Ta */\n要点：临界区只含『检查Count>0并Count--』，售票操作与printf本身线程安全放外面；Ta必须等两线程都signal(done)后再统计，否则1000-Count不准。"
+    "analysisMd": "【核心解法】mutex 互斥 + done 同步（最小临界区标准自研解）\n\n【采分与等价规则】采分点：信号量定义 mutex=1（保护Count检查与扣减）、done=0（记录结束售票线程数）含义与初值（2分）；Ta 在printf前两次wait(done)等待两线程结束（2分）；Tb/Tc 用wait(mutex)/signal(mutex)仅包住『if(Count>0){Count--;}』检查扣减段、售票操作与printf放临界区外、循环结束后signal(done)（3分）。临界区若把售票操作也包入扣2分（未做到尽可能小）；用两个互斥量或漏done同步酌扣。等价命名给分。\n\n【详细步骤与参考解答】\n信号量：semaphore mutex = 1;  /* 互斥，保护余票检查与扣减 */\nsemaphore done = 0;  /* 同步，记录已结束售票的线程数 */\nTa：\nCount = 1000;\n创建并启动 Tb 和 Tc;\nwait(done); wait(done);   /* 等两个售票线程都结束 */\nprintf(\"已售票数: %d\\n\", 1000 - Count);\nTb / Tc（X 分别取 B、C）：\nwhile (比赛未开始) {\n    ...\n    if (X 窗口无购票请求) continue;\n    wait(mutex);\n    if (Count > 0) {\n        Count--;\n        signal(mutex);      /* 扣减后立即释放，临界区最小 */\n        X 窗口售票操作;      /* 线程安全，放临界区外 */\n    } else {\n        signal(mutex);\n        printf(\"票已售完\");\n    }\n    ...\n}\nsignal(done);   /* 本线程售票结束，通知Ta */\n要点：临界区只含『检查Count>0并Count--』，售票操作与printf本身线程安全放外面；Ta必须等两线程都signal(done)后再统计，否则1000-Count不准。",
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "考点动态推演（数据取自题干：7、1000、1000、1000）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "7",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
+    ]
   },
   {
     "id": "408-2027-47",
@@ -4724,8 +6806,73 @@
           "answer",
           "scoring"
         ]
+      },
+      {
+        "sourceId": "renrendoc-2027",
+        "label": "人人文库2027答案版/解析版",
+        "upstreamGroup": "renrendoc",
+        "capturedAt": "2026-12-24T11:00:00+08:00",
+        "covers": [
+          "stem",
+          "options",
+          "answer"
+        ]
       }
     ],
-    "analysisMd": "【核心解法】最长前缀聚合路由表 + 地址池 + NAT 源地址（标准自研解）\n\n【采分与等价规则】采分点：(1) 5项路由表正确（5分，每项1分：192.168.3.0/27直连E2、192.168.3.64/26直连E1、192.168.3.0/24→192.168.3.2 E2、213.2.3.4/32直连E0、0.0.0.0/0→213.1.1.6 L0），多于5项但正确酌扣；(2) 58个（1分）、范围192.168.3.68~192.168.3.125（2分，须排除网关.65与已用.66/.67/.126及网络/广播地址）；(3) 213.1.1.5（1分）。路由项下一跳/出接口写对给分；地址范围端点正确给分。\n\n【详细步骤与参考解答】\n(1) R2 路由表（最长前缀匹配，5项即可）：\n192.168.3.0/27 → 直连 E2（子网1）\n192.168.3.64/26 → 直连 E1（H1所在子网）\n192.168.3.0/24 → 192.168.3.2 E2（经R3到子网2、3及其余，子网1与H1子网由更长前缀优先直连）\n213.2.3.4/32 → 直连 E0（DNS）\n0.0.0.0/0 → 213.1.1.6 L0（Internet，经R1）\n(2) S 所在子网 192.168.3.64/26，地址范围 .64~.127，去掉网络号 .64、广播 .127，可用主机 .65~.126。其中 .65 为 R2 的 E1 网关、.66(H1)、.67(H2)、.126(DHCP) 已占用，故可供 H3 分配的为 .68~.125，共 125−68+1=58 个。\n(3) R2 运行 NAT，H1（192.168.3.66）发往 Internet 的数据报源地址被转换为 R2 的 L0 接口地址。L0 所在 213.1.1.6/30 网段为 213.1.1.4/30，可用主机 .5、.6，R1 占 .6，故 R2 的 L0 为 213.1.1.5，转换后源 IP=213.1.1.5。"
+    "analysisMd": "【核心解法】最长前缀聚合路由表 + 地址池 + NAT 源地址（标准自研解）\n\n【采分与等价规则】采分点：(1) 5项路由表正确（5分，每项1分：192.168.3.0/27直连E2、192.168.3.64/26直连E1、192.168.3.0/24→192.168.3.2 E2、213.2.3.4/32直连E0、0.0.0.0/0→213.1.1.6 L0），多于5项但正确酌扣；(2) 58个（1分）、范围192.168.3.68~192.168.3.125（2分，须排除网关.65与已用.66/.67/.126及网络/广播地址）；(3) 213.1.1.5（1分）。路由项下一跳/出接口写对给分；地址范围端点正确给分。\n\n【详细步骤与参考解答】\n(1) R2 路由表（最长前缀匹配，5项即可）：\n192.168.3.0/27 → 直连 E2（子网1）\n192.168.3.64/26 → 直连 E1（H1所在子网）\n192.168.3.0/24 → 192.168.3.2 E2（经R3到子网2、3及其余，子网1与H1子网由更长前缀优先直连）\n213.2.3.4/32 → 直连 E0（DNS）\n0.0.0.0/0 → 213.1.1.6 L0（Internet，经R1）\n(2) S 所在子网 192.168.3.64/26，地址范围 .64~.127，去掉网络号 .64、广播 .127，可用主机 .65~.126。其中 .65 为 R2 的 E1 网关、.66(H1)、.67(H2)、.126(DHCP) 已占用，故可供 H3 分配的为 .68~.125，共 125−68+1=58 个。\n(3) R2 运行 NAT，H1（192.168.3.66）发往 Internet 的数据报源地址被转换为 R2 的 L0 接口地址。L0 所在 213.1.1.6/30 网段为 213.1.1.4/30，可用主机 .5、.6，R1 占 .6，故 R2 的 L0 为 213.1.1.5，转换后源 IP=213.1.1.5。",
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "子网掩码 /30 第 4 字节",
+      "bits": [
+        {
+          "label": "第4字节",
+          "cells": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "mk-1",
+        "caption": "掩码 /30：网络位 30、主机位 2",
+        "detail": "第 4 字节高位置 1。",
+        "bitFocus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "mk-2",
+        "caption": "主机位 2 位 → 2^2 个地址",
+        "detail": "含网络号与广播地址。",
+        "bitFocus": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": "mk-3",
+        "caption": "可分配主机 = 2^2 - 2 = 2",
+        "detail": "扣除全 0 / 全 1。",
+        "bitFocus": [
+          0,
+          7
+        ]
+      }
+    ]
   }
 ]

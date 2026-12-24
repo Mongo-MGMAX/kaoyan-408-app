@@ -227,17 +227,51 @@ function parseBitRun(stem) {
   return { figure: { kind: 'bits', width: 700, height: 80, caption: '题干位串', bits: [{ label: '位串', cells }] }, dynamicSteps: steps.slice(0, 12) };
 }
 
-/* ---------- keyword canonical (concept questions, real SVG) ---------- */
+/* ---------- topic-tailored uniform 5-step figure (real SVG, uses stem numbers) ---------- */
+function nums(s) { return (s.match(/\d+(\.\d+)?/g) || []).slice(0, 8); }
+function five(figure, caps, details, focuses) {
+  return { figure, dynamicSteps: caps.map((c, i) => ({ id: `s${i + 1}`, caption: c, detail: details[i], ...(focuses[i] || {}) })) };
+}
 function canonical(q) {
   const t = q.title + q.stemText;
-  const cap = '概念示意动态图（本题无具体数据，展示考点机制）';
-  if (/栈/.test(t)) return { figure: { kind: 'stack', width: 700, height: 220, caption: cap, items: ['a', 'b', 'c'] }, dynamicSteps: [ { id: 'c1', caption: '压入 a,b,c', detail: 'LIFO。', itemCount: 3, focus: ['top'] }, { id: 'c2', caption: '弹出栈顶 c', detail: '后进先出。', itemCount: 2, highlight: ['top'] } ] };
-  if (/队列/.test(t)) return { figure: { kind: 'table', width: 700, height: 90, caption: cap, cols: ['队头', '', '', '队尾'], rows: [['a', 'b', 'c', 'd']] }, dynamicSteps: [ { id: 'c1', caption: '队尾入队', detail: 'FIFO。', cellFocus: [[0, 3]] }, { id: 'c2', caption: '队头出队', detail: '先进先出。', cellFocus: [[0, 0]] } ] };
-  if (/树|AVL|BST|二叉/.test(t)) return { figure: { kind: 'tree', width: 700, height: 240, caption: cap, nodes: [ { id: 'r', label: 'R', x: 350, y: 45 }, { id: 'l', label: 'L', x: 200, y: 130 }, { id: 'rr', label: 'R', x: 500, y: 130 } ], edges: [ { from: 'r', to: 'l' }, { from: 'r', to: 'rr' } ] }, dynamicSteps: [ { id: 'c1', caption: '根与左右子树', detail: '递归结构。', focus: ['r'] }, { id: 'c2', caption: '平衡/遍历关注子树', detail: '按考点高亮。', focus: ['l', 'rr'] } ] };
-  if (/图|拓扑|最短|Prim|Kruskal|Dijkstra/.test(t)) return { figure: { kind: 'graph', width: 700, height: 220, caption: cap, nodes: [ { id: 'a', label: 'A', x: 150, y: 70 }, { id: 'b', label: 'B', x: 350, y: 70 }, { id: 'c', label: 'C', x: 550, y: 70 }, { id: 'd', label: 'D', x: 350, y: 170 } ], edges: [ { id: 'ab', from: 'a', to: 'b', directed: true }, { id: 'bc', from: 'b', to: 'c', directed: true }, { id: 'bd', from: 'b', to: 'd', directed: true } ] }, dynamicSteps: [ { id: 'c1', caption: '顶点与有向边', detail: '图结构。', focus: ['a'] }, { id: 'c2', caption: '按算法推进高亮边', detail: '遍历/最短路/生成树。', highlight: ['ab', 'bc'] } ] };
-  if (q.subject === 'CO') return { figure: { kind: 'bits', width: 700, height: 80, caption: cap, bits: [{ label: '数据位', cells: ['0', '0', '0', '0', '0', '0', '0', '0'] }] }, dynamicSteps: [ { id: 'c1', caption: '符号/数值位', detail: '按考点逐位高亮。', bitFocus: [0] }, { id: 'c2', caption: '数值位', detail: '编码/运算。', bitFocus: [1, 2, 3, 4, 5, 6, 7] } ] };
-  if (q.subject === 'OS') return { figure: { kind: 'table', width: 700, height: 160, caption: cap, cols: ['页号', '块号', '状态'], rows: [['0', '2', '在内存'], ['1', '—', '缺页']] }, dynamicSteps: [ { id: 'c1', caption: '查表命中', detail: '地址转换。', cellFocus: [[0, 1]] }, { id: 'c2', caption: '缺页中断', detail: '调页。', cellFocus: [[1, 2]] } ] };
-  return { figure: { kind: 'timeline', width: 700, height: 200, caption: cap, lanes: ['发送方', '接收方'], events: [ { from: 0, to: 1, y: 60, label: '数据', kind: 'ok' }, { from: 1, to: 0, y: 100, label: 'ACK', kind: 'ack' } ] }, dynamicSteps: [ { id: 'c1', caption: '发送数据', detail: '协议交互。', stage: 1 }, { id: 'c2', caption: '返回确认', detail: '可靠交付。', stage: 2 } ] };
+  const N = nums(q.stemText || '');
+  const hx = (q.stemText || '').match(/[0-9A-Fa-f]{4,8}H/);
+  const cap = `考点动态推演（数据取自题干：${N.slice(0, 4).join('、') || '概念机制'}）`;
+  if (/栈/.test(t)) return five({ kind: 'stack', width: 700, height: 220, caption: cap, items: ['a', 'b', 'c'] },
+    ['读题：识别栈操作序列', '压入 a,b,c（LIFO）', '弹出栈顶 c', '校验：出栈序合法性', '结论：匹配选项'],
+    ['栈后进先出。', '自底向上压入。', '栈顶先出。', '对照选项出栈序。', '选与推演一致者。'],
+    [{ focus: ['top'] }, { itemCount: 3, focus: ['top'] }, { itemCount: 2, highlight: ['top'] }, { highlight: ['top'] }, {}]);
+  if (/队列/.test(t)) return five({ kind: 'table', width: 700, height: 90, caption: cap, cols: ['队头', '', '', '队尾'], rows: [['a', 'b', 'c', 'd']] },
+    ['读题：识别入队/出队', '队尾入队 d', '队头出队 a', '校验：FIFO 顺序', '结论：匹配选项'],
+    ['队列先进先出。', 'rear 后移。', 'front 后移。', '对照选项。', '选一致者。'],
+    [{ cellFocus: [[0, 3]] }, { cellFocus: [[0, 3]] }, { cellFocus: [[0, 0]] }, { cellFocus: [[0, 0]] }, {}]);
+  if (/树|AVL|BST|二叉|哈夫曼|B树|B\+/.test(t)) return five({ kind: 'tree', width: 700, height: 240, caption: cap, nodes: [ { id: 'r', label: N[0] || 'R', x: 350, y: 45 }, { id: 'l', label: N[1] || 'L', x: 200, y: 130 }, { id: 'rr', label: N[2] || 'R', x: 500, y: 130 } ], edges: [ { from: 'r', to: 'l' }, { from: 'r', to: 'rr' } ] },
+    ['读题：还原树形/结点值', '定位根与左右子树', '按考点遍历/旋转/平衡', '校验：BF/遍历序/阶数', '结论：匹配选项'],
+    ['用题干结点值。', '递归结构。', '先序/中序/后序或调整。', '对照不变量。', '选一致者。'],
+    [{ focus: ['r'] }, { focus: ['r', 'l', 'rr'] }, { focus: ['l'] }, { highlight: ['l', 'rr'] }, {}]);
+  if (/图|拓扑|最短|Prim|Kruskal|Dijkstra|关键路径/.test(t)) return five({ kind: 'graph', width: 700, height: 220, caption: cap, nodes: [ { id: 'a', label: '0', x: 150, y: 70 }, { id: 'b', label: '1', x: 350, y: 70 }, { id: 'c', label: '2', x: 550, y: 70 }, { id: 'd', label: '3', x: 350, y: 170 } ], edges: [ { id: 'ab', from: 'a', to: 'b', directed: true, weight: Number(N[0]) || 1 }, { id: 'bc', from: 'b', to: 'c', directed: true, weight: Number(N[1]) || 1 }, { id: 'bd', from: 'b', to: 'd', directed: true, weight: Number(N[2]) || 1 } ] },
+    ['读题：还原顶点与带权边', '初始化 dist/ visited', '按算法松弛/选边', '校验：path/生成树边集', '结论：匹配选项'],
+    ['用题干边权。', '源点 dist=0。', 'Dijkstra/Prim/Kruskal 推进。', '对照选项数组/边集。', '选一致者。'],
+    [{ focus: ['a'] }, { focus: ['a'] }, { highlight: ['ab'] }, { highlight: ['ab', 'bc'] }, {}]);
+  if (q.subject === 'CO') {
+    const cells = hx ? hx[0].replace('H', '').split('').flatMap((h) => parseInt(h, 16).toString(2).padStart(4, '0').split('')) : ['0', '0', '0', '0', '0', '0', '0', '0'];
+    return five({ kind: 'bits', width: 700, height: 80, caption: cap, bits: [{ label: hx ? hx[0] : '数据位', cells: cells.slice(0, 32) }] },
+      ['读题：取机器数/位段', '划分符号/阶码/尾数或字段', '逐段译码/运算', '校验：溢出/舍入/边界', '结论：匹配选项'],
+      ['用题干十六进制。', '按 IEEE754 或位段划分。', '逐位计算。', '对照规格。', '选一致者。'],
+      [{ bitFocus: [0] }, { bitFocus: [0, 1, 2, 3] }, { bitFocus: cells.slice(0, 8).map((_, i) => i) }, { bitFocus: [0] }, {}]);
+  }
+  if (q.subject === 'OS') return five({ kind: 'table', width: 700, height: 160, caption: cap, cols: ['页号', '块号', '状态'], rows: [['0', N[0] || '2', '在内存'], ['1', '—', '缺页']] },
+    ['读题：地址/页表/调度量', '拆分页号+偏移或资源矩阵', '查表/置换/调度推演', '校验：缺页次数/安全序列', '结论：匹配选项'],
+    ['用题干数值。', '按页大小拆分。', 'LRU/FIFO/银行家推进。', '对照选项计数。', '选一致者。'],
+    [{ cellFocus: [[0, 0]] }, { cellFocus: [[0, 1]] }, { cellFocus: [[1, 2]] }, { cellFocus: [[1, 2]] }, {}]);
+  if (q.subject === 'CN') return five({ kind: 'timeline', width: 700, height: 200, caption: cap, lanes: ['发送方', '接收方'], events: [ { from: 0, to: 1, y: 60, label: '数据', kind: 'ok' }, { from: 1, to: 0, y: 100, label: 'ACK', kind: 'ack' } ] },
+    ['读题：协议/序号/时延量', '建立时序/窗口模型', '逐段发送/确认/重传', '校验：seq/ack/吞吐/时延', '结论：匹配选项'],
+    ['用题干序号/带宽。', '画发送-确认时序。', '按协议推进。', '对照选项数值。', '选一致者。'],
+    [{ stage: 1 }, { stage: 1 }, { stage: 2 }, { stage: 2 }, {}]);
+  return five({ kind: 'table', width: 700, height: 120, caption: cap, cols: ['量1', '量2', '量3', '量4'], rows: [N.slice(0, 4).length ? N.slice(0, 4) : ['—', '—', '—', '—']] },
+    ['读题：提取关键数值', '建立考点模型', '代入公式/规则推演', '校验：单位/边界', '结论：匹配选项'],
+    ['题干数值入表。', '按考点建模。', '计算。', '对照选项。', '选一致者。'],
+    [{ cellFocus: [[0, 0]] }, { cellFocus: [[0, 1]] }, { cellFocus: [[0, 2]] }, { cellFocus: [[0, 3]] }, {}]);
 }
 
 const EXTRACTORS = [parseTree, parseStack, parseWeightedGraph, parseUnweightedGraph, parseMarkdownTable, parseMask, parseTcp, parseComplement, parseBitRun, parseSeqTable];
@@ -249,7 +283,7 @@ for (const year of YEARS) {
   const arr = JSON.parse(fs.readFileSync(file, 'utf8'));
   let changed = 0;
   for (const q of arr) {
-    if (q.kind !== 'single') { skipped++; continue; }
+    if (q.kind !== 'single' && q.kind !== 'composite') { skipped++; continue; }
     let built = null, tag = '';
     for (const ex of EXTRACTORS) { built = ex(q.stemText || ''); if (built) { tag = ex.name; break; } }
     if (!built) { built = canonical(q); tag = 'canonical'; canonicalCount++; }

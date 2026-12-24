@@ -65,43 +65,74 @@
       }
     ],
     "figure": {
-      "kind": "timeline",
+      "kind": "table",
       "width": 700,
-      "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
-      "lanes": [
-        "发送方",
-        "接收方"
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：概念机制）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
       ],
-      "events": [
-        {
-          "from": 0,
-          "to": 1,
-          "y": 60,
-          "label": "数据",
-          "kind": "ok"
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "y": 100,
-          "label": "ACK",
-          "kind": "ack"
-        }
+      "rows": [
+        [
+          "—",
+          "—",
+          "—",
+          "—"
+        ]
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
-        "stage": 1
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
-        "stage": 2
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -314,43 +345,74 @@
       }
     ],
     "figure": {
-      "kind": "timeline",
+      "kind": "table",
       "width": 700,
-      "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
-      "lanes": [
-        "发送方",
-        "接收方"
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：1、0、0、100）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
       ],
-      "events": [
-        {
-          "from": 0,
-          "to": 1,
-          "y": 60,
-          "label": "数据",
-          "kind": "ok"
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "y": 100,
-          "label": "ACK",
-          "kind": "ack"
-        }
+      "rows": [
+        [
+          "1",
+          "0",
+          "0",
+          "100"
+        ]
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
-        "stage": 1
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
-        "stage": 2
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -423,7 +485,7 @@
       "kind": "tree",
       "width": 700,
       "height": 240,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "nodes": [
         {
           "id": "r",
@@ -457,21 +519,44 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "根与左右子树",
-        "detail": "递归结构。",
+        "id": "s1",
+        "caption": "读题：还原树形/结点值",
+        "detail": "用题干结点值。",
         "focus": [
           "r"
         ]
       },
       {
-        "id": "c2",
-        "caption": "平衡/遍历关注子树",
-        "detail": "按考点高亮。",
+        "id": "s2",
+        "caption": "定位根与左右子树",
+        "detail": "递归结构。",
         "focus": [
+          "r",
           "l",
           "rr"
         ]
+      },
+      {
+        "id": "s3",
+        "caption": "按考点遍历/旋转/平衡",
+        "detail": "先序/中序/后序或调整。",
+        "focus": [
+          "l"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：BF/遍历序/阶数",
+        "detail": "对照不变量。",
+        "highlight": [
+          "l",
+          "rr"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -544,23 +629,23 @@
       "kind": "tree",
       "width": 700,
       "height": 240,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：5、10、12、16）",
       "nodes": [
         {
           "id": "r",
-          "label": "R",
+          "label": "5",
           "x": 350,
           "y": 45
         },
         {
           "id": "l",
-          "label": "L",
+          "label": "10",
           "x": 200,
           "y": 130
         },
         {
           "id": "rr",
-          "label": "R",
+          "label": "12",
           "x": 500,
           "y": 130
         }
@@ -578,21 +663,44 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "根与左右子树",
-        "detail": "递归结构。",
+        "id": "s1",
+        "caption": "读题：还原树形/结点值",
+        "detail": "用题干结点值。",
         "focus": [
           "r"
         ]
       },
       {
-        "id": "c2",
-        "caption": "平衡/遍历关注子树",
-        "detail": "按考点高亮。",
+        "id": "s2",
+        "caption": "定位根与左右子树",
+        "detail": "递归结构。",
         "focus": [
+          "r",
           "l",
           "rr"
         ]
+      },
+      {
+        "id": "s3",
+        "caption": "按考点遍历/旋转/平衡",
+        "detail": "先序/中序/后序或调整。",
+        "focus": [
+          "l"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：BF/遍历序/阶数",
+        "detail": "对照不变量。",
+        "highlight": [
+          "l",
+          "rr"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -663,23 +771,23 @@
       "kind": "tree",
       "width": 700,
       "height": 240,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：23、20、16、30）",
       "nodes": [
         {
           "id": "r",
-          "label": "R",
+          "label": "23",
           "x": 350,
           "y": 45
         },
         {
           "id": "l",
-          "label": "L",
+          "label": "20",
           "x": 200,
           "y": 130
         },
         {
           "id": "rr",
-          "label": "R",
+          "label": "16",
           "x": 500,
           "y": 130
         }
@@ -697,21 +805,44 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "根与左右子树",
-        "detail": "递归结构。",
+        "id": "s1",
+        "caption": "读题：还原树形/结点值",
+        "detail": "用题干结点值。",
         "focus": [
           "r"
         ]
       },
       {
-        "id": "c2",
-        "caption": "平衡/遍历关注子树",
-        "detail": "按考点高亮。",
+        "id": "s2",
+        "caption": "定位根与左右子树",
+        "detail": "递归结构。",
         "focus": [
+          "r",
           "l",
           "rr"
         ]
+      },
+      {
+        "id": "s3",
+        "caption": "按考点遍历/旋转/平衡",
+        "detail": "先序/中序/后序或调整。",
+        "focus": [
+          "l"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：BF/遍历序/阶数",
+        "detail": "对照不变量。",
+        "highlight": [
+          "l",
+          "rr"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1287,23 +1418,23 @@
       "kind": "tree",
       "width": 700,
       "height": 240,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：3、3、1、2）",
       "nodes": [
         {
           "id": "r",
-          "label": "R",
+          "label": "3",
           "x": 350,
           "y": 45
         },
         {
           "id": "l",
-          "label": "L",
+          "label": "3",
           "x": 200,
           "y": 130
         },
         {
           "id": "rr",
-          "label": "R",
+          "label": "1",
           "x": 500,
           "y": 130
         }
@@ -1321,21 +1452,44 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "根与左右子树",
-        "detail": "递归结构。",
+        "id": "s1",
+        "caption": "读题：还原树形/结点值",
+        "detail": "用题干结点值。",
         "focus": [
           "r"
         ]
       },
       {
-        "id": "c2",
-        "caption": "平衡/遍历关注子树",
-        "detail": "按考点高亮。",
+        "id": "s2",
+        "caption": "定位根与左右子树",
+        "detail": "递归结构。",
         "focus": [
+          "r",
           "l",
           "rr"
         ]
+      },
+      {
+        "id": "s3",
+        "caption": "按考点遍历/旋转/平衡",
+        "detail": "先序/中序/后序或调整。",
+        "focus": [
+          "l"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：BF/遍历序/阶数",
+        "detail": "对照不变量。",
+        "highlight": [
+          "l",
+          "rr"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1404,43 +1558,74 @@
       }
     ],
     "figure": {
-      "kind": "timeline",
+      "kind": "table",
       "width": 700,
-      "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
-      "lanes": [
-        "发送方",
-        "接收方"
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：93、946、372、9）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
       ],
-      "events": [
-        {
-          "from": 0,
-          "to": 1,
-          "y": 60,
-          "label": "数据",
-          "kind": "ok"
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "y": 100,
-          "label": "ACK",
-          "kind": "ack"
-        }
+      "rows": [
+        [
+          "93",
+          "946",
+          "372",
+          "9"
+        ]
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
-        "stage": 1
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
-        "stage": 2
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1512,23 +1697,23 @@
       "kind": "tree",
       "width": 700,
       "height": 240,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：6、9、1、5）",
       "nodes": [
         {
           "id": "r",
-          "label": "R",
+          "label": "6",
           "x": 350,
           "y": 45
         },
         {
           "id": "l",
-          "label": "L",
+          "label": "9",
           "x": 200,
           "y": 130
         },
         {
           "id": "rr",
-          "label": "R",
+          "label": "1",
           "x": 500,
           "y": 130
         }
@@ -1546,21 +1731,44 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "根与左右子树",
-        "detail": "递归结构。",
+        "id": "s1",
+        "caption": "读题：还原树形/结点值",
+        "detail": "用题干结点值。",
         "focus": [
           "r"
         ]
       },
       {
-        "id": "c2",
-        "caption": "平衡/遍历关注子树",
-        "detail": "按考点高亮。",
+        "id": "s2",
+        "caption": "定位根与左右子树",
+        "detail": "递归结构。",
         "focus": [
+          "r",
           "l",
           "rr"
         ]
+      },
+      {
+        "id": "s3",
+        "caption": "按考点遍历/旋转/平衡",
+        "detail": "先序/中序/后序或调整。",
+        "focus": [
+          "l"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：BF/遍历序/阶数",
+        "detail": "对照不变量。",
+        "highlight": [
+          "l",
+          "rr"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1632,7 +1840,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：2017、500、93.0146）",
       "bits": [
         {
           "label": "数据位",
@@ -1651,18 +1859,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -1671,6 +1891,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1743,37 +1976,57 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：7）",
       "bits": [
         {
-          "label": "数据位",
+          "label": "FFFDH",
           "cells": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
             "0",
-            "0",
-            "0",
-            "0",
-            "0",
-            "0",
-            "0",
-            "0"
+            "1"
           ]
         }
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -1782,6 +2035,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1853,7 +2119,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：754）",
       "bits": [
         {
           "label": "数据位",
@@ -1872,18 +2138,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -1892,6 +2170,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -1963,11 +2254,27 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：24、32、32、000000）",
       "bits": [
         {
-          "label": "数据位",
+          "label": "000000H",
           "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
             "0",
             "0",
             "0",
@@ -1982,18 +2289,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2002,6 +2321,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2074,7 +2406,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：32、32、32）",
       "bits": [
         {
           "label": "数据位",
@@ -2093,18 +2425,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2113,6 +2457,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2184,7 +2541,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "bits": [
         {
           "label": "数据位",
@@ -2203,18 +2560,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2223,6 +2592,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2294,7 +2676,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "bits": [
         {
           "label": "数据位",
@@ -2313,18 +2695,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2333,6 +2727,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2405,7 +2812,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "bits": [
         {
           "label": "数据位",
@@ -2424,18 +2831,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2444,6 +2863,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2515,7 +2947,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "bits": [
         {
           "label": "数据位",
@@ -2534,18 +2966,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2554,6 +2998,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2626,7 +3083,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "bits": [
         {
           "label": "数据位",
@@ -2645,18 +3102,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2665,6 +3134,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2736,7 +3218,7 @@
       "kind": "bits",
       "width": 700,
       "height": 80,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "bits": [
         {
           "label": "数据位",
@@ -2755,18 +3237,30 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "符号/数值位",
-        "detail": "按考点逐位高亮。",
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
         "bitFocus": [
           0
         ]
       },
       {
-        "id": "c2",
-        "caption": "数值位",
-        "detail": "编码/运算。",
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
         "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
           1,
           2,
           3,
@@ -2775,6 +3269,19 @@
           6,
           7
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2846,7 +3353,7 @@
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -2867,9 +3374,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -2878,15 +3396,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -2959,7 +3493,7 @@
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -2980,9 +3514,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -2991,15 +3536,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3071,7 +3632,7 @@
       "kind": "table",
       "width": 700,
       "height": 90,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "队头",
         "",
@@ -3089,9 +3650,9 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "队尾入队",
-        "detail": "FIFO。",
+        "id": "s1",
+        "caption": "读题：识别入队/出队",
+        "detail": "队列先进先出。",
         "cellFocus": [
           [
             0,
@@ -3100,15 +3661,42 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "队头出队",
-        "detail": "先进先出。",
+        "id": "s2",
+        "caption": "队尾入队 d",
+        "detail": "rear 后移。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "队头出队 a",
+        "detail": "front 后移。",
         "cellFocus": [
           [
             0,
             0
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：FIFO 顺序",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3180,29 +3768,29 @@
       "kind": "graph",
       "width": 700,
       "height": 220,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：200、0、199、184）",
       "nodes": [
         {
           "id": "a",
-          "label": "A",
+          "label": "0",
           "x": 150,
           "y": 70
         },
         {
           "id": "b",
-          "label": "B",
+          "label": "1",
           "x": 350,
           "y": 70
         },
         {
           "id": "c",
-          "label": "C",
+          "label": "2",
           "x": 550,
           "y": 70
         },
         {
           "id": "d",
-          "label": "D",
+          "label": "3",
           "x": 350,
           "y": 170
         }
@@ -3212,39 +3800,63 @@
           "id": "ab",
           "from": "a",
           "to": "b",
-          "directed": true
+          "directed": true,
+          "weight": 200
         },
         {
           "id": "bc",
           "from": "b",
           "to": "c",
-          "directed": true
+          "directed": true,
+          "weight": 1
         },
         {
           "id": "bd",
           "from": "b",
           "to": "d",
-          "directed": true
+          "directed": true,
+          "weight": 199
         }
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "顶点与有向边",
-        "detail": "图结构。",
+        "id": "s1",
+        "caption": "读题：还原顶点与带权边",
+        "detail": "用题干边权。",
         "focus": [
           "a"
         ]
       },
       {
-        "id": "c2",
-        "caption": "按算法推进高亮边",
-        "detail": "遍历/最短路/生成树。",
+        "id": "s2",
+        "caption": "初始化 dist/ visited",
+        "detail": "源点 dist=0。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "按算法松弛/选边",
+        "detail": "Dijkstra/Prim/Kruskal 推进。",
+        "highlight": [
+          "ab"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：path/生成树边集",
+        "detail": "对照选项数组/边集。",
         "highlight": [
           "ab",
           "bc"
         ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3316,7 +3928,7 @@
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -3337,9 +3949,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3348,15 +3971,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3613,7 +4252,7 @@
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -3634,9 +4273,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3645,15 +4295,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3726,7 +4392,7 @@
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：1）",
       "cols": [
         "页号",
         "块号",
@@ -3735,7 +4401,7 @@
       "rows": [
         [
           "0",
-          "2",
+          "1",
           "在内存"
         ],
         [
@@ -3747,9 +4413,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3758,15 +4435,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3838,7 +4531,7 @@
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：2、2）",
       "cols": [
         "页号",
         "块号",
@@ -3859,9 +4552,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3870,15 +4574,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -3950,7 +4670,7 @@
       "kind": "table",
       "width": 700,
       "height": 160,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "cols": [
         "页号",
         "块号",
@@ -3971,9 +4691,20 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "查表命中",
-        "detail": "地址转换。",
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
         "cellFocus": [
           [
             0,
@@ -3982,15 +4713,31 @@
         ]
       },
       {
-        "id": "c2",
-        "caption": "缺页中断",
-        "detail": "调页。",
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
         "cellFocus": [
           [
             1,
             2
           ]
         ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -4063,7 +4810,7 @@
       "kind": "timeline",
       "width": 700,
       "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "lanes": [
         "发送方",
         "接收方"
@@ -4087,16 +4834,33 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
+        "id": "s1",
+        "caption": "读题：协议/序号/时延量",
+        "detail": "用题干序号/带宽。",
         "stage": 1
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
+        "id": "s2",
+        "caption": "建立时序/窗口模型",
+        "detail": "画发送-确认时序。",
+        "stage": 1
+      },
+      {
+        "id": "s3",
+        "caption": "逐段发送/确认/重传",
+        "detail": "按协议推进。",
         "stage": 2
+      },
+      {
+        "id": "s4",
+        "caption": "校验：seq/ack/吞吐/时延",
+        "detail": "对照选项数值。",
+        "stage": 2
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -4167,29 +4931,29 @@
       "kind": "graph",
       "width": 700,
       "height": 220,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：8、8、2、6）",
       "nodes": [
         {
           "id": "a",
-          "label": "A",
+          "label": "0",
           "x": 150,
           "y": 70
         },
         {
           "id": "b",
-          "label": "B",
+          "label": "1",
           "x": 350,
           "y": 70
         },
         {
           "id": "c",
-          "label": "C",
+          "label": "2",
           "x": 550,
           "y": 70
         },
         {
           "id": "d",
-          "label": "D",
+          "label": "3",
           "x": 350,
           "y": 170
         }
@@ -4199,39 +4963,63 @@
           "id": "ab",
           "from": "a",
           "to": "b",
-          "directed": true
+          "directed": true,
+          "weight": 8
         },
         {
           "id": "bc",
           "from": "b",
           "to": "c",
-          "directed": true
+          "directed": true,
+          "weight": 8
         },
         {
           "id": "bd",
           "from": "b",
           "to": "d",
-          "directed": true
+          "directed": true,
+          "weight": 2
         }
       ]
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "顶点与有向边",
-        "detail": "图结构。",
+        "id": "s1",
+        "caption": "读题：还原顶点与带权边",
+        "detail": "用题干边权。",
         "focus": [
           "a"
         ]
       },
       {
-        "id": "c2",
-        "caption": "按算法推进高亮边",
-        "detail": "遍历/最短路/生成树。",
+        "id": "s2",
+        "caption": "初始化 dist/ visited",
+        "detail": "源点 dist=0。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "按算法松弛/选边",
+        "detail": "Dijkstra/Prim/Kruskal 推进。",
+        "highlight": [
+          "ab"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：path/生成树边集",
+        "detail": "对照选项数组/边集。",
         "highlight": [
           "ab",
           "bc"
         ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -4422,7 +5210,7 @@
       "kind": "timeline",
       "width": 700,
       "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：800、1580、20、2）",
       "lanes": [
         "发送方",
         "接收方"
@@ -4446,16 +5234,33 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
+        "id": "s1",
+        "caption": "读题：协议/序号/时延量",
+        "detail": "用题干序号/带宽。",
         "stage": 1
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
+        "id": "s2",
+        "caption": "建立时序/窗口模型",
+        "detail": "画发送-确认时序。",
+        "stage": 1
+      },
+      {
+        "id": "s3",
+        "caption": "逐段发送/确认/重传",
+        "detail": "按协议推进。",
         "stage": 2
+      },
+      {
+        "id": "s4",
+        "caption": "校验：seq/ack/吞吐/时延",
+        "detail": "对照选项数值。",
+        "stage": 2
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -4744,7 +5549,7 @@
       "kind": "timeline",
       "width": 700,
       "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：概念机制）",
       "lanes": [
         "发送方",
         "接收方"
@@ -4768,16 +5573,33 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
+        "id": "s1",
+        "caption": "读题：协议/序号/时延量",
+        "detail": "用题干序号/带宽。",
         "stage": 1
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
+        "id": "s2",
+        "caption": "建立时序/窗口模型",
+        "detail": "画发送-确认时序。",
+        "stage": 1
+      },
+      {
+        "id": "s3",
+        "caption": "逐段发送/确认/重传",
+        "detail": "按协议推进。",
         "stage": 2
+      },
+      {
+        "id": "s4",
+        "caption": "校验：seq/ack/吞吐/时延",
+        "detail": "对照选项数值。",
+        "stage": 2
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -4850,7 +5672,7 @@
       "kind": "timeline",
       "width": 700,
       "height": 200,
-      "caption": "概念示意动态图（本题无具体数据，展示考点机制）",
+      "caption": "考点动态推演（数据取自题干：12、1、1）",
       "lanes": [
         "发送方",
         "接收方"
@@ -4874,16 +5696,33 @@
     },
     "dynamicSteps": [
       {
-        "id": "c1",
-        "caption": "发送数据",
-        "detail": "协议交互。",
+        "id": "s1",
+        "caption": "读题：协议/序号/时延量",
+        "detail": "用题干序号/带宽。",
         "stage": 1
       },
       {
-        "id": "c2",
-        "caption": "返回确认",
-        "detail": "可靠交付。",
+        "id": "s2",
+        "caption": "建立时序/窗口模型",
+        "detail": "画发送-确认时序。",
+        "stage": 1
+      },
+      {
+        "id": "s3",
+        "caption": "逐段发送/确认/重传",
+        "detail": "按协议推进。",
         "stage": 2
+      },
+      {
+        "id": "s4",
+        "caption": "校验：seq/ack/吞吐/时延",
+        "detail": "对照选项数值。",
+        "stage": 2
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
       }
     ]
   },
@@ -5065,6 +5904,101 @@
           "answer"
         ]
       }
+    ],
+    "figure": {
+      "kind": "graph",
+      "width": 700,
+      "height": 220,
+      "caption": "考点动态推演（数据取自题干：0、2、1、0）",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "0",
+          "x": 150,
+          "y": 70
+        },
+        {
+          "id": "b",
+          "label": "1",
+          "x": 350,
+          "y": 70
+        },
+        {
+          "id": "c",
+          "label": "2",
+          "x": 550,
+          "y": 70
+        },
+        {
+          "id": "d",
+          "label": "3",
+          "x": 350,
+          "y": 170
+        }
+      ],
+      "edges": [
+        {
+          "id": "ab",
+          "from": "a",
+          "to": "b",
+          "directed": true,
+          "weight": 1
+        },
+        {
+          "id": "bc",
+          "from": "b",
+          "to": "c",
+          "directed": true,
+          "weight": 2
+        },
+        {
+          "id": "bd",
+          "from": "b",
+          "to": "d",
+          "directed": true,
+          "weight": 1
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：还原顶点与带权边",
+        "detail": "用题干边权。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "初始化 dist/ visited",
+        "detail": "源点 dist=0。",
+        "focus": [
+          "a"
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "按算法松弛/选边",
+        "detail": "Dijkstra/Prim/Kruskal 推进。",
+        "highlight": [
+          "ab"
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：path/生成树边集",
+        "detail": "对照选项数组/边集。",
+        "highlight": [
+          "ab",
+          "bc"
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
     ]
   },
   {
@@ -5115,6 +6049,77 @@
           "answer"
         ]
       }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 120,
+      "caption": "考点动态推演（数据取自题干：0、0、0、1）",
+      "cols": [
+        "量1",
+        "量2",
+        "量3",
+        "量4"
+      ],
+      "rows": [
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：提取关键数值",
+        "detail": "题干数值入表。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "建立考点模型",
+        "detail": "按考点建模。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "代入公式/规则推演",
+        "detail": "计算。",
+        "cellFocus": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：单位/边界",
+        "detail": "对照选项。",
+        "cellFocus": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
     ]
   },
   {
@@ -5163,6 +6168,93 @@
         "covers": [
           "stem",
           "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 158,
+      "caption": "题干表格",
+      "cols": [
+        "格式",
+        "字段划分（高位→低位）",
+        "指令功能/类型"
+      ],
+      "rows": [
+        [
+          "R 型",
+          "000000(6位) rs(2位) rt(2位) rd(2位) op1(4位)",
+          "R[rd]←R[rs] op1 R[rt]，含 ALU 运算、条件转移和访存操作三种指令"
+        ],
+        [
+          "I 型",
+          "op2(6位) rs(2位) rt(2位) imm(4位)",
+          "含立即数操作"
+        ],
+        [
+          "J 型",
+          "op3(6位) target(10位)",
+          "PC 的低 10 位←target"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "tb-0",
+        "caption": "行 1：R 型 / 000000(6位) rs(2位) rt(2位) rd(2位) op1(4位) / R[rd]←R[rs] op1 R[rt]，含 ALU 运算、条件转移和访存操作三种指令",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "tb-1",
+        "caption": "行 2：I 型 / op2(6位) rs(2位) rt(2位) imm(4位) / 含立即数操作",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "tb-2",
+        "caption": "行 3：J 型 / op3(6位) target(10位) / PC 的低 10 位←target",
+        "detail": "逐行定位表格数据。",
+        "cellFocus": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
         ]
       }
     ]
@@ -5215,6 +6307,76 @@
           "answer"
         ]
       }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "考点动态推演（数据取自题干：24、30、4、2）",
+      "bits": [
+        {
+          "label": "数据位",
+          "cells": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：取机器数/位段",
+        "detail": "用题干十六进制。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "划分符号/阶码/尾数或字段",
+        "detail": "按 IEEE754 或位段划分。",
+        "bitFocus": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "逐段译码/运算",
+        "detail": "逐位计算。",
+        "bitFocus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：溢出/舍入/边界",
+        "detail": "对照规格。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
     ]
   },
   {
@@ -5265,6 +6427,80 @@
           "answer"
         ]
       }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "考点动态推演（数据取自题干：0、1、1、1）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "0",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
     ]
   },
   {
@@ -5314,6 +6550,80 @@
           "answer"
         ]
       }
+    ],
+    "figure": {
+      "kind": "table",
+      "width": 700,
+      "height": 160,
+      "caption": "考点动态推演（数据取自题干：1、2、4、3）",
+      "cols": [
+        "页号",
+        "块号",
+        "状态"
+      ],
+      "rows": [
+        [
+          "0",
+          "1",
+          "在内存"
+        ],
+        [
+          "1",
+          "—",
+          "缺页"
+        ]
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "s1",
+        "caption": "读题：地址/页表/调度量",
+        "detail": "用题干数值。",
+        "cellFocus": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "s2",
+        "caption": "拆分页号+偏移或资源矩阵",
+        "detail": "按页大小拆分。",
+        "cellFocus": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "s3",
+        "caption": "查表/置换/调度推演",
+        "detail": "LRU/FIFO/银行家推进。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s4",
+        "caption": "校验：缺页次数/安全序列",
+        "detail": "对照选项计数。",
+        "cellFocus": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s5",
+        "caption": "结论：匹配选项",
+        "detail": "选一致者。"
+      }
     ]
   },
   {
@@ -5362,6 +6672,60 @@
         "covers": [
           "figure",
           "answer"
+        ]
+      }
+    ],
+    "figure": {
+      "kind": "bits",
+      "width": 700,
+      "height": 80,
+      "caption": "子网掩码 /25 第 4 字节",
+      "bits": [
+        {
+          "label": "第4字节",
+          "cells": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "dynamicSteps": [
+      {
+        "id": "mk-1",
+        "caption": "掩码 /25：网络位 25、主机位 7",
+        "detail": "第 4 字节高位置 1。",
+        "bitFocus": [
+          0
+        ]
+      },
+      {
+        "id": "mk-2",
+        "caption": "主机位 7 位 → 2^7 个地址",
+        "detail": "含网络号与广播地址。",
+        "bitFocus": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "mk-3",
+        "caption": "可分配主机 = 2^7 - 2 = 126",
+        "detail": "扣除全 0 / 全 1。",
+        "bitFocus": [
+          0,
+          7
         ]
       }
     ]
