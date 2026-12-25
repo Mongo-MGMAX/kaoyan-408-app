@@ -12,6 +12,7 @@ import {
   type Paper,
 } from "./papers";
 import { subjects } from "./model";
+import { annotate408Terms } from "../utils/termGlossary";
 import "./exam.css";
 
 type Book = {
@@ -144,13 +145,13 @@ export default function Exam({ legacy }: { legacy: () => void }) {
       ? 2
       : 0;
   return (
-    <section className="ug sim408" aria-label="终极 GPT 计划">
+    <section className="ug sim408" aria-label="408 综合冲刺与预测">
       <header className="ug-head">
         <div className="ug-logo">
           <Swords size={20} />
         </div>
         <div>
-          <h1>终极 GPT 计划</h1>
+          <h1>408 综合冲刺与预测</h1>
           <small>408 仿真训练 · 102 道单选 · 18 道综合</small>
         </div>
         <div className="ug-score">
@@ -158,7 +159,7 @@ export default function Exam({ legacy }: { legacy: () => void }) {
             到期复测 <b>{due.length}</b>
           </button>
           <span>
-            掌握 <b>{pass}</b> / 120
+            掌握 <b>{pass}</b> / {papers.length}
           </span>
           <button className="legacy-go" onClick={legacy}>
             旧版推演
@@ -331,7 +332,7 @@ export default function Exam({ legacy }: { legacy: () => void }) {
                 </h4>
                 {!x.big ? (
                   <p>
-                    正确选项 {letters[q.correct]}。{q.why}
+                    正确选项 {letters[q.correct]}。{annotate408Terms(q.why)}
                   </p>
                 ) : (
                   q.parts.map(([ask, pts, sol], i) => (

@@ -45,7 +45,26 @@
     "errorTags": [
       "指令字段位宽计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "32 个通用寄存器每个需 log2(32)=5 位编码，三个寄存器地址字段共占 3×5=15 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "32 位定长指令中剩余 32-15=17 位可用于操作码及功能码，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m002",
@@ -93,7 +112,26 @@
     "errorTags": [
       "零地址指令语义"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "堆栈型机器的零地址运算指令隐含弹出栈顶与次栈顶两个元素进行运算，并将结果重新压回栈顶"
+        },
+        {
+          "title": "核心推演",
+          "detail": "累加器结构属于单地址指令特征，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m003",
@@ -141,7 +179,22 @@
     "errorTags": [
       "定长操作码容量"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "两个 4 位地址码共占 8 位，剩余 16-8=8 位作为定长操作码，最多可编码 2^8=256 条不同操作码，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m004",
@@ -189,7 +242,34 @@
     "errorTags": [
       "扩展操作码逐级计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "4 位高段共 16 个编码：三地址用 15 个，留 1 个前缀扩展"
+        },
+        {
+          "title": "核心推演",
+          "detail": "二地址可用 1×16=16 个，用 12 个留 4 个"
+        },
+        {
+          "title": "关键计算",
+          "detail": "一地址可用 4×16=64 个，用 62 个留 2 个"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "零地址最多可得 2×16=32 条，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m005",
@@ -237,7 +317,30 @@
     "errorTags": [
       "扩展操作码位宽划分"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "二地址高段占 16-2×5=6 位（64 个编码），用 50 个剩 14 个前缀"
+        },
+        {
+          "title": "核心推演",
+          "detail": "扩展 5 位得一地址空间 14×32=448 个，用 400 个剩 48 个前缀"
+        },
+        {
+          "title": "关键计算",
+          "detail": "再扩展 5 位得零地址空间 48×32=1536 条，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m006",
@@ -284,7 +387,22 @@
     "errorTags": [
       "扩展操作码前缀原则"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "变长操作码借鉴霍夫曼编码思想：高频指令配短码、低频指令配长码，同时短操作码绝不能是长操作码的前缀，以保证唯一可译码性，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m007",
@@ -333,7 +451,22 @@
     "errorTags": [
       "非对齐取指访存次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "48 位=6 字节，占地址 0x1003~0x1008"
+        },
+        {
+          "title": "核心推演",
+          "detail": "32 位对齐字边界为 0x1000..1003（含 1003）、0x1004..1007（含 1004~1007）、0x1008..100B（含 1008），共跨越 3 个主存字，需 3 次访存，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m008",
@@ -380,7 +513,30 @@
     "errorTags": [
       "指令类型访存对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "RR 型操作数全在寄存器中，执行阶段无需访存，速度最快"
+        },
+        {
+          "title": "核心推演",
+          "detail": "RS 型需访存 1 次（若写回内存则 2 次）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "SS 型源和目的均在主存，访存次数最多、执行最慢，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m009",
@@ -428,7 +584,26 @@
     "errorTags": [
       "扩展操作码极值计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "二地址高段为 16-2×6=4 位（共 16 个编码）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "要使一地址指令最多，二地址取最小值 12 条，留 4 个扩展前缀，每个扩展 6 位可得 4×2^6=256 条一地址指令，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m010",
@@ -476,7 +651,26 @@
     "errorTags": [
       "指令周期访存次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "取指阶段访问主存 1 次取出指令 ADD X"
+        },
+        {
+          "title": "核心推演",
+          "detail": "执行阶段根据直接地址 X 访问主存 1 次取出操作数 M[X]，结果写回 CPU 内部累加器 AC 不访存"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总计访存 2 次，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m011",
@@ -523,7 +717,22 @@
     "errorTags": [
       "指令系统兼容性概念"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "兼容性通常指同一系列机型的「向上兼容」（新机兼容旧机软件），而非要求不同 ISA 架构（如 RISC 与 x86）互相二进制兼容，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m012",
@@ -571,7 +780,22 @@
     "errorTags": [
       "形式地址寻址范围"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "形式地址 A 占 32-8-3-4=17 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "按字节编址时，17 位无符号地址可直接寻址 2^17 B = 128 KB，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m013",
@@ -618,7 +842,26 @@
     "errorTags": [
       "立即寻址特性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "立即寻址中形式地址本身就是操作数，取指时已一并取出，执行阶段零访存"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但受字段位数限制且不能作目的操作数（常量不可被写入），故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m014",
@@ -666,7 +909,30 @@
     "errorTags": [
       "间接寻址EA与访存次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "一次间接寻址：取指访存 1 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "按形式地址 2000H 访存 1 次得有效地址 EA=3500H"
+        },
+        {
+          "title": "关键计算",
+          "detail": "再按 3500H 访存 1 次得操作数 4A00H"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "共访存 3 次，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m015",
@@ -713,7 +979,26 @@
     "errorTags": [
       "寄存器间接寻址访存次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "寄存器间接寻址时有效地址 EA=(R) 在 CPU 寄存器中，读寄存器不访存，随后按 EA 读主存 1 次取操作数"
+        },
+        {
+          "title": "核心推演",
+          "detail": "直接寻址时 EA=A 直接给出，读主存 1 次取操作数"
+        },
+        {
+          "title": "关键计算",
+          "detail": "二者执行阶段均访存 1 次，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m016",
@@ -761,7 +1046,24 @@
     "errorTags": [
       "相对寻址PC基址偏移"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "相对寻址以「下条指令地址」为基准：取指后 PC 自动加指令长度 3，变为 0x00401023"
+        },
+        {
+          "title": "核心推演",
+          "detail": "加上补码位移 -12（-0x0C）得 0x00401023 - 0x0C = 0x00401017，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m017",
@@ -808,7 +1110,26 @@
     "errorTags": [
       "基址与变址寻址对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "基址寻址用于多道程序重定位与扩大寻址范围，基址寄存器对用户通常透明或由 OS 设定保持不变，指令中的偏移量可变"
+        },
+        {
+          "title": "核心推演",
+          "detail": "变址寻址用于处理数组/循环，指令给出数组首址，用户程序不断修改变址寄存器，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m018",
@@ -856,7 +1177,22 @@
     "errorTags": [
       "复合寻址顺序混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "先变址后间址：先计算 A+(IX)=1000H+0010H=1010H，再以 1010H 为间接地址访存，得 EA=M[1010H]=3000H"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若先间址后变址则是 M[1000H]+0010H=2010H"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m019",
@@ -904,7 +1240,18 @@
     "errorTags": [
       "先间址后变址计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "先间址后变址：先取 M[A]=M[0500H]=1200H，再加上变址寄存器 (IX)=0008H 得到 EA=1208H，对应操作数为 M[1208H]=55AAH，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m020",
@@ -951,7 +1298,18 @@
     "errorTags": [
       "寻址方式应用场景"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "相对寻址的目标地址为 (PC)+D，依赖的是目标指令与当前指令之间的相对距离，程序整体在主存中平移时相对位移 D 不变，天然支持位置无关代码，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m021",
@@ -999,7 +1357,22 @@
     "errorTags": [
       "堆栈指针增减方向"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "call-stack",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "满递减堆栈压栈时先将 SP 减 4（32 位=4 字节）得 0x7FFF00FC，再将 R1 的 4 字节存入 0x7FFF00FC~0x7FFF00FF，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m022",
@@ -1047,7 +1420,22 @@
     "errorTags": [
       "按字编址PC增量"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按字编址的双字长指令占 2000H 与 2001H 两个字，取指完成后 PC 指向下条指令 2002H"
+        },
+        {
+          "title": "核心推演",
+          "detail": "有效地址 EA = 2002H + 001EH = 2020H，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m023",
@@ -1096,7 +1484,22 @@
     "errorTags": [
       "比例变址十六进制换算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按比例变址加基址加位移：EA = 0x00402000 + 5×4 + 16 = 0x00402000 + 20 + 16 = 0x00402000 + 36 = 0x00402000 + 0x24 = 0x00402024，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m024",
@@ -1143,7 +1546,22 @@
     "errorTags": [
       "隐含寻址识别"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "指令中未显式给出 AC 的地址字段，而是由操作码默认约定其中一个源操作数与目的操作数在 AC 中，这称为隐含寻址，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m025",
@@ -1190,7 +1608,18 @@
     "errorTags": [
       "寄存器寻址优势"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "寄存器寻址操作的是 CPU 内部通用寄存器，不能直接用于扩大主存物理寻址空间（扩大主存寻址范围需用基址寻址或间址等），故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m026",
@@ -1238,7 +1667,18 @@
     "errorTags": [
       "基址寄存器位宽"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "有效地址 EA = (BR) + A，要能表示全部 1 MB = 2^20 B 空间中的任意地址，EA 需 20 位，因此基址寄存器 BR 的位数至少为 20 位，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m027",
@@ -1285,7 +1725,30 @@
     "errorTags": [
       "自增间接寻址顺序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "第 1 次读 0x1000 后 R2→0x1004"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 2 次读 0x1004 后 R2→0x1008"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 3 次读 0x1008 后 R2→0x100C"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故第 3 次读取地址为 0x1008，结束后 R2=0x100C，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m028",
@@ -1334,7 +1797,22 @@
     "errorTags": [
       "RISC分支偏移左移"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MIPS 所有指令长 4 字节且按 4 字节对齐，指令地址最低 2 位恒为 00，因此偏移量以「字（4B）」为单位存储，硬件左移 2 位即可把跳转范围扩大 4 倍（±128 KB），故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m029",
@@ -1381,7 +1859,22 @@
     "errorTags": [
       "RISC核心特征"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "RISC 的核心特征包括：Load/Store 访存架构、定长指令格式、大量通用寄存器（如 32 个）、以硬布线组合逻辑控制为主、极少寻址方式且易于流水线化，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m030",
@@ -1429,7 +1922,22 @@
     "errorTags": [
       "CISC与微程序关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CISC 指令系统复杂且规整性差，硬布线控制逻辑呈组合爆炸"
+        },
+        {
+          "title": "核心推演",
+          "detail": "微程序控制用规整的控制存储器存放微指令序列，易于设计、修改与兼容，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m031",
@@ -1476,7 +1984,22 @@
     "errorTags": [
       "寄存器窗口作用"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "重叠寄存器窗口让主调函数与被调函数共享一部分重叠寄存器（用于传参和返回值），避免频繁压栈/出栈访存，加速过程调用，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m032",
@@ -1523,7 +2046,18 @@
     "errorTags": [
       "RISC指令条数误区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "RISC 单条指令功能简单，实现同样高级语言功能往往需要更多条指令（指令条数 IC 通常多于 CISC），但其 CPI 极低、主频高，总体性能优异，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m033",
@@ -1570,7 +2104,22 @@
     "errorTags": [
       "条件码与RISC分支"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MIPS/RISC-V 取消了隐式全局条件码寄存器，将比较与分支合并（或用 slt 写入普通通用寄存器），从而避免了隐式标志位写后读相关，更利于流水线和乱序调度，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m034",
@@ -1617,7 +2166,22 @@
     "errorTags": [
       "CISC代码密度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CISC 变长指令可用 1~2 字节表示高频简单操作，单条复杂指令可抵多条 RISC 指令，因此目标代码密度更高，占用内存更少，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m035",
@@ -1664,7 +2228,22 @@
     "errorTags": [
       "现代CISC微操作化"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "自 Pentium Pro 以来，现代 x86 处理器前端将变长复杂指令译码为定长规整的微操作（μOps），后端按 RISC 乱序超标量流水线执行，兼顾兼容性与高性能，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m036",
@@ -1711,7 +2290,22 @@
     "errorTags": [
       "Load-Store约束"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "RISC 严格遵守 Load/Store 原则，不允许算术指令直接以主存单元作为源或目的操作数，因此不存在 SS 型主存直接运算指令，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m037",
@@ -1759,7 +2353,26 @@
     "errorTags": [
       "条件跳转标志位判断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "减法 eax - ebx 时：无符号数不够减产生借位则 CF=1（对应 jb）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "带符号数未溢出时结果为负（SF=1,OF=0）或负溢出时符号反转为正（SF=0,OF=1），合起来即 SF≠OF（对应 jl），故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m038",
@@ -1807,7 +2420,30 @@
     "errorTags": [
       "减法CF与OF判定"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无符号运算 128 - 1 = 127 (0x7F)，无借位故 CF=0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "有符号运算 (-128) - (+1) = -129 < -128，结果 0x7F (+127) 发生溢出故 OF=1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "结果最高位为 0 且非零，故 SF=0、ZF=0，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m039",
@@ -1855,7 +2491,26 @@
     "errorTags": [
       "CALL指令硬件行为"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "call-stack",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "x86 的 CALL 指令自动将返回地址（即 CALL 的下条指令地址）压栈（ESP←ESP-4，M[ESP]←返回地址），然后把目标函数入口地址装入 EIP"
+        },
+        {
+          "title": "核心推演",
+          "detail": "通用寄存器保存由编译器生成的序言代码负责，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m040",
@@ -1902,7 +2557,26 @@
     "errorTags": [
       "栈帧EBP正负偏移"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "栈向低地址增长：高地址依次为 b([ebp+12])、a([ebp+8])、返回地址([ebp+4])、旧 ebp([ebp+0])，局部变量在 [ebp-4]..[ebp-16]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此第 1 个参数 a 在 [ebp+8]，返回地址在 [ebp+4]，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m041",
@@ -1950,7 +2624,22 @@
     "errorTags": [
       "LEA指令是否访存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "LEA（Load Effective Address）只计算括号内的有效地址并直接送入目的寄存器，根本不访问主存！ECX = 10 + 5×4 + 2 = 32 = 0x20，执行阶段 0 次访存，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m042",
@@ -1998,7 +2687,38 @@
     "errorTags": [
       "汇编循环边界追踪"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逐轮追踪：第 1 轮 eax=4, ecx=3 (ZF=0 跳)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 2 轮 eax=7, ecx=2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 3 轮 eax=9, ecx=1"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "第 4 轮 eax=10, ecx=0 (ZF=1 退出)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故终值 eax=10，ecx=0，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m043",
@@ -2046,7 +2766,30 @@
     "errorTags": [
       "算术右移与逻辑右移"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "AL = 1011 0100B 最高位为 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "算术右移 SAR 高位补原符号位 1，得 1110 1101B = 0xED"
+        },
+        {
+          "title": "关键计算",
+          "detail": "逻辑右移 SHR 高位补 0，得 0010 1101B = 0x2D，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m044",
@@ -2094,7 +2837,26 @@
     "errorTags": [
       "RISC过程调用链接寄存器"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "RISC 架构的 JAL 指令将返回地址 PC+4 写入链接寄存器 ra/$ra，而不直接压栈"
+        },
+        {
+          "title": "核心推演",
+          "detail": "这样叶子函数调用与返回可完全避免栈访存，非叶子函数再由软件把 ra 存入栈帧，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m045",
@@ -2142,7 +2904,24 @@
     "errorTags": [
       "小端序与零扩展加载"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "word ptr [0x2000] 读取 0x2000（低字节 0x78）与 0x2001（高字节 0x56），小端组合为 16 位数 0x5678"
+        },
+        {
+          "title": "核心推演",
+          "detail": "movzx 对高 16 位补 0，故 EAX = 0x00005678，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m046",
@@ -2189,7 +2968,22 @@
     "errorTags": [
       "MOVSX符号扩展"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "0xFE 的最高位（符号位）为 1（有符号值 -2）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "movsx 执行符号扩展，高 24 位全补 1，得到 0xFFFFFFFE（32 位补码仍为 -2），故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m047",
@@ -2236,7 +3030,26 @@
     "errorTags": [
       "调用约定寄存器保存职责"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Callee-saved 寄存器承诺「函数调用前后值不变」：若被调函数不使用它则零开销"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若要修改它，必须在序言中压栈保存并在尾声中恢复，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m048",
@@ -2283,7 +3096,22 @@
     "errorTags": [
       "switch跳转表机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "稠密 case 值的 switch 语句常编译为跳转表：先判断索引是否越界（走 default），再用变址间接跳转直接定位目标块，时间复杂度 O(1)，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m049",
@@ -2330,7 +3158,26 @@
     "errorTags": [
       "寄存器可见性判定"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "通用寄存器、SP、AC、BR、IX、PSW、PC 均对汇编程序员可见（PC 可通过跳转/调用间接改变，部分架构如 ARM 甚至直接可读写）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 IR、MAR、MDR 以及单总线数据通路中的暂存器 Y/Z 完全由控制部件内部使用，对汇编程序员透明，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m050",
@@ -2378,7 +3225,22 @@
     "errorTags": [
       "PC与IR位宽决定因素"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "PC 存放下条指令的主存字节地址，4 GB = 2^32 B，故 PC 至少 32 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "IR 存放当前正在执行的整条指令，指令字长 32 位，故 IR 为 32 位（与 64 位机器字长无关），故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m051",
@@ -2426,7 +3288,22 @@
     "errorTags": [
       "MAR与MDR位宽计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按字节编址 256 MB = 2^28 B，故 MAR 需 28 位（若按 64 位字编址则为 25 位，本题明确按字节编址）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "MDR 宽度等于存储字长（一次访存传输的数据位数）64 位，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m052",
@@ -2473,7 +3350,26 @@
     "errorTags": [
       "三个周期层级关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "层级从大到小依次为：指令周期 → 机器周期（如取指、间址、执行、中断周期）→ 时钟周期（节拍）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "不同指令包含的机器周期数可以不同，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m053",
@@ -2520,7 +3416,26 @@
     "errorTags": [
       "指令与数据区分机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CPU 根据指令周期所处阶段区分：取指周期从主存读出的信息必定是指令（送入 IR）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "间址周期读出的是有效地址"
+        },
+        {
+          "title": "关键计算",
+          "detail": "执行周期读出的是操作数，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m054",
@@ -2567,7 +3482,22 @@
     "errorTags": [
       "指令周期必备阶段"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每条指令必须先取指（FE）再执行（EX）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只有采用间接寻址时才进入间址周期（IND），只有存在可响应中断请求时才进入中断周期（INT），故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m055",
@@ -2615,7 +3545,30 @@
     "errorTags": [
       "中断隐指令操作内容"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断隐指令由硬件完成三件事：①关中断（防断点被破坏）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②保存断点（将当前 PC 压栈或存专用单元）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③引出中断服务程序（将中断向量入口地址送 PC）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "通用寄存器现场保护由中断服务程序软件完成，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m056",
@@ -2662,7 +3615,18 @@
     "errorTags": [
       "多级间址周期流转"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "多级间址时，间址周期读出的字若 I=1，说明它仍是间接地址，CPU 将其地址部分重新送入 MAR 并再次执行间址周期，直到 I=0 才进入执行周期，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m057",
@@ -2709,7 +3673,26 @@
     "errorTags": [
       "PSW组成内容"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当前正在执行指令的机器码存放在指令寄存器 IR 中"
+        },
+        {
+          "title": "核心推演",
+          "detail": "PSW 存放条件码标志（CF/ZF/SF/OF）以及控制与状态标志（中断允许位、特权模式位、跟踪位等），故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m058",
@@ -2756,7 +3739,22 @@
     "errorTags": [
       "同步与异步时序控制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同步控制有统一时钟，电路规整、易于设计，但按最慢操作定长时会造成时间浪费"
+        },
+        {
+          "title": "核心推演",
+          "detail": "异步控制靠应答信号衔接，无统一时钟，速度灵活但电路复杂，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m059",
@@ -2803,7 +3801,18 @@
     "errorTags": [
       "中断采样时间点"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CPU 在每条指令的执行周期末尾统一采样外部中断请求，以保证指令执行的原子性，不会在一条指令执行到一半时被外部中断打断，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m060",
@@ -2851,7 +3860,26 @@
     "errorTags": [
       "单周期与多周期CPU对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单周期 CPU 需满足最长路径（通常为 Load：取指+读寄存器+算地址+读主存+写寄存器），时钟周期极长且不能在同拍内复用 ALU/存储器"
+        },
+        {
+          "title": "核心推演",
+          "detail": "多周期 CPU 按阶段切分，时钟短且可复用 ALU 与单存储器，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m061",
@@ -2898,7 +3926,18 @@
     "errorTags": [
       "寄存器堆端口配置"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "三地址运算指令需同时读出 R2、R3 两个源寄存器，并在周期末写回 R1 一个目的寄存器，因此至少需要 2 读 1 写端口，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m062",
@@ -2945,7 +3984,18 @@
     "errorTags": [
       "单总线PC自增微操作"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单总线结构同一拍只能传输一个数据，因此 PC 经内部总线送 ALU 一端，另一端由常数选择端（如 Select4）输入 4，ALU 输出不能直接回总线，须先锁存到暂存器 Z，下一拍再由 Zout、PCin 写回 PC，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m063",
@@ -2992,7 +4042,22 @@
     "errorTags": [
       "单总线暂存器作用"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单总线一次仅传一数，因此第一个操作数先锁存入 Y，下一拍第二个操作数上总线与 Y 同时送 ALU"
+        },
+        {
+          "title": "核心推演",
+          "detail": "又因 ALU 为无锁存组合逻辑，输出若直接连回总线会与输入冲突，故须用 Z 暂存结果，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m064",
@@ -3039,7 +4104,26 @@
     "errorTags": [
       "取指微操作序列"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "T1 将 PC 送 MAR 并启动主存读，同时复用内部总线上的 PC 与常数 4 经 ALU 算出 PC+4 存入 Z"
+        },
+        {
+          "title": "核心推演",
+          "detail": "T2 将 Z 写回 PC 并等待主存读完成（WMFC）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "T3 将 MDR 中读出的指令送 IR，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m065",
@@ -3087,7 +4171,30 @@
     "errorTags": [
       "单总线执行节拍数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单总线同一拍仅允许一个寄存器输出上总线：T1 将 R1 送 Y"
+        },
+        {
+          "title": "核心推演",
+          "detail": "T2 将 R2 上总线与 Y 相加存 Z"
+        },
+        {
+          "title": "关键计算",
+          "detail": "T3 将 Z 写回 R1"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "最少需 3 个节拍，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m066",
@@ -3134,7 +4241,18 @@
     "errorTags": [
       "三总线数据通路节拍"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "三总线可在同一节拍内由总线 A 传 R2、总线 B 传 R3 进入 ALU 运算，结果直接经总线 C 写回 R1，无需暂存器 Y/Z 中转，仅需 1 个节拍，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m067",
@@ -3181,7 +4299,18 @@
     "errorTags": [
       "单总线相斥微操作"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单总线同一时刻只能有一个数据来源向总线输出！R1out 与 MDRout 同时有效会导致两个三态门同时驱动内部总线发生总线冲突（短路/数据破坏），故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m068",
@@ -3228,7 +4357,22 @@
     "errorTags": [
       "访存写操作微序列"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "R2 中是主存地址须送 MAR（R2out, MARin）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "R1 中是待写入数据须送 MDR（R1out, MDRin），并启动主存写信号 Write，等待主存写完成 WMFC，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m069",
@@ -3275,7 +4419,26 @@
     "errorTags": [
       "MDR内外控制门方向"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "后缀 E 表示 External（外部主存侧）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "读主存时数据从外部数据总线进入 MDR（MDRinE 有效），随后经内部侧 MDRout 送入 CPU 内部总线"
+        },
+        {
+          "title": "关键计算",
+          "detail": "写主存则先 MDRin 再 MDRoutE，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m070",
@@ -3322,7 +4485,18 @@
     "errorTags": [
       "间址周期微操作"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "间址周期需把形式地址 Ad(IR) 送 MAR 发起主存读，等待主存返回有效地址到 MDR 后，再将有效地址送回 Ad(IR) 或直接送 MAR 供执行周期取操作数，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m071",
@@ -3369,7 +4543,18 @@
     "errorTags": [
       "硬布线控制器输入要素"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "硬布线控制信号逻辑表达式为 C_n = f(指令操作码译码, 时序节拍/机器周期状态, 标志位/反馈条件)，不含控制存储器 CM，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m072",
@@ -3417,7 +4602,22 @@
     "errorTags": [
       "硬布线与微程序对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "硬布线纯靠门电路延迟产生控制信号，速度极快，但逻辑繁杂、一旦定型极难修改扩充，因此适合指令精简的 RISC"
+        },
+        {
+          "title": "核心推演",
+          "detail": "微程序则规整易修改但需读 CM，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m073",
@@ -3465,7 +4665,18 @@
     "errorTags": [
       "控制信号逻辑表达式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "三种互斥触发条件取逻辑「或」，且共同需要 T1 节拍与对应机器周期/条件标志取逻辑「与」，即 T1·(FE + EX·JMP + EX·JZ·ZF)，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m074",
@@ -3513,7 +4724,22 @@
     "errorTags": [
       "单周期关键路径主频"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单周期 CPU 时钟周期须覆盖最长指令（Load）路径：200+80+120+200+60 = 660 ps"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最高主频 f = 1 / (660×10^-12 s) ≈ 1.515 GHz ≈ 1.52 GHz，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m075",
@@ -3560,7 +4786,18 @@
     "errorTags": [
       "三态门高阻态隔离"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "三态门允许控制端无效时输出呈高阻态（电气断开），确保同一时刻最多只有一个寄存器驱动公共总线，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m076",
@@ -3607,7 +4844,18 @@
     "errorTags": [
       "条件分支不成立处理"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "取指阶段已将 PC 更新为顺序下条指令地址，因此条件不成立时直接保持 PC 不变即可进入下一条指令的取指周期，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m077",
@@ -3654,7 +4902,18 @@
     "errorTags": [
       "ALU输入MUX配置"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "ALU 另一端直连内部总线，因此 MUX 在「暂存器 Y（用于普通双操作数运算）」和「常数 4（用于 PC+4）」之间切换，从而只需 1 拍就能在送 PC 上总线同时算出 PC+4，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m078",
@@ -3701,7 +4960,18 @@
     "errorTags": [
       "外部数据总线传输次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "外部数据总线宽 16 位（2 字节），一次总线周期最多传 2 字节，读取 32 位（4 字节）整数至少需 2 次主存总线传输，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m079",
@@ -3748,7 +5018,18 @@
     "errorTags": [
       "控制存储器位置与作用"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "控制存储器 CM 是 CPU 控制器内部的高速只读存储器（ROM，动态微程序用 WCS），专门存放解释执行机器指令的微指令（微程序），与主存完全独立编址，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m080",
@@ -3795,7 +5076,18 @@
     "errorTags": [
       "微程序层级概念"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "一条机器指令通常对应多条微指令组成的微程序（取指微程序+执行微程序等），而一条水平型微指令可同时控制多个相容微命令并行执行，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m081",
@@ -3843,7 +5135,22 @@
     "errorTags": [
       "CM容量计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "微指令总条数 = 60×4 + 3 + 2 + 3 = 248 条"
+        },
+        {
+          "title": "核心推演",
+          "detail": "按存储器 2^k 规格向上取整，2^7=128 < 248 ≤ 256=2^8，故 CM 至少为 256×48 位，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m082",
@@ -3891,7 +5198,34 @@
     "errorTags": [
       "字段直接编码忘加NOP"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每组需 +1 个空操作编码：7+1=8 → 3 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "14+1=15 → 4 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "31+1=32 → 5 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "合计 3+4+5=12 位，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m083",
@@ -3938,7 +5272,22 @@
     "errorTags": [
       "互斥与相容分组混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "字段直接编码每个字段经译码器同一拍只能译出 1 个有效信号，因此「互斥性微命令放同段，相容性（需并行的）微命令分不同段」，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m084",
@@ -3985,7 +5334,26 @@
     "errorTags": [
       "水平型与垂直型微指令对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "水平型一次可同时控制多个并行微操作，故字长长、微程序短、执行快"
+        },
+        {
+          "title": "核心推演",
+          "detail": "垂直型靠微操作码编码，每条通常仅控制 1~2 种操作，故字长短、规整易编，但微程序长、速度慢，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m085",
@@ -4033,7 +5401,30 @@
     "errorTags": [
       "微指令总字长计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "操作字段：⌈log2(4)⌉+⌈log2(8)⌉+⌈log2(16)⌉+⌈log2(7)⌉ = 2+3+4+3 = 12 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "判别测试字段（6 条件 + 1 无条件 = 7 种）需 3 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "下址字段对应 1024 字 CM 需 10 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "总字长 = 12+3+10 = 25 位，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m086",
@@ -4080,7 +5471,22 @@
     "errorTags": [
       "下址形成方式对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "μPC 增量方式顺序执行时自动 (μPC)+1→μPC，节省下址字段宽度"
+        },
+        {
+          "title": "核心推演",
+          "detail": "断定方式每条微指令自带下址字段，分支灵活但字长较长，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m087",
@@ -4127,7 +5533,18 @@
     "errorTags": [
       "微程序控制器部件类比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "μAR 存放下一条要从 CM 取出的微指令地址（类比 MAR/PC），μIR 存放当前正在执行译码的微指令（类比 IR），故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m088",
@@ -4174,7 +5591,18 @@
     "errorTags": [
       "微程序入口映射机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "取指微程序最后一步将 IR 的操作码 OP 送入微地址形成部件（如映射阵列），直接产生对应执行微程序的入口地址装入 μAR，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m089",
@@ -4221,7 +5649,22 @@
     "errorTags": [
       "直接编码优缺点"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "直接编码（一位一微命令）无需译码延迟、并行组合最自由，但若系统有上百条微命令，微指令字长会极长，CM 成本高，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m090",
@@ -4268,7 +5711,22 @@
     "errorTags": [
       "字段间接编码定义"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "字段间接编码利用其他字段的编码状态对本字段进行二次解释，可进一步压缩微指令字长，但削弱了并行控制能力并增加了译码延迟，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m091",
@@ -4315,7 +5773,22 @@
     "errorTags": [
       "动静态微程序区别"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "静态微程序固化在 ROM 中不可更改"
+        },
+        {
+          "title": "核心推演",
+          "detail": "动态微程序使用可写控制存储器 WCS，可通过加载不同微程序改变机器的指令集（仿真），故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m092",
@@ -4362,7 +5835,18 @@
     "errorTags": [
       "毫微程序压缩原理"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "毫微程序把重复出现的宽水平微指令去重后存入毫微控存，上层微控存只存短地址指针（垂直型），显著减少高并行微指令带来的控存总位数，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m093",
@@ -4409,7 +5893,18 @@
     "errorTags": [
       "并行微指令执行制约"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若下条微指令地址由当前微指令的条件判别结果决定，则在当前微指令执行出标志前无法确定预取哪条微指令（微级控制相关），故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m094",
@@ -4457,7 +5952,26 @@
     "errorTags": [
       "互斥与相容混合编码"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "前 16 个互斥且需留 1 个 NOP 编码，共 17 种状态，需 ⌈log2(17)⌉ = 5 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "后 8 个完全相容（可任意并发），不能合并编码，须直接编码占 8 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "合计 5+8=13 位，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m095",
@@ -4504,7 +6018,22 @@
     "errorTags": [
       "微程序闭环流转"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "执行微程序结束后若无中断，需返回公共取指微程序入口（常安排在 CM 的 0 号地址）取下条机器指令"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若有中断请求则转向中断微程序入口，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m096",
@@ -4552,7 +6081,18 @@
     "errorTags": [
       "微程序执行时间计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "共执行 3+2+5=10 条微指令，每条占 10 ns，总耗时 10×10 ns = 100 ns，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m097",
@@ -4600,7 +6140,18 @@
     "errorTags": [
       "流水线时钟周期忘加锁存器"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同步流水线的时钟周期受限于最慢的瓶颈段加上段间寄存器开销：T = max(180,120,210,190,100) + 20 = 210 + 20 = 230 ps，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m098",
@@ -4648,7 +6199,26 @@
     "errorTags": [
       "流水线加速比公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "非流水耗时 100×5×2 ns = 1000 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "5 级流水线耗时 (5+100-1)×2 ns = 208 ns"
+        },
+        {
+          "title": "关键计算",
+          "detail": "实际加速比 S = 500/104 ≈ 4.808 ≈ 4.81，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m099",
@@ -4696,7 +6266,18 @@
     "errorTags": [
       "瓶颈段同步流水线耗时"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同步流水线每段统一按瓶颈段 6 ns 推进，10 条指令总拍数为 k+n-1 = 4+10-1 = 13 拍，总时间 = 13×6 ns = 78 ns，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m100",
@@ -4744,7 +6325,18 @@
     "errorTags": [
       "流水线效率计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "各段等长时效率 E = (k·n) / (k·(k+n-1)) = n / (k+n-1) = 15 / (5+15-1) = 15/19 ≈ 78.95%，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m101",
@@ -4791,7 +6383,18 @@
     "errorTags": [
       "吞吐率与单指令延迟混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "流水线提高的是指令「吞吐率（Throughput）」，而单条指令仍需走完 5 段且增加段间寄存器延迟与最慢段对齐损耗，因此单条指令延迟不降反升，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m102",
@@ -4838,7 +6441,18 @@
     "errorTags": [
       "流水线寄存器作用"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "流水线寄存器用于在时钟沿锁存本条指令在本段产生的中间数据、目标寄存器号以及后续阶段所需的控制信号，实现不同指令在各段的时空隔离，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m103",
@@ -4886,7 +6500,18 @@
     "errorTags": [
       "最大吞吐率计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单发射流水线最大吞吐率等于时钟频率的倒数周期即 1/Δt = 2 GHz = 2×10^9 条/秒 = 2000 MIPS（每拍流出 1 条指令），故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m104",
@@ -4933,7 +6558,18 @@
     "errorTags": [
       "R型指令MEM段透传"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "为防止不同指令同时争用 WB 写端口引发结构冒险，R 型指令不能跳过 MEM 段提前写回，而是在 MEM 段透传数据、统一在 WB 段写回寄存器堆，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m105",
@@ -4980,7 +6616,18 @@
     "errorTags": [
       "过深流水线瓶颈"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "流水线深度属于微架构实现细节，不会改变 ISA 层的指令操作码位数！限制过深流水线的因素主要是锁存器/时钟偏斜开销、分支误预测冲刷代价和旁路网络复杂度，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m106",
@@ -5027,7 +6674,34 @@
     "errorTags": [
       "流水线装入满载拍数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "第 1 拍第 1 条进 IF"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 2 拍进 ID"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 3 拍进 EX"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "第 4 拍进 MEM"
+        },
+        {
+          "title": "得出结论",
+          "detail": "第 5 拍第 1 条进 WB 且第 5 条进 IF，此时 5 段首次全部满载（第 5 拍末产出第 1 条指令），故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m107",
@@ -5074,7 +6748,18 @@
     "errorTags": [
       "Store指令WB阶段行为"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SW 指令在 EX 段算出有效地址 (R1)+8，在 MEM 段将 R2 写入数据存储器，无需修改任何通用寄存器，故 WB 段 RegWrite=0 为空操作，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m108",
@@ -5123,7 +6808,26 @@
     "errorTags": [
       "综合冒险CPI计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Load-Use 平均每条指令停顿 = 0.25×0.40×1 = 0.10"
+        },
+        {
+          "title": "核心推演",
+          "detail": "分支误预测平均停顿 = 0.20×0.25×2 = 0.10"
+        },
+        {
+          "title": "关键计算",
+          "detail": "实际 CPI = 1 + 0.10 + 0.10 = 1.20，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m109",
@@ -5170,7 +6874,22 @@
     "errorTags": [
       "结构冒险识别与解决"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "IF 段取指与 MEM 段访存同时争用同一个存储器端口属于结构冒险（资源冲突）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "现代 CPU 一级缓存普遍采用 I-Cache 与 D-Cache 分离的哈佛结构彻底消除此冲突，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m110",
@@ -5217,7 +6936,18 @@
     "errorTags": [
       "寄存器堆半拍读写机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "寄存器堆采用前半拍写（上升沿触发写回）、后半拍读（下降沿或后半周期读出），使相距 3 条的指令在同一拍内先写后读、无需停顿也无需额外转发路径，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m111",
@@ -5264,7 +6994,30 @@
     "errorTags": [
       "RAW/WAR/WAW区分"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "I1 写 R1、I2 读 R1 → 写后读 RAW（真相关）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "I1 读 R2、I3 写 R2 → 读后写 WAR（反相关）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "I1 写 R1、I4 写 R1 → 写后写 WAW（输出相关），故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m112",
@@ -5311,7 +7064,18 @@
     "errorTags": [
       "顺序流水线数据冒险类型"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "经典顺序 5 级流水线统一在 ID 读寄存器、统一在 WB 写寄存器，后面指令的写绝不会早于前面指令的读或写，故不会发生 WAR 和 WAW，只会发生 RAW 冒险，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m113",
@@ -5358,7 +7122,26 @@
     "errorTags": [
       "旁路转发零停顿判断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "I1 在 EX 末算出 R1，直接通过 EX/MEM→EX 转发给 I2 的 EX 段"
+        },
+        {
+          "title": "核心推演",
+          "detail": "I2 算出 R4 经 EX/MEM→EX 转发给 I3，同时 I1 的 R1 经 MEM/WB→EX 转发给 I3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "全程零停顿（0 气泡），故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m114",
@@ -5405,7 +7188,22 @@
     "errorTags": [
       "Load-Use冒险气泡数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "LW 指令直到 MEM 段末尾才从数据 Cache 读出 R1，而紧随的 ADD 在同一拍正处于 EX 段无法时空倒流"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此必须插入 1 个气泡将 ADD 的 EX 段推迟 1 拍，再由 MEM/WB→EX 旁路转发，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m115",
@@ -5452,7 +7250,22 @@
     "errorTags": [
       "无转发停顿周期数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无转发时，I2 须等到 I1 进入 WB 段（第 5 拍）前半拍写回 R1 后，才能在同拍后半拍于 ID 段读到 R1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "正常情况下 I2 在第 3 拍进 ID，推迟到第 5 拍进 ID 需停顿 5-3=2 个周期，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m116",
@@ -5499,7 +7312,22 @@
     "errorTags": [
       "静态调度消除Load-Use"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "重排为：`LW R1, 0(R0); LW R4, 4(R0); ADD R2, R1, R3; OR R7, R8, R9; SUB R5, R4, R6`（甚至 `LW R1; LW R4; ADD R2,R1,R3; SUB R5,R4,R6; OR` 也能 0 停顿！因为 LW R4 后隔了 ADD 才到 SUB）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "两处 Load-Use 全部消除，停顿降为 0 拍，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m117",
@@ -5546,7 +7374,18 @@
     "errorTags": [
       "转发单元Rd!=0条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在 MIPS/RISC-V 中 R0 硬件恒为 0，若指令写 R0（例如 `ADD R0, R2, R3`）但 ALU 算出了非零值，若不加 `Rd != 0` 过滤，旁路会把错误非零结果转发给后续读 R0 的指令，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m118",
@@ -5593,7 +7432,22 @@
     "errorTags": [
       "双转发优先级判定"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "I2 在程序顺序中紧邻 I3 之前，覆盖了 I1 写入的 R1，因此 EX 冒险（EX/MEM→EX）优先级必须高于 MEM 冒险（MEM/WB→EX），故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m119",
@@ -5640,7 +7494,18 @@
     "errorTags": [
       "LW-SW旁路零停顿"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "I1 在 MEM 段末读出 R1，而 I2 在下一拍的 MEM 段才需要写入数据 R1，正好可通过 MEM/WB→MEM 旁路直接送达，无需气泡（0 气泡），故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m120",
@@ -5687,7 +7552,26 @@
     "errorTags": [
       "寄存器重命名消除假相关"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "WAR 和 WAW 仅仅是因为指令复用了同一个逻辑寄存器名而产生，并无真实数据流传递"
+        },
+        {
+          "title": "核心推演",
+          "detail": "寄存器重命名将其映射到不同物理寄存器，彻底消除假相关，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m121",
@@ -5734,7 +7618,18 @@
     "errorTags": [
       "气泡注入硬件动作"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "插入气泡的标准动作：冻结 PC 与 IF/ID 寄存器（使前两条指令停滞一拍），并把 ID/EX 的控制信号（RegWrite, MemWrite 等）清零变成无副作用的 NOP 向下游流走，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m122",
@@ -5781,7 +7676,18 @@
     "errorTags": [
       "功能部件结构冒险"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "两条指令无数据相关，纯粹因共享未流水化的浮点乘法器硬件资源而阻塞，属于典型的结构冒险，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m123",
@@ -5828,7 +7734,18 @@
     "errorTags": [
       "分支冲刷指令条数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分支指令处于 EX 段（第 3 拍）末才确定跳转，此时已有 2 条后续顺序指令分别进入了 ID 段（第 2 条）和 IF 段（第 3 条），因此必须冲刷这 2 条指令（惩罚 2 拍），故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m124",
@@ -5875,7 +7792,18 @@
     "errorTags": [
       "ID段分支判断惩罚"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分支在 ID 段（第 2 拍）末确定结果时，仅紧随其后的 1 条顺序指令进入了 IF 段，故仅需冲刷 1 条指令，惩罚降至 1 个周期，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m125",
@@ -5922,7 +7850,26 @@
     "errorTags": [
       "分支延迟槽填充原则"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "从分支之前调度一条与分支判断无关的指令填入延迟槽是最安全且无论跳与不跳都有效的最优策略"
+        },
+        {
+          "title": "核心推演",
+          "detail": "找不到时才考虑从目标处/顺序处谨慎调度或填 NOP，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m126",
@@ -5969,7 +7916,30 @@
     "errorTags": [
       "1位分支预测器缺陷"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "1 位预测器只要错一次就立刻翻转状态：第 10 次退出循环时（NT）误判一次并改为预测 NT"
+        },
+        {
+          "title": "核心推演",
+          "detail": "下一轮外层重新进入内层循环的第 1 次迭代（T）又会误判一次再翻回 T"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故每轮内层循环必错 2 次，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m127",
@@ -6016,7 +7986,26 @@
     "errorTags": [
       "2位饱和计数器状态机"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "2 位饱和计数器在循环体中稳定处于强跳（11），退出循环那一次（NT）仅退到弱跳（10），仍预测跳"
+        },
+        {
+          "title": "核心推演",
+          "detail": "下次重进循环第 1 次（T）立刻命中并回到强跳（11），每轮内层循环仅错 1 次，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m128",
@@ -6064,7 +8053,38 @@
     "errorTags": [
       "2位预测器状态追踪"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逐次追踪：①初态 10 预测 T，实际 N（错）→01"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②01 预测 N，实际 N（中）→00"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③00 预测 N，实际 T（错）→01"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④01 预测 N，实际 T（错）→10"
+        },
+        {
+          "title": "得出结论",
+          "detail": "⑤10 预测 T，实际 T（中）→11"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m129",
@@ -6111,7 +8131,18 @@
     "errorTags": [
       "BTB零气泡跳转原理"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "BTB 类似于存放 `<分支PC, 目标PC, 预测位>` 的高速缓存，在 IF 段即可命中并直接将目标 PC 送给下拍取指，若预测正确可实现 0 拍分支延迟，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m130",
@@ -6158,7 +8189,22 @@
     "errorTags": [
       "BTFN静态预测原理"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "循环回边通常是向低地址跳且绝大多数次都成立（Taken），而前向分支多为 if-else 或错误检查，因此 BTFN 静态启发式在循环密集程序中命中率较高，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m131",
@@ -6206,7 +8252,26 @@
     "errorTags": [
       "分支惩罚期望计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "85% 准确率时平均分支惩罚 = (1-0.85)×12 = 1.8 拍"
+        },
+        {
+          "title": "核心推演",
+          "detail": "95% 时 = (1-0.95)×12 = 0.6 拍"
+        },
+        {
+          "title": "关键计算",
+          "detail": "减少了 1.8 - 0.6 = 1.2 拍，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m132",
@@ -6253,7 +8318,22 @@
     "errorTags": [
       "无条件跳转控制冒险"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无 BTB 时，IF 段取到 `J target` 时还不知道它是跳转指令，下拍会默认顺序取 PC+4"
+        },
+        {
+          "title": "核心推演",
+          "detail": "直到 `J` 在 ID 段译码出跳转目标后，必须冲刷掉已取入的 PC+4 指令，仍有 1 拍控制冒险，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m133",
@@ -6300,7 +8380,22 @@
     "errorTags": [
       "超标量与超流水线/VLIW区分"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "超标量依靠硬件动态调度与多套并行流水线/功能部件，每时钟周期发射多条指令（多发射），使 CPI < 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "静态打包属于 VLIW，切深段属于超流水线，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m134",
@@ -6347,7 +8442,22 @@
     "errorTags": [
       "超流水线与超标量对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "超流水线主打「时间细化」（加深级数、缩短周期，单发射 CPI≥1）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "超标量主打「空间复制」（多发射并行，CPI 可小于 1），现代 CPU 通常两者结合，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m135",
@@ -6394,7 +8504,26 @@
     "errorTags": [
       "ROB与精确异常关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "ROB 按程序原始顺序记录所有在飞指令，仅当队头指令无异常且已执行完毕时才正式更新架构寄存器/主存"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若前面指令发生异常或分支误预测，只需清空 ROB 中其后的所有推测条目，保证精确异常与正确恢复，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m136",
@@ -6441,7 +8570,18 @@
     "errorTags": [
       "流水线精确异常处理顺序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "精确异常要求「异常响应顺序与顺序非流水线机器完全一致」，即必须优先响应程序顺序中最靠前的指令（I1），并撤销 I1 之后所有指令的影响，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m137",
@@ -6488,7 +8628,22 @@
     "errorTags": [
       "VLIW静态调度特征"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "VLIW 由编译器在编译期静态打包无相关操作并插入 NOP 解决冒险，极大简化了硬件复杂度，但对编译器依赖极强且不同硬件宽度间二进制不兼容，故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m138",
@@ -6535,7 +8690,22 @@
     "errorTags": [
       "SMT共享与私有资源"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SMT 让多个硬件线程共享同一核心内的执行部件（ALU/FPU）、发射宽度与 Cache，只需为每个线程独立维护一份架构状态（PC、寄存器、状态字等），即可在同一拍填补空闲发射槽，故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m139",
@@ -6582,7 +8752,22 @@
     "errorTags": [
       "多核Cache一致性MESI"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "多核私有 Cache 缓存同一共享主存块时，写入会导致副本不一致，即 Cache Coherence 问题"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对称多核常用监听式 MESI 协议（写失效/写更新）维护一致性，故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-m140",
@@ -6629,7 +8814,22 @@
     "errorTags": [
       "SIMD数据级并行场景"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SIMD 一条指令同时对宽向量寄存器中的多个独立数据元素执行相同运算，最擅长规则的数据级并行（DLP）任务如矩阵乘、图像处理和 AI 推理，故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c01",
@@ -6687,7 +8887,38 @@
       "扩展操作码前缀划分",
       "容量边界推导"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）4 位高段共 16 个编码：三地址用 14 个，剩 16-14=2 个扩展前缀"
+        },
+        {
+          "title": "核心推演",
+          "detail": "二地址可用 2×16=32 个，用去 28 个，剩 4 个扩展前缀"
+        },
+        {
+          "title": "关键计算",
+          "detail": "一地址可用 4×16=64 个，用去 60 个，剩 4 个扩展前缀"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "零地址最多可得 4×16=64 条"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）一种合法前缀码划分："
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c02",
@@ -6751,7 +8982,34 @@
       "相对寻址双字PC增量",
       "复合寻址访存次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "双字长指令存放在 1000H、1001H，按字编址，故取指需访存 2 次，取指完成后 PC = 1002H"
+        },
+        {
+          "title": "核心推演",
+          "detail": "形式地址 A = FFF8H = -8"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（1）相对寻址：EA = (PC) + A = 1002H + (-8) = 0FFAH，操作数 = M[0FFAH] = 1234H"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "取指 2 次 + 取数 1 次 = 共 3 次访存"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）变址寻址：EA = (R1) + A = 2000H + (-8) = 1FF8H，操作数 = M[1FF8H] = 4000H"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c03",
@@ -6809,7 +9067,36 @@
       "分支偏移左移2位",
       "伪直接寻址256MB边界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）取指后 PC+4 = 0x0040100C"
+        },
+        {
+          "title": "核心推演",
+          "detail": "imm = 0xFFFC = -4（字），左移 2 位得字节偏移 -16（-0x10）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "目标地址 = 0x0040100C - 0x10 = 0x00400FFC"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）16 位补码范围为 -2^15 ~ 2^15 - 1（即 -32768 ~ +32767 条指令），每条指令 4 字节，故相对于 PC+4 的跳转范围为 -131072 B（-128 KB）到 +131068 B（+128 KB - 4 B）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）PC+4 = 0x20000104，高 4 位为 0010B（0x2）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c04",
@@ -6867,7 +9154,69 @@
       "汇编逆向还原",
       "有符号与无符号跳转混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 基址加比例变址寻址，EA = 0x00403000 + 3×4 = 0x0040300C。",
+        "(2) 累加所有 arr[i] > 0 的元素之和；jge/jle 为带符号整数比较。",
+        "(3) eax 依次为 5, 5, 5, 13（返回 13）；jae 按无符号比较会把 n=-1 视作 2^32-1，导致严重数组越界访问。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）`[edx + esi*4]` 是基址加比例变址寻址，EA = (edx) + (esi)×4",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 edx=0x00403000、esi=3 时，EA = 0x00403000 + 12 = 0x0040300C",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）`jge`（Jump if Greater or Equal，SF=OF）和 `jle`（Jump if Less or Equal，ZF=1 或 SF≠OF）均为带符号整数条件跳转",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "等价 C 代码：",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "int sum_pos(int *arr, int n) {",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c05",
@@ -6925,7 +9274,69 @@
       "栈帧地址偏移计算",
       "CALL返回地址计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 0xBFFFE01C: 20; 0xBFFFE018: 10; 0xBFFFE014: 0x0040110F; 0xBFFFE010: 0xBFFFE040; 0xBFFFE00C & 0xBFFFE008: 局部空间。",
+        "(2) EBP=0xBFFFE010, ESP=0xBFFFE008, 返回地址=0x0040110F。",
+        "(3) EAX=-10 (0xFFFFFFF6), EBP=0xBFFFE040, ESP=0xBFFFE020。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）初始 ESP = 0xBFFFE020：",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "- `push 20`：ESP→0xBFFFE01C，M[0xBFFFE01C] = 20",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- `push 10`：ESP→0xBFFFE018，M[0xBFFFE018] = 10",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- `call calc`：返回地址为 call 下条指令地址 0x0040110A + 5 = 0x0040110F，ESP→0xBFFFE014，M[0xBFFFE014] = 0x0040110F",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- `push ebp`：ESP→0xBFFFE010，M[0xBFFFE010] = 0xBFFFE040（旧 EBP）",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c06",
@@ -6983,7 +9394,34 @@
       "指令字段分配",
       "6位补码相对寻址边界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）16 种操作码需 ⌈log2(16)⌉=4 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "6 种寻址方式需 ⌈log2(6)⌉=3 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "8 个通用寄存器需 log2(8)=3 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "形式地址 D = 16 - 4 - 3 - 3 = 6 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）16 位指令占 2 字节，取指后 PC = 0x2000 + 2 = 0x2002"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c07",
@@ -7040,7 +9478,34 @@
       "MIPS指标误用",
       "CPU性能公式计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）CPU 时间 = (IC × CPI) / f："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- M1：T1 = (6.0×10^8 × 3.0) / (1.5×10^9) = 1.2 s"
+        },
+        {
+          "title": "关键计算",
+          "detail": "MIPS1 = f / (CPI×10^6) = 1500 / 3.0 = 500 MIPS"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- M2：实际 CPI2 = 1.0 + 0.25 = 1.25"
+        },
+        {
+          "title": "得出结论",
+          "detail": "T2 = (9.0×10^8 × 1.25) / (2.5×10^9) = 0.45 s"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c08",
@@ -7099,7 +9564,36 @@
       "结构体数组比例变址",
       "大小端字节组合"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）id 占偏移 0..1（2B），填充 2B（偏移 2..3），score 占偏移 4..7（4B），故 `sizeof(struct Node) = 8 B`"
+        },
+        {
+          "title": "核心推演",
+          "detail": "`a[2].score` 地址 = 0x00405000 + 2×8 + 4 = 0x00405014"
+        },
+        {
+          "title": "关键计算",
+          "detail": "汇编指令：`mov eax, [ebx + esi*8 + 4]`"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）`a[2]` 位于 0x00405010..0x00405017"
+        },
+        {
+          "title": "得出结论",
+          "detail": "小端模式下：`a[2].id` 取 0x10(01)、0x11(00) 组合成 0x0001 = 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c09",
@@ -7156,7 +9650,34 @@
       "单总线微操作并行优化",
       "总线冲突检查"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）取指周期（3 拍）："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- T1: `PCout, MARin, Read, Select4, Add, Zin`（PC 送 MAR 启动读，同时算 PC+4 存 Z）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- T2: `Zout, PCin, WMFC`（更新 PC 并等待主存读出指令入 MDR）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- T3: `MDRout, IRin`（指令送 IR 译码）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）执行周期（最少 4 拍，利用等待主存期间并行装入 Y）："
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c10",
@@ -7220,7 +9741,34 @@
       "字段编码NOP计数",
       "CM字数2的幂取整"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）各互斥组加 1 个 NOP 编码后位数："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 3+1=4 → 2 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "6+1=7 → 3 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "12+1=13 → 4 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "15+1=16 → 4 位"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c11",
@@ -7278,7 +9826,34 @@
       "多周期不一定比单周期快",
       "加权CPI计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）单周期 CPU 时钟周期须容纳最慢指令 Load（IF+ID+EX+MEM+WB）：T_single = 200 + 100 + 150 + 200 + 80 = 730 ps，最高主频 f = 1/730ps ≈ 1.37 GHz，每条指令耗时 730 ps"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）多周期 CPU 统一时钟周期取最慢单步：T_multi = max(200, 100, 150, 200, 80) = 200 ps（主频 5 GHz）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "加权平均 CPI = 0.45×4 + 0.25×5 + 0.15×4 + 0.15×3 = 1.80 + 1.25 + 0.60 + 0.45 = 4.10"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "平均每条指令执行时间 = 4.10 × 200 ps = 820 ps"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）可见本例中非流水多周期 CPU（820 ps）反而比单周期 CPU（730 ps）慢，单周期相对多周期加速比为 820/730 ≈ 1.12 倍（原因在于 ID 100ps、WB 80ps 被强制拉长到了 200ps）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c12",
@@ -7349,7 +9924,34 @@
     "errorTags": [
       "硬布线逻辑表达式遗漏项"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）汇总各控制信号出现条件："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- `MARin` 出现在 FE·T0、EX·LOAD·T0、EX·STORE·T0、INT·T0，化简得：`MARin = T0·(FE + EX·(LOAD + STORE) + INT)`"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- `PCout` 出现在 FE·T0 与 INT·T1，得：`PCout = FE·T0 + INT·T1`"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- `PCin` 出现在 EX·JMP·T0 与 INT·T2（以及若自增通过 PCin 写回则为 FE·T1），得：`PCin = EX·JMP·T0 + INT·T2`（含自增写回则 `+ FE·T1`）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）关中断（ClearIF）是为了防止在保存断点 PC 和装入中断向量入口的原子过程中响应新的中断请求，避免断点丢失或栈破坏"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c13",
@@ -7413,7 +10015,34 @@
     "errorTags": [
       "MDR宽度与机器字长混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）1 GB = 2^30 B（按字节编址）→ PC = 30 位、MAR = 30 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "指令定长 32 位 → IR = 32 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "外部数据总线宽 64 位（一次访存传 64 位）→ MDR = 64 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "32 个通用寄存器编号需 log2(32) = 5 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "其中 IR、MAR、MDR 对汇编程序员透明不可见，PC 与通用寄存器可见"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c14",
@@ -7469,7 +10098,34 @@
     "errorTags": [
       "微指令串并行时间计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）将下址字段 42H（0100 0010B）的最低位与条件 `!ZF` 做逻辑「或」：当 ZF=1 时最低位仍为 0 → 42H"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 ZF=0 时最低位变 1 → 43H"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- ZF=1（不跳）：00H → 01H → 02H → 40H → 42H（共 5 条微指令）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- ZF=0（跳转）：00H → 01H → 02H → 40H → 43H → 44H（共 6 条微指令）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）ZF=0 共 6 条微指令："
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c15",
@@ -7531,7 +10187,34 @@
     "errorTags": [
       "单总线微操作排错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）错误诊断："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 指令 A：单总线同一节拍只允许一个源寄存器输出"
+        },
+        {
+          "title": "关键计算",
+          "detail": "`R1out` 与 `R2out` 同拍有效发生内部总线冲突，且未先将第一个操作数锁存入暂存器 Y"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 指令 B：主存读操作远慢于 CPU 节拍，T1 发出 Read 后未等待主存完成信号 `WMFC`，T2 直接 `MDRout` 会读出无效的旧数据"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 指令 C：语义为将 R5 的值写入 R6 所指内存单元，R6 是地址应送 MAR，R5 是数据应送 MDR，原序列正好写反"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c16",
@@ -7588,7 +10271,34 @@
       "流水线加速比含锁存器",
       "瓶颈段转移"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）瓶颈段 EX = 240 ps，故 T1 = 240 + 20 = 260 ps"
+        },
+        {
+          "title": "核心推演",
+          "detail": "50 条指令总拍数 = 5 + 50 - 1 = 54 拍，总耗时 = 54 × 260 = 14040 ps = 14.04 ns"
+        },
+        {
+          "title": "关键计算",
+          "detail": "实际吞吐率 = 50 / (14.04×10^-9 s) ≈ 3.561×10^9 条/秒 = 3561 MIPS"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "效率 E = 50 / 54 ≈ 92.59%"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）非流水单指令耗时 = 160+110+240+180+90 = 780 ps，50 条耗时 50×780 = 39000 ps"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c17",
@@ -7646,7 +10356,34 @@
       "流水线时空图追踪",
       "有/无转发总拍数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）全部 RAW 数据相关："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- I1 写 R1 → I2 读 R1、I3 读 R1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- I2 写 R3 → I3 读 R3、I5 读 R3"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- I3 写 R5 → I4 读 R5"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）无转发（寄存器前半拍写、后半拍读，相距 3 拍即可同拍读）："
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c18",
@@ -7703,7 +10440,34 @@
     "errorTags": [
       "静态调度违背数据依赖"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）第 1 条 `LW R1` 与第 3 条 `ADD` 之间隔了第 2 条 `LW R2`，不构成 Load-Use"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但第 2 条 `LW R2` 紧邻第 3 条 `ADD` 使用 R2（1 拍气泡），第 6 条 `LW R5` 紧邻第 7 条 `SUB` 使用 R5（1 拍气泡）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "共 2 处 Load-Use，总周期 = (5+8-1) + 2 = 14 拍"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）一种合法无气泡重排方案（把 `LW R4` 移至 `ADD` 之前，把 `SW R3` 移至 `SUB` 之前）："
+        },
+        {
+          "title": "得出结论",
+          "detail": "1: `LW  R1, 0(R0)`"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c19",
@@ -7760,7 +10524,34 @@
       "1位预测器首轮误判边界",
       "2位状态机翻转条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）逐次追踪（初始 01）："
+        },
+        {
+          "title": "核心推演",
+          "detail": "1. 态 01→预 N，实 T（错）→10"
+        },
+        {
+          "title": "关键计算",
+          "detail": "2. 态 10→预 T，实 T（中）→11"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "3. 态 11→预 T，实 N（错）→10"
+        },
+        {
+          "title": "得出结论",
+          "detail": "4. 态 10→预 T，实 T（中）→11"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c20",
@@ -7826,7 +10617,34 @@
       "遗漏Store指令D-Cache访问",
       "仅比CPI忽略主频下降"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）逐项计算每指令停顿周期："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- Load-Use 停顿 = 0.25 × 0.30 × 1 = 0.075"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 控制冒险停顿 = 0.20 × 0.60 × 2 = 0.240"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- I-Cache 缺失停顿（每条指令均取指）= 1 × (1-0.98) × 20 = 0.400"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- D-Cache 缺失停顿（Load+Store 共占 40%）= 0.40 × (1-0.95) × 20 = 0.400"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c21",
@@ -7883,7 +10701,34 @@
       "寄存器重命名映射追踪",
       "精确异常ROB机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）假相关分析："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- WAW（输出相关）：I1 写 R1，I4 也写 R1 → (I1, I4) 关于 R1 的 WAW"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- WAR（反相关）：I1/I2 读 R2 而 I3 写 R2 → (I1, I3)、(I2, I3) 关于 R2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "I1/I3/I4 读 R3 而 I5 写 R3 → (I1, I5)、(I3, I5)、(I4, I5) 关于 R3"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）依次为每次目的寄存器写分配新物理寄存器（注：5 次写共需 5 个空闲寄存器，记第 5 个为 P9）："
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c22",
@@ -7940,7 +10785,34 @@
       "并发异常优先级",
       "分支延迟槽数据相关"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）精确异常要求按原始程序顺序响应最靠前的异常指令：I1 比 I2、I3、I4 更早进入流水线，因此处理器优先响应 I1 的数据访存缺页异常，将 I1 的 PC 存入异常程序计数器（EPC），禁止 I1 及之后的 I2、I3、I4 写回寄存器或主存并将它们全部冲刷（Flush），转入操作系统缺页处理程序"
+        },
+        {
+          "title": "核心推演",
+          "detail": "待 I1 缺页修复后从 I1 重新执行"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）因为后面指令的异常（如 IF/ID 段）可能在时钟时间上早于前面指令的异常（如 MEM 段）被检测到，若立刻响应会破坏异常顺序"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "此外，若前面的指令是条件分支并跳转，后面的指令本就不该执行，随流水线传递异常标志至统一提交点检查可彻底避免误报"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）应将 `SUB R4, R5, R6` 调入 `BEQ` 之后的分支延迟槽（它与 `BEQ` 比较的 `R1`、`R0` 均无数据相关，无论跳与不跳都要执行）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b3-c23",
@@ -7998,6 +10870,33 @@
       "MESI初次读取E与S混淆",
       "SMT私有资源识别"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）由于该双发射架构每拍仅限 1 条 ALU + 1 条 Load/Store，4 条纯 ALU 指令无法在同一拍内两两配对，每拍最多发射 1 条，至少需要 4 个周期（实际 IPC = 1 < 2），受限于非对称发射槽的结构约束"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）开启 SMT 后，Core 0 在同一时钟周期内可从 T1 发射 1 条 ALU 指令、同时从 T2 发射 1 条 Load/Store 指令，刚好填满两个异构发射槽，使核内 IPC 逼近 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "SMT 需为每个硬件线程独立复制一套架构状态：PC、通用寄存器堆、PSW/标志寄存器及页表基址等，而 ALU、访存部件与 Cache 则由两线程共享"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（3）MESI 状态迁移："
+        },
+        {
+          "title": "得出结论",
+          "detail": "- ① Core 0 读 X：仅 Core 0 缓存副本且与主存一致 → Core 0 = E（独占），Core 1 = I（无效）"
+        }
+      ]
+    }
   }
 ]

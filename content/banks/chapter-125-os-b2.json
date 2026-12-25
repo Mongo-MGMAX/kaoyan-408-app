@@ -45,7 +45,30 @@
       "并发与并行混淆",
       "并发与共享关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "并发（宏观同时、微观交替）和共享（互斥共享与同时共享）是操作系统最基本的两个特征，二者互为存在条件：若无并发（单道程序），资源独占无需共享"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若无共享（如内存和 I/O 设备不能被多道程序共享），并发执行便无从谈起"
+        },
+        {
+          "title": "关键计算",
+          "detail": "互斥共享是指一段时间内只允许一个进程访问临界资源（如打印机），用完后其他进程可继续访问，并非永久独占"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "同一物理时刻同时执行称为并行而非并发"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m002",
@@ -92,7 +115,22 @@
     "errorTags": [
       "时分复用与空分复用混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "虚拟处理器通过多道程序分时轮流使用同一物理 CPU，属于时分复用技术"
+        },
+        {
+          "title": "核心推演",
+          "detail": "虚拟存储器（如请求分页/分段）将物理内存与外存空间逻辑化映射，本质上利用空分复用（辅以时分换入换出，408 教材明确将虚拟存储器归为空分复用典型代表，将虚拟处理器和虚拟设备归为时分复用）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m003",
@@ -139,7 +177,22 @@
     "errorTags": [
       "异步性与同步互斥机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "异步性是多道程序并发争用资源的必然结果"
+        },
+        {
+          "title": "核心推演",
+          "detail": "操作系统不能通过禁止并发或禁止中断来消除异步性，而是通过提供信号量、互斥锁、管程等同步与互斥机制，保证只要运行环境与输入相同，无论各进程相对推进速度如何，最终计算结果均确定可再现"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m004",
@@ -186,7 +239,18 @@
     "errorTags": [
       "分时与实时系统目标混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分时系统的核心目标是及时交互与公平性（多用户共享），批处理系统追求高吞吐量与高资源利用率，而硬实时系统（如航空飞控、工业安全控制）的首要目标是「严格截止时间内的确定性响应」与高可靠性，错过截止时间将导致严重事故"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m005",
@@ -233,7 +297,26 @@
     "errorTags": [
       "访管指令误判为特权指令"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 经典陷阱：访管指令（TRAP/SYSCALL/INT n）是用户程序主动请求系统服务而执行的，必须属于「非特权指令」，排除 B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "条件跳转与 PUSH 属于普通非特权指令，排除 C、D"
+        },
+        {
+          "title": "关键计算",
+          "detail": "置时钟、关中断、修改页表基址寄存器直接影响系统全局状态与地址隔离，全部属于特权指令"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m006",
@@ -280,7 +363,22 @@
     "errorTags": [
       "库函数与系统调用混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CPU 从用户态进入内核态的唯一途径是通过「中断或异常」（包括外中断如时钟/I/O 中断，以及内中断/异常如系统调用自陷、缺页、除零、越权等）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "C 标准库中的纯计算函数如 strlen()、strcpy() 仅在用户空间执行普通函数调用，不涉及内核服务，不会引发态切换"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m007",
@@ -327,7 +425,22 @@
     "errorTags": [
       "双向态切换机制混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "用户态→内核态：当发生中断或异常时，由 CPU 硬件自动完成（保存断点 PC/PSW、置 PSW 为内核态、查中断向量表跳转）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "内核态→用户态：内核处理完毕后，执行特权返回指令（如 x86 的 IRET/SYSRET），将 PSW 恢复为用户态并弹出断点 PC"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m008",
@@ -374,7 +487,26 @@
     "errorTags": [
       "故障自陷终止断点混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "异常（内中断）分为三类：①故障（Fault）：潜在可恢复错误（如缺页、保护违例），修复后返回「触发异常的当前指令」重新执行"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②自陷（Trap）：有意识安排的陷入（如系统调用、调试断点），处理后返回「下一条指令」"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③终止（Abort）：不可恢复致命硬件错误（如总线奇偶校验错），直接终止进程"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m009",
@@ -422,7 +554,30 @@
       "时钟中断归类错误",
       "异常不可屏蔽"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "外中断（如时钟中断、键盘/磁盘 I/O 中断）由 CPU 外部事件异步触发，与当前执行指令无关，CPU 在指令周期末尾检测 INTR 引脚"
+        },
+        {
+          "title": "核心推演",
+          "detail": "内中断（异常）由当前指令执行直接引发，且不可被 IF 位屏蔽（排除 B）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "时钟中断来自外部定时器芯片，属外中断（排除 C）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "所有中断/异常处理程序均运行在内核态（排除 D）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m010",
@@ -469,7 +624,22 @@
     "errorTags": [
       "硬件保存与软件保存现场混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断隐指令（硬件自动完成）的核心三件事：关中断（防止保护现场时被嵌套打断）、保存断点 PC 和 PSW（压入内核栈）、识别中断源并查中断向量表将 ISR 入口装入 PC"
+        },
+        {
+          "title": "核心推演",
+          "detail": "保存通用寄存器、修改 PCB 和调度均由后续软件中断服务程序负责"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m011",
@@ -516,7 +686,18 @@
     "errorTags": [
       "库函数缓冲与系统调用触发时机"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由于 C 标准库为 stdout 维护了用户态缓冲区（行缓冲或全缓冲），若调用 printf(\"abc\") 未包含换行符且缓冲区未满，数据仅写入用户态缓冲区，本次调用「不会」触发 write() 系统调用，也就不会发生态切换！A、B、C 均正确"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m012",
@@ -563,7 +744,30 @@
     "errorTags": [
       "系统调用传参方式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "系统调用常见的三种传参方式：①寄存器传参（最快，x86-64 使用 rax 存调用号，rdi/rsi/rdx/r10/r8/r9 传前 6 个参数）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②内存参数块/表传参（将块首地址放入寄存器）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③堆栈传参"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "用户进程无权直接写内核全局变量，排除 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m013",
@@ -610,7 +814,26 @@
     "errorTags": [
       "微内核优缺点混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "微内核仅保留与硬件紧密相关的核心功能（进程通信 IPC、低级调度、基本中断处理、极简内存映射），将驱动与文件系统移到用户态"
+        },
+        {
+          "title": "核心推演",
+          "detail": "优点是高可靠性（驱动崩溃不拖垮内核）、高可扩展性"
+        },
+        {
+          "title": "关键计算",
+          "detail": "缺点是服务请求需经多次「用户态↔内核态切换」与消息传递，性能开销较大"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m014",
@@ -657,7 +880,22 @@
     "errorTags": [
       "微内核驻留模块界定"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "微内核的核心准则是「策略与机制分离」，只将最底层、必须直接操作硬件或支撑各用户服务器协作的机制留在内核：即底层中断处理、基本 IPC 机制、底层调度与页表切换"
+        },
+        {
+          "title": "核心推演",
+          "detail": "文件系统、网络协议栈和图形服务均可作为用户态服务进程实现"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m015",
@@ -704,7 +942,22 @@
     "errorTags": [
       "分层结构优缺点"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "严格分层结构将系统划分为单向依赖的若干层次，便于自底向上逐层调试与维护"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但其致命难题在于操作系统核心模块之间存在天然相互依赖（如进程调度依赖虚拟内存，虚拟内存换页又依赖磁盘驱动与进程调度），很难划出无环的严格层次，且跨多层调用效率低"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m016",
@@ -752,7 +1005,30 @@
       "引导顺序混淆",
       "MBR与PBR次序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "传统 PC 启动链（408 必考）：①CPU 加电复位，PC 指向 ROM 中的 BIOS 入口执行加电自检（POST）与硬件初始化"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②BIOS 将启动磁盘的 0 号扇区（MBR，含磁盘引导程序与分区表）读入内存"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③MBR 解析分区表找到活动分区，加载该分区的引导记录（PBR/VBR）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④PBR 定位并加载操作系统内核镜像至内存完成初始化"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m017",
@@ -799,7 +1075,30 @@
     "errorTags": [
       "MBR与BIOS存储介质混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MBR 位于整块物理硬盘的第一个扇区（512 B），包含 446 B 引导代码、64 B 分区表（最多 4 个主分区项）和 2 B 结束标志 0x55AA"
+        },
+        {
+          "title": "核心推演",
+          "detail": "它太小，不可能存放完整内核（排除 B）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "它存于磁盘而非主板 ROM（排除 C）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "每个分区首扇区存放的是 PBR/VBR 而非 MBR（排除 D）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m018",
@@ -846,7 +1145,26 @@
     "errorTags": [
       "Type1与Type2虚拟机混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Type-1 VMM（如 VMware ESXi、Xen）直接安装在裸机硬件上，充当轻量级特权层直接调度物理资源，故性能高、开销小，且支持异构 Guest OS"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Type-2 VMM（如 VMware Workstation、VirtualBox）运行在 Host OS 之上，需经 Host OS 间接访问硬件，开销更大"
+        },
+        {
+          "title": "关键计算",
+          "detail": "无论哪类，Guest OS 都不能直接执行真实物理特权指令"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m019",
@@ -893,7 +1211,18 @@
     "errorTags": [
       "陷入模拟机制理解不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "经典虚拟化核心机制为「陷入-模拟（Trap-and-Emulate）」：Guest OS 处于非最高特权级，执行特权指令时触发硬件陷入至 VMM，VMM 截获后在自身维护的虚拟硬件状态中模拟执行结果，再恢复 Guest OS 继续运行，既保障隔离安全又对 Guest OS 透明"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m020",
@@ -940,7 +1269,30 @@
     "errorTags": [
       "用户接口与程序接口混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "操作系统提供两大类接口：①用户接口（命令接口：联机/脱机"
+        },
+        {
+          "title": "核心推演",
+          "detail": "图形接口 GUI，面向终端用户操作）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②程序接口（系统调用，面向应用程序开发者）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "GUI 属于用户接口而非程序接口，更不是供编译器在编译期调用的"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m021",
@@ -987,7 +1339,22 @@
     "errorTags": [
       "多道批处理核心动机"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单道批处理内存中仅驻留一道作业，当该作业发起磁盘/磁带 I/O 请求时，高速 CPU 只能空等"
+        },
+        {
+          "title": "核心推演",
+          "detail": "多道批处理在内存中同时驻留多道作业，借助中断与 DMA/通道技术，一道作业等待 I/O 时 CPU 立即切换执行另一道作业，大幅提升 CPU 与系统资源利用率"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m022",
@@ -1034,7 +1401,26 @@
     "errorTags": [
       "LKM运行特权级误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "可加载内核模块（LKM）结合了宏内核高性能与微内核部分可扩展性：运行时动态 insmod/rmmod，无需重编译重启"
+        },
+        {
+          "title": "核心推演",
+          "detail": "模块载入后直接位于内核地址空间、直接函数调用无 IPC 开销"
+        },
+        {
+          "title": "关键计算",
+          "detail": "但由于仍共享内核地址空间，模块内严重 Bug（如空指针解引用）仍可能引发内核崩溃（Kernel Panic）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m023",
@@ -1082,7 +1468,26 @@
     "errorTags": [
       "内核栈隔离作用"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若内核直接使用用户栈保存断点与局部变量，恶意程序可预先把用户栈指针 SP 指向非法地址或内核敏感区域，导致内核崩溃或越权"
+        },
+        {
+          "title": "核心推演",
+          "detail": "且用户栈可能触发缺页或溢出"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此进入内核态时硬件自动切换到受保护的内核栈（TSS 中记录的 ESP0/RSP0）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m024",
@@ -1130,7 +1535,30 @@
     "errorTags": [
       "缺页返回断点误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "缺页异常发生时：Ⅰ 硬件自动切入内核态执行缺页处理程序"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Ⅱ 因需从慢速磁盘调页，当前进程主动阻塞让出 CPU"
+        },
+        {
+          "title": "关键计算",
+          "detail": "Ⅲ 磁盘 DMA 传输结束发外中断，中断处理程序更新页表并唤醒该进程"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "Ⅳ 错误！缺页属于故障（Fault），恢复后必须「重新执行引发缺页的同一条 LOAD 指令」，不能跳过"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m025",
@@ -1177,7 +1605,22 @@
     "errorTags": [
       "PCB与用户地址空间混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "PCB 常驻内核内存，保存进程描述信息（PID/UID）、控制与调度信息（状态、优先级、事件）、资源分配清单（页表基址、打开文件表）及处理机现场（PC、PSW、寄存器）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "用户局部变量存于用户栈，malloc 数据存于用户堆，均属于进程映像的数据/堆栈段而非 PCB"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m026",
@@ -1224,7 +1667,18 @@
     "errorTags": [
       "非法进程状态转换"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 必考铁律：不存在「阻塞态 → 运行态」的直接转换，也不存在「就绪态 → 阻塞态」的直接转换！阻塞态进程在等待的事件到达后，只能先被唤醒进入就绪队列（阻塞态 → 就绪态），再由处理机调度程序选中后才能进入运行态"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m027",
@@ -1271,7 +1725,18 @@
     "errorTags": [
       "就绪到阻塞逻辑误区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "进程进入阻塞态是「自身主动行为」（如执行 read() 系统调用、执行 P 操作资源不足），而只有处于运行态获得 CPU 的进程才在执行指令，就绪态进程根本没在 CPU 上执行，自然不可能自己发出阻塞请求"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m028",
@@ -1319,7 +1784,30 @@
     "errorTags": [
       "就绪态最大进程数边界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单核 CPU 最多同时有 1 个进程处于运行态"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当系统内所有进程都在等待 I/O 或事件时，阻塞态最多可达 n 个（此时 CPU 空闲，运行态为 0）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若存在至少 1 个非阻塞进程，操作系统必会调度其中 1 个运行，因此就绪态最多只有 n-1 个（其余 1 个在运行）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故三者最大值依次为 1、n-1、n"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m029",
@@ -1366,7 +1854,22 @@
     "errorTags": [
       "挂起态与阻塞态正交性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "「挂起」表示进程映像被调出至外存对换区，「阻塞」表示等待事件未发生，两个维度正交"
+        },
+        {
+          "title": "核心推演",
+          "detail": "阻塞挂起进程等待的事件完成后，阻塞原因消除但外存驻留状态不变，故转为「就绪挂起（静止就绪）」，后续由中级调度（内存调度）择机激活换入内存转为活动就绪"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m030",
@@ -1413,7 +1916,22 @@
     "errorTags": [
       "fork返回值混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "fork() 一次调用、两次返回：在父进程中返回子进程的 PID（>0），在子进程中返回 0（若失败在父进程返回 -1）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "子进程复制父进程上下文（含 PC），因此二者均从 fork() 之后的语句继续并发执行，谁先运行取决于调度器"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m031",
@@ -1461,7 +1979,52 @@
     "errorTags": [
       "fork进程树翻倍漏算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 连续 fork() 调用创建的进程总数计算",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每次执行 fork()，当前存在的每个进程都会分裂出 1 个新子进程，进程总数翻倍",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "初始 1 个进程，i=0 后变 2 个，i=1 后变 4 个，i=2 后变 8 个",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故总进程数 = 2^3 = 8 个，扣除初始父进程，新创建的子进程共 7 个",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m032",
@@ -1508,7 +2071,22 @@
     "errorTags": [
       "exec是否改变PID"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "exec 族函数并不创建新进程，因此「不改变 PID」，而是直接用新加载的可执行文件替换当前进程的代码段、数据段和堆栈段，并从新程序入口开始执行"
+        },
+        {
+          "title": "核心推演",
+          "detail": "A、B、C 均准确描述了 COW 和 exec 的机制"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m033",
@@ -1555,7 +2133,22 @@
     "errorTags": [
       "僵尸进程与孤儿进程混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "僵尸进程是「子先死、父未收尸」：子进程已释放内存与文件资源不再占用 CPU，仅内核 PCB 保留退出码等待父进程 wait() 回收，大量僵尸会耗尽 PID 表"
+        },
+        {
+          "title": "核心推演",
+          "detail": "孤儿进程是「父先死、子尚存」，会被 init/systemd（PID=1）自动收养并在退出时负责回收，并无危害"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m034",
@@ -1602,7 +2195,22 @@
     "errorTags": [
       "原语原子性实现机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "原语是内核中用于完成特定功能的短小原子程序段，执行过程一气呵成不允许被中断打断"
+        },
+        {
+          "title": "核心推演",
+          "detail": "单核系统中通过「关中断→执行原语→开中断」即可确保原子性（多核系统则需结合自旋锁）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m035",
@@ -1649,7 +2257,26 @@
     "errorTags": [
       "共享内存同步责任"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "共享内存一旦由内核映射建立完成，后续读写直接在用户态访存，无需陷入内核和数据拷贝，故速度最快"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但内核不保证读写互斥，必须由通信进程自行结合信号量/锁实现同步"
+        },
+        {
+          "title": "关键计算",
+          "detail": "同一物理页可映射到不同进程的不同虚拟地址（排除 D），且支持无亲缘进程（排除 B）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m036",
@@ -1696,7 +2323,22 @@
     "errorTags": [
       "管道流式消费特性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "管道是 FIFO 字节流，不支持随机定位（lseek），且数据一旦被读出即从环形缓冲区移除，无法重复读取"
+        },
+        {
+          "title": "核心推演",
+          "detail": "A、B、C 均为 408 教材强调的管道核心特性"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m037",
@@ -1743,7 +2385,26 @@
     "errorTags": [
       "直接与间接消息传递区分"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "直接通信中 send(P, msg) / receive(Q, msg) 需显式指定对方进程名，消息直接挂入接收进程的消息缓冲队列"
+        },
+        {
+          "title": "核心推演",
+          "detail": "间接通信引入中间实体「信箱（Mailbox）」，send(A, msg) / receive(A, msg) 实现发送者与接收者解耦，灵活支持多对一、一对多、多对多通信"
+        },
+        {
+          "title": "关键计算",
+          "detail": "消息传递均需通过内核系统调用完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m038",
@@ -1790,7 +2451,22 @@
     "errorTags": [
       "进程与线程基本单位混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "引入线程的初衷是将「资源拥有」与「执行调度」解耦：进程作为资源分配单位（拥有独立地址空间、代码/数据段、打开文件），线程作为独立调度与执行单位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "同一进程内线程共享地址空间与页表，因此同进程内线程切换无需更换页表基址和刷新 TLB，开销远小于进程切换"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m039",
@@ -1837,7 +2513,22 @@
     "errorTags": [
       "线程共享与私有资源混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同一进程内的多线程共享：代码段、全局变量与静态数据段、堆区、页表/地址空间、打开文件描述符、信号处理器等"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每个线程独享（保证独立执行流）：线程 ID、TCB、PC、寄存器现场、栈指针及各自独立的线程栈（存放各自函数调用帧和局部变量）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m040",
@@ -1884,7 +2575,30 @@
     "errorTags": [
       "ULT阻塞扩散问题"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在纯用户级线程（多对一）模型中，线程管理完全由用户态线程库完成，内核只看到一个单线程进程"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此：①一旦任一线程发起阻塞式系统调用，内核会阻塞整个进程，同进程其余所有线程全部停摆"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②无法利用多核 CPU 实现同一进程内多线程并行"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "优点则是用户态切换极快、无需切内核态"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m041",
@@ -1931,7 +2645,22 @@
     "errorTags": [
       "ULT与KLT优缺点对调"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "B、C、D 均为内核级线程（KLT）的优势"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而用户级线程（ULT）的核心优势在于：线程创建、销毁与切换全部在用户态由线程库完成，无需模式切换开销，且可定制灵活的用户级调度算法，甚至可在不支持线程的旧 OS 上运行"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m042",
@@ -1978,7 +2707,22 @@
     "errorTags": [
       "线程映射模型参数关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "一对一模型（如 Linux NPTL、Windows 线程）每个用户线程对应一个内核线程，并发能力强且支持多核并行，缺点是内核维护 TCB 开销大且线程切换需切内核态"
+        },
+        {
+          "title": "核心推演",
+          "detail": "多对多模型将 $m$ 个用户线程映射到 $n$ 个内核线程（通常 $m \\ge n$），折中两者优缺点"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m043",
@@ -2025,7 +2769,26 @@
     "errorTags": [
       "三级调度职责混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "三级调度分工：高级调度（作业调度）管「外存后备→内存就绪」，每个作业只调入一次、调出一次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "中级调度（内存调度）实质是虚拟存储的对换功能，负责在内存与外存对换区之间「挂起/激活」进程以提高内存利用率和吞吐量"
+        },
+        {
+          "title": "关键计算",
+          "detail": "低级调度（进程调度）管「就绪→运行」，执行频率最高"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m044",
@@ -2072,7 +2835,22 @@
     "errorTags": [
       "调度频率排序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "低级调度（进程/线程调度）负责决定哪个就绪进程获得 CPU，通常每隔几十毫秒甚至几毫秒就会触发一次，执行频率最高，且是所有多道操作系统最基本、必不可少的调度层次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "高级调度和中级调度在某些分时/嵌入式系统中可省略"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m045",
@@ -2119,7 +2897,22 @@
     "errorTags": [
       "模式切换与进程切换混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "模式切换仅在用户态与内核态之间转换（如一次简单 getpid() 系统调用或未耗尽时间片的时钟中断），返回后仍运行同一进程，无需更换 PCB/页表/TLB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而进程切换需要将当前进程上下文存入 PCB 并加载另一进程上下文与地址空间，开销显著高于单纯的模式切换"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m046",
@@ -2166,7 +2959,22 @@
     "errorTags": [
       "闲逛进程特性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "闲逛进程（如 Linux 的 swapper/idle，PID=0）是系统的兜底进程：优先级最低、永远不会请求资源而阻塞（若它阻塞了系统就没有可执行实体），通常执行低功耗 HLT 指令等待中断"
+        },
+        {
+          "title": "核心推演",
+          "detail": "D 选项说其会进入阻塞队列是错误的"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m047",
@@ -2213,7 +3021,22 @@
     "errorTags": [
       "普通临界区与内核临界区混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 经典易错点：不能切换的三大场景是「中断处理过程中」「操作系统内核程序临界区中」「原子操作（原语）过程中」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "注意：访问普通临界资源（如打印机）的用户态临界区「可以」被调度切换——只要不释放锁，其他进程想用打印机时会自己阻塞，不会破坏内核数据结构！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m048",
@@ -2261,7 +3084,18 @@
     "errorTags": [
       "多道CPU利用率公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "多道程序设计经典概率模型：设每道作业 I/O 等待占比为 p = 0.5，内存中共有 n = 3 道独立作业，则所有作业「同时」等待 I/O（导致 CPU 空闲）的概率为 p^n = 0.5^3 = 0.125，故 CPU 利用率 = 1 - 0.125 = 0.875 = 87.5%"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m049",
@@ -2309,7 +3143,26 @@
     "errorTags": [
       "周转时间与等待时间混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "完成时间 = 开始时间 + 服务时间 = 18 + 4 = 22 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "周转时间 T = 完成时间 - 到达时间 = 22 - 10 = 12 ms（其中等待时间 8 ms + 运行时间 4 ms）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "带权周转时间 W = 周转时间 / 服务时间 = 12 / 4 = 3.0（恒 ≥ 1）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m050",
@@ -2356,7 +3209,22 @@
     "errorTags": [
       "FCFS护航效应与饥饿混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FCFS 是非抢占算法，不存在饥饿（每个到达的作业有限时间内必能执行，排除 A）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但当一个长 CPU 作业霸占 CPU 时，所有短作业（特别是交互/I/O 密集型作业）都只能排在后面苦等，造成「护航效应」，使平均等待时间和平均带权周转时间急剧变差"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m051",
@@ -2404,7 +3272,34 @@
     "errorTags": [
       "非抢占SJF到达时刻判断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逐段推演非抢占 SJF：①t=0 只有 P1，执行 [0, 7)，完成=7，周转=7-0=7"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②t=7 时 P2(4)、P3(1)、P4(4) 均已到达，选最短的 P3 执行 [7, 8)，完成=8，周转=8-4=4"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③t=8 时 P2(4) 与 P4(4) 服务时间相同，按到达早先选 P2 执行 [8, 12)，完成=12，周转=12-2=10"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④最后执行 P4 [12, 16)，完成=16，周转=16-5=11"
+        },
+        {
+          "title": "得出结论",
+          "detail": "平均周转时间 = (7 + 4 + 10 + 11) / 4 = 32 / 4 = 8.0"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m052",
@@ -2452,7 +3347,34 @@
     "errorTags": [
       "SRTF抢占时刻与剩余时间跟踪"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逐刻推演 SRTF：①[0,1) P1 运行，剩 7"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②t=1 P2(4) 到，4 < 7 抢占！[1,5) P2 一直最短（t=2 P3 剩 9，t=3 P4 剩 5，均大于 P2 剩余），P2 于 t=5 完成，等待=5-1-4=0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③t=5 候选剩余：P1(7)、P3(9)、P4(5)，选 P4 运行 [5,10) 完成，等待=10-3-5=2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④t=10 选 P1(7) 运行 [10,17) 完成，等待=17-0-8=9"
+        },
+        {
+          "title": "得出结论",
+          "detail": "⑤t=17 选 P3(9) 运行 [17,26) 完成，等待=26-2-9=15"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m053",
@@ -2499,7 +3421,30 @@
     "errorTags": [
       "SJF最优性条件与饥饿"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 核心结论：当所有作业同时到达时，SJF 取得最小平均等待/周转时间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "动态到达时 SRTF 取得最小平均等待/周转时间（因此通常优于非抢占 SJF，排除 D）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "SJF 的两大缺陷：一是长作业可能被源源不断到达的短作业无限期推迟（饥饿，排除 B、C）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "二是实际运行时间难以精确预估"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m054",
@@ -2547,7 +3492,34 @@
     "errorTags": [
       "响应比公式漏加1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "响应比公式：R = (等待时间 + 要求服务时间) / 要求服务时间 = 1 + 等待时间 / 要求服务时间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在 t = 3 时：J2 等待 3-1=2，R(J2) = (2+6)/6 = 8/6 ≈ 1.33"
+        },
+        {
+          "title": "关键计算",
+          "detail": "J3 等待 3-2=1，R(J3) = (1+2)/2 = 1.50"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "因为 1.50 > 1.33，故调度 J3"
+        },
+        {
+          "title": "得出结论",
+          "detail": "常见误区是漏加 1（直接算 等待/服务）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m055",
@@ -2594,7 +3566,22 @@
     "errorTags": [
       "HRRN防饥饿原理"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在 HRRN 中，R = 1 + 等待时间 / 服务时间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "随着等待时间不断增长，长作业的响应比会线性「不断升高」，最终必然超过新来的短作业而获得 CPU，从而彻底避免了饥饿！C 选项说响应比无限降低且更易饥饿，完全说反了"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m056",
@@ -2641,7 +3628,22 @@
     "errorTags": [
       "RR时间片过大过小影响"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "时间片 q 过大时，每个进程都在一个时间片内直接运行完毕而不发生轮转，RR 退化为 FCFS，失去分时系统的快速交互响应性"
+        },
+        {
+          "title": "核心推演",
+          "detail": "反之，若 q 过小，上下文切换极其频繁，系统开销占比剧增，有效 CPU 利用率暴跌"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m057",
@@ -2689,7 +3691,34 @@
     "errorTags": [
       "RR不足时间片提前释放CPU"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按 q=2 轮转：①[0,2) P1(剩3)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②[2,4) P2(剩1)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③[4,6) P3(剩2)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④[6,8) P1(剩1)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "⑤[8,9) P2 仅需 1 ms 提前结束，于 9 ms 完成并立刻释放 CPU"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m058",
@@ -2736,7 +3765,22 @@
     "errorTags": [
       "老化技术防饥饿"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "老化（Aging）通过定期提升长时间等待进程的动态优先级，确保任何低优先级进程在等待足够长时间后都能成为高优先级并获得 CPU，彻底消除饥饿"
+        },
+        {
+          "title": "核心推演",
+          "detail": "SJF 本身对长作业也会产生饥饿，排除 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m059",
@@ -2783,7 +3827,22 @@
     "errorTags": [
       "IO密集型优先级原则"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "I/O 密集型进程每次占用 CPU 的时间极短，很快就会发起下一次 I/O 请求而让出 CPU"
+        },
+        {
+          "title": "核心推演",
+          "detail": "给它高优先级可以立刻启动慢速外设并行工作，既让用户交互响应敏捷，又让外设与 CPU 高度重叠运行，提升整体吞吐量"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m060",
@@ -2831,7 +3890,30 @@
     "errorTags": [
       "MLFQ时间片累加与队列降级"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "推演进程 P（10 ms）：①进入 Q1，执行 2 ms（剩 8 ms），时间片耗尽降级入 Q2"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②在 Q2 执行 4 ms（剩 4 ms），时间片耗尽降级入 Q3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③在 Q3 获得 8 ms 时间片，仅需执行 4 ms 即完成全部 10 ms 工作"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "共经历 3 次调度分配，最终在 Q3 完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m061",
@@ -2878,7 +3960,26 @@
     "errorTags": [
       "MLFQ饥饿误区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MLFQ 无需像 SJF 那样预知运行时间：短作业或频繁 I/O 阻塞的交互作业在耗尽高优先级短时间片前就结束或主动让出 CPU，保持高优先级"
+        },
+        {
+          "title": "核心推演",
+          "detail": "长计算作业逐级下沉到低优先级、大时间片队列减少切换开销"
+        },
+        {
+          "title": "关键计算",
+          "detail": "注意：基础版 MLFQ 若源源不断有短作业进入 Q1，底层 Q3 仍可能发生饥饿（需定期优先级提升解决），排除 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m062",
@@ -2926,7 +4027,34 @@
     "errorTags": [
       "优先数大小方向混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "注意优先数越小优先级越高（1 > 2 > 3）：①[0,2) P1 运行，剩 4"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②t=2 P2(优先数 1) 到，抢占 P1，[2,5) P2 运行完成（期间 t=3 P3 优先数 2 到达，不如 P2 高）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③t=5 候选 P3(2) 与 P1(3)，选 P3 运行 [5,9) 完成"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④t=9 恢复 P1 运行剩余 4 单位 [9,13) 完成"
+        },
+        {
+          "title": "得出结论",
+          "detail": "P1 周转=13-0=13，等待=13-6=7"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m063",
@@ -2974,7 +4102,26 @@
     "errorTags": [
       "EDF与RMS利用率界混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "对于独立周期任务且截止时间等于周期的单核系统，抢占式动态优先级算法 EDF 的可调度充要条件是总利用率 U = Σ(Ci/Pi) ≤ 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "本题 U = 4/10 + 8/15 = 12/30 + 16/30 = 28/30 = 14/15 ≈ 93.3% ≤ 1，故一定可调度！（注：0.828 是 2 个任务时静态速率单调 RMS 的充分条件界 2(2^(1/2)-1)，不是 EDF 的限制"
+        },
+        {
+          "title": "关键计算",
+          "detail": "）故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m064",
@@ -3022,7 +4169,22 @@
     "errorTags": [
       "优先级反转与死锁混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "这是著名的火星探路者号故障原因——「优先级反转」：高优先级任务 H 实际被中等优先级任务 M 拖延"
+        },
+        {
+          "title": "核心推演",
+          "detail": "解决机制是「优先级继承协议（Priority Inheritance）」：当 H 因等待 L 持有的锁而阻塞时，临时把 L 的优先级提升到与 H 相同，使 M 无法抢占 L，待 L 释放锁后再恢复原优先级"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m065",
@@ -3069,7 +4231,26 @@
     "errorTags": [
       "处理器亲和性Cache动机"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SMP 多核中每个核拥有私有 L1/L2 Cache 和 TLB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "进程若迁移到另一个核，原核缓存的热数据失效，新核需要重新从主存/L3 加载，性能大幅下降"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此调度器采用「处理器亲和性」尽量让进程留在原核运行，仅在核心负载严重不均时才通过推/拉迁移做负载均衡"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m066",
@@ -3116,7 +4297,26 @@
     "errorTags": [
       "推拉迁移方向混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "推迁移（Push Migration）：专门的内核定时检查各核负载，发现不均衡时主动把过载核的任务「推」给轻载/空闲核"
+        },
+        {
+          "title": "核心推演",
+          "detail": "拉迁移（Pull Migration）：空闲核发现自己队列空时，主动去繁忙核队列「拉」取等待任务"
+        },
+        {
+          "title": "关键计算",
+          "detail": "现代 OS（如 Linux）通常同时采用两种机制协同负载均衡"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m067",
@@ -3164,7 +4364,34 @@
     "errorTags": [
       "RR同刻入队顺序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "严格按同刻规则推演：①[0,3) P1 运行，剩 2"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②t=3 时刻 P2 到达先入队，随后 P1 时间片到期入队尾 → 就绪队列 [P2, P1]"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③[3,5) P2 运行 2 ms 于 t=5 率先完成！（期间 t=4 时 P3 到达入队尾 → 队列 [P1, P3]）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④[5,7) 队首 P1 运行剩余 2 ms 于 t=7 完成"
+        },
+        {
+          "title": "得出结论",
+          "detail": "⑤[7,9) P3 运行 2 ms 于 t=9 完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m068",
@@ -3211,7 +4438,22 @@
     "errorTags": [
       "调度算法饥饿属性记忆混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "不会饥饿的算法：FCFS（按到达先后必执行）、RR（轮流拿时间片必执行）、HRRN（等待越久响应比越高必执行）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "会饥饿的算法：SJF/SRTF（长作业饥饿）、静态优先级（低优先级饥饿）、基础版 MLFQ（底层队列长作业饥饿）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m069",
@@ -3258,7 +4500,26 @@
     "errorTags": [
       "响应时间与周转时间定义混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "响应时间 = 首次响应时刻 - 提交（到达）时刻，衡量交互系统「快不快给出第一声回应」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而周转时间 = 最终完成时刻 - 提交时刻，衡量批处理作业「多久全部算完」"
+        },
+        {
+          "title": "关键计算",
+          "detail": "在 RR 调度下，响应时间通常远小于周转时间"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m070",
@@ -3306,7 +4567,22 @@
     "errorTags": [
       "平均等待与周转关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "对于无 I/O 阻塞的纯 CPU 作业，每个进程满足 周转时间 = 等待时间 + 服务时间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "两边对 5 个进程求平均：平均等待时间 = 平均周转时间 - 平均服务时间 = 18 - (50 / 5) = 18 - 10 = 8 ms"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m071",
@@ -3353,7 +4629,26 @@
     "errorTags": [
       "多道程序度与抖动曲线"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "随着多道程序度从 1 逐步提高，CPU 与 I/O 重叠度增加，吞吐量上升"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但超过内存承载阈值后，每个进程分得的物理页框不足，引发严重缺页抖动，大量时间耗在磁盘换页上，CPU 利用率与吞吐量断崖式下跌"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此需由高级/中级调度维持适度的多道程序度"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m072",
@@ -3400,7 +4695,18 @@
     "errorTags": [
       "非抢占式与阻塞让出CPU混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "非抢占式调度是指「进程在正常运行期间不会被强行剥夺 CPU」，但一旦进程「主动放弃 CPU」（如执行完毕、或发起 I/O 请求进入阻塞态），调度器就会立刻把 CPU 分配给其他就绪进程，绝不会让阻塞进程空占 CPU！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m073",
@@ -3447,7 +4753,26 @@
     "errorTags": [
       "临界区与临界资源混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "临界资源是「资源」（如打印机、共享变量），临界区是「访问该资源的代码段」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "访问不同临界资源的临界区互不冲突，无需互斥（排除 C）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "进程在临界区内被切换时，只要它尚未退出临界区（未释放锁），其他进程仍被挡在进入区之外，不会破坏互斥（排除 D）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m074",
@@ -3494,7 +4819,30 @@
     "errorTags": [
       "临界区四准则对应"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同步机制四准则：①空闲让进（临界区空时允许立刻进入）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②忙则等待（已有进程在临界区时其他进程必须等待）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③有限等待（保证等待者在有限时间内进入，防饥饿）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④让权等待（进不去时主动放弃 CPU 阻塞，不忙等空转）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m075",
@@ -3541,7 +4889,32 @@
     "errorTags": [
       "单标志法违背空闲让进"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 软件互斥「单标志法」违背的准则",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单标志法强制 P0→P1→P0→P1 严格交替：若 turn=0 但 P0 根本不想进临界区，此时临界区明明空闲，P1 却因为 turn!=1 而被永久挡在外面，严重违背「空闲让进」原则（且忙等违背让权等待）",
+          "line": 0,
+          "vars": {
+            "step": "1/1",
+            "line": 1
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m076",
@@ -3588,7 +4961,22 @@
     "errorTags": [
       "双标志先检查与后检查缺陷对调"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "双标志先检查：P0 和 P1 在各自置 true 前都检查到对方 flag==false，于是双双闯入临界区，违背「忙则等待」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "双标志后检查：P0 和 P1 同时先把各自 flag 置为 true，随后都看到对方为 true 而无限空转，临界区空着却谁都进不去，违背「空闲让进」和「有限等待」"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m077",
@@ -3636,7 +5024,52 @@
       "Peterson语句顺序",
       "Peterson未满足让权等待"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// Peterson 算法的关键执行顺序与四准则满足情况",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Peterson 算法巧妙融合「表达意愿 flag」与「主动谦让 turn」：单变量 turn 在并发覆盖中必有最后写入者，因此至多一方卡在 while，另一方顺利进入，满足空闲让进、忙则等待、有限等待",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但仍用 while 忙等，不满足让权等待",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "注意：若把 `turn=1` 放到 `flag[0]=true` 之前，则会破坏互斥（P1 可在 P0 置 flag 前通过 while）！故选 A",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m078",
@@ -3683,7 +5116,18 @@
     "errorTags": [
       "关中断多核失效"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在多核 SMP 系统中，CPU 核 0 关中断仅阻止核 0 发生进程切换，CPU 核 1 上的进程依然可以同时读写同一共享临界资源，无法保证多核互斥！此外，关中断是特权指令，若开放给用户进程，一旦用户程序关中断后死循环，整个系统将彻底瘫痪"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m079",
@@ -3730,7 +5174,42 @@
     "errorTags": [
       "TSL与Swap忙等与饥饿"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 硬件原子指令 TestAndSet（TSL）与 Swap 的共同特点",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TSL 和 Swap 由硬件通过总线锁定/缓存一致性协议保证「读-改-写」原子性，无需关中断，天然支持多核 SMP",
+          "line": 0,
+          "vars": {
+            "step": "1/2",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但基于它们构建的基础自旋锁都在 while 循环中反复测试，违背「让权等待」，且当锁释放时多个等待者随机抢锁，不保证严格 FIFO，可能引发饥饿",
+          "line": 5,
+          "vars": {
+            "step": "2/2",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m080",
@@ -3777,7 +5256,18 @@
     "errorTags": [
       "CAS硬件指令属性与ABA问题"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CAS（如 x86 的 `lock cmpxchg`）是 CPU 硬件直接支持的原子机器指令，在用户态即可直接执行，无需陷入内核态！A、B、C 均为 CAS 的真实特性（无锁并发、自旋开销、ABA 问题与版本号解法）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m081",
@@ -3825,7 +5315,30 @@
     "errorTags": [
       "信号量负值物理意义"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "记录型信号量 S.value 的物理意义：S.value > 0 时表示当前剩余可用资源数"
+        },
+        {
+          "title": "核心推演",
+          "detail": "S.value == 0 时表示资源恰好用完且无等待者"
+        },
+        {
+          "title": "关键计算",
+          "detail": "S.value < 0 时表示资源已耗尽，且其绝对值 |S.value| 等于当前阻塞在等待队列 S.L 中的进程数目"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故 S=-2 表示 3 台全忙且有 2 个进程正在排队等待"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m082",
@@ -3873,7 +5386,30 @@
     "errorTags": [
       "信号量取值下界多减1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "共有 n=6 个进程、初值 k=1：无人进入时最大值为 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 1 个进程成功进入临界区（mutex 变为 0），其余 5 个进程全部申请进入并依次执行 P(mutex) 后阻塞，mutex 降为 0 - 5 = -5"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故取值范围为 [-5, 1]"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "通用公式：n 个进程共享初值为 k 的资源信号量，范围为 [k - n, k]"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m083",
@@ -3920,7 +5456,26 @@
     "errorTags": [
       "V操作判断条件边界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "验证边界情形：若等待队列恰好有 1 个进程，则执行 V 前 S.value = -1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "执行 `S.value++` 后变为 0！此时队列里仍有 1 个等待者需要被 wakeup(S.L) 唤醒"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若条件误写为 `S.value < 0`，该进程将永远沉睡在等待队列中"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m084",
@@ -3968,7 +5523,26 @@
     "errorTags": [
       "信号量PV计数推导"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每次 P(S) 使 S 减 1，每次 V(S) 使 S 加 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最终 S = 初值 - P 次数 + V 次数 = 4 - 9 + 3 = -2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因为 S < 0，其绝对值 |S| = 2 即为当前阻塞在等待队列中的进程数"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m085",
@@ -4015,7 +5589,22 @@
     "errorTags": [
       "PV顺序颠倒致死锁"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 PV 铁律：「先申请资源（同步信号量），再申请互斥锁（mutex）」！若先 P(mutex) 再 P(empty)，当缓冲区满（empty=0）时生产者抱着 mutex 锁睡死在 P(empty) 上"
+        },
+        {
+          "title": "核心推演",
+          "detail": "消费者想来消费腾出空位，却在 P(mutex) 处被挡住，形成「生产者等消费者 V(empty)、消费者等生产者 V(mutex)」的循环等待死锁！注意：两个 V 操作的顺序可以互换，不影响死锁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m086",
@@ -4062,7 +5651,22 @@
     "errorTags": [
       "V操作顺序与死锁误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "V 操作是释放信号量，绝不会引起自身阻塞，因此连续的两个 V 操作互换顺序不会导致死锁，也不会破坏互斥（临界区访问已在 V(mutex) 之前完成）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "唯一细微差异是先 V(full) 唤醒消费者后，若调度器立即切到消费者，它会撞上尚未释放的 mutex 再阻塞一次，略微增加调度开销"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m087",
@@ -4109,7 +5713,22 @@
     "errorTags": [
       "条件变量无计数器"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 高频考点——「条件变量与信号量的本质区别」：信号量有整型计数器 value，V 操作即使无人等待也会使 value+1 记住这次释放"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而管程的条件变量「没有计数器」（本质仅是一个等待队列），若执行 x.signal() 时队列为空，该信号直接丢失、不产生任何效果！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m088",
@@ -4156,7 +5775,42 @@
     "errorTags": [
       "Hoare与Mesa语义while检查"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 管程中 Hoare 语义与 Mesa 语义（if 与 while 判定）对比",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Hoare 语义下 signal 后立即把管程控制权移交给被唤醒者 B，因此条件一定保持成立（可用 if）",
+          "line": 0,
+          "vars": {
+            "step": "1/2",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但在 Mesa 语义下，signal 只是提示 B 就绪，A 继续执行，待 A 退出后还可能有其他进程 C 抢先进入管程消费掉资源，所以 B 真正重获管程锁时必须用 `while (!cond)` 重新检查条件是否依然成立（也防止虚假唤醒）",
+          "line": 5,
+          "vars": {
+            "step": "2/2",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m089",
@@ -4203,7 +5857,22 @@
     "errorTags": [
       "读优先写者饥饿"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "读优先方案中，一旦第一名读者拿到 rw，后续读者只要在上一名读者离开前进入，count 就不归零、rw 就不释放，写者就会被新来的读者不断插队而无限期阻塞（写者饥饿）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "解决之道是增加一个排队信号量 w（初值 1），使读写公平排队"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m090",
@@ -4250,7 +5919,22 @@
     "errorTags": [
       "读写公平闸门信号量w"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当写者到来时，写者先通过 P(w) 占住「闸门 w」，再在 P(rw) 处等待已进入的读者读完"
+        },
+        {
+          "title": "核心推演",
+          "detail": "此时后续新来的读者会被挡在闸门 P(w) 之外，不再允许插队！一旦原有读者全部离开并执行 V(rw)，写者立即写完并 V(rw)、V(w)，新读者才得以放行，实现读写公平"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m091",
@@ -4297,7 +5981,18 @@
     "errorTags": [
       "哲学家进餐对称方案仍死锁"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "把所有人都统一改成「先拿右筷再拿左筷」只是镜像对称，5 人同时拿起右筷依然发生完全一样的循环等待死锁！而 A（至多 4 人竞争，抽屉原理必有 1 人拿到两根）、B（打破循环等待方向）、D（原子拿两根，打破请求并保持）均能彻底消除死锁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m092",
@@ -4344,7 +6039,26 @@
     "errorTags": [
       "单缓冲省略mutex条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "错误选项排除：若把 apple 和 orange 合并，爸爸放苹果 V(fruit) 可能唤醒只吃橘子的儿子，逻辑错误（排除 C）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "盘子只能放 1 个水果，plate 初值必为 1（排除 B）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "关键结论（408 高频）：因为 `plate + apple + orange` 的总令牌数恒为 1，任何时刻至多只有 1 个进程能操作盘子，因此无需额外 mutex！注意：如果盘子容量 ≥ 2，则必须加 mutex 保护共享缓冲区指针"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m093",
@@ -4392,7 +6106,22 @@
     "errorTags": [
       "双向差值信号量建模"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "经典 408 差值同步建模（如 2017/2020 变体）：设 $S_{AB}$ 表示「A 还能比 B 多生产几个」，初值 M，每次生产 A 消耗 1（P(S_AB)），每次生产 B 补回 1（V(S_AB)），故任意时刻 $S_{AB} = M - \\#A + \\#B \\ge 0 \\implies \\#A - \\#B \\le M$"
+        },
+        {
+          "title": "核心推演",
+          "detail": "同理设 $S_{BA}$ 初值 N，B 生产前 P(S_BA)、A 生产后 V(S_BA)，保证 $\\#B - \\#A \\le N$"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m094",
@@ -4439,7 +6168,22 @@
     "errorTags": [
       "吸烟者问题精准唤醒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "吸烟者问题抽象为「单生产者生产多种不同组合产品，多个消费者各只消费一种特定组合」：如果只用 1 个 full 信号量，放了组合 1 却可能唤醒只等组合 2 的吸烟者导致错配或死锁"
+        },
+        {
+          "title": "核心推演",
+          "detail": "必须设 offer1=0, offer2=0, offer3=0 精准唤醒对应吸烟者，并用 finish=0（或 table=1）通知供应者继续"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m095",
@@ -4486,7 +6230,26 @@
     "errorTags": [
       "独木桥首进末出建模"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同向可并发、异向须互斥：东行人群内部维护 countEast（由 mutexEast 保护），第一个东行人 P(bridge)，最后一个东行人 V(bridge)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "西行人群完全对称地维护 countWest 与 mutexWest"
+        },
+        {
+          "title": "关键计算",
+          "detail": "这正是「读者-写者」中「首进加锁、末出解锁」思想的双向对称扩展！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m096",
@@ -4533,7 +6296,18 @@
     "errorTags": [
       "检查后修改竞态条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "「先检查后修改（Check-Then-Act）」是典型的竞态条件（Race Condition）：若无 mutex 保护，当 waiting = N-1 时，两个顾客并发读到 waiting < N，都会进入分支并执行 waiting++，导致超员与计数器数据竞争"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m097",
@@ -4580,7 +6354,22 @@
     "errorTags": [
       "前驱图入边P出边V混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "前驱图 PV 口诀：「入边做 P（等前驱完成），出边做 V（通知后继启动）」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对节点 S3，入边只有 S1→S3（故执行前做 P(a13)），出边有 S3→S4 和 S3→S5（故执行后做 V(a34) 和 V(a35)）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m098",
@@ -4627,7 +6416,18 @@
     "errorTags": [
       "单核自旋锁行为误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在单核系统中，当等待者在 CPU 上忙等自旋时，它正独占着唯一的 CPU 核心，持锁进程根本得不到 CPU 去执行退出区释放锁，直到等待者时间片耗尽被迫切换，这纯属白白浪费整个时间片！因此单核下自旋锁几乎没有正向收益，更不可能「一边自旋一边让持锁进程在同核加速执行」"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m099",
@@ -4674,7 +6474,22 @@
     "errorTags": [
       "计数信号量初值设置"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当允许最多 K 个并发实体同时访问资源池时，标准做法是设立初值为 K 的计数型信号量（本题 K=10）：前 10 次 P(pool) 均非负直接放行，第 11 个线程 P(pool) 变为 -1 而阻塞，直到有线程归还执行 V(pool) 唤醒"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若在池内分配具体空闲槽位数组，再额外配一个 mutex=1 保护池数组元数据即可"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m100",
@@ -4721,7 +6536,34 @@
     "errorTags": [
       "并发丢失更新可能值遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分析所有可能的指令交错：①串行执行（P1 先完再 P2，或反之）：x = 3"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②P1 与 P2 同时 LOAD 得到 0，P2 先 STORE 2，随后 P1 STORE 1 覆盖：x = 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③P1 与 P2 同时 LOAD 得到 0，P1 先 STORE 1，随后 P2 STORE 2 覆盖：x = 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "由于两条 STORE 至少写入 1 或 2，绝不可能维持 0"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故最终值可能是 1、2 或 3"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m101",
@@ -4768,7 +6610,34 @@
     "errorTags": [
       "死锁四必要条件混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "死锁四个必要条件是：①互斥条件"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②不可剥夺（不剥夺）条件"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③请求并保持条件"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④循环等待条件"
+        },
+        {
+          "title": "得出结论",
+          "detail": "「进程抢占（允许剥夺）」恰恰是破坏「不可剥夺条件」从而预防或解除死锁的手段，并非产生死锁的必要条件"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m102",
@@ -4815,7 +6684,26 @@
     "errorTags": [
       "死锁饥饿活锁辨析"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "死锁至少涉及 2 个进程互相阻塞等待，不耗 CPU"
+        },
+        {
+          "title": "核心推演",
+          "detail": "饥饿可仅发生在 1 个进程上（如 SJF 里的单个长作业或低优先级就绪进程长期拿不到 CPU）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "活锁是进程并未阻塞，而是在不断主动谦让重试（如两人在窄道同时往同一侧让步），消耗 CPU 却无法向前推进"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m103",
@@ -4863,7 +6751,26 @@
     "errorTags": [
       "鸽巢原理忘加1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "最坏极限情况（刚好卡死）：每个进程都已拿到 m_i - 1 = 4 个资源，共占 4 × 4 = 16 个资源，此时每个进程都还差 1 个，若没有多余资源则发生死锁"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只要再多给 1 个资源（共 17 个），必有至少 1 个进程能凑满 5 个运行完毕并归还全部 5 个资源，随后其余进程依次完成"
+        },
+        {
+          "title": "关键计算",
+          "detail": "公式：R_min = Σ(m_i - 1) + 1 = 17"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m104",
@@ -4911,7 +6818,22 @@
     "errorTags": [
       "异构最大需求死锁下界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "对需求量不同的进程同样适用鸽巢原理：最坏情况是 P1 占 3 个、P2 占 5 个、P3 占 2 个（各差 1 个），共占 3 + 5 + 2 = 10 个时发生死锁"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此至少需要 10 + 1 = 11 个资源才能保证绝对不会死锁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m105",
@@ -4959,7 +6881,22 @@
     "errorTags": [
       "最大并发进程数向上取整错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "设最多允许 n 个作业并发，无死锁条件为 n×(4-1) + 1 ≤ 15，即 3n ≤ 14，向下取整得 n_max = 4（验算：n=4 时最坏占 12 台，剩 3 台必可完成"
+        },
+        {
+          "title": "核心推演",
+          "detail": "n=5 时最坏每作业各占 3 台恰好耗尽 15 台，全部卡死）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m106",
@@ -5006,7 +6943,22 @@
     "errorTags": [
       "死锁预防策略与破坏条件对应"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "「静态分配法（预先一次性全申请）」使得进程要么一个资源也不持有（等待全部分配），要么已经拿到全部所需资源不再提出新请求，彻底破坏了「请求并保持（边占着已有资源边申请新资源）」条件"
+        },
+        {
+          "title": "核心推演",
+          "detail": "其缺点是资源利用率低且大需求进程易饥饿"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m107",
@@ -5053,7 +7005,22 @@
     "errorTags": [
       "有序分配破坏循环等待"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按编号递增申请资源后，任何进程所等待的资源编号必严格大于它当前持有的最大资源编号"
+        },
+        {
+          "title": "核心推演",
+          "detail": "假设存在循环等待环 P1→P2→…→Pk→P1，则沿环资源编号必然严格递增并回到自身，导出矛盾！因此它精准破坏了「循环等待条件」"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m108",
@@ -5100,7 +7067,18 @@
     "errorTags": [
       "互斥条件不可普遍破坏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "虽然部分独占设备（如打印机）可以通过 SPOOLing 假脱机技术改造为逻辑共享设备，但大量系统临界资源（如写文件锁、共享内存数据结构、栈操作）天生由逻辑正确性决定了必须互斥访问，因此破坏互斥条件不具备普遍可行性"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m109",
@@ -5147,7 +7125,22 @@
     "errorTags": [
       "不安全状态等同于死锁误区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 必考集合图：所有状态分为「安全状态」与「不安全状态」两大互斥集合，而「死锁状态」是「不安全状态」的真子集！处于安全状态时，至少存在一条安全序列，系统一定不会死锁"
+        },
+        {
+          "title": "核心推演",
+          "detail": "进入不安全状态意味着系统失去了保证不死锁的兜底序列，但若后续进程恰好提前释放资源或不申请满额，仍有可能侥幸不死锁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m110",
@@ -5195,7 +7188,22 @@
     "errorTags": [
       "Need矩阵公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Need[i, j] 表示进程 Pi 尚需的第 j 类资源数量，恒等于最大需求量减去已分配量：Need[i, j] = Max[i, j] - Allocation[i, j]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "同时系统资源总数向量满足 Total[j] = Available[j] + Σ_i Allocation[i, j]"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m111",
@@ -5242,7 +7250,34 @@
     "errorTags": [
       "银行家Work向量累加失误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "初始 Work = (1,1,2)："
+        },
+        {
+          "title": "核心推演",
+          "detail": "①检查 Need ≤ (1,1,2)：只有 P1 的 Need=(1,0,2) ≤ (1,1,2)！分配给 P1 完成并回收 Allocation(2,1,0) → Work = (3,2,2)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②检查 Need ≤ (3,2,2)：P0 Need=(2,2,1)≤(3,2,2)，P3 Need=(3,1,2)≤(3,2,2) 均满足，P2 Need=(1,2,3) 不满足（C 缺 1）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "若先选 P3，回收 (1,1,1) → Work=(4,3,3)，随后 P0、P2 均可完成！故 ⟨P1, P3, P0, P2⟩ 是合法安全序列（⟨P1, P0, P3, P2⟩、⟨P1, P0, P2, P3⟩ 也合法）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "排除 A、B、D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m112",
@@ -5289,7 +7324,34 @@
     "errorTags": [
       "银行家请求校验顺序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "银行家算法处理请求的四步铁律：①先校验请求合法性 `Request_i ≤ Need_i`（越界直接报错）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②再校验系统现有库存 `Request_i ≤ Available`（不足直接阻塞等待，无需跑安全性算法）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③满足前两步后试探分配并运行安全性算法"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④安全则正式提交，不安全则回滚状态并令 Pi 等待"
+        },
+        {
+          "title": "得出结论",
+          "detail": "顺序为 ②→③→①→④"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m113",
@@ -5337,7 +7399,22 @@
     "errorTags": [
       "银行家误用Allocation与Available比较"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "计算 Need = Max - Allocation：Need(P1) = 5-2 = 3，Need(P2) = 4-1 = 3，Need(P3) = 6-2 = 4"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当前 Available = 2，小于所有三个进程的 Need！因此没有任何一个进程能保证拿到满额资源完成并释放，不存在安全序列，系统已处于不安全状态"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m114",
@@ -5384,7 +7461,26 @@
     "errorTags": [
       "多实例RAG有环必死锁误区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 高频逻辑辨析：①无环 ⇒ 一定无死锁（循环等待是死锁必要条件）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②单实例资源 + 有环 ⇔ 一定死锁（充要条件）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③多实例资源 + 有环 ⇒ 未必死锁（因为环外可能还有其他进程持有同类资源的另一个实例，释放后即可打破环路），必须通过资源分配图化简（死锁定理）进一步判定！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m115",
@@ -5431,7 +7527,26 @@
     "errorTags": [
       "RAG化简条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "资源分配图化简步骤：找到一个既非孤立点、又不被阻塞的进程节点 Pi（即 Pi 的所有资源请求都能被当前各资源类剩余空闲实例满足），假定它运行完毕并释放所有资源，从而消去 Pi 的全部请求边和分配边使 Pi 变为孤立点"
+        },
+        {
+          "title": "核心推演",
+          "detail": "重复此过程直至无法再化简"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若最终仍有边残留（不可完全化简），则系统死锁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m116",
@@ -5478,7 +7593,22 @@
     "errorTags": [
       "死锁解除方法识别"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "死锁解除的三种标准方法：资源剥夺法、撤销进程法、进程回退法（需系统预先保存检查点 Checkpoint）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "死锁中的进程全部处于阻塞态，根本不参与 CPU 调度，调大时钟中断周期或时间片对打破资源循环等待毫无作用"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m117",
@@ -5525,7 +7655,26 @@
     "errorTags": [
       "银行家算法工程局限性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "银行家算法在数学逻辑上是严格完备无漏洞的：只要处于安全状态就绝不死锁（故 D 说法错误）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "它较少用于通用 OS 是因为工程假设过于苛刻：要求提前声明 Max、进程数与资源总数固定、且每次分配均需 $O(mn^2)$ 安全性检测开销"
+        },
+        {
+          "title": "关键计算",
+          "detail": "通用 OS 更多采用鸵鸟策略或事后检测/加锁顺序规范"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m118",
@@ -5573,7 +7722,22 @@
     "errorTags": [
       "安全性算法复杂度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "安全性算法要找长度为 n 的安全序列：找第 1 个可完成进程最多扫描 n 个进程，每次比较长度 m 的向量需 O(m)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "找第 2 个最多扫描 n-1 个……最坏总扫描次数为 n + (n-1) + … + 1 = O(n²)，每次比较 O(m)，故总时间复杂度为 O(m · n²)"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m119",
@@ -5621,7 +7785,22 @@
     "errorTags": [
       "奇偶拿筷破坏条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "奇偶交替拿筷子仍然允许哲学家拿着一根筷子去等另一根（未破坏请求并保持），筷子仍独占（未破坏互斥），也不会抢别人手里的筷子（未破坏不可剥夺）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "它通过改变相邻哲学家的请求方向，使筷子依赖图不再能形成首尾相接的闭合有向环，从而精准破坏了「循环等待条件」"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m120",
@@ -5668,7 +7847,22 @@
     "errorTags": [
       "可剥夺资源特征"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "强行剥夺资源的前提是「资源当前状态容易保存与恢复」：CPU 寄存器（上下文切换保存至 PCB）和内存页框（换出至磁盘对换区）可以无损剥夺与恢复"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而打印机打到一半、刻录机刻到一半若强行剥夺会导致输出报废，无法采用剥夺法"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m121",
@@ -5715,7 +7909,22 @@
     "errorTags": [
       "可剥夺资源不产生死锁"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "产生死锁的四个必要条件缺一不可"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在抢占式时间片轮转调度下，CPU 是典型的「可剥夺资源」（时间片一到硬件时钟中断强制剥夺 CPU），破坏了「不可剥夺条件」，且单类资源也不构成跨资源请求并保持，因此绝不会发生死锁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m122",
@@ -5762,7 +7971,30 @@
     "errorTags": [
       "银行家试探分配计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按银行家四步验算：①Request_2=(1,0) ≤ Need_2=(1,2)，合法"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②(1,0) ≤ Available=(2,1)，有库存"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③试探分配后：Available=(1,1)，P2 变为 Alloc=(1,2), Need=(0,2)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④安全性检查：Work=(1,1) 满足 P0 Need=(1,0) → 回收 P0(1,1) 得 Work=(2,2) → 满足 P2 Need=(0,2) 和 P1 Need=(2,2)，均可完成！例如 ⟨P0, P2, P1⟩ 或 ⟨P0, P1, P2⟩ 均为安全序列，故同意分配"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m123",
@@ -5809,7 +8041,30 @@
     "errorTags": [
       "银行家仅看Available不查安全性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "验算 P1 的请求 Request_1=(1,0)：①(1,0) ≤ Need_1=(2,1)，合法"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②(1,0) ≤ Available=(1,1)，库存够"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③试探分配后：Available 变为 (1,1)-(1,0)=(0,1)，P1 变为 Alloc=(1,1), Need=(1,1)，P0 仍为 Need=(1,1)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④安全性检查：Work=(0,1) 既小于 P0 的 Need=(1,1)，也小于 P1 的 Need=(1,1)，没有任何进程能完成，系统进入不安全状态！因此银行家算法拒绝本次分配、回滚状态并让 P1 等待"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m124",
@@ -5856,7 +8111,22 @@
     "errorTags": [
       "死锁检测频率权衡"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每次请求阻塞就检测：能立刻定位刚造成死锁的进程，但检测开销极大"
+        },
+        {
+          "title": "核心推演",
+          "detail": "定期检测或低利用率触发检测：显著降低了 CPU 检测开销，但死锁可能已存在一段时间、牵连了多个进程形成多个环，解除时难以分辨究竟是谁最先引发的"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m125",
@@ -5904,7 +8174,30 @@
     "errorTags": [
       "交叉加锁可能死锁与必然死锁区分"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "交叉加锁是「可能死锁」而非「必然死锁」（若 P1 一口气拿到 S1 和 S2 跑完再切给 P2，本次就不死锁）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "一旦 P1 拿 S1、P2 拿 S2 就会循环等待死锁"
+        },
+        {
+          "title": "关键计算",
+          "detail": "统一加锁顺序（都先 P(S1) 再 P(S2)）即资源有序分配法，可彻底破坏循环等待消除死锁"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "互换 V 顺序对 P 阶段的死锁毫无帮助"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m126",
@@ -5951,7 +8244,22 @@
     "errorTags": [
       "安全序列不唯一性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "安全序列通常不唯一（任意能使所有进程依次满足 Need 并回收资源的排列都是安全序列）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "安全序列的存在仅仅是「存在一种不会死锁的兜底调度方案」的数学证明，系统只要处于安全状态即可正常并发运行，并不强制按某一条安全序列串行执行"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m127",
@@ -5998,7 +8306,18 @@
     "errorTags": [
       "审题忽略P3申请顺序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "仔细看 P3 的申请顺序：P3 是「先 P(S1)，再 P(S3)」而非先 S3 再 S1！检验三个进程的申请序：P1(S1→S2)、P2(S2→S3)、P3(S1→S3)，全部严格遵守 S1 < S2 < S3 的全序递增规则（有序资源分配法）！因此不可能构成闭合等待环，绝不会发生死锁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-m128",
@@ -6045,7 +8364,22 @@
     "errorTags": [
       "死锁解除撤销代价原则"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "撤销死锁进程追求「最小代价、最快打破环路」：应综合评估进程优先级（低者优先撤销）、已运行时间（刚起步的撤销损失小）、占用资源量（释放资源多能尽快解救其他进程）、剩余完成时间以及是否易于重算/回滚"
+        },
+        {
+          "title": "核心推演",
+          "detail": "绝对不能撤销环外无关进程（无助于解死锁）或即将完成的高优先级核心进程"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c01",
@@ -6103,7 +8437,34 @@
       "访管指令归类",
       "硬件与软件现场保存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）`read()` 库函数将系统调用号与参数装入寄存器后执行非特权的访管指令（如 x86-64 的 `syscall` 或 `int 0x80`），主动陷入内核"
+        },
+        {
+          "title": "核心推演",
+          "detail": "该事件属于内中断（异常）中的「自陷（Trap）」，返回断点为访管指令的下一条指令"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）硬件自动完成：关中断（或切换特权级）、将用户栈切换为内核栈、保存断点 PC 和程序状态字 PSW 并修改 PSW 为内核态、查中断/系统调用向量表跳转"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "内核软件保存：将通用寄存器组等上下文压入内核栈"
+        },
+        {
+          "title": "得出结论",
+          "detail": "使用内核栈是为了隔离用户态不可信的栈指针 SP，防止恶意篡改或用户栈溢出破坏内核数据结构"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c02",
@@ -6167,7 +8528,34 @@
       "微内核态切换次数",
       "Type1与Type2区分"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）宏内核：用户进程→(切1)内核态执行文件系统→(切2)返回用户态，共 2 次态切换"
+        },
+        {
+          "title": "核心推演",
+          "detail": "纯微内核：用户客户端→(切1)微内核态转发 IPC→(切2)切至用户态文件服务器处理→(切3)微内核态转发回复→(切4)返回用户态客户端，至少 4 次态切换（且伴随进程上下文切换与消息拷贝）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "微内核优点是结构精简、故障隔离好（驱动/文件系统崩溃不拖垮内核）、易于扩展"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "缺点是频繁态切换与 IPC 带来显著性能损耗"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）在无硬件直通辅助的经典陷入-模拟模型中：Guest 用户进程执行系统调用陷阱 → 硬件触发陷入至处于最高特权级的 VMM → VMM 识别为 Guest 系统调用，更新虚拟 CPU 状态并跳转到 Guest OS 的系统调用处理程序（在虚拟内核态运行）→ Guest OS 处理完毕执行特权返回指令时再次陷入 VMM，由 VMM 模拟恢复至 Guest 用户进程"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c03",
@@ -6223,7 +8611,34 @@
       "MBR结构尺寸",
       "引导故障阶段定位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）CPU 加电复位后，硬件将 PC 置为固定高地址（如 x86 实模式 0xFFFF0），指向主板 ROM 中的 BIOS 固件"
+        },
+        {
+          "title": "核心推演",
+          "detail": "POST 自检通过后，BIOS 按启动顺序将启动盘的 0 号扇区（即主引导记录 MBR，共 512 字节）读入内存 0x7C00 处"
+        },
+        {
+          "title": "关键计算",
+          "detail": "MBR 由 446 B 主引导程序、64 B 分区表（4 项×16 B）和 2 B 有效结束标志 0x55AA 组成"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）完整启动链：MBR 检查分区表找到活动标志（0x80）对应的第 2 主分区 → 读取该分区首扇区的分区引导记录（PBR/VBR，加载如 GRUB 的 Bootloader）→ Bootloader 识别文件系统并将 Linux 内核镜像（vmlinuz）与 initrd 载入内存 → 内核完成页表、中断向量表（IDT）、调度器与设备驱动初始化 → 挂载根文件系统并启动第一个用户态进程（init/systemd，PID=1）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）若 0 号扇区 MBR 分区表损坏：BIOS POST 正常完成，但无法识别合法引导扇区或找不到活动分区，屏幕提示「No bootable device / Missing operating system」"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c04",
@@ -6280,7 +8695,69 @@
       "fork逻辑短路",
       "fork复制用户态缓冲区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 进程树：P0 → P1，P0 → P2（P1 因 || 短路不执行第二个 fork）。共 3 个进程。",
+        "(2) 全缓冲下 fork 复制用户缓冲区中的 A：P0 输出 AC\\n，P1 输出 ABC\\n，P2 输出 ABC\\n。共 3 个 A、2 个 B、3 个 C。",
+        "(3) 子先退出父不 wait：僵尸进程，残留内核 PCB 占用 PID 表项；父先退出子尚存：孤儿进程，被 PID=1 进程收养并在结束后自动回收。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）分析 `if (fork() == 0 || fork() == 0)` 的短路求值：",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 初始父进程 P0 执行第一个 `fork()` 生成子进程 P1",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 在 P1 中，第一个 `fork()` 返回 0，`0 == 0` 为真！由于逻辑或 `||` 短路，P1「不再执行」第二个 `fork()`，直接进入 if 分支打印 B，再打印 C",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 在 P0 中，第一个 `fork()` 返回 P1 的 PID（非 0），左侧为假，故 P0 继续执行第二个 `fork()` 生成子进程 P2",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 在 P2 中，第二个 `fork()` 返回 0，进入 if 分支打印 B，再打印 C",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c05",
@@ -6345,7 +8822,34 @@
       "挂起状态链",
       "同进程线程切换TLB"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）状态变迁链：活动阻塞 →（中级调度/内存调度换出挂起）→ 静止阻塞（阻塞挂起）→（磁盘 I/O 完成外中断触发状态更新）→ 静止就绪（就绪挂起）→（中级调度/内存调度激活换入内存）→ 活动就绪 →（低级调度/进程调度分派 CPU）→ 运行态"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）多线程模型对比："
+        },
+        {
+          "title": "关键计算",
+          "detail": "① 多核利用：纯用户级线程（多对一）在内核看来只有 1 个调度实体，最多仅能利用 1 个物理核心"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "内核级线程（一对一）8 个线程分别对应 8 个内核调度实体，最多可同时跑满服务器的全部 4 个物理核心"
+        },
+        {
+          "title": "得出结论",
+          "detail": "② 缺页阻塞隔离：多对一下任一线程缺页陷入内核阻塞，整个进程挂起，其余 7 个线程全部停摆"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c06",
@@ -6403,7 +8907,34 @@
       "SRTF抢占重算",
       "带权周转精度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逐一严谨验算（总服务时间 = 6+3+1+4 = 14 ms）："
+        },
+        {
+          "title": "核心推演",
+          "detail": "（1）FCFS（顺序 P1→P2→P3→P4）："
+        },
+        {
+          "title": "关键计算",
+          "detail": "- P1：[0,6)，完成=6，周转=6-0=6，带权=6/6=1.00"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- P2：[6,9)，完成=9，周转=9-1=8，带权=8/3≈2.67"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- P3：[9,10)，完成=10，周转=10-2=8，带权=8/1=8.00"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c07",
@@ -6460,7 +8991,34 @@
       "HRRN响应比破平",
       "等待时间起点算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）逐步计算响应比 $R = 1 + (t - \\text{到达}) / \\text{服务}$："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- t = 0：仅 J1 到达，执行 J1 [0, 4)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- t = 4：J2、J3、J4 均已到达："
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- R(J2) = 1 + (4-1)/5 = 1 + 3/5 = 1.60"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- R(J3) = 1 + (4-2)/2 = 1 + 2/2 = 2.00"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c08",
@@ -6518,7 +9076,34 @@
       "RR同刻入队顺序",
       "切换次数多算或少算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）严格跟踪就绪队列与时间轴："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- t=0：P1 运行 [0, 3)，剩 4"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（期间 t=2 时 P2 入队 → 队列 [P2]）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- t=3：P3 到达先入队，P1 时间片到期后入队尾 → 队列 [P2, P3, P1]"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- [3, 6)：队首 P2 运行 3 ms，剩 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c09",
@@ -6574,7 +9159,34 @@
     "errorTags": [
       "MLFQ被抢占是否降级"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）逐刻精细推演："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- [0, 2)：P1 在 Q1 运行 2 ms（剩 7 ms），用完 Q1 时间片，降级入 Q2 → Q2=[P1]"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- [2, 3)：Q1 空，调度 Q2 的 P1 运行 1 ms（剩 6 ms）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "t=3 时刻 P2 到达 Q1，立即抢占 P1！P1 未用完 Q2 时间片，退回 Q2 队尾 → Q1=[P2], Q2=[P1]"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- [3, 5)：P2 在 Q1 运行 2 ms（剩 1 ms），用完 Q1 时间片，降级入 Q2 队尾 → Q2=[P1, P2]"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c10",
@@ -6632,7 +9244,34 @@
       "忽略磁盘独占排队",
       "总时长算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "严格同步推演 CPU 与单台独占磁盘："
+        },
+        {
+          "title": "核心推演",
+          "detail": "（1）时间轴推演："
+        },
+        {
+          "title": "关键计算",
+          "detail": "- [0, 3)：t=0 时 P1 优先级高，P1 占 CPU 运行 3 ms"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- t=3：P1 结束首段 CPU，发起磁盘 I/O（需 5 ms）进入阻塞态 → 磁盘 [3, 8) 服务 P1"
+        },
+        {
+          "title": "得出结论",
+          "detail": "同时 CPU 立即切换给 P2"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c11",
@@ -6688,7 +9327,34 @@
     "errorTags": [
       "EDF动态截止时间比较"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）总 CPU 利用率 $U = C_A/P_A + C_B/P_B = 2/4 + 3/6 = 0.5 + 0.5 = 1.00$"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对于 $n=2$，RMS 充分条件上界为 $2(\\sqrt{2}-1) \\approx 0.828$（U=1.0 超过充分界，需进一步仿真验证）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "而 EDF 充要条件为 $U \\le 1.0$，故 EDF 必然可调度！"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）抢占式 RMS（固定 A 优先于 B），最小公倍数超周期 = lcm(4,6) = 12 ms："
+        },
+        {
+          "title": "得出结论",
+          "detail": "- [0, 2)：A1（截止 4）运行 2 ms 完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c12",
@@ -6744,7 +9410,34 @@
       "共享内存拷贝次数",
       "匿名管道亲缘限制原因"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）首选共享内存（Shared Memory）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "管道和消息队列的数据缓冲区位于内核空间，每次发送与接收都需要陷入内核态，并经历「写进程用户空间 → 内核缓冲区 → 读进程用户空间」两次数据拷贝，在 500 MB/s 高频场景下开销巨大"
+        },
+        {
+          "title": "关键计算",
+          "detail": "而共享内存将同一组物理页框直接映射到两个进程的虚拟地址空间，映射建立后，双方直接在用户态读写内存，零内核拷贝、无需系统调用陷入内核，吞吐量最高"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）内核不自动保证共享内存的同步与互斥"
+        },
+        {
+          "title": "得出结论",
+          "detail": "需在共享内存中构建容量为 K 的环形缓冲区（配写指针 in、读指针 out），并配合记录型信号量 `empty = K`、`full = 0`、`mutex = 1`（或共享互斥锁+条件变量）实现标准的生产者-消费者同步"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c13",
@@ -6801,7 +9494,34 @@
       "单类零件塞满致死锁",
       "多消费者抢占成套资源死锁"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）信号量定义及初值："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- `semaphore empty = N;` —— 货架当前剩余空货位数"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- `semaphore frame = 0;` —— 货架上已有车架数量"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- `semaphore wheel = 0;` —— 货架上已有车轮数量"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- `semaphore maxFrame = N - 2;` —— 货架还能再放的车架上限（至少留 2 个位给车轮）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c14",
@@ -6858,7 +9578,34 @@
       "限载信号量位置错误",
       "公平闸门放置"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）信号量与共享变量："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- `semaphore bridge = 1;` —— 东西方向互斥锁"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- `semaphore fair = 1;` —— 公平排队闸门（防饥饿）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- `semaphore limit = 3;` —— 桥面最大承重限流（最多 3 辆车）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- `semaphore mutexE = 1, mutexW = 1;` —— 分别保护计数变量 `countE`、`countW`"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c15",
@@ -6913,7 +9660,34 @@
     "errorTags": [
       "无座离开误用P阻塞"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）原题「无座直接离开」不能直接对座位信号量做 P 操作（否则无座时会阻塞而非离开），必须用受互斥锁保护的整型变量 `waiting`（或 `freeSeats`）做条件判断："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- `int waiting = 0;` —— 当前等候区已占座位数（上限 10）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- `semaphore mutexW = 1;` —— 互斥修改 `waiting`"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- `semaphore mutexM = 1;` —— 互斥使用唯一取号机"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- `semaphore customers = 0;` —— 已取号等待叫号的顾客数"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c16",
@@ -6968,7 +9742,34 @@
     "errorTags": [
       "前驱图汇聚与发散合并规则"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）全部 7 条有向边：`P1→P2, P1→P3, P2→P4, P2→P5, P3→P5, P4→P6, P5→P6`"
+        },
+        {
+          "title": "核心推演",
+          "detail": "定义 7 个初值均为 0 的同步信号量 `s12, s13, s24, s25, s35, s46, s56`："
+        },
+        {
+          "title": "关键计算",
+          "detail": "- `P1`: 执行 P1; `V(s12); V(s13);`"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- `P2`: `P(s12);` 执行 P2; `V(s24); V(s25);`"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- `P3`: `P(s13);` 执行 P3; `V(s35);`"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c17",
@@ -7025,7 +9826,69 @@
       "管程内多写mutex",
       "Mesa语义if漏洞"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) monitor BoundedBuffer 含 buf[N], count=0, in=0, out=0, condition notFull, notEmpty；put() 内 while(count==N) notFull.wait(); 写入并 count++; notEmpty.signal();；get() 对称。",
+        "(2) 不需要，管程互斥由编译器自动保证。",
+        "(3) P1 满等待 → C1 消费后 signal 唤醒 P1 → P1 尚未重获管程锁时 P2 抢先进入填满缓冲 → P1 重获锁后因 if 不复检直接写入导致溢出。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）Mesa 语义有界缓冲区管程：",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "monitor BoundedBuffer {",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "Item buf[N];",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "int count = 0, in = 0, out = 0;",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "condition notFull, notEmpty;",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c18",
@@ -7081,7 +9944,34 @@
       "读写公平误作写优先",
       "写者饥饿与读者饥饿混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）核心思路：把「读优先」中首读者锁写者的对称逻辑反过来，增加 `writeCount` 记录等待+正在写的写者数，由第一个写者锁住 `readTry` 闸门，直到最后一个写者写完才释放 `readTry`！"
+        },
+        {
+          "title": "核心推演",
+          "detail": "变量与信号量定义："
+        },
+        {
+          "title": "关键计算",
+          "detail": "- `int readCount = 0, writeCount = 0;`"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- `semaphore rw = 1;` —— 文件数据区互斥（读写、写写互斥）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- `semaphore readTry = 1;` —— 写者封锁新读者的闸门"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c19",
@@ -7145,7 +10035,34 @@
       "试探分配忘减Need",
       "请求超Available仍跑安全性检查"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）计算已分配总和：ΣAllocation = (0+2+3+2+0, 1+0+0+1+0, 0+0+2+1+2) = (7, 2, 5)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故 `Available = Total - ΣAllocation = (10, 5, 7) - (7, 2, 5) = (3, 3, 2)`"
+        },
+        {
+          "title": "关键计算",
+          "detail": "`Need = Max - Allocation`："
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- P0: (7, 4, 3)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- P1: (1, 2, 2)"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c20",
@@ -7200,7 +10117,34 @@
     "errorTags": [
       "多实例RAG见环就判死锁"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）核对资源占用："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- R1 总数 3，已分配 P1(1)+P2(1)+P3(1) = 3 → R1 空闲 = 0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- R2 总数 2，已分配 P2(1)+P4(1) = 2 → R2 空闲 = 0"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "图中存在有向环路：`P1 → R2 → P2 → R1 → P1`（以及 `P3 → R2 → P2 → R1 → P3`）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）按死锁定理化简（多实例下有环未必死锁！）："
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c21",
@@ -7256,7 +10200,34 @@
     "errorTags": [
       "以为某类资源为0必然不安全"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）计算 `Need = Max - Allocation`："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- P0：(4,2,3) - (1,1,1) = `(3, 1, 2)`"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- P1：(2,3,2) - (1,0,1) = `(1, 3, 1)`"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- P2：(3,1,4) - (1,1,2) = `(2, 0, 2)`"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- P3：(5,4,2) - (2,2,0) = `(3, 2, 2)`"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c22",
@@ -7314,7 +10285,69 @@
       "Peterson语句顺序反例构造",
       "TSL是否满足有限等待"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 反例：P0 执行 turn=1 切换 → P1 执行 turn=0, flag[1]=true，测得 flag[0]==false 进入临界区 → P0 执行 flag[0]=true，测得 turn==0≠1 也进入临界区，破坏互斥。",
+        "(2) 方案乙（TSL）满足空闲让进、忙则等待，不满足让权等待与有限等待；方案丙（FIFO 记录型信号量）满足全部四项准则。",
+        "(3) 多核下 3 条加法的临界区耗时极短（纳秒级），自旋等待代价远低于阻塞唤醒引起的两次上下文切换（微秒级）。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）方案甲破坏互斥的反例交错序列（初始 `flag[0]=false, flag[1]=false`）：",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "1. P0 执行 `turn = 1;`（此时尚未执行 `flag[0] = true`，故 `flag[0]` 仍为 `false`），发生进程切换",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "2. P1 执行 `turn = 0; flag[1] = true;`",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "3. P1 检查 `while (flag[0] && turn == 0)`：因 `flag[0]` 为 `false`，条件为假，P1 直接进入临界区！",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "4. 切回 P0，P0 执行 `flag[0] = true;`，随后检查 `while (flag[1] && turn == 1)`：因 `turn` 已被 P1 改为 `0`（不等于 1），条件为假，P0 也直接进入临界区！",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b2-c23",
@@ -7371,6 +10404,33 @@
       "耗时计算放入临界区",
       "跨缓冲区嵌套加锁"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）两个缓冲区完全解耦，各自配备一套标准有界缓冲信号量（共 6 个）："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 缓冲区 B1：`semaphore empty1 = M, full1 = 0, mutex1 = 1;`"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 缓冲区 B2：`semaphore empty2 = K, full2 = 0, mutex2 = 1;`"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）三级流水线伪代码："
+        },
+        {
+          "title": "得出结论",
+          "detail": "Input() {"
+        }
+      ]
+    }
   }
 ]

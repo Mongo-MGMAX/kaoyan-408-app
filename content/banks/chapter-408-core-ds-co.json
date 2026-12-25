@@ -13,15 +13,56 @@
     "title": "顺序表与单链表随机存取及插入时间复杂度对比",
     "stemText": "下列关于长度为 n 的顺序表与带头结点单链表的叙述中，正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "按位序查找第 i 个元素，单链表的时间复杂度为 O(1)" },
-      { "id": "opt-b", "label": "B", "textMd": "已知指针 p 指向单链表某结点，在 p 之后插入新结点的时间复杂度为 O(1)" },
-      { "id": "opt-c", "label": "C", "textMd": "在顺序表表头插入一个元素的时间复杂度为 O(1)" },
-      { "id": "opt-d", "label": "D", "textMd": "单链表比顺序表的存储密度更高" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "按位序查找第 i 个元素，单链表的时间复杂度为 O(1)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "已知指针 p 指向单链表某结点，在 p 之后插入新结点的时间复杂度为 O(1)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "在顺序表表头插入一个元素的时间复杂度为 O(1)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "单链表比顺序表的存储密度更高"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "在已知指针 p 后执行后插只需修改两条指针（s->next = p->next; p->next = s），时间 O(1)。单链表不支持随机存取（按位查找 O(n)）；顺序表表头插入需移动 n 个元素为 O(n)；单链表因额外存储指针域，存储密度小于 1，低于顺序表。",
-    "knowledgeIds": ["ds.linear.list"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.linear.list"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在已知指针 p 后执行后插只需修改两条指针（s->next = p->next; p->next = s），时间 O(1)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "单链表不支持随机存取（按位查找 O(n)）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "顺序表表头插入需移动 n 个元素为 O(n)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "单链表因额外存储指针域，存储密度小于 1，低于顺序表"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-02",
@@ -38,15 +79,52 @@
     "stemText": "设循环队列存储在一维数组 Q[0..M-1] 中，front 指向队头元素，rear 指向队尾元素的下一个空位，采用牺牲一个存储单元的方法区分队空和队满，则队满的判定条件是：",
     "mathLatex": "(rear + 1) \\bmod M == front",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "rear == front" },
-      { "id": "opt-b", "label": "B", "textMd": "(rear + 1) % M == front" },
-      { "id": "opt-c", "label": "C", "textMd": "(front + 1) % M == rear" },
-      { "id": "opt-d", "label": "D", "textMd": "(rear - front + M) % M == M" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "rear == front"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "(rear + 1) % M == front"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "(front + 1) % M == rear"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "(rear - front + M) % M == M"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "牺牲一个存储单元时，队列最多存放 M-1 个元素。当 rear 再往前走一步取模恰好撞上 front，即 (rear + 1) % M == front 时判定队满；rear == front 判定队空。",
-    "knowledgeIds": ["ds.queue.circular"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.queue.circular"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-linear-stack",
+      "variant": "linear",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "牺牲一个存储单元时，队列最多存放 M-1 个元素"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 rear 再往前走一步取模恰好撞上 front，即 (rear + 1) % M == front 时判定队满"
+        },
+        {
+          "title": "关键计算",
+          "detail": "rear == front 判定队空"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-03",
@@ -62,15 +140,52 @@
     "title": "中缀表达式转后缀表达式的运算符栈规则",
     "stemText": "将中缀表达式 a + b * c - (d + e) / f 转换为等价的后缀（逆波兰）表达式，结果是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "a b c * + d e + f / -" },
-      { "id": "opt-b", "label": "B", "textMd": "a b + c * d e + f / -" },
-      { "id": "opt-c", "label": "C", "textMd": "a b c * + d e f / + -" },
-      { "id": "opt-d", "label": "D", "textMd": "a b c + * d e + f / -" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "a b c * + d e + f / -"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "a b + c * d e + f / -"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "a b c * + d e f / + -"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "a b c + * d e + f / -"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "按优先级加全括号得 ((a + (b * c)) - ((d + e) / f))，再把每个运算符移到其右括号处去括号：b*c 得 bc*，与 a 相加得 abc*+；d+e 得 de+，除以 f 得 de+f/；最后相减得 abc*+de+f/-。",
-    "knowledgeIds": ["ds.stack.rpn"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.stack.rpn"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-linear-stack",
+      "variant": "linear",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按优先级加全括号得 ((a + (b * c)) - ((d + e) / f))，再把每个运算符移到其右括号处去括号：b*c 得 bc*，与 a 相加得 abc*+"
+        },
+        {
+          "title": "核心推演",
+          "detail": "d+e 得 de+，除以 f 得 de+f/"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最后相减得 abc*+de+f/-"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-04",
@@ -86,15 +201,60 @@
     "title": "KMP 模式串 nextval 数组优化计算",
     "stemText": "已知模式串 P = \"abaabc\"（下标从 1 开始），其优化后的 nextval[1..6] 数组值为：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "0, 1, 0, 2, 1, 3" },
-      { "id": "opt-b", "label": "B", "textMd": "0, 1, 1, 2, 2, 3" },
-      { "id": "opt-c", "label": "C", "textMd": "0, 1, 0, 1, 1, 3" },
-      { "id": "opt-d", "label": "D", "textMd": "0, 0, 1, 2, 1, 3" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0, 1, 0, 2, 1, 3"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0, 1, 1, 2, 2, 3"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0, 1, 0, 1, 1, 3"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "0, 0, 1, 2, 1, 3"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "先求 1-based next：next = [0, 1, 1, 2, 2, 3]。再逐位求 nextval：j=1 得 0；j=2(b≠P[1]=a) 保留 1；j=3(a==P[1]=a) 继承 nextval[1]=0；j=4(a≠P[2]=b) 保留 2；j=5(b==P[2]=b) 继承 nextval[2]=1；j=6(c≠P[3]=a) 保留 3。故为 0, 1, 0, 2, 1, 3。",
-    "knowledgeIds": ["ds.string.kmp"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.string.kmp"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "先求 1-based next：next = [0, 1, 1, 2, 2, 3]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "再逐位求 nextval：j=1 得 0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "j=2(b≠P[1]=a) 保留 1"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "j=3(a==P[1]=a) 继承 nextval[1]=0"
+        },
+        {
+          "title": "得出结论",
+          "detail": "j=4(a≠P[2]=b) 保留 2"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-05",
@@ -111,15 +271,44 @@
     "stemText": "一棵非空二叉树中共有 120 个结点，其中度为 1 的结点有 25 个，则该二叉树中叶结点（度为 0）的个数为：",
     "mathLatex": "n_0 = n_2 + 1,\\quad n = n_0 + n_1 + n_2",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "47" },
-      { "id": "opt-b", "label": "B", "textMd": "48" },
-      { "id": "opt-c", "label": "C", "textMd": "49" },
-      { "id": "opt-d", "label": "D", "textMd": "无法唯一确定" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "47"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "48"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "49"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "无法唯一确定"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "由二叉树恒等式 n0 = n2 + 1，代入 n0 + n1 + n2 = 120，得 2*n0 - 1 + 25 = 120，解得 2*n0 = 96，故 n0 = 48。",
-    "knowledgeIds": ["ds.tree.binary-properties"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.tree.binary-properties"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由二叉树恒等式 n0 = n2 + 1，代入 n0 + n1 + n2 = 120，得 2*n0 - 1 + 25 = 120，解得 2*n0 = 96，故 n0 = 48"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-06",
@@ -136,15 +325,48 @@
     "stemText": "一棵具有 768 个结点的完全二叉树（根结点编号为 1），其叶结点的总个数为：",
     "mathLatex": "n_0 = \\lceil n / 2 \\rceil",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "383" },
-      { "id": "opt-b", "label": "B", "textMd": "384" },
-      { "id": "opt-c", "label": "C", "textMd": "385" },
-      { "id": "opt-d", "label": "D", "textMd": "256" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "383"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "384"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "385"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "256"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "完全二叉树最后一个分支结点编号为 floor(768 / 2) = 384，因此编号 385..768 全为叶结点，共 768 - 384 = 384 个。偶数个结点的完全二叉树必有 1 个度为 1 的结点。",
-    "knowledgeIds": ["ds.tree.complete-binary"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.tree.complete-binary"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "完全二叉树最后一个分支结点编号为 floor(768 / 2) = 384，因此编号 385..768 全为叶结点，共 768 - 384 = 384 个"
+        },
+        {
+          "title": "核心推演",
+          "detail": "偶数个结点的完全二叉树必有 1 个度为 1 的结点"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-07",
@@ -160,15 +382,44 @@
     "title": "中序线索二叉树中查找结点后继规则",
     "stemText": "在带标志域 ltag/rtag 的中序线索二叉树中，若某结点 p 的右标志 rtag == 0（即存在右子树），则结点 p 在中序遍历中的直接后继是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "p 的右孩子结点本身" },
-      { "id": "opt-b", "label": "B", "textMd": "p 的右子树中最左下（沿左链走到底）的结点" },
-      { "id": "opt-c", "label": "C", "textMd": "p 的左子树中最右下的结点" },
-      { "id": "opt-d", "label": "D", "textMd": "p 的双亲结点" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "p 的右孩子结点本身"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "p 的右子树中最左下（沿左链走到底）的结点"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "p 的左子树中最右下的结点"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "p 的双亲结点"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "中序遍历遵循「左-根-右」：访问完 p 后下一步必然进入 p 的右子树，而右子树中最先被访问的结点就是沿 lchild 一直走到 ltag==1 的最左下结点。",
-    "knowledgeIds": ["ds.tree.threaded"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.tree.threaded"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中序遍历遵循「左-根-右」：访问完 p 后下一步必然进入 p 的右子树，而右子树中最先被访问的结点就是沿 lchild 一直走到 ltag==1 的最左下结点"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-08",
@@ -185,15 +436,60 @@
     "stemText": "给定字符集权值为 {2, 3, 5, 7, 11}，用它们构造一棵哈夫曼树，该哈夫曼树的带权路径长度 WPL 为：",
     "mathLatex": "WPL = \\sum w_i l_i",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "56" },
-      { "id": "opt-b", "label": "B", "textMd": "58" },
-      { "id": "opt-c", "label": "C", "textMd": "60" },
-      { "id": "opt-d", "label": "D", "textMd": "64" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "56"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "58"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "60"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "64"
+      }
     ],
     "correctOptionId": "opt-c",
     "analysisMd": "WPL 等于所有非叶结点的权值之和。每次合并当前最小的两个权值：① 2+3=5；② 5+5=10；③ 7+10=17；④ 11+17=28。将 4 个非叶结点权值相加：5 + 10 + 17 + 28 = 60（等价于叶路径和 2×4 + 3×4 + 5×3 + 7×2 + 11×1 = 60）。",
-    "knowledgeIds": ["ds.tree.huffman"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.tree.huffman"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "WPL 等于所有非叶结点的权值之和"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每次合并当前最小的两个权值：① 2+3=5"
+        },
+        {
+          "title": "关键计算",
+          "detail": "② 5+5=10"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③ 7+10=17"
+        },
+        {
+          "title": "得出结论",
+          "detail": "④ 11+17=28"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-09",
@@ -210,15 +506,48 @@
     "stemText": "已知高度为 1 的 AVL 树最少有 1 个结点，高度为 2 最少有 2 个结点，则高度为 6 的 AVL 树最少包含的结点数为：",
     "mathLatex": "N(h) = N(h-1) + N(h-2) + 1",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "12" },
-      { "id": "opt-b", "label": "B", "textMd": "20" },
-      { "id": "opt-c", "label": "C", "textMd": "21" },
-      { "id": "opt-d", "label": "D", "textMd": "33" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "12"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "20"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "21"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "33"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "按递推式 N(h) = N(h-1) + N(h-2) + 1 逐项计算：N(1)=1, N(2)=2, N(3)=4, N(4)=7, N(5)=12, N(6)=12+7+1=20。408 选择题高频直接考 N(5)=12、N(6)=20、N(7)=33。",
-    "knowledgeIds": ["ds.tree.avl-delete"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.tree.avl-delete"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按递推式 N(h) = N(h-1) + N(h-2) + 1 逐项计算：N(1)=1, N(2)=2, N(3)=4, N(4)=7, N(5)=12, N(6)=12+7+1=20"
+        },
+        {
+          "title": "核心推演",
+          "detail": "408 选择题高频直接考 N(5)=12、N(6)=20、N(7)=33"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-10",
@@ -234,15 +563,48 @@
     "title": "红黑树五条性质与最长路径上界",
     "stemText": "下列关于红黑树（Red-Black Tree）性质的叙述中，错误的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "根结点与所有外部空叶结点（NIL）均为黑色" },
-      { "id": "opt-b", "label": "B", "textMd": "不存在两个相邻的红色结点（红结点的孩子必为黑）" },
-      { "id": "opt-c", "label": "C", "textMd": "从根到任一叶结点的最长简单路径长度不超过最短简单路径的 2 倍" },
-      { "id": "opt-d", "label": "D", "textMd": "任意结点的左右子树高度差（平衡因子绝对值）必然不超过 1" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "根结点与所有外部空叶结点（NIL）均为黑色"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "不存在两个相邻的红色结点（红结点的孩子必为黑）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "从根到任一叶结点的最长简单路径长度不超过最短简单路径的 2 倍"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "任意结点的左右子树高度差（平衡因子绝对值）必然不超过 1"
+      }
     ],
     "correctOptionId": "opt-d",
     "analysisMd": "红黑树是“弱平衡”二叉搜索树，通过黑高相等与无连续红结点保证「最长路径 ≤ 2 × 最短路径」，允许左右子树高度差大于 1（例如左黑高 2 高度 2，右黑高 2 红黑交替高度 4）；要求 |BF| ≤ 1 的是 AVL 树。",
-    "knowledgeIds": ["ds.tree.rbtree"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.tree.rbtree"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "红黑树是“弱平衡”二叉搜索树，通过黑高相等与无连续红结点保证「最长路径 ≤ 2 × 最短路径」，允许左右子树高度差大于 1（例如左黑高 2 高度 2，右黑高 2 红黑交替高度 4）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "要求 |BF| ≤ 1 的是 AVL 树"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-11",
@@ -259,15 +621,44 @@
     "stemText": "一棵 5 阶 B 树（m = 5）中，除根结点以外的每个非叶结点至少包含的关键字个数和子树个数分别是：",
     "mathLatex": "\\text{最少关键字数} = \\lceil m/2 \\rceil - 1,\\quad \\text{最少子树数} = \\lceil m/2 \\rceil",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "2 个关键字，3 棵子树" },
-      { "id": "opt-b", "label": "B", "textMd": "1 个关键字，2 棵子树" },
-      { "id": "opt-c", "label": "C", "textMd": "3 个关键字，4 棵子树" },
-      { "id": "opt-d", "label": "D", "textMd": "2 个关键字，2 棵子树" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "2 个关键字，3 棵子树"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "1 个关键字，2 棵子树"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3 个关键字，4 棵子树"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2 个关键字，2 棵子树"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "对 m = 5 阶 B 树，ceil(5/2) = 3，因此每个非根内部结点至少有 3 棵子树、至少有 3 - 1 = 2 个关键字，至多有 5 棵子树和 4 个关键字。",
-    "knowledgeIds": ["ds.search.btree"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.search.btree"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "对 m = 5 阶 B 树，ceil(5/2) = 3，因此每个非根内部结点至少有 3 棵子树、至少有 3 - 1 = 2 个关键字，至多有 5 棵子树和 4 个关键字"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-12",
@@ -283,15 +674,48 @@
     "title": "B+ 树与 B 树在数据库索引中的核心差异",
     "stemText": "相比 B 树，数据库索引普遍采用 B+ 树的主要原因不包括：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "B+ 树内部结点不存记录指针，单磁盘块可容纳更多分支，树更矮、访盘次数更少" },
-      { "id": "opt-b", "label": "B", "textMd": "B+ 树所有叶结点按关键字顺序链接成链表，极适合范围查询" },
-      { "id": "opt-c", "label": "C", "textMd": "B+ 树每次查找都必达叶结点，查询性能更稳定" },
-      { "id": "opt-d", "label": "D", "textMd": "B+ 树允许在非叶结点提前命中并返回完整记录，最坏访盘为 1 次" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "B+ 树内部结点不存记录指针，单磁盘块可容纳更多分支，树更矮、访盘次数更少"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "B+ 树所有叶结点按关键字顺序链接成链表，极适合范围查询"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "B+ 树每次查找都必达叶结点，查询性能更稳定"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "B+ 树允许在非叶结点提前命中并返回完整记录，最坏访盘为 1 次"
+      }
     ],
     "correctOptionId": "opt-d",
     "analysisMd": "提前在内部结点命中结束查找是 B 树的特点，不是 B+ 树的特点；B+ 树非叶结点仅作索引项，所有数据记录指针都在叶结点，每次查找路径长度相同。",
-    "knowledgeIds": ["ds.search.bplustree"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.search.bplustree"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "提前在内部结点命中结束查找是 B 树的特点，不是 B+ 树的特点"
+        },
+        {
+          "title": "核心推演",
+          "detail": "B+ 树非叶结点仅作索引项，所有数据记录指针都在叶结点，每次查找路径长度相同"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-13",
@@ -307,15 +731,48 @@
     "title": "无向连通图的最小边数与强连通有向图的最小边数",
     "stemText": "设图 G 含有 n（n ≥ 3）个顶点，则保证无向图连通所需的最少边数与保证有向图强连通所需的最少弧数分别为：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "n - 1，n" },
-      { "id": "opt-b", "label": "B", "textMd": "n，n - 1" },
-      { "id": "opt-c", "label": "C", "textMd": "n - 1，n - 1" },
-      { "id": "opt-d", "label": "D", "textMd": "n(n-1)/2，n(n-1)" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "n - 1，n"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "n，n - 1"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "n - 1，n - 1"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "n(n-1)/2，n(n-1)"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "无向图最少 n - 1 条边即可连成一棵生成树；有向图要让任意两点双向可达（强连通），最少需要 n 条弧首尾相连构成一个有向大环。",
-    "knowledgeIds": ["ds.graph.connectivity"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.graph.connectivity"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无向图最少 n - 1 条边即可连成一棵生成树"
+        },
+        {
+          "title": "核心推演",
+          "detail": "有向图要让任意两点双向可达（强连通），最少需要 n 条弧首尾相连构成一个有向大环"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-14",
@@ -331,15 +788,44 @@
     "title": "BFS 与 DFS 求无权图单源最短路径的适用性",
     "stemText": "对于边权全为 1 的无向连通图，若要求源点 s 到其余所有顶点的最少边数路径，最适合的遍历策略与核心辅助数据结构是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "广度优先搜索（BFS）+ 队列" },
-      { "id": "opt-b", "label": "B", "textMd": "深度优先搜索（DFS）+ 栈" },
-      { "id": "opt-c", "label": "C", "textMd": "拓扑排序 + 栈" },
-      { "id": "opt-d", "label": "D", "textMd": "Kruskal 算法 + 并查集" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "广度优先搜索（BFS）+ 队列"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "深度优先搜索（DFS）+ 栈"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "拓扑排序 + 栈"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Kruskal 算法 + 并查集"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "BFS 按距离源点由近及远逐层扩展，首次发现某顶点时的层数必为无权图最短路径长度，借助先进先出队列实现，时间复杂度 O(|V| + |E|)。",
-    "knowledgeIds": ["ds.graph.bfs-dfs"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.graph.bfs-dfs"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "BFS 按距离源点由近及远逐层扩展，首次发现某顶点时的层数必为无权图最短路径长度，借助先进先出队列实现，时间复杂度 O(|V| + |E|)"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-15",
@@ -355,15 +841,52 @@
     "title": "Kruskal 与 Prim 最小生成树适用场景及时间复杂度",
     "stemText": "关于求解无向带权连通图最小生成树（MST）的 Prim 算法与 Kruskal 算法，下列说法正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "Prim 适合边稠密图，基础邻接矩阵实现复杂度为 O(|V|^2)" },
-      { "id": "opt-b", "label": "B", "textMd": "Kruskal 适合边稠密图，其复杂度与边数 |E| 无关" },
-      { "id": "opt-c", "label": "C", "textMd": "若图中存在两条权值相等的边，则最小生成树必然不唯一" },
-      { "id": "opt-d", "label": "D", "textMd": "Kruskal 每次选最小边时允许形成回路" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "Prim 适合边稠密图，基础邻接矩阵实现复杂度为 O(|V|^2)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Kruskal 适合边稠密图，其复杂度与边数 |E| 无关"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "若图中存在两条权值相等的边，则最小生成树必然不唯一"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Kruskal 每次选最小边时允许形成回路"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "Prim 复杂度依赖顶点数 O(|V|^2) 适合稠密图；Kruskal 按边权排序加并查集判环，复杂度 O(|E| log |E|) 适合稀疏图。注意 C 是经典陷阱：有等权边时 MST 仍可能唯一（例如两条等权边都必须入选或都不入选）。",
-    "knowledgeIds": ["ds.graph.mst"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.graph.mst"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Prim 复杂度依赖顶点数 O(|V|^2) 适合稠密图"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Kruskal 按边权排序加并查集判环，复杂度 O(|E| log |E|) 适合稀疏图"
+        },
+        {
+          "title": "关键计算",
+          "detail": "注意 C 是经典陷阱：有等权边时 MST 仍可能唯一（例如两条等权边都必须入选或都不入选）"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-16",
@@ -380,15 +903,44 @@
     "stemText": "对含有 15 个有序元素的顺序表执行折半查找，在等概率情况下查找成功时的最多比较次数和查找失败时的比较次数分别为：",
     "mathLatex": "\\lfloor \\log_2 15 \\rfloor + 1 = 4",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "4 次，4 次" },
-      { "id": "opt-b", "label": "B", "textMd": "4 次，5 次" },
-      { "id": "opt-c", "label": "C", "textMd": "3 次，4 次" },
-      { "id": "opt-d", "label": "D", "textMd": "5 次，5 次" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "4 次，4 次"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4 次，5 次"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3 次，4 次"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "5 次，5 次"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "15 = 2^4 - 1，其折半查找判定树恰好是一棵高度为 4 的满二叉树！查找成功最多比到第 4 层（4 次），所有 16 个外部失败结点都在第 5 层，每个失败路径都恰好经过 4 个内部比较结点（4 次）。",
-    "knowledgeIds": ["ds.search.binary"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.search.binary"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "15 = 2^4 - 1，其折半查找判定树恰好是一棵高度为 4 的满二叉树！查找成功最多比到第 4 层（4 次），所有 16 个外部失败结点都在第 5 层，每个失败路径都恰好经过 4 个内部比较结点（4 次）"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-17",
@@ -404,15 +956,52 @@
     "title": "八大内部排序算法稳定性与最坏时间复杂度",
     "stemText": "下列内部排序算法中，既保证排序稳定，又在最坏情况下时间复杂度为 O(n log n) 的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "快速排序" },
-      { "id": "opt-b", "label": "B", "textMd": "堆排序" },
-      { "id": "opt-c", "label": "C", "textMd": "二路归并排序" },
-      { "id": "opt-d", "label": "D", "textMd": "希尔排序" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "快速排序"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "堆排序"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "二路归并排序"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "希尔排序"
+      }
     ],
     "correctOptionId": "opt-c",
     "analysisMd": "记忆口诀「快些选堆不稳定」：快速排序、希尔排序、简单选择排序、堆排序均不稳定；且快排最坏退化为 O(n^2)。二路归并排序稳定，且最好、平均、最坏时间复杂度均为 O(n log n)（辅助空间 O(n)）。",
-    "knowledgeIds": ["ds.sort.compare"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.sort.compare"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "记忆口诀「快些选堆不稳定」：快速排序、希尔排序、简单选择排序、堆排序均不稳定"
+        },
+        {
+          "title": "核心推演",
+          "detail": "且快排最坏退化为 O(n^2)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "二路归并排序稳定，且最好、平均、最坏时间复杂度均为 O(n log n)（辅助空间 O(n)）"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-18",
@@ -428,15 +1017,60 @@
     "title": "快速排序每趟划分确定枢轴最终位置特征",
     "stemText": "对序列 {46, 79, 56, 38, 40, 84} 以首元素 46 为枢轴执行一趟标准 Hoare/挖坑法快速排序划分后，下列结果可能出现的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "{40, 38, 46, 56, 79, 84}" },
-      { "id": "opt-b", "label": "B", "textMd": "{38, 40, 46, 79, 56, 84}" },
-      { "id": "opt-c", "label": "C", "textMd": "{40, 38, 56, 46, 79, 84}" },
-      { "id": "opt-d", "label": "D", "textMd": "{38, 46, 40, 56, 79, 84}" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "{40, 38, 46, 56, 79, 84}"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "{38, 40, 46, 79, 56, 84}"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "{40, 38, 56, 46, 79, 84}"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "{38, 46, 40, 56, 79, 84}"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "按挖坑法手算：pivot=46（空位 0），high 从右找 <46 的 40 填到 0 得 {40,79,56,38,_,84}；low 从左找 >46 的 79 填到 4 得 {40,_,56,38,79,84}；high 找 <46 的 38 填到 1 得 {40,38,56,_,79,84}；low 找 >46 的 56 填到 3 得 {40,38,_,56,79,84}；low==high==2 填入 46，最终得 {40, 38, 46, 56, 79, 84}。",
-    "knowledgeIds": ["ds.sort.quicksort"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.sort.quicksort"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按挖坑法手算：pivot=46（空位 0），high 从右找 <46 的 40 填到 0 得 {40,79,56,38,_,84}"
+        },
+        {
+          "title": "核心推演",
+          "detail": "low 从左找 >46 的 79 填到 4 得 {40,_,56,38,79,84}"
+        },
+        {
+          "title": "关键计算",
+          "detail": "high 找 <46 的 38 填到 1 得 {40,38,56,_,79,84}"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "low 找 >46 的 56 填到 3 得 {40,38,_,56,79,84}"
+        },
+        {
+          "title": "得出结论",
+          "detail": "low==high==2 填入 46，最终得 {40, 38, 46, 56, 79, 84}"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-19",
@@ -453,15 +1087,44 @@
     "stemText": "在外部排序的 k 路平衡归并中，若采用败者树（Loser Tree）从 k 个归并段中选出最小关键字，每选出一个元素所需的关键字比较次数约为：",
     "mathLatex": "\\lceil \\log_2 k \\rceil",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "k - 1" },
-      { "id": "opt-b", "label": "B", "textMd": "ceil(log2 k)" },
-      { "id": "opt-c", "label": "C", "textMd": "k log2 k" },
-      { "id": "opt-d", "label": "D", "textMd": "与 k 无关，恒为 O(1)" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "k - 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "ceil(log2 k)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "k log2 k"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "与 k 无关，恒为 O(1)"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "普通顺序比较每次需 k - 1 次，使用败者树后只需沿叶到根的路径与父结点记录的败者比较 ceil(log2 k) 次，因此内部归并总比较次数不再随归并路数 k 线性膨胀。",
-    "knowledgeIds": ["ds.sort.external"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.sort.external"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "普通顺序比较每次需 k - 1 次，使用败者树后只需沿叶到根的路径与父结点记录的败者比较 ceil(log2 k) 次，因此内部归并总比较次数不再随归并路数 k 线性膨胀"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-ds-20",
@@ -478,15 +1141,48 @@
     "stemText": "在数据结构并查集（Disjoint Set Union）中，采用「小树合并到大树（按秩/按大小合并）」且仅用数组存储双亲下标时，n 个元素组成的树最大高度不超过：",
     "mathLatex": "\\lfloor \\log_2 n \\rfloor + 1",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "floor(log2 n) + 1" },
-      { "id": "opt-b", "label": "B", "textMd": "sqrt(n)" },
-      { "id": "opt-c", "label": "C", "textMd": "n / 2" },
-      { "id": "opt-d", "label": "D", "textMd": "常数 2" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "floor(log2 n) + 1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "sqrt(n)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "n / 2"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "常数 2"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "每当一棵树高度增加 1，说明被合并的两棵树高度相等（或小树至少包含同量级结点），总结点数至少翻倍，因此 n 个结点树高至多 floor(log2 n) + 1；叠加路径压缩后单次操作均摊复杂度接近 O(α(n))。",
-    "knowledgeIds": ["ds.tree.dsu"],
-    "sources": []
+    "knowledgeIds": [
+      "ds.tree.dsu"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每当一棵树高度增加 1，说明被合并的两棵树高度相等（或小树至少包含同量级结点），总结点数至少翻倍，因此 n 个结点树高至多 floor(log2 n) + 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "叠加路径压缩后单次操作均摊复杂度接近 O(α(n))"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-01",
@@ -503,15 +1199,52 @@
     "stemText": "某基准程序在主频为 2 GHz 的处理器 A 上运行需执行 4×10^9 条指令，平均 CPI = 1.5；若在处理器 B 上优化编译使指令条数减少 20%，但平均 CPI 上升至 1.8，则处理器 B 主频至少需达到多少才能与 A 执行时间相同？",
     "mathLatex": "T_{\\text{CPU}} = \\frac{IC \\times CPI}{f}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "1.92 GHz" },
-      { "id": "opt-b", "label": "B", "textMd": "2.00 GHz" },
-      { "id": "opt-c", "label": "C", "textMd": "2.40 GHz" },
-      { "id": "opt-d", "label": "D", "textMd": "1.60 GHz" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1.92 GHz"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "2.00 GHz"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "2.40 GHz"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1.60 GHz"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "A 的总时钟周期 = 4×10^9 × 1.5 = 6×10^9，耗时 6/2 = 3s。B 的指令数为 0.8 × 4×10^9 = 3.2×10^9，总时钟周期 = 3.2×10^9 × 1.8 = 5.76×10^9。要在 3s 内完成，f_B = 5.76 / 3 = 1.92 GHz。",
-    "knowledgeIds": ["co.perf.cpu-time"],
-    "sources": []
+    "knowledgeIds": [
+      "co.perf.cpu-time"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "A 的总时钟周期 = 4×10^9 × 1.5 = 6×10^9，耗时 6/2 = 3s"
+        },
+        {
+          "title": "核心推演",
+          "detail": "B 的指令数为 0.8 × 4×10^9 = 3.2×10^9，总时钟周期 = 3.2×10^9 × 1.8 = 5.76×10^9"
+        },
+        {
+          "title": "关键计算",
+          "detail": "要在 3s 内完成，f_B = 5.76 / 3 = 1.92 GHz"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-02",
@@ -528,15 +1261,50 @@
     "stemText": "在 8 位补码定点加法运算中，设最高数值位向符号位的进位为 C_d，符号位产生的进位为 C_s，则判定运算发生溢出的逻辑表达式是：",
     "mathLatex": "OF = C_s \\oplus C_d",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "C_s AND C_d" },
-      { "id": "opt-b", "label": "B", "textMd": "C_s XOR C_d" },
-      { "id": "opt-c", "label": "C", "textMd": "C_s OR C_d" },
-      { "id": "opt-d", "label": "D", "textMd": "NOT (C_s XOR C_d)" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "C_s AND C_d"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "C_s XOR C_d"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "C_s OR C_d"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "NOT (C_s XOR C_d)"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "单符号位补码加法溢出充要条件是符号位进位 C_s 与最高数值位进位 C_d 不相等，即 OF = C_s ⊕ C_d = 1；采用变形补码（双符号位）时，两符号位为 01（正溢）或 10（负溢），同样等价于两符号位异或为 1。",
-    "knowledgeIds": ["co.data.overflow"],
-    "sources": []
+    "knowledgeIds": [
+      "co.data.overflow"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单符号位补码加法溢出充要条件是符号位进位 C_s 与最高数值位进位 C_d 不相等，即 OF = C_s ⊕ C_d = 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "采用变形补码（双符号位）时，两符号位为 01（正溢）或 10（负溢），同样等价于两符号位异或为 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-03",
@@ -552,15 +1320,50 @@
     "title": "C 语言有符号与无符号整数隐式转换与位模式不变原则",
     "stemText": "在 32 位补码机器上执行 C 语句 short x = -1; unsigned short y = (unsigned short)x; int z = y; 后，变量 z 的十进制值为：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "-1" },
-      { "id": "opt-b", "label": "B", "textMd": "65535" },
-      { "id": "opt-c", "label": "C", "textMd": "32767" },
-      { "id": "opt-d", "label": "D", "textMd": "4294967295" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "-1"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "65535"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "32767"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "4294967295"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "同字长有符号转无符号保持底层的 16 位二进制 0xFFFF 不变，按无符号解释得 y = 65535；再由 16 位 unsigned short 扩展到 32 位 int 时执行「零扩展」，得 0x0000FFFF = 65535。",
-    "knowledgeIds": ["co.data.c-casting"],
-    "sources": []
+    "knowledgeIds": [
+      "co.data.c-casting"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同字长有符号转无符号保持底层的 16 位二进制 0xFFFF 不变，按无符号解释得 y = 65535"
+        },
+        {
+          "title": "核心推演",
+          "detail": "再由 16 位 unsigned short 扩展到 32 位 int 时执行「零扩展」，得 0x0000FFFF = 65535"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-04",
@@ -576,15 +1379,46 @@
     "title": "小端方式存储与边界对齐地址计算",
     "stemText": "某 32 位机器按字节编址、采用小端存储方式，将 32 位整数 0x12345678 存入起始地址为 0x1000 的连续 4 个字节单元中，则地址 0x1002 中存放的字节内容是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "0x12" },
-      { "id": "opt-b", "label": "B", "textMd": "0x34" },
-      { "id": "opt-c", "label": "C", "textMd": "0x56" },
-      { "id": "opt-d", "label": "D", "textMd": "0x78" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0x12"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0x34"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0x56"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "0x78"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "小端方式（Little-Endian）遵循「低位字节存低地址」：0x1000 存 0x78，0x1001 存 0x56，0x1002 存 0x34，0x1003 存 0x12。",
-    "knowledgeIds": ["co.data.endian"],
-    "sources": []
+    "knowledgeIds": [
+      "co.data.endian"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "小端方式（Little-Endian）遵循「低位字节存低地址」：0x1000 存 0x78，0x1001 存 0x56，0x1002 存 0x34，0x1003 存 0x12"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-05",
@@ -601,15 +1435,54 @@
     "stemText": "已知 IEEE 754 单精度浮点数的十六进制机器码为 0xC1200000，则其对应的十进制真值是：",
     "mathLatex": "(-1)^1 \\times 1.01_2 \\times 2^{130 - 127} = -10.0",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "-10.0" },
-      { "id": "opt-b", "label": "B", "textMd": "-5.0" },
-      { "id": "opt-c", "label": "C", "textMd": "+10.0" },
-      { "id": "opt-d", "label": "D", "textMd": "-20.0" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "-10.0"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "-5.0"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "+10.0"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "-20.0"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "0xC1200000 展开高 12 位：1100 0001 0010 -> S=1（负），E = 10000010_2 = 130，阶码真值 e = 130 - 127 = 3；尾数 M = 010...0，隐含 1 后为 1.01_2 = 1.25；故真值 = -1.25 × 2^3 = -10.0。",
-    "knowledgeIds": ["co.data.ieee754"],
-    "sources": []
+    "knowledgeIds": [
+      "co.data.ieee754"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "0xC1200000 展开高 12 位：1100 0001 0010 -> S=1（负），E = 10000010_2 = 130，阶码真值 e = 130 - 127 = 3"
+        },
+        {
+          "title": "核心推演",
+          "detail": "尾数 M = 010...0，隐含 1 后为 1.01_2 = 1.25"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故真值 = -1.25 × 2^3 = -10.0"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-06",
@@ -625,15 +1498,52 @@
     "title": "SRAM 与 DRAM 刷新机制及地址复用特征",
     "stemText": "下列关于半导体存储器 SRAM 与 DRAM 的对比中，正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "SRAM 基于双稳态触发器，集成度高、常用作大容量主存" },
-      { "id": "opt-b", "label": "B", "textMd": "DRAM 基于电容充放电，读出具有破坏性且必须定期按行刷新" },
-      { "id": "opt-c", "label": "C", "textMd": "DRAM 不需要地址引脚复用，芯片引脚数多于同容量 SRAM" },
-      { "id": "opt-d", "label": "D", "textMd": "DRAM 断电后数据仍可长期保持不丢失" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SRAM 基于双稳态触发器，集成度高、常用作大容量主存"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "DRAM 基于电容充放电，读出具有破坏性且必须定期按行刷新"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "DRAM 不需要地址引脚复用，芯片引脚数多于同容量 SRAM"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "DRAM 断电后数据仍可长期保持不丢失"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "DRAM 靠微小电容存电荷，存在漏电且破坏性读出，需按行刷新（透明刷新不产生死时间），并采用行/列地址复用减少引脚，常作主存；SRAM 靠触发器速度快、成本高，常作 Cache；两者均为易失性存储器。",
-    "knowledgeIds": ["co.memory.sram-dram"],
-    "sources": []
+    "knowledgeIds": [
+      "co.memory.sram-dram"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DRAM 靠微小电容存电荷，存在漏电且破坏性读出，需按行刷新（透明刷新不产生死时间），并采用行/列地址复用减少引脚，常作主存"
+        },
+        {
+          "title": "核心推演",
+          "detail": "SRAM 靠触发器速度快、成本高，常作 Cache"
+        },
+        {
+          "title": "关键计算",
+          "detail": "两者均为易失性存储器"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-07",
@@ -650,15 +1560,48 @@
     "stemText": "某计算机采用 4 体低位交叉编址主存，存取周期 T = 200 ns，总线传输周期 τ = 50 ns。连续读取 4 个字所需的总时间为：",
     "mathLatex": "t = T + (n - 1)\\tau = 200 + 3 \\times 50 = 350\\text{ ns}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "800 ns" },
-      { "id": "opt-b", "label": "B", "textMd": "350 ns" },
-      { "id": "opt-c", "label": "C", "textMd": "250 ns" },
-      { "id": "opt-d", "label": "D", "textMd": "200 ns" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "800 ns"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "350 ns"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "250 ns"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "200 ns"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "满足模块数 m = 4 ≥ T / τ = 200 / 50 = 4，可实现无冲突流水启动。读取连续 n = 4 个字，首个字耗完整周期 T = 200 ns，之后每隔 τ = 50 ns 输出一个字，总耗时 T + (n-1)τ = 350 ns。",
-    "knowledgeIds": ["co.memory.interleaving"],
-    "sources": []
+    "knowledgeIds": [
+      "co.memory.interleaving"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "interleaved",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "满足模块数 m = 4 ≥ T / τ = 200 / 50 = 4，可实现无冲突流水启动"
+        },
+        {
+          "title": "核心推演",
+          "detail": "读取连续 n = 4 个字，首个字耗完整周期 T = 200 ns，之后每隔 τ = 50 ns 输出一个字，总耗时 T + (n-1)τ = 350 ns"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-08",
@@ -675,15 +1618,60 @@
     "stemText": "某 32 位按字节编址系统，数据 Cache 数据区大小为 32 KB，块大小 64 B，采用 4 路组相联、回写（Write-Back）与 LRU 替换策略（每行需 1 位有效位、1 位脏位、2 位 LRU 位），则 Cache 的 Tag 标记位数与每行额外控制位总计分别是：",
     "mathLatex": "\\text{组数} = \\frac{32\\text{ KB}}{64\\text{ B} \\times 4} = 128 = 2^7,\\quad \\text{Tag} = 32 - 7 - 6 = 19\\text{ bit}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "Tag 19 位，每行控制位 4 位（共 23 位/行）" },
-      { "id": "opt-b", "label": "B", "textMd": "Tag 17 位，每行控制位 4 位（共 21 位/行）" },
-      { "id": "opt-c", "label": "C", "textMd": "Tag 19 位，每行控制位 2 位（共 21 位/行）" },
-      { "id": "opt-d", "label": "D", "textMd": "Tag 20 位，每行控制位 4 位（共 24 位/行）" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "Tag 19 位，每行控制位 4 位（共 23 位/行）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "Tag 17 位，每行控制位 4 位（共 21 位/行）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "Tag 19 位，每行控制位 2 位（共 21 位/行）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Tag 20 位，每行控制位 4 位（共 24 位/行）"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "块大小 64B = 2^6（块内偏移 6 位）；总行数 = 32KB / 64B = 512 行；4 路组相联得组数 = 512 / 4 = 128 = 2^7（组索引 7 位）；Tag = 32 - 7 - 6 = 19 位。控制位含有效位(1)+脏位(1)+LRU(2)=4 位，共 23 位/行。",
-    "knowledgeIds": ["co.memory.cache-mapping"],
-    "sources": []
+    "knowledgeIds": [
+      "co.memory.cache-mapping"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "块大小 64B = 2^6（块内偏移 6 位）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总行数 = 32KB / 64B = 512 行"
+        },
+        {
+          "title": "关键计算",
+          "detail": "4 路组相联得组数 = 512 / 4 = 128 = 2^7（组索引 7 位）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "Tag = 32 - 7 - 6 = 19 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "控制位含有效位(1)+脏位(1)+LRU(2)=4 位，共 23 位/行"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-09",
@@ -699,15 +1687,48 @@
     "title": "回写（Write-Back）与全写（Write-Through）策略对比",
     "stemText": "关于 Cache 写策略中的全写法（Write-Through）与回写法（Write-Back），下列说法正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "全写法需要给每个 Cache 行设置修改位（脏位 Dirty Bit）" },
-      { "id": "opt-b", "label": "B", "textMd": "回写法仅在被修改的 Cache 块被替换出 Cache 时才写回主存，显著减少主存写流量" },
-      { "id": "opt-c", "label": "C", "textMd": "全写法会导致主存与 Cache 内容长期不一致" },
-      { "id": "opt-d", "label": "D", "textMd": "写分配法只能与全写法搭配，不能与回写法搭配" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "全写法需要给每个 Cache 行设置修改位（脏位 Dirty Bit）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "回写法仅在被修改的 Cache 块被替换出 Cache 时才写回主存，显著减少主存写流量"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "全写法会导致主存与 Cache 内容长期不一致"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "写分配法只能与全写法搭配，不能与回写法搭配"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "回写法搭配脏位与写分配法（Write-Allocate），写入命中时只改 Cache 并置脏位，直到换出时才写回主存；全写法同步更新主存（常配写缓冲），不需脏位。",
-    "knowledgeIds": ["co.memory.cache-write"],
-    "sources": []
+    "knowledgeIds": [
+      "co.memory.cache-write"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "回写法搭配脏位与写分配法（Write-Allocate），写入命中时只改 Cache 并置脏位，直到换出时才写回主存"
+        },
+        {
+          "title": "核心推演",
+          "detail": "全写法同步更新主存（常配写缓冲），不需脏位"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-10",
@@ -723,15 +1744,48 @@
     "title": "CISC 与 RISC 指令集架构设计哲学对比",
     "stemText": "下列特征中，属于精简指令集计算机（RISC，如 RISC-V / MIPS）典型设计原则的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "采用 Load/Store 架构，只有访存指令访问主存，运算指令只操作寄存器" },
-      { "id": "opt-b", "label": "B", "textMd": "指令字长高度可变，支持十余种复杂寻址方式" },
-      { "id": "opt-c", "label": "C", "textMd": "控制器普遍采用微程序控制而非硬布线逻辑" },
-      { "id": "opt-d", "label": "D", "textMd": "通用寄存器数量极少，尽量减少编译器优化依赖" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "采用 Load/Store 架构，只有访存指令访问主存，运算指令只操作寄存器"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "指令字长高度可变，支持十余种复杂寻址方式"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "控制器普遍采用微程序控制而非硬布线逻辑"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "通用寄存器数量极少，尽量减少编译器优化依赖"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "RISC 核心特征：定长指令、Load/Store 访存分离、大量通用寄存器、以硬布线组合逻辑为主、非常适合深度流水线。",
-    "knowledgeIds": ["co.isa.risc-cisc"],
-    "sources": []
+    "knowledgeIds": [
+      "co.isa.risc-cisc"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "RISC 核心特征：定长指令、Load/Store 访存分离、大量通用寄存器、以硬布线组合逻辑为主、非常适合深度流水线"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-11",
@@ -747,15 +1801,56 @@
     "title": "扩展操作码编码空间计算（定长 16 位指令字）",
     "stemText": "某 16 位定长指令系统中，地址码占 4 位。若已设计了 15 条三地址指令和 15 条二地址指令，则最多还能设计多少条一地址指令（需留出 1 个编码扩展给零地址指令）？",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "15 条" },
-      { "id": "opt-b", "label": "B", "textMd": "16 条" },
-      { "id": "opt-c", "label": "C", "textMd": "240 条" },
-      { "id": "opt-d", "label": "D", "textMd": "255 条" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "15 条"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "16 条"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "240 条"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "255 条"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "前 4 位共 16 个编码，用去 15 条三地址指令后剩 1 个前缀（1111）；扩展到 8 位共 16 个二地址编码，用去 15 条后剩 1 个前缀（1111 1111）；扩展到 12 位共 16 个一地址编码，留 1 个给零地址，故最多 15 条一地址指令。",
-    "knowledgeIds": ["co.isa.opcode"],
-    "sources": []
+    "knowledgeIds": [
+      "co.isa.opcode"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "前 4 位共 16 个编码，用去 15 条三地址指令后剩 1 个前缀（1111）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "扩展到 8 位共 16 个二地址编码，用去 15 条后剩 1 个前缀（1111 1111）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "扩展到 12 位共 16 个一地址编码，留 1 个给零地址，故最多 15 条一地址指令"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-12",
@@ -772,15 +1867,46 @@
     "stemText": "某按字节编址计算机指令字长为 32 位，某相对转移指令存放在地址 0x00401000 处，其相对偏移量（以字节计，补码）为 -16，取指后 PC 自动加 4，则转移成功后的目标地址是：",
     "mathLatex": "\\text{Target} = (\\text{PC} + 4) + \\text{Offset} = \\text{0x00401004} - 16 = \\text{0x00400FF4}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "0x00400FF0" },
-      { "id": "opt-b", "label": "B", "textMd": "0x00400FF4" },
-      { "id": "opt-c", "label": "C", "textMd": "0x00401014" },
-      { "id": "opt-d", "label": "D", "textMd": "0x00400FE4" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "0x00400FF0"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0x00400FF4"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "0x00401014"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "0x00400FE4"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "相对寻址最常见陷阱就是漏加取指后的 PC 增量！取指后 PC = 0x00401000 + 4 = 0x00401004，再加上偏移 -16（-0x10），得 0x00400FF4。",
-    "knowledgeIds": ["co.isa.addressing"],
-    "sources": []
+    "knowledgeIds": [
+      "co.isa.addressing"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "相对寻址最常见陷阱就是漏加取指后的 PC 增量！取指后 PC = 0x00401000 + 4 = 0x00401004，再加上偏移 -16（-0x10），得 0x00400FF4"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-13",
@@ -796,15 +1922,52 @@
     "title": "CPU 对汇编程序员可见寄存器与透明寄存器辨析",
     "stemText": "下列 CPU 内部寄存器中，对汇编语言程序员「不可见（透明）」的一组是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "通用寄存器、程序计数器 PC" },
-      { "id": "opt-b", "label": "B", "textMd": "指令寄存器 IR、存储器地址寄存器 MAR、存储器数据寄存器 MDR" },
-      { "id": "opt-c", "label": "C", "textMd": "程序状态字寄存器 PSW、栈指针寄存器 SP" },
-      { "id": "opt-d", "label": "D", "textMd": "累加器 ACC、基址寄存器" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "通用寄存器、程序计数器 PC"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "指令寄存器 IR、存储器地址寄存器 MAR、存储器数据寄存器 MDR"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "程序状态字寄存器 PSW、栈指针寄存器 SP"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "累加器 ACC、基址寄存器"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "IR、MAR、MDR 以及数据通路中的暂存器（如流水段间寄存器 IF/ID）均由硬件自动控制，汇编指令不能直接按名读写，对程序员透明；通用寄存器、PC、SP、PSW 对程序员可见。",
-    "knowledgeIds": ["co.cpu.registers"],
-    "sources": []
+    "knowledgeIds": [
+      "co.cpu.registers"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "IR、MAR、MDR 以及数据通路中的暂存器（如流水段间寄存器 IF/ID）均由硬件自动控制，汇编指令不能直接按名读写，对程序员透明"
+        },
+        {
+          "title": "核心推演",
+          "detail": "通用寄存器、PC、SP、PSW 对程序员可见"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-14",
@@ -820,15 +1983,48 @@
     "title": "五级经典流水线 Load-Use 数据冒险与旁路前递",
     "stemText": "在支持旁路（转发 / Forwarding）的经典 5 级流水线（IF-ID-EX-MEM-WB）中，连续执行两条指令：lw x5, 0(x6) 紧接着 add x7, x5, x8。关于这两条指令之间的冒险处理，正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "完全通过 EX→EX 旁路解决，无需插入任何阻塞气泡" },
-      { "id": "opt-b", "label": "B", "textMd": "属于 Load-Use 数据冒险，即使有旁路也必须停顿 1 个时钟周期（插 1 个气泡）" },
-      { "id": "opt-c", "label": "C", "textMd": "属于结构冒险，必须把数据 Cache 与指令 Cache 合并" },
-      { "id": "opt-d", "label": "D", "textMd": "需要停顿 3 个时钟周期直到 lw 彻底完成 WB 阶段" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "完全通过 EX→EX 旁路解决，无需插入任何阻塞气泡"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "属于 Load-Use 数据冒险，即使有旁路也必须停顿 1 个时钟周期（插 1 个气泡）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "属于结构冒险，必须把数据 Cache 与指令 Cache 合并"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "需要停顿 3 个时钟周期直到 lw 彻底完成 WB 阶段"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "lw 指令要在 MEM 阶段结束才能从数据存储器读出 x5 的新值，而紧随其后的 add 指令在 EX 阶段开头就需要 x5；数据尚未产生无法时光倒流，因此必须插入 1 个气泡（Stall 1 周期），再通过 MEM→EX 旁路前递。",
-    "knowledgeIds": ["co.cpu.pipeline"],
-    "sources": []
+    "knowledgeIds": [
+      "co.cpu.pipeline"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "lw 指令要在 MEM 阶段结束才能从数据存储器读出 x5 的新值，而紧随其后的 add 指令在 EX 阶段开头就需要 x5"
+        },
+        {
+          "title": "核心推演",
+          "detail": "数据尚未产生无法时光倒流，因此必须插入 1 个气泡（Stall 1 周期），再通过 MEM→EX 旁路前递"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-15",
@@ -845,15 +2041,48 @@
     "stemText": "某 4 段流水线各段执行时间分别为 40ns、50ns、70ns、45ns，不考虑段间锁存器延迟。连续执行 100 条互不相关指令时，该流水线的时钟周期和实际吞吐率分别约为：",
     "mathLatex": "\\Delta t = \\max(40, 50, 70, 45) = 70\\text{ ns}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "70 ns，约 13.87 MIPS" },
-      { "id": "opt-b", "label": "B", "textMd": "51.25 ns，约 19.5 MIPS" },
-      { "id": "opt-c", "label": "C", "textMd": "40 ns，约 25 MIPS" },
-      { "id": "opt-d", "label": "D", "textMd": "205 ns，约 4.88 MIPS" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "70 ns，约 13.87 MIPS"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "51.25 ns，约 19.5 MIPS"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "40 ns，约 25 MIPS"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "205 ns，约 4.88 MIPS"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "流水线时钟周期由最慢的瓶颈段决定：Δt = max(40,50,70,45) = 70ns。100 条指令总耗时 = (4 + 100 - 1) × 70ns = 7210ns，吞吐率 = 100 / 7210ns ≈ 0.01387 条/ns = 13.87 MIPS。",
-    "knowledgeIds": ["co.cpu.pipeline"],
-    "sources": []
+    "knowledgeIds": [
+      "co.cpu.pipeline"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "流水线时钟周期由最慢的瓶颈段决定：Δt = max(40,50,70,45) = 70ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "100 条指令总耗时 = (4 + 100 - 1) × 70ns = 7210ns，吞吐率 = 100 / 7210ns ≈ 0.01387 条/ns = 13.87 MIPS"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-16",
@@ -869,15 +2098,48 @@
     "title": "超标量、超流水线与多核并行度概念辨析",
     "stemText": "关于现代处理器中的超标量（Superscalar）技术，下列说法正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "依靠配置多条功能部件流水线，在单个时钟周期内同时发射并执行多条指令（IPC 可大于 1）" },
-      { "id": "opt-b", "label": "B", "textMd": "通过缩短时钟周期让单条指令在半周期内完成，完全不需要硬件乱序调度" },
-      { "id": "opt-c", "label": "C", "textMd": "超标量处理器在指令级并行时可以彻底忽略真数据相关（RAW）" },
-      { "id": "opt-d", "label": "D", "textMd": "超标量等同于将单核复制为多个独立 CPU 核心" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "依靠配置多条功能部件流水线，在单个时钟周期内同时发射并执行多条指令（IPC 可大于 1）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "通过缩短时钟周期让单条指令在半周期内完成，完全不需要硬件乱序调度"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "超标量处理器在指令级并行时可以彻底忽略真数据相关（RAW）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "超标量等同于将单核复制为多个独立 CPU 核心"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "超标量是在单核内用空间换时间（多条流水线同周期多发射，使 CPI < 1 即 IPC > 1）；真数据相关（RAW）不可违背，而假相关（WAR/WAW）可通过寄存器重命名消除。",
-    "knowledgeIds": ["co.cpu.superscalar"],
-    "sources": []
+    "knowledgeIds": [
+      "co.cpu.superscalar"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "超标量是在单核内用空间换时间（多条流水线同周期多发射，使 CPI < 1 即 IPC > 1）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "真数据相关（RAW）不可违背，而假相关（WAR/WAW）可通过寄存器重命名消除"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-17",
@@ -894,15 +2156,48 @@
     "stemText": "某 64 位同步总线的工作频率为 100 MHz，每个总线周期传输一次数据，则该总线的最大数据传输率（带宽）为：",
     "mathLatex": "\\text{带宽} = \\frac{64}{8}\\text{ B} \\times 100\\text{ MHz} = 800\\text{ MB/s}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "100 MB/s" },
-      { "id": "opt-b", "label": "B", "textMd": "400 MB/s" },
-      { "id": "opt-c", "label": "C", "textMd": "800 MB/s" },
-      { "id": "opt-d", "label": "D", "textMd": "6400 MB/s" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "100 MB/s"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "400 MB/s"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "800 MB/s"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "6400 MB/s"
+      }
     ],
     "correctOptionId": "opt-c",
     "analysisMd": "总线宽度 64 位 = 8 字节，每周期传送 8 B，每秒 100M 个周期，最大带宽 = 8 B × 100 MHz = 800 MB/s。注意位(b)与字节(B)除以 8 的换算！",
-    "knowledgeIds": ["co.bus.bandwidth"],
-    "sources": []
+    "knowledgeIds": [
+      "co.bus.bandwidth"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "总线宽度 64 位 = 8 字节，每周期传送 8 B，每秒 100M 个周期，最大带宽 = 8 B × 100 MHz = 800 MB/s"
+        },
+        {
+          "title": "核心推演",
+          "detail": "注意位(b)与字节(B)除以 8 的换算！"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-18",
@@ -918,15 +2213,56 @@
     "title": "中断隐指令完成的硬件原子操作",
     "stemText": "在 CPU 响应外部可屏蔽中断时，由硬件自动完成的「中断隐指令」不包含下列哪项操作？",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "关中断（禁止新中断打断关键现场保存）" },
-      { "id": "opt-b", "label": "B", "textMd": "保存断点（将当前 PC 压入内核栈）" },
-      { "id": "opt-c", "label": "C", "textMd": "引出中断服务程序入口地址装入 PC" },
-      { "id": "opt-d", "label": "D", "textMd": "保存全部通用寄存器内容并执行具体设备数据读写" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "关中断（禁止新中断打断关键现场保存）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "保存断点（将当前 PC 压入内核栈）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "引出中断服务程序入口地址装入 PC"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "保存全部通用寄存器内容并执行具体设备数据读写"
+      }
     ],
     "correctOptionId": "opt-d",
     "analysisMd": "中断隐指令是硬件自动执行的三件事：① 关中断；② 保存断点（PC，有时含 PSW）；③ 引出中断服务程序（转入 ISR 入口）。保存通用寄存器（保护现场）和设备读写由中断服务程序软件代码完成。",
-    "knowledgeIds": ["co.io.interrupt"],
-    "sources": []
+    "knowledgeIds": [
+      "co.io.interrupt"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断隐指令是硬件自动执行的三件事：① 关中断"
+        },
+        {
+          "title": "核心推演",
+          "detail": "② 保存断点（PC，有时含 PSW）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③ 引出中断服务程序（转入 ISR 入口）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "保存通用寄存器（保护现场）和设备读写由中断服务程序软件代码完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-19",
@@ -942,15 +2278,44 @@
     "title": "DMA 传送周期窃取与中断时机",
     "stemText": "关于直接存储器存取（DMA）方式的叙述中，错误的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "DMA 传送前需由 CPU 执行预处理，初始化主存首址、传送字数和方向" },
-      { "id": "opt-b", "label": "B", "textMd": "数据传送过程中由 DMA 控制器接管总线，无需 CPU 介入搬运每个字" },
-      { "id": "opt-c", "label": "C", "textMd": "DMA 控制器在每个字传送结束后都会向 CPU 发送一次中断请求" },
-      { "id": "opt-d", "label": "D", "textMd": "当 CPU 与 DMA 同时请求访问主存时，通常赋予 DMA 更高优先级（周期窃取）" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "DMA 传送前需由 CPU 执行预处理，初始化主存首址、传送字数和方向"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "数据传送过程中由 DMA 控制器接管总线，无需 CPU 介入搬运每个字"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "DMA 控制器在每个字传送结束后都会向 CPU 发送一次中断请求"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "当 CPU 与 DMA 同时请求访问主存时，通常赋予 DMA 更高优先级（周期窃取）"
+      }
     ],
     "correctOptionId": "opt-c",
     "analysisMd": "DMA 只在「一整块数据全部传送完毕」时才向 CPU 发一次后处理中断请求，而不是每传送一个字就中断一次，这正是 DMA 比中断驱动 I/O 开销低得多的原因！",
-    "knowledgeIds": ["co.io.dma"],
-    "sources": []
+    "knowledgeIds": [
+      "co.io.dma"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 只在「一整块数据全部传送完毕」时才向 CPU 发一次后处理中断请求，而不是每传送一个字就中断一次，这正是 DMA 比中断驱动 I/O 开销低得多的原因！"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-co-20",
@@ -967,14 +2332,43 @@
     "stemText": "某微程序控制器的微命令控制字段采用字段直接编码法，共有 3 个互斥微命令组，分别包含 7 个、15 个和 31 个微命令（每组均需留出 1 个编码表示“不发任何微命令”），则这三个字段合计至少占用的二进制位数为：",
     "mathLatex": "\\lceil \\log_2(7+1) \\rceil + \\lceil \\log_2(15+1) \\rceil + \\lceil \\log_2(31+1) \\rceil = 3 + 4 + 5 = 12\\text{ bit}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "11 位" },
-      { "id": "opt-b", "label": "B", "textMd": "12 位" },
-      { "id": "opt-c", "label": "C", "textMd": "13 位" },
-      { "id": "opt-d", "label": "D", "textMd": "53 位" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "11 位"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "12 位"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "13 位"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "53 位"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "字段直接编码法记住必须「+1」留出全 0 空操作码：7+1=8 需 3 位，15+1=16 需 4 位，31+1=32 需 5 位，合计 3 + 4 + 5 = 12 位。",
-    "knowledgeIds": ["co.cpu.microprogram"],
-    "sources": []
+    "knowledgeIds": [
+      "co.cpu.microprogram"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "字段直接编码法记住必须「+1」留出全 0 空操作码：7+1=8 需 3 位，15+1=16 需 4 位，31+1=32 需 5 位，合计 3 + 4 + 5 = 12 位"
+        }
+      ]
+    }
   }
 ]

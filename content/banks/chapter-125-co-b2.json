@@ -44,7 +44,34 @@
     "errorTags": [
       "冯诺依曼与哈佛结构混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "经典冯·诺依曼结构采用「存储程序」思想，指令和数据共享同一主存空间，按地址访问"
+        },
+        {
+          "title": "核心推演",
+          "detail": "取指周期取出的是指令，执行周期访问的是数据"
+        },
+        {
+          "title": "关键计算",
+          "detail": "指令与数据物理分离属于哈佛结构（Harvard Architecture）的特征，而非冯·诺依曼结构"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m002",
@@ -91,7 +118,30 @@
     "errorTags": [
       "系统结构演进原因"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "早期冯·诺依曼机中 I/O 与主存的数据传送必须经过运算器（如累加器），造成运算器瓶颈"
+        },
+        {
+          "title": "核心推演",
+          "detail": "现代计算机通过 DMA 和总线结构让 I/O 设备直接与主存交换数据，从而解放 CPU 运算器，大幅提升并发吞吐率"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m003",
@@ -138,7 +188,30 @@
     "errorTags": [
       "主机与外设边界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在计算机组成原理中，硬件系统分为主机和外设两大部分：主机包括中央处理器（CPU，含运算器和控制器）与主存储器（内存）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "外存（磁盘、SSD）和输入输出设备统称为外部设备（I/O 设备）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m004",
@@ -185,7 +258,34 @@
     "errorTags": [
       "透明性概念反转"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "计算机体系结构中的「透明性（Transparency）」是指本来存在的事物或属性，从某一层次的视角看好像不存在一样（即不可见、无需关心）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "例如 Cache、指令流水线、暂存器对汇编程序员通常是透明的"
+        },
+        {
+          "title": "关键计算",
+          "detail": "而通用寄存器、指令集对汇编程序员是不透明的"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m005",
@@ -232,7 +332,38 @@
     "errorTags": [
       "翻译流程顺序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "C 程序构建的四个阶段依次为：1. 预处理（处理 #include/#define 等宏展开生成 .i）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "2. 编译（词法/语法/语义分析及优化生成汇编代码 .s）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "3. 汇编（将汇编指令翻译为机器码可重定位目标文件 .o）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "4. 链接（合并多个 .o 和库文件、符号解析与地址重定位生成可执行文件）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m006",
@@ -279,7 +410,30 @@
     "errorTags": [
       "体系结构与组成混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "ISA（体系结构）是软硬件交界面，规定软件可见的属性：数据类型、指令格式、寻址方式、编程可见寄存器、异常中断机制等"
+        },
+        {
+          "title": "核心推演",
+          "detail": "加法器进位方式、流水线级数、Cache 组织属于具体硬件实现（微架构/组成），对 ISA 程序员透明"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m007",
@@ -326,7 +480,38 @@
     "errorTags": [
       "三种字长概念混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "机器字长指 CPU 一次整数运算所能处理的数据位数（通常等于通用寄存器/ALU 宽度）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "存储字长指一个存储单元存放的二进制位数"
+        },
+        {
+          "title": "关键计算",
+          "detail": "指令字长指一条指令的二进制位数"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "三者彼此独立，例如 x86-64 机器字长为 64 位，主存按字节编址，指令字长可在 1~15 字节间变化"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m008",
@@ -373,7 +558,26 @@
     "errorTags": [
       "MAR与MDR位数判断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "主存容量 4 GB = 2^32 B，按字节编址共有 2^32 个地址，故地址寄存器 MAR 至少为 32 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "MDR 用来暂存与主存交换的数据，其位数与主存单次读写的数据宽度（存储字长/数据总线宽度 64 位）匹配，故 MDR 至少为 64 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m009",
@@ -421,7 +625,26 @@
     "errorTags": [
       "CPU时间公式单位换算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CPU 执行时间 = (指令条数 × CPI) / 主频 = (4×10^8 × 1.5) / (2.5×10^9 Hz) = (6×10^8) / (2.5×10^9) = 0.24 s"
+        },
+        {
+          "title": "核心推演",
+          "detail": "注意单位换算：1 GHz = 10^9 Hz"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m010",
@@ -469,7 +692,30 @@
     "errorTags": [
       "加权CPI计算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "加权平均 CPI = 0.5×1 + 0.3×4 + 0.2×2 = 0.5 + 1.2 + 0.4 = 2.1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总时钟周期数 = 10^8 × 2.1 = 2.1×10^8"
+        },
+        {
+          "title": "关键计算",
+          "detail": "所需最低主频 f = (2.1×10^8) / 0.1 s = 2.1×10^9 Hz = 2.1 GHz"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m011",
@@ -517,7 +763,26 @@
     "errorTags": [
       "MIPS与CPI换算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MIPS（每秒百万条指令）= f / (CPI × 10^6)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "代入 f = 2×10^9 Hz、MIPS = 800，得 CPI = (2×10^9) / (800 × 10^6) = 2000 / 800 = 2.5"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m012",
@@ -564,7 +829,30 @@
     "errorTags": [
       "MIPS局限性理解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CPU 执行时间 T = IC / (MIPS × 10^6)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "不同 ISA（如 CISC 与 RISC）的指令功能强弱不同，CISC 单条复杂指令可能等价于 RISC 的多条简单指令，因此 IC 不同，单纯比较 MIPS 无法反映真实执行速度"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m013",
@@ -611,7 +899,24 @@
     "errorTags": [
       "FLOPS数量级换算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FLOPS = 浮点运算总次数 / 运行时间 = (3.6×10^10) / 15 s = 2.4×10^9 FLOPS = 2.4 GFLOPS（1 GFLOPS = 10^9 FLOPS，1 MFLOPS = 10^6 FLOPS，1 TFLOPS = 10^12 FLOPS）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m014",
@@ -659,7 +964,30 @@
     "errorTags": [
       "Amdahl定律公式误用"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由 Amdahl 定律，可改进比例 f = 0.6，局部加速比 k = 6"
+        },
+        {
+          "title": "核心推演",
+          "detail": "整体加速比 S = 1 / [(1 - 0.6) + 0.6 / 6] = 1 / (0.4 + 0.1) = 1 / 0.5 = 2.0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m015",
@@ -707,7 +1035,26 @@
     "errorTags": [
       "串行比例与并行比例混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当局部加速比 k → ∞ 时，可改进部分耗时趋近于 0，总加速比受限于不可改进部分（串行瓶颈）：S_max = 1 / (1 - 0.75) = 1 / 0.25 = 4"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m016",
@@ -754,7 +1101,32 @@
     "errorTags": [
       "多部件加速逆推错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "总加速比达到 2 倍意味着新总时间 T' = 100 / 2 = 50 s"
+        },
+        {
+          "title": "核心推演",
+          "detail": "改进后浮点耗时 = 40 / 4 = 10 s，其余部分仍为 20 s，因此留给访存的时间至多为 50 - 10 - 20 = 20 s"
+        },
+        {
+          "title": "关键计算",
+          "detail": "原访存耗时 40 s，故访存至少需加速 40 / 20 = 2 倍"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m017",
@@ -801,7 +1173,30 @@
     "errorTags": [
       "唯主频论误区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "主频、理论峰值 FLOPS 和指令总数均不能全面反映编译效率、存储层次、流水线停顿等实际因素"
+        },
+        {
+          "title": "核心推演",
+          "detail": "业界公认最可靠的性能评测方式是运行真实应用构成的基准测试程序集（如 SPEC），以实际运行时间及其几何平均加速比为准"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m018",
@@ -848,7 +1243,30 @@
     "errorTags": [
       "吞吐率与响应时间混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "增加同构处理器核心数可以让多个独立进程/线程并行执行，从而大幅提高系统吞吐率（单位时间完成的任务数）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但对于未并行化的单线程程序，它只能在一个核心上运行，因此单任务响应时间（执行时间）基本不变"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m019",
@@ -895,7 +1313,28 @@
     "errorTags": [
       "反码表示范围混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "8 位原码和 8 位反码的 0 均有 +0 和 -0 两种表示，因此非零编码少一个，表示范围均为 -127 ~ +127"
+        },
+        {
+          "title": "核心推演",
+          "detail": "8 位补码和偏置为 128 的 8 位移码中 0 的编码唯一，多出的编码用来表示 -128，范围均为 -128 ~ +127"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m020",
@@ -943,7 +1382,28 @@
     "errorTags": [
       "定点小数补码边界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "8 位补码定点小数中，1.0000000B 规定表示 -1（符号位权值为 -1），最大正数为 0.1111111B = 1 - 2^(-7) = 127/128"
+        },
+        {
+          "title": "核心推演",
+          "detail": "原码和反码定点小数最小只能到 -(1 - 2^(-7))"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m021",
@@ -990,7 +1450,28 @@
     "errorTags": [
       "移码补码转换错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当移码偏置值为 2^(n-1) 时，同一真值的移码与补码仅符号位相反，其余数值位完全相同"
+        },
+        {
+          "title": "核心推演",
+          "detail": "将补码 1011 0101B 的最高位取反即得移码 0011 0101B（对应真值 x = -75，-75 + 128 = 53 = 0011 0101B）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m022",
@@ -1037,7 +1518,32 @@
     "errorTags": [
       "最小负数取反溢出"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "8 位补码范围为 [-128, +127]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对 x = -128（1000 0000B）按位取反加 1 仍得 1000 0000B（-128），因为 +128 超出了 8 位补码表示范围，发生溢出"
+        },
+        {
+          "title": "关键计算",
+          "detail": "而 x = 0 取反加 1 舍弃最高位进位后仍为 0000 0000B，结果正确"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m023",
@@ -1084,7 +1590,32 @@
     "errorTags": [
       "原反补转换符号位误取反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "原码 1010 1100B 为负数（真值 -44）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "反码保持符号位 1 不变、数值位按位取反得 1101 0011B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "补码在反码末位加 1 得 1101 0100B（也可用「从右往左找到第一个 1 及其右边不变，左边数值位取反」直接得出）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m024",
@@ -1131,7 +1662,28 @@
     "errorTags": [
       "十六进制补码转十进制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FF9CH 最高位为 1，是负数"
+        },
+        {
+          "title": "核心推演",
+          "detail": "求其绝对值：按位取反得 0063H，加 1 得 0064H = 6×16 + 4 = 100，故真值为 -100"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m025",
@@ -1178,7 +1730,32 @@
     "errorTags": [
       "C隐式无符号提升"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "C 语言中当 int 与 unsigned int 同处一个表达式时，int 会隐式转换为 unsigned int（位模式不变）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "a = -1 的 32 位补码为 0xFFFFFFFF，作为无符号数为 2^32 - 1 > 1，故 (a < b) 为假（0）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "而 (0xFFFFFFFF + 0x00000001) mod 2^32 = 0，故 (a + b == 0) 为真（1）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m026",
@@ -1225,7 +1802,32 @@
     "errorTags": [
       "扩展与变符号顺序混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "C 语言规定：当同时涉及位宽扩展和符号性改变时，先按源类型的符号性扩展位宽，再改变解释方式（不改位模式）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "12345 = 3039H，故 short si = -12345 的 16 位补码为 CFC7H"
+        },
+        {
+          "title": "关键计算",
+          "detail": "先按有符号 short 符号扩展为 32 位 FFFFCFC7H，再按 unsigned int 解释，机器数仍为 FFFFCFC7H"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m027",
@@ -1272,7 +1874,28 @@
     "errorTags": [
       "无符号扩展误用符号扩展"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65530
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "us 为 16 位无符号数，机器数为 FFFAH"
+        },
+        {
+          "title": "核心推演",
+          "detail": "转换为 32 位 int 时，先按源类型（unsigned short）执行零扩展得到 0000FFFAH，再作为 32 位有符号补码解释，符号位为 0，真值仍为 65530"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m028",
@@ -1319,7 +1942,28 @@
     "errorTags": [
       "高位截断后符号变化"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "int 转 short 直接截断高 16 位，保留低 16 位 8005H"
+        },
+        {
+          "title": "核心推演",
+          "detail": "作为 16 位补码，8005H = -2^15 + 5 = -32768 + 5 = -32763"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m029",
@@ -1366,7 +2010,28 @@
     "errorTags": [
       "无符号减法回绕"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无符号数减法按模 2^32 运算：(3 - 5) mod 2^32 = 2^32 - 2 = 0xFFFFFFFE = 4294967294"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此在 C 语言中循环条件写 i < len - 1 且 len 为 0 的无符号数时会导致死循环或越界"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m030",
@@ -1413,7 +2078,32 @@
     "errorTags": [
       "进位与溢出混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单符号位补码溢出判据为 OF = C_n ⊕ C_n-1（等价于「两同号数相加而结果符号相反」）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "例如 (-1) + (-1) = -2 时 C_n = 1 且 C_n-1 = 1，OF = 0 并未溢出"
+        },
+        {
+          "title": "关键计算",
+          "detail": "异号相加绝不会溢出"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m031",
@@ -1460,7 +2150,28 @@
     "errorTags": [
       "双符号位01与10含义记反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "双符号位变形补码中：00 表示正数无溢出，11 表示负数无溢出，01 表示正溢出（上溢），10 表示负溢出（下溢）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "高位符号位 Sf1 始终代表结果的正确符号"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m032",
@@ -1507,7 +2218,36 @@
     "errorTags": [
       "四标志位联算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "95H (1001 0101B) + 8CH (1000 1100B) = 1 0010 0001B = (1)21H"
+        },
+        {
+          "title": "核心推演",
+          "detail": "结果 21H ≠ 0 → ZF=0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最高位为 0 → SF=0"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "最高位产生进位 → CF=1"
+        },
+        {
+          "title": "得出结论",
+          "detail": "两负数（符号位均为 1）相加得正数（符号位 0），故 OF=1（也可由 C7=0, C8=1 得 OF = 1⊕0 = 1）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m033",
@@ -1555,7 +2295,32 @@
     "errorTags": [
       "减法CF借位取反遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "40H - 60H = 40H + (~60H + 1) = 40H + A0H = E0H，最高位进位 Cout = 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "减法时 CF = Cout ⊕ Sub = 0 ⊕ 1 = 1（无符号 64 < 96 产生借位）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "有符号角度 (+64) - (+96) = -32 ∈ [-128, 127]，未溢出，故 OF = 0"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m034",
@@ -1602,7 +2367,30 @@
     "errorTags": [
       "有符号比较忽略OF"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "执行 A - B 后：对无符号数，A < B 当且仅当减法发生借位，即 CF = 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对有符号数，若未溢出(OF=0)则 SF=1 表示 A < B，若发生溢出(OF=1)则结果符号反转，SF=0 反倒表示 A < B，合并为 SF ⊕ OF = 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m035",
@@ -1649,7 +2437,28 @@
     "errorTags": [
       "负数算术右移向负无穷取整"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "补码算术右移时符号位不变并向右复制：1111 1011B 算术右移 1 位得 1111 1101B，其真值为 -3（向下取整 ⌊-5/2⌋ = -3）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "注意 C 语言有符号整数除法 (-5)/2 向零取整得 -2，因此在编译器中用右移代替负数除以 2^k 时需先加偏置 (2^k - 1)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m036",
@@ -1696,7 +2505,30 @@
     "errorTags": [
       "逻辑右移与算术右移混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逻辑右移面向无符号数，最高位固定补 0，得 0100 1011B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "算术右移面向有符号补码，最高位补原符号位（此处为 1），得 1100 1011B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m037",
@@ -1743,7 +2575,28 @@
     "errorTags": [
       "左移溢出条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "补码左移 1 位相当于乘 2，若移出的原符号位与移入符号位的新位（即原最高数值位）不同，则正数变负数或负数变正数，发生溢出"
+        },
+        {
+          "title": "核心推演",
+          "detail": "例如 0100 0000B (+64) 左移得 1000 0000B (-128)，溢出"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m038",
@@ -1791,7 +2644,30 @@
     "errorTags": [
       "CLA生成与传递函数写反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "全加器进位输出 C_i = A_i B_i + (A_i ⊕ B_i) C_{i-1} = G_i + P_i C_{i-1}"
+        },
+        {
+          "title": "核心推演",
+          "detail": "其中 G_i = A_i B_i 表示本位直接产生进位（Generate），P_i = A_i ⊕ B_i（在仅求进位时也可化简为 A_i + B_i）表示将低位进位传递到高位（Propagate）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m039",
@@ -1838,7 +2714,30 @@
     "errorTags": [
       "CLA硬件代价与扇入限制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CLA 以增加硬件门电路复杂度（高扇入与或门）为代价换取速度提升，使各进位位并行生成"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但位数很大（如 32/64 位）时单级全先行进位扇入过大，实际采用「组内并行、组间并行或串行」的多级 CLA 结构"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m040",
@@ -1886,7 +2785,30 @@
     "errorTags": [
       "成组P*与G*混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "只有当第 0、1、2、3 位的传递函数同时为 1 时，输入进位 C_{-1} 才能一路穿透整个 4 位组到达 C_3，故 P* = P_3 P_2 P_1 P_0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 G_3 + P_3 G_2 + P_3 P_2 G_1 + P_3 P_2 P_1 G_0 是成组进位生成函数 G*"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m041",
@@ -1933,7 +2855,28 @@
     "errorTags": [
       "加减法复用异或门逻辑"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Sub=0 时，B_i ⊕ 0 = B_i 且 C_in=0，完成 A + B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Sub=1 时，B_i ⊕ 1 = ~B_i 且 C_in=1，完成 A + ~B + 1 = A + [-B]补 = A - B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m042",
@@ -1980,7 +2923,26 @@
     "errorTags": [
       "行波进位延迟计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "行波进位加法器中每一位的进位必须等待低一位进位稳定，32 位串行级联经过 32 × 2 ty = 64 ty"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m043",
@@ -2027,7 +2989,30 @@
     "errorTags": [
       "奇偶校验检错纠错能力"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "1011001 中有 4 个「1」（已是偶数），偶校验位应补 0，得 01011001"
+        },
+        {
+          "title": "核心推演",
+          "detail": "奇偶校验码的最小海明距离 d = 2，只能检测 1 位（及任意奇数位）错误，无法定位错误位置因此不能纠错"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m044",
@@ -2075,7 +3060,38 @@
     "errorTags": [
       "海明码公式遗漏+1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "海明码满足 2^k ≥ n + k + 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "代入 n = 16：当 k = 4 时 2^4 = 16 < 16 + 4 + 1 = 21（不足）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "当 k = 5 时 2^5 = 32 ≥ 16 + 5 + 1 = 22（满足）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故至少需要 5 位校验位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m045",
@@ -2122,7 +3138,30 @@
     "errorTags": [
       "CRC除数与余数位数混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "生成多项式最高次数 r = 4，因此 CRC 校验码（余数）长度为 r = 4 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "多项式系数从 x^4 到 x^0 依次为 1, 0, 0, 1, 1，对应 5 位二进制除数 10011"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m046",
@@ -2169,7 +3208,28 @@
     "errorTags": [
       "原码乘法移位类型混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "原码一位乘将符号与数值分离处理：符号位 Ps = Xs ⊕ Ys"
+        },
+        {
+          "title": "核心推演",
+          "detail": "数值部分均为绝对值（正数），采用单符号位（或双符号位防止中间和 ≥1），根据乘数最低位决定加 |X| 或加 0，然后部分积与乘数一起逻辑右移 1 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m047",
@@ -2216,7 +3276,36 @@
     "errorTags": [
       "Booth规则01与10记反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Booth 递推公式核心系数为 (y_{i+1} - y_i)：当 y_i y_{i+1} = 01 时，y_{i+1} - y_i = +1，部分积加 [x]补"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 y_i y_{i+1} = 10 时，y_{i+1} - y_i = -1，部分积加 [-x]补"
+        },
+        {
+          "title": "关键计算",
+          "detail": "00 和 11 时加 0"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "每次加后均算术右移 1 位（最后一步只加不移位）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m048",
@@ -2263,7 +3352,32 @@
     "errorTags": [
       "Booth最后一步多移一次"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Booth 算法乘数最低位右侧附加位 y_{n+1} 初值固定为 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对含 1 位符号位共 n 位的补码整数，需依次检测 n 对相邻位，共 n 步操作，最后一步由符号位参与校正（只加不移位），因此算术右移共 n-1 次"
+        },
+        {
+          "title": "关键计算",
+          "detail": "对 1 位符号位 + n 位数值位的定点小数，共 n+1 步、n 次右移"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m049",
@@ -2310,7 +3424,28 @@
     "errorTags": [
       "有符号与无符号乘法溢出混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "对于有符号 32 位整数，64 位乘积截断为 32 位不改变真值，当且仅当高 32 位完全是低 32 位符号位的符号扩展（全 0 且 LO 符号位为 0，或全 1 且 LO 符号位为 1）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而无符号 32 位乘法不溢出的充要条件才是 HI 全为 0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m050",
@@ -2357,7 +3492,28 @@
     "errorTags": [
       "定点小数除法溢出条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "定点纯小数范围要求商的绝对值小于 1，即 |X| / |Y| < 1，故需满足 |X| < |Y| 且 Y ≠ 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若 |X| ≥ |Y|，第一步试商就会得 1，导致定点小数商溢出"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m051",
@@ -2404,7 +3560,32 @@
     "errorTags": [
       "加减交替与恢复余数混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "原码加减交替法利用 2(R_i + |Y|) - |Y| = 2R_i + |Y| 省去恢复步骤：当 R_i ≥ 0 时上商 1，下一步 2R_i - |Y|"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 R_i < 0 时上商 0，下一步 2R_i + |Y|"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若最后一步余数为负，需加 |Y| 恢复正确余数"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m052",
@@ -2452,7 +3633,28 @@
     "errorTags": [
       "IEEE754偏置值127与128混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "IEEE 754 单精度（32 位）：1 位符号 S + 8 位移码阶码 E（偏置 2^(8-1)-1 = 127）+ 23 位尾数 M（规格化时隐藏前导 1，共 24 位有效精度）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "双精度（64 位）才是 1 + 11 + 52，偏置 1023"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m053",
@@ -2499,7 +3701,36 @@
     "errorTags": [
       "小数二进制转换与阶码拼接错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "13.625 = 8 + 4 + 1 + 0.5 + 0.125 = 1101.101B = 1.101101B × 2^3"
+        },
+        {
+          "title": "核心推演",
+          "detail": "符号 S = 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "阶码 E = 3 + 127 = 130 = 1000 0010B"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "尾数 M = 101101000...0（23 位）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "拼接得 1 10000010 1011010 0000...0 = 1100 0001 0101 1010 0000 0000 0000 0000B = C15A0000H"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m054",
@@ -2546,7 +3777,36 @@
     "errorTags": [
       "隐藏位1遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "40E00000H = 0 10000001 1100000...0B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "S = 0（正）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "E = 1000 0001B = 129，阶值 e = 129 - 127 = 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "尾数 1.11B = 1.75"
+        },
+        {
+          "title": "得出结论",
+          "detail": "真值 = +1.75 × 2^2 = 7.0"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m055",
@@ -2594,7 +3854,36 @@
     "errorTags": [
       "规格化与非规格化下界混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "规格化单精度阶码 E 范围为 1 ~ 254（0 和 255 保留作特殊用途），故指数 e = E - 127 ∈ [-126, +127]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最小正规格化数 E=1, M=0 → 1.0 × 2^(-126)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最大正规格化数 E=254, M 全 1 → (2 - 2^(-23)) × 2^127"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "2^(-149) 是最小正非规格化数"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m056",
@@ -2642,7 +3931,28 @@
     "errorTags": [
       "非规格化数指数误算为-127"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "非规格化数取消隐藏位 1（改为 0.M），同时规定指数固定为 1 - Bias = -126（而非 0 - 127 = -127），以实现与最小规格化数 1.0 × 2^(-126) 的平滑渐进下溢（Gradual Underflow）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最小正非规格化数 M 仅末位为 1，即 2^(-23) × 2^(-126) = 2^(-149)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m057",
@@ -2689,7 +3999,28 @@
     "errorTags": [
       "无穷大与NaN尾数判据混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当阶码 E 全为 1（FFH = 255）时：若尾数 M 全为 0，则表示 ±∞（S=1 为 -∞，即 FF800000H）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若尾数 M 不全为 0，则表示 NaN（如 7FC00000H，S=0, E=FFH, M=400000H ≠ 0）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m058",
@@ -2736,7 +4067,32 @@
     "errorTags": [
       "双精度阶码范围边界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "IEEE 754 double 共 64 位 = 1(S) + 11(E) + 52(M)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "阶码偏置 Bias = 2^(11-1) - 1 = 1023"
+        },
+        {
+          "title": "关键计算",
+          "detail": "规格化阶码 E ∈ [1, 2046]，对应真值指数 e = E - 1023 ∈ [-1022, +1023]"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m059",
@@ -2783,7 +4139,28 @@
     "errorTags": [
       "范围大误认为精度高"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "32 位 int 有 31 位有效数值位（最高需 32 位精度表示 -2^31），float 只有 24 位有效尾数（1 隐藏 + 23 显式），因此绝对值大于 2^24 的奇数 int 转 float 时会发生舍入精度丢失（但不会上溢，因为 float 最大值约 3.4×10^38）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 double 有 53 位有效尾数（53 > 32），可精确表示任意 32 位 int"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m060",
@@ -2830,7 +4207,32 @@
     "errorTags": [
       "忘记隐藏位导致误选2^23"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "float 尾数含隐藏位共 24 位有效数字"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在 [2^23, 2^24] 区间内，指数 e=23，相邻可表示浮点数的间隔 ULP = 2^(23-23) = 1，故能精确表示每个整数直至 2^24"
+        },
+        {
+          "title": "关键计算",
+          "detail": "而 2^24 + 1 需要 25 位有效位，无法被 float 精确表示（该区间 ULP 变为 2）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m061",
@@ -2877,7 +4279,28 @@
     "errorTags": [
       "对阶方向原理理解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "尾数左移会丢弃最高有效位（MSB），产生灾难性的数量级错误"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而将小阶尾数右移时，丢弃的是最低位（LSB），仅带来可控的舍入误差，且若右移后全为 0 则相当于大数吃小数"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m062",
@@ -2924,7 +4347,32 @@
     "errorTags": [
       "大数吃小数与结合律失效"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "1.0f 的指数为 0，2^(-25) 的指数为 -25，阶差为 25"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对阶时 2^(-25) 的尾数右移 25 位，落到 float 24 位有效精度（含隐藏位）之外，且严格小于 0.5 ULP（2^(-24)），按就近偶舍入被完全舍去，故 1.0f + 2^(-25) 仍为 1.0f，再减 1.0f 得 0.0f"
+        },
+        {
+          "title": "关键计算",
+          "detail": "这说明浮点加法不满足结合律"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m063",
@@ -2971,7 +4419,36 @@
     "errorTags": [
       "尾数溢出误判为浮点溢出"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "两个规格化尾数相加，和的绝对值严格小于 4（二进制 1x.xxxx），因此右规最多右移 1 位、阶码加 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只有当阶码加 1 后超过最大允许阶码时才算浮点上溢（阶码上溢）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "左规时尾数左移、阶码减 1，可能触发下溢"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "下溢通常按机器零或非规格化数处理，不一定要报错中断"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m064",
@@ -3018,7 +4495,32 @@
     "errorTags": [
       "向偶数舍入与四舍五入混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "两个数的被舍弃部分均为 100（恰好处于中间位置 0.5 ULP）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "向偶数舍入要求使结果的最低保留位为 0（偶数）：1.01100B 保留两位在 1.01 和 1.10 之间，选偶数 1.10B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "1.10100B 在 1.10 和 1.11 之间，选偶数 1.10B"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m065",
@@ -3065,7 +4567,24 @@
     "errorTags": [
       "粘滞位定义不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "粘滞位（Sticky bit）是对移出 R 位右侧所有位的逻辑「或」累积：只要有一位为 1，S 就永久黏在 1，用于准确区分被舍部分是「恰好等于 0.5 ULP（G=1, R=0, S=0）」还是「严格大于 0.5 ULP（G=1 且 R|S=1）」，从而实现无偏的精确偶舍入"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m066",
@@ -3112,7 +4631,28 @@
     "errorTags": [
       "大小端地址映射错位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "最低有效字节（LSB = 78H）存放在最低地址（0x2000）处，属于小端模式"
+        },
+        {
+          "title": "核心推演",
+          "detail": "四个地址从低到高依次为：0x2000=78H，0x2001=56H，0x2002=34H，0x2003=12H"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m067",
@@ -3159,7 +4699,28 @@
     "errorTags": [
       "误以为小端会反转字符串"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "大小端只影响单个多字节基本数据类型（如 short、int、float、double）内部的字节排列顺序，不影响数组元素之间的顺序"
+        },
+        {
+          "title": "核心推演",
+          "detail": "char 仅占 1 字节，数组下标 0 的元素 'A'（41H）在大小端机上都位于最低地址 0x1000"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m068",
@@ -3206,7 +4767,26 @@
     "errorTags": [
       "跨字访问次数判断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "主存按 4 字节对齐边界划分存储字：0x1000~0x1003 为一个字，0x1004~0x1007 为下一个字"
+        },
+        {
+          "title": "核心推演",
+          "detail": "起始于 0x1002 的 4 字节 int 跨越了 0x1002~0x1003 和 0x1004~0x1005 两个存储字，因此需要 2 次主存访问并拼接移位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m069",
@@ -3253,7 +4833,32 @@
     "errorTags": [
       "结构体尾填充遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "S1：a(0), 填7B, b(8..15), c(16..17), 填2B, d(20..23)，总长 24B（8 的倍数）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "S2：b(0..7), d(8..11), c(12..13), a(14), 尾填1B 对齐 8 的倍数，总长 16B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "将大对齐成员放前面可减少内部空洞"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m070",
@@ -3300,7 +4905,36 @@
     "errorTags": [
       "嵌套结构体对齐基数误用sizeof"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "struct Inner 自身最大成员对齐要求为 4B，布局：c(0), 填3B, x(4..7)，sizeof(Inner)=8B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在 struct Outer 中：s(0..1)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "in 需按其内部最大成员 4B 对齐，填 2B 后占 4..11"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "tail 占 12"
+        },
+        {
+          "title": "得出结论",
+          "detail": "Outer 整体按最大基本成员 4B 对齐，尾部填 3B，总大小 16B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m071",
@@ -3347,7 +4981,28 @@
     "errorTags": [
       "小端字节下标错位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "小端模式下，0x89ABCDEF 从低地址到高地址依次存储为：c[0]=0xEF, c[1]=0xCD, c[2]=0xAB, c[3]=0x89"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故 u.c[1] = 0xCD"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m072",
@@ -3394,7 +5049,28 @@
     "errorTags": [
       "移码单调性作用不熟"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "IEEE 754 故意将阶码放在高位且采用移码（递增序），尾数放在低位（递增序）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对任意两个非负浮点数（S=0），阶码大者数值必大，阶码同则尾数大者大，因此按无符号整数直接比较即可完美保持大小顺序（极大简化硬件比较器）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m073",
@@ -3441,7 +5117,26 @@
     "errorTags": [
       "两级存储管理主体混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Cache—主存层主要解决 CPU 与主存速度不匹配问题，响应时间在纳秒级，完全由硬件实现（对应用和 OS 程序员均透明）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "主存—辅存（虚拟存储）层主要解决容量问题，由操作系统页表调度与硬件 MMU/TLB 协同完成"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m074",
@@ -3488,7 +5183,52 @@
     "errorTags": [
       "时间与空间局部性混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 程序局部性原理：时间局部性与空间局部性",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "循环中 sum 在短时间内被反复读写，体现时间局部性",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "数组元素 a[0], a[1], a[2]... 在主存中连续存放并按序访问，体现空间局部性",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m075",
@@ -3535,7 +5275,26 @@
     "errorTags": [
       "SRAM与DRAM原理颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "正好说反了：SRAM 使用 6 管双稳态触发器存储，非破坏性读出、无需刷新、速度快但集成度低，用于 Cache"
+        },
+        {
+          "title": "核心推演",
+          "detail": "DRAM 使用 1 管 1 电容电荷存储，存在漏电需定期刷新、破坏性读出、集成度高成本低，用于主存"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m076",
@@ -3582,7 +5341,30 @@
     "errorTags": [
       "DRAM地址引脚忘记减半"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "4M = 2^22 个存储单元，总地址需要 22 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "DRAM 采用地址复用，行地址和列地址各占 22 / 2 = 11 位，共用 11 根地址引脚（配合 RAS/CAS 选通信号）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "数据宽度为 8 位，故数据引脚为 8 根"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m077",
@@ -3629,7 +5411,26 @@
     "errorTags": [
       "DRAM刷新单位与机制误解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DRAM 刷新以「行」为单位（整行所有单元同时放大重写），一次刷新占用一个存储周期，由刷新计数器自动生成行地址"
+        },
+        {
+          "title": "核心推演",
+          "detail": "即使不被访问，电容电荷也会自然泄漏，因此必须在最大刷新周期（如 2 ms 或 64 ms）内刷完所有行"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m078",
@@ -3676,7 +5477,22 @@
     "errorTags": [
       "集中刷新死时间单位换算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "集中刷新在刷新周期末尾连续刷完所有 256 行，每行占用 1 个存取周期 50 ns，故死时间 = 256 × 50 ns = 12800 ns = 12.8 μs"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m079",
@@ -3723,7 +5539,26 @@
     "errorTags": [
       "三种刷新方式优缺点混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分散刷新把每个存取周期拆为「前 0.5 μs 读写 + 后 0.5 μs 刷新 1 行」，系统周期翻倍导致主存带宽减半，且 128 μs 就刷完一遍（过度刷新）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "异步刷新将 128 次刷新均匀分散在 2 ms 内，每隔 2000 / 128 = 15.625 μs 仅刷新 1 行（若安排在 CPU 译码阶段还可实现透明刷新），兼顾高带宽与极短停顿"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m080",
@@ -3770,7 +5605,34 @@
     "errorTags": [
       "Flash擦除与写入粒度混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Flash（基于 EEPROM 发展）断电不丢数据，读快写慢，写前必须先擦除（异地更新），且按块擦除、按页读写"
+        },
+        {
+          "title": "核心推演",
+          "detail": "EPROM 需紫外线照射擦除"
+        },
+        {
+          "title": "关键计算",
+          "detail": "ROM 掉电不丢数据且同样支持随机按地址读取"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m081",
@@ -3817,7 +5679,26 @@
     "errorTags": [
       "位扩展误加译码器"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "目标字数 16K 与单片字数 16K 相同，位数从 4 位扩到 16 位（4 倍），属于纯位扩展"
+        },
+        {
+          "title": "核心推演",
+          "detail": "4 片芯片必须同时被选中协同输出 16 位数据，因此地址线、控制线、片选线并联，数据线分段引出"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m082",
@@ -3864,7 +5745,26 @@
     "errorTags": [
       "字扩展片内与片选位划错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单片 8K = 2^13，需 13 根片内地址线 A12 ~ A0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总容量 32K = 2^15，需 15 根地址线 A14 ~ A0，高 2 位 A14 ~ A13 经 2-4 译码器产生 4 个独立片选信号"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m083",
@@ -3911,7 +5811,26 @@
     "errorTags": [
       "十六进制地址范围算容量出错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "00000H ~ 3FFFFH 共 40000H = 4 × 64K = 256 KB = 128K × 16 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "单片容量 32K × 8 位，所需芯片数 = (128K / 32K) × (16 / 8) = 4 × 2 = 8 片（4 组字扩展，每组 2 片位扩展）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m084",
@@ -3958,7 +5877,26 @@
     "errorTags": [
       "地址差值忘记+1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "ROM 区间大小 = 1FFFH - 0000H + 1 = 2000H = 2 × 4096 = 8192 B = 8 KB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "RAM 区间大小 = 5FFFH - 2000H + 1 = 4000H = 4 × 4096 = 16384 B = 16 KB"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m085",
@@ -4005,7 +5943,26 @@
     "errorTags": [
       "高低位交叉体号计算混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "interleaved",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "低位交叉编址用地址的低 log2(m) 位作为体号（即体号 = 地址 mod m），因此连续地址轮流落入体 0, 1, 2, 3, 0...，天然契合程序顺序执行和数组连续访问的流水并行"
+        },
+        {
+          "title": "核心推演",
+          "detail": "高位交叉则连续地址都在同一体内，不能加速连续访存"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m086",
@@ -4053,7 +6010,26 @@
     "errorTags": [
       "多体流水公式误用n×τ"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "存储体数 m = 4 ≥ T / τ = 200 / 50 = 4，满足无冲突全流水条件"
+        },
+        {
+          "title": "核心推演",
+          "detail": "读取第 1 个字耗时 T = 200 ns，此后每隔 τ = 50 ns 输出 1 个字，共耗时 T + (n - 1)τ = 200 + 7 × 50 = 550 ns"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m087",
@@ -4100,7 +6076,34 @@
     "errorTags": [
       "体数不足直接套无冲突公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "t=0 启动体 0（字 0，0~100 ns）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "t=25 ns 启动体 1（字 1，25~125 ns）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "字 2 在体 0，必须等体 0 在 t=100 ns 完成存取周期后才能启动（100~200 ns）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "字 3 在体 1，需等 t=125 ns 启动（125~225 ns）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "因此全部 4 个字读完在 t = 225 ns"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m088",
@@ -4147,7 +6150,30 @@
     "errorTags": [
       "跨步访存模运算冲突判断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "序列 0, 4, 8, 12, 16 对 4 取模全部为 0，所有访问全部落入体 0，每次都必须等待前一次完整存取周期 T 结束，退化为完全串行"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而步长 3 与 4 互质，模 4 依次为 0, 3, 2, 1, 0，完美无冲突"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m089",
@@ -4194,7 +6220,30 @@
     "errorTags": [
       "双端口冲突条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "两端口同时读同一地址互不干扰"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只要有至少一个端口在写同一地址（同时写、一读一写），就会产生数据竞争/脏读错误，硬件通过 BUSY 信号延迟其中一个端口"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m090",
@@ -4241,7 +6290,30 @@
     "errorTags": [
       "SSD原地覆盖误区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "NAND Flash 不能原地覆盖写，必须先整块擦除（变成全 1）再按页编程写入"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此 SSD 通过 FTL 将修改后的页异地写入新的空闲页，并把旧页标记为无效等待垃圾回收（GC）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m091",
@@ -4288,7 +6360,30 @@
     "errorTags": [
       "直接映射位数划分错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "块大小 64 B = 2^6 B → Offset = 6 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Cache 行数 = 16 KB / 64 B = 2^14 / 2^6 = 2^8 = 256 行 → Index = 8 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "Tag = 32 - 8 - 6 = 18 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m092",
@@ -4335,7 +6430,26 @@
     "errorTags": [
       "全相联比较器数量遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "全相联映射中主存块可放入 Cache 任意一行，无组号/行号字段（Index = 0），Offset = 6 位，Tag = 32 - 6 = 26 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "为实现单周期并行查找，需为 256 行各配备 1 个 26 位比较器，硬件成本高"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m093",
@@ -4382,7 +6496,34 @@
     "errorTags": [
       "组相联忘记除以路数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "块大小 32 B = 2^5 B → Offset = 5 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总行数 = 64 KB / 32 B = 2048 行"
+        },
+        {
+          "title": "关键计算",
+          "detail": "8 路组相联 → 组数 = 2048 / 8 = 256 = 2^8 组 → Index = 8 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "Tag = 32 - 8 - 5 = 19 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m094",
@@ -4429,7 +6570,26 @@
     "errorTags": [
       "相联度与Tag长度关系搞反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "相联度提高（1 路 → 4 路 → 全相联）减少了主存块映射到同一组时的竞争，从而降低冲突缺失率、提高空间利用率"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但组数减少导致 Index 变短、Tag 变长，且每组需并行比较的路数增加，比较器和多路选择器开销上升"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m095",
@@ -4476,7 +6636,30 @@
     "errorTags": [
       "十六进制拆位算组号出错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "块大小 16 B → Offset 占低 4 位，0x3A8 低 4 位为 8（Offset = 8）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "组数 8 = 2^3 → Index 占接下来的 3 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "0x3A8 右移 4 位得主存块号 0x3A = 58，58 mod 8 = 2（或看 0xA = 1010B 的低 3 位为 010B = 2），故组号为 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m096",
@@ -4523,7 +6706,26 @@
     "errorTags": [
       "块大小与缺失率非线性关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "增大块大小初期能把更多相邻数据一次调入，提升空间局部性收益，降低强制缺失"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但总容量固定时，块过大会导致 Cache 行数急剧减少，块间竞争冲突加剧，且每次缺失的传输代价（缺失惩罚）也增大，反而使缺失率上升"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m097",
@@ -4570,7 +6772,26 @@
     "errorTags": [
       "有效位与脏位混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "有效位 V=1 表示该行存有合法主存块，V=0 表示空/无效，查表时必须同时满足「V == 1 且 Tag 匹配」才算命中"
+        },
+        {
+          "title": "核心推演",
+          "detail": "标记是否被修改的是脏位（Dirty Bit）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m098",
@@ -4617,7 +6838,34 @@
     "errorTags": [
       "Cache总位数乘法算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "行数 = 32 KB / 64 B = 512 行（2^9），Index = 9 位，Offset = 6 位，Tag = 32 - 9 - 6 = 17 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "直接映射无需替换位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每行总位数 = 64×8(数据) + 17(Tag) + 1(V) + 1(D) = 512 + 19 = 531 bit"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "总容量 = 512 × 531 = 271872 bit"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m099",
@@ -4664,7 +6912,30 @@
     "errorTags": [
       "3C缺失原因与优化措施对应错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "强制缺失（冷缺失）可通过增大块大小或硬件预取缓解"
+        },
+        {
+          "title": "核心推演",
+          "detail": "容量缺失只能靠增大 Cache 总容量解决"
+        },
+        {
+          "title": "关键计算",
+          "detail": "冲突缺失是由于多个主存块竞争同一 Cache 组引起的，提高相联度可显著降低冲突缺失（全相联 Cache 的冲突缺失为 0）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m100",
@@ -4711,7 +6982,22 @@
     "errorTags": [
       "直接映射冲突抖动未识别"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "直接映射 Cache 总容量 4 KB = 0x1000 B，故地址相差 4 KB 整数倍的主存块必然映射到同一个 Cache 行！0x1000 与 0x2000 恰好相差 0x1000，映射到同一行（Index=0）但 Tag 不同，交替访问导致每次都相互驱逐（冲突抖动），命中率为 0%"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m101",
@@ -4758,7 +7044,30 @@
     "errorTags": [
       "分离Cache核心动机"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在指令流水线中，IF（取指）级和 MEM（访存）级会在同一个时钟周期并行访存"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若 L1 为统一 Cache，单端口下必发生结构冲突"
+        },
+        {
+          "title": "关键计算",
+          "detail": "拆分为独立的 I-Cache 和 D-Cache 后可同周期并行读写指令与数据"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m102",
@@ -4805,7 +7114,30 @@
     "errorTags": [
       "路数加倍Tag增减方向反了"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "总行数 16KB/64B = 256 行不变"
+        },
+        {
+          "title": "核心推演",
+          "detail": "2 路时组数 = 128（Index = 7 位），4 路时组数 = 64（Index = 6 位）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "Offset 恒为 6 位，因此 Tag = 32 - Index - 6 增加 1 位（从 19 位变为 20 位）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m103",
@@ -4852,7 +7184,26 @@
     "errorTags": [
       "LRU队列更新顺序错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "块号 0, 4, 8, 12 对组数 4 取模全部为 0，全部映射到组 0（2 路容量仅 2 块）：访 0(缺:[0]) → 访 4(缺:[0,4]) → 访 8(缺，替 0:[4,8]) → 访 0(缺，替 4:[8,0]) → 访 4(缺，替 8:[0,4]) → 访 12(缺，替 0:[4,12]) → 访 8(缺，替 4:[12,8])"
+        },
+        {
+          "title": "核心推演",
+          "detail": "整个序列全部缺失，命中 0 次（经典的 3 块竞争 2 路 LRU 颠簸）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m104",
@@ -4899,7 +7250,26 @@
     "errorTags": [
       "FIFO命中后误更新队列"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "LRU：A(缺:[A]) → B(缺:[A,B]) → A(命中:[B,A]) → C(缺，替B:[A,C]) → A(命中:[C,A])，共命中 2 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "FIFO：A(缺:[A]) → B(缺:[A,B]) → A(命中，不更新进入顺序:[A,B]) → C(缺，替最早进入的A:[B,C]) → A(缺，替B:[C,A])，仅命中 1 次"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m105",
@@ -4946,7 +7316,30 @@
     "errorTags": [
       "LRU位数按组数算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "k 路组相联采用每行独立计数器实现精确 LRU 时，计数范围为 0 ~ k-1，每行需 log2(k) 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "k = 4 时每行需 log2(4) = 2 位（每组 4 行共 8 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若按组合编码 4! = 24 种排列则每组最少需 ⌈log2(24)⌉ = 5 位，但 408 常规按每行 log2(k) = 2 位计）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m106",
@@ -4993,7 +7386,26 @@
     "errorTags": [
       "写直达与写回脏位需求混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "写直达法每次写命中都同时写 Cache 和主存，无需脏位，一致性好但主存写流量大（常配 Write Buffer 缓解停顿）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "写回法只写 Cache 并置脏位 D=1，仅在脏块被替换出 Cache 时写回主存，显著降低主存带宽占用"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m107",
@@ -5040,7 +7452,26 @@
     "errorTags": [
       "写分配与非写分配搭配记反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "写分配法（按写分配）在写缺失时先将目标块从主存调入 Cache 再修改 Cache，后续对同一块的连续写即可命中 Cache，与写回法契合"
+        },
+        {
+          "title": "核心推演",
+          "detail": "非写分配法在写缺失时直接写主存而不调块入 Cache，常与写直达法搭配"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m108",
@@ -5087,7 +7518,30 @@
     "errorTags": [
       "干净块替换误以为要写回"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若 V = 0（空行）则直接装入新块"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若 V = 1 但 D = 0（干净块，与主存一致）则直接覆盖丢弃，无需写回主存"
+        },
+        {
+          "title": "关键计算",
+          "detail": "只有当 V = 1 且 D = 1（脏块，已被修改）时，才必须先写回主存再装入新块"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m109",
@@ -5134,7 +7588,52 @@
     "errorTags": [
       "每块元素数算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 一维数组顺序读取的 Cache 命中率计算",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每个 32 B 的 Cache 块可容纳 32 / 4 = 8 个连续 int 元素",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "按 32 B 对齐且顺序访问时，每 8 个元素中仅第 1 个发生冷缺失，其余 7 个全部命中，故命中率 = 7 / 8 = 87.5%",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m110",
@@ -5181,7 +7680,62 @@
     "errorTags": [
       "忘记读写两次访存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 一维数组读写操作（a[i] = a[i] + 1）在写回+写分配下的命中率",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每块 64 B 存 16 个 int",
+          "line": 0,
+          "vars": {
+            "step": "1/4",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总访存次数 = 256 × 2 = 512 次",
+          "line": 1,
+          "vars": {
+            "step": "2/4",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每 16 个 int（共 32 次访存）中，只有第 1 个元素的「读」操作缺失（将该块调入 Cache），该元素的「写」以及后面 15 个元素的「读和写」全部命中！缺失率 = 1 / 32 = 3.125%，命中率 = 31 / 32 = 96.875%",
+          "line": 3,
+          "vars": {
+            "step": "3/4",
+            "line": 4
+          },
+          "badge": "行 4"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A",
+          "line": 5,
+          "vars": {
+            "step": "4/4",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m111",
@@ -5228,7 +7782,34 @@
     "errorTags": [
       "列优先跨步淘汰未分析"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每行 256 × 4 B = 1024 B = 1 KB，每块 64 B 存 16 个 int"
+        },
+        {
+          "title": "核心推演",
+          "detail": "行优先顺序访问，每 16 个元素缺 1 次，命中率 = 15/16 = 93.75%"
+        },
+        {
+          "title": "关键计算",
+          "detail": "列优先访问同一列相邻行元素，步长 = 1 KB"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "访问 A[0][0], A[1][0], A[2][0], A[3][0], A[4][0]... 其中 A[4][0] 与 A[0][0] 相距 4 KB（正好等于直接映射 Cache 容量），直接把 A[0][0] 所在块挤出！等遍历到第 1 列 A[0][1] 时原块早已不在 Cache 中，导致全部 65536 次访问 100% 缺失，命中率 0%"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m112",
@@ -5276,7 +7857,26 @@
     "errorTags": [
       "串行与并行AMAT公式混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "串行访问：AMAT = t_c + (1 - H) × t_m = 2 + 0.05 × 40 = 4.0 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "并行访问：命中耗时 t_c，缺失时主存已同步启动总耗时 t_m，AMAT = H × t_c + (1 - H) × t_m = 0.95 × 2 + 0.05 × 40 = 1.9 + 2.0 = 3.9 ns"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m113",
@@ -5324,7 +7924,22 @@
     "errorTags": [
       "全局缺失率与局部缺失率混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "AMAT = 1 + 0.05 × (10 + 0.20 × 100) = 1 + 0.05 × (10 + 20) = 1 + 0.05 × 30 = 2.5 周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m114",
@@ -5371,7 +7986,26 @@
     "errorTags": [
       "局部与全局缺失率定义反了"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "L2 局部缺失率 = L2 缺失次数 / 到达 L2 的访问次数 = 10 / 40 = 25%"
+        },
+        {
+          "title": "核心推演",
+          "detail": "L2 全局缺失率 = L2 缺失次数 / CPU 总访存次数 = 10 / 1000 = 1%（也等于 M_L1 × M_L2_local = 4% × 25% = 1%）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m115",
@@ -5418,7 +8052,30 @@
     "errorTags": [
       "取指缺失忘记每条指令都发生"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每条指令都要取指（100% 访 I-Cache），取指缺失停顿 = 1 × 0.02 × 50 = 1.0 周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "30% 指令访 D-Cache，数据缺失停顿 = 0.30 × 0.05 × 50 = 0.75 周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "实际 CPI = 1.2 + 1.0 + 0.75 = 2.95"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m116",
@@ -5465,7 +8122,30 @@
     "errorTags": [
       "写缓冲读缺失一致性遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "写缓冲吸收突发写操作以隐藏主存写延迟，CPU 写完缓冲即可继续执行"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若连续写太快导致写缓冲满则会阻塞 CPU"
+        },
+        {
+          "title": "关键计算",
+          "detail": "此外，若后续发生读缺失，必须先检查写缓冲（转发或刷空），防止从主存读到过期旧数据"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m117",
@@ -5512,7 +8192,26 @@
     "errorTags": [
       "虚拟地址与物理地址阶段混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在支持虚拟存储的系统中，CPU 执行指令生成的地址为虚拟地址（VA），由存储管理单元（MMU）借助快表（TLB）和驻留主存的页表将其翻译为物理地址（PA）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m118",
@@ -5559,7 +8258,26 @@
     "errorTags": [
       "页表项个数与字节大小混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "页面大小 4 KB = 2^12 B → 页内偏移 12 位，虚页号（VPN）占 32 - 12 = 20 位，共 2^20 = 1M 个页表项"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每个页表项 4 B，故单级页表总大小 = 2^20 × 4 B = 4 MB"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m119",
@@ -5606,7 +8324,34 @@
     "errorTags": [
       "每页页表项数算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "页内偏移 = log2(4 KB) = 12 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每个 4 KB 页框可存放 4 KB / 4 B = 1024 = 2^10 个页表项，因此二级页号占 10 位，剩下 32 - 12 - 10 = 10 位作为一级页目录号"
+        },
+        {
+          "title": "关键计算",
+          "detail": "未使用的虚拟地址区无需分配二级页表，极大节省内存"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m120",
@@ -5653,7 +8398,26 @@
     "errorTags": [
       "TLB与Cache缓存内容混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TLB 缓存的是「虚页号 → 物理页框号及保护位」的页表项映射，而不是主存数据本身，不能替代 L1 Cache"
+        },
+        {
+          "title": "核心推演",
+          "detail": "进程切换时地址空间改变，无 ASID 时必须清空 TLB 以防跨进程误命中"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m121",
@@ -5700,7 +8464,26 @@
     "errorTags": [
       "TLB/页表/Cache包含关系记错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TLB 是主存页表中「有效（已在内存）」页表项的子集"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只要 TLB 命中，说明该虚页必然已在主存中（有效位为 1），绝不可能发生缺页异常！同理，只要 Cache 命中，该页也必然在主存中，不可能发生缺页（但 TLB 缺失时页表命中后查 Cache 是完全可能命中的）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m122",
@@ -5747,7 +8530,26 @@
     "errorTags": [
       "缺页与Cache命中互斥关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "物理 Cache 存放的是当前驻留主存中的页面数据副本"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若某页被换出到磁盘（页表有效位=0，缺页），操作系统在换出该页前必须将其在 Cache 中的相关脏块写回并置无效，因此缺页时绝不可能 Cache 命中"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m123",
@@ -5794,7 +8596,34 @@
     "errorTags": [
       "8KB偏移13位误按12位拼接"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "页面大小 8 KB = 2^13 B → 页内偏移占低 13 位！拆解 0x00405A2C 低 16 位为 5A2CH = 0101 1010 0010 1100B，其低 13 位为 1 1010 0010 1100B = 1A2CH"
+        },
+        {
+          "title": "核心推演",
+          "detail": "物理页框号 0x123 左移 13 位（乘以 2^13 = 0x2000）得 0x123 × 0x2000 = 0x246000"
+        },
+        {
+          "title": "关键计算",
+          "detail": "相加：0x246000 + 0x1A2C = 0x00247A2C"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m124",
@@ -5843,7 +8672,26 @@
     "errorTags": [
       "VIPT容量公式忘记乘相联度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "VIPT 无别名条件要求：Index 位数 + Offset 位数 ≤ 页内偏移位数，即单路容量（总容量 / 路数）≤ 页面大小"
+        },
+        {
+          "title": "核心推演",
+          "detail": "页面大小 4 KB，8 路组相联，故最大容量 = 4 KB × 8 = 32 KB（这也是为何大量现代 CPU 的 L1 Cache 设计为 32 KB 8 路组相联的经典原因）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m125",
@@ -5890,7 +8738,26 @@
     "errorTags": [
       "Cache缺失与缺页处理主体混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Cache 缺失仅需几十纳秒访问主存，纯硬件处理，CPU 短暂流水线停顿不切换进程"
+        },
+        {
+          "title": "核心推演",
+          "detail": "缺页需访问慢速磁盘/SSD（微秒~毫秒级），触发缺页异常陷入操作系统内核，当前进程阻塞让出 CPU，待页面调入后再重新执行引发缺页的指令"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m126",
@@ -5938,7 +8805,30 @@
     "errorTags": [
       "TLB缺失漏算一次查页表访存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TLB 命中（90%）耗时：2 + 100 = 102 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "TLB 缺失（10%）需查主存页表再访主存数据，耗时：2 + 100 + 100 = 202 ns"
+        },
+        {
+          "title": "关键计算",
+          "detail": "EAT = 0.9 × 102 + 0.1 × 202 = 91.8 + 20.2 = 112 ns（或 2 + 100 + 0.1 × 100 = 112 ns）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m127",
@@ -5985,7 +8875,38 @@
     "errorTags": [
       "脏位与写保护位混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "有效位（存在位）指示页是否在主存"
+        },
+        {
+          "title": "核心推演",
+          "detail": "保护位（R/W/X）控制读写执行权限"
+        },
+        {
+          "title": "关键计算",
+          "detail": "访问位（使用位）辅助页面置换算法（如 Clock/LRU）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "修改位（脏位）标记页内容是否被改动，仅脏页换出时需写回外存"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m128",
@@ -6032,7 +8953,30 @@
     "errorTags": [
       "TLB组索引未从VPN中扣除"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "页面 4 KB → 页内偏移 12 位，虚页号 VPN = 32 - 12 = 20 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "TLB 共 64 项、4 路组相联 → TLB 组数 = 64 / 4 = 16 = 2^4 组 → TLB 组索引占 4 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故 TLB Tag = 20 - 4 = 16 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m129",
@@ -6079,7 +9023,34 @@
     "errorTags": [
       "虚页数与物理页框数混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "虚拟空间 = 2^32 B = 4 GB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最大物理内存 = 2^28 B = 256 MB"
+        },
+        {
+          "title": "关键计算",
+          "detail": "页面大小 4 KB = 2^12 B，物理页框总数 = 2^28 / 2^12 = 2^16 = 65536 个（虚页数才是 2^20 = 1048576）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m130",
@@ -6127,7 +9098,30 @@
     "errorTags": [
       "虚存与Cache设计权衡差异"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "磁盘访问比主存慢数万倍，缺页代价极高"
+        },
+        {
+          "title": "核心推演",
+          "detail": "主存—辅存通过页表（软件/内存数据结构）实现任意虚页映射到任意物理页框（即全相联），彻底消除冲突缺页"
+        },
+        {
+          "title": "关键计算",
+          "detail": "同时用写回法（仅换出脏页时写盘）避免灾难性的磁盘写直达开销"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m131",
@@ -6174,7 +9168,34 @@
     "errorTags": [
       "按字编址误按字节算Offset"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按字编址！总字数 64M = 2^26 → 主存字地址共 26 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每块 8 个字 = 2^3 字 → Offset = 3 位（不是按字节的 5 位！）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "512 行 4 路组相联 → 组数 = 512 / 4 = 128 = 2^7 → Index = 7 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "Tag = 26 - 7 - 3 = 16 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m132",
@@ -6221,7 +9242,34 @@
     "errorTags": [
       "写直达多算1位脏位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "数据区容量 = 1024 × 32 B = 32 KB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Offset = 5 位，Index = log2(1024) = 10 位，Tag = 32 - 10 - 5 = 17 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "写直达无脏位，每行标记阵列 = 17(Tag) + 1(V) = 18 bit"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "标记阵列总位数 = 1024 × 18 = 18432 bit"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m133",
@@ -6269,7 +9317,26 @@
     "errorTags": [
       "突发传输首字周期数多算1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每块 64 B / 8 B = 8 个 64 位字"
+        },
+        {
+          "title": "核心推演",
+          "detail": "发送地址 1 周期 + 第 1 个字就绪并传输完成 10 周期 + 剩余 7 个字突发传输 7 × 1 周期 = 1 + 10 + 7 = 18 个总线周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m134",
@@ -6316,7 +9383,22 @@
     "errorTags": [
       "关键字优先机制误解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "关键字优先让主存先传触发缺失的那个目标字并直通给 CPU（配合早重启立即恢复执行），块内其余字随后绕回填满 Cache 行，有效隐藏了大部分块传输延迟"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m135",
@@ -6363,7 +9445,22 @@
     "errorTags": [
       "Cache一致性与地址别名混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "多核私有 Cache 缓存同一主存块副本时，一核修改后若不通知其他核作废或更新其副本，就会出现同一地址在不同核读到不同值的 Cache 一致性问题，硬件通过监听协议（如 MESI）或目录协议维护一致性"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m136",
@@ -6410,7 +9507,26 @@
     "errorTags": [
       "非阻塞Cache作用误解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "传统阻塞 Cache 一旦缺失就锁死直到主存数据返回"
+        },
+        {
+          "title": "核心推演",
+          "detail": "非阻塞 Cache 通过 MSHR 记录在途缺失，允许后续不依赖该数据的访存指令继续命中甚至发起新的缺失，大幅提升指令级并行度（ILP）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m137",
@@ -6457,7 +9573,26 @@
     "errorTags": [
       "循环重排优化原理不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "ijk 顺序中内层 k 变化导致 B[k][j] 按列访问（步长 N 个元素），Cache 缺失率极高"
+        },
+        {
+          "title": "核心推演",
+          "detail": "改为 ikj 后，内层 j 变化使 A[i][k] 成为循环不变量（存寄存器），而 B[k][j] 和 C[i][j] 都是步长为 1 的连续行访问，空间局部性极佳"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m138",
@@ -6504,7 +9639,26 @@
     "errorTags": [
       "Victim Cache存放内容混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Victim Cache 接住刚被 L1 驱逐的块"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若 L1 发生冲突抖动很快又访问该块，只需与 Victim Cache 交换即可快速命中，以极小硬件代价获得接近组相联的抗冲突能力"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m139",
@@ -6551,7 +9705,26 @@
     "errorTags": [
       "刷新时间占比数量级错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "刷新间隔 = 8 ms / 512 = 8000 μs / 512 = 15.625 μs"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每 8 ms 内用于刷新的总时间 = 512 × 100 ns = 51.2 μs，占比 = 51.2 μs / 8000 μs = 0.0064 = 0.64%"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m140",
@@ -6598,7 +9771,22 @@
     "errorTags": [
       "部分译码后果不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "未参与译码的高位地址线无论取 0 还是 1 都会选中同一片芯片的同一单元，造成地址空间重叠（每个物理单元有多个映射地址），浪费了地址空间但简化了译码电路"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m141",
@@ -6645,7 +9833,30 @@
     "errorTags": [
       "CR3存物理地址还是虚拟地址"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "硬件 MMU 遍历页表时必须直接访问物理内存，因此页表基址寄存器（PTBR/CR3）存放的是当前进程页表（多级页表时为顶级页目录）的起始物理地址"
+        },
+        {
+          "title": "核心推演",
+          "detail": "进程切换时由操作系统更新该寄存器"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m142",
@@ -6692,7 +9903,34 @@
     "errorTags": [
       "8字节页表项误按4字节算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "页面 4 KB → 页内偏移 12 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每页可放 4 KB / 8 B = 512 = 2^9 个页表项，故每级页表索引占 9 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "三级共 9 + 9 + 9 = 27 位，加上 12 位偏移恰好 39 位（这正是 RISC-V Sv39 的经典页表结构）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m143",
@@ -6739,7 +9977,34 @@
     "errorTags": [
       "大页优缺点混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TLB 覆盖范围 = TLB 条目数 × 页面大小"
+        },
+        {
+          "title": "核心推演",
+          "detail": "采用 2 MB 大页可使同等条目数的 TLB 覆盖范围扩大 512 倍，极大降低 TLB 缺失率并减少页表体积"
+        },
+        {
+          "title": "关键计算",
+          "detail": "代价是可能增加内存内部碎片"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-m144",
@@ -6786,7 +10051,30 @@
     "errorTags": [
       "bit与Byte带宽换算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DDR（双倍数据率）在时钟上升沿和下降沿均传输数据，传输速率 = 3200 × 10^6 次/秒"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每次传 64 位 = 8 B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "峰值带宽 = 3.2 × 10^9 × 8 B/s = 25.6 GB/s（注意单位是字节 B 而非比特 bit，204.8 是 Gbps）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故正确答案为 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c01",
@@ -6844,7 +10132,34 @@
       "CPI与执行时间背离",
       "加权CPI计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）C1 总指令数 IC1 = (5 + 3 + 1 + 1)×10^7 = 10^8 条"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总时钟周期数 = (5×1 + 3×4 + 1×3 + 1×2)×10^7 = (5 + 12 + 3 + 2)×10^7 = 2.2×10^8 周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "平均 CPI1 = 2.2×10^8 / 10^8 = 2.2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "CPU 执行时间 T1 = (2.2×10^8) / (2.0×10^9 Hz) = 0.11 s = 110 ms"
+        },
+        {
+          "title": "得出结论",
+          "detail": "MIPS = IC1 / (T1 × 10^6) = 10^8 / (0.11 × 10^6) = 1000 / 1.1 ≈ 909.09 MIPS（或 2000 / 2.2 ≈ 909.09）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c02",
@@ -6902,7 +10217,34 @@
       "Amdahl多部件计算",
       "串行瓶颈判断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）方案甲：浮点新时间 = 100 / 5 = 20 s，I/O 仍 60 s，串行仍 40 s，总时间 T_甲 = 20 + 60 + 40 = 120 s，加速比 S_甲 = 200 / 120 = 5/3 ≈ 1.667"
+        },
+        {
+          "title": "核心推演",
+          "detail": "方案乙：浮点新时间 = 100 / 2 = 50 s，I/O 新时间 = 60 / 6 = 10 s，串行仍 40 s，总时间 T_乙 = 50 + 10 + 40 = 100 s，加速比 S_乙 = 200 / 100 = 2.0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）方案甲性价比 = (5/3 - 1) / 20 = (2/3) / 20 = 1/30 ≈ 0.0333 / 万元"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "方案乙性价比 = (2.0 - 1) / 25 = 1 / 25 = 0.04 / 万元"
+        },
+        {
+          "title": "得出结论",
+          "detail": "因为 0.04 > 0.0333，方案乙不仅绝对性能更高，性价比也更高"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c03",
@@ -6967,7 +10309,36 @@
       "整型提升与无符号提升混淆",
       "16位加法溢出标志"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 50000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）20000 = 4E20H，按位取反加 1 得 [-20000]补 = B1E0H"
+        },
+        {
+          "title": "核心推演",
+          "detail": "50000 = C350H（无符号直接转十六进制）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）a = x 执行符号扩展得 FFFFB1E0H"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "b = y 按源类型 unsigned short 零扩展得 0000C350H"
+        },
+        {
+          "title": "得出结论",
+          "detail": "c = x 先按源类型 short 符号扩展为 FFFFB1E0H 再解释为无符号数，真值 = 2^32 - 20000 = 4294947296"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c04",
@@ -7032,7 +10403,36 @@
       "双符号位进位丢弃",
       "单符号位C4C5混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）x = -11/16 = -0.1011B → [x]变补 = 11.0101B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "y = -9/16 = -0.1001B → [y]变补 = 11.0111B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "[-y]变补 = +9/16 = 00.1001B"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）[x+y]变补 = 11.0101 + 11.0111 = (1)10.1100B（模 4 丢弃最高进位 1）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "双符号位 Sf1 Sf2 = 10，说明发生负溢出（-11/16 - 9/16 = -20/16 = -1.25 < -1）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c05",
@@ -7095,7 +10495,38 @@
     "errorTags": [
       "多级CLA延迟级数漏算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）依次代入 C_{i+1} = G_i + P_i C_i："
+        },
+        {
+          "title": "核心推演",
+          "detail": "C1 = G0 + P0 C0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "C2 = G1 + P1 G0 + P1 P0 C0"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "C3 = G2 + P2 G1 + P2 P1 G0 + P2 P1 P0 C0"
+        },
+        {
+          "title": "得出结论",
+          "detail": "C4 = G3 + P3 G2 + P3 P2 G1 + P3 P2 P1 G0 + P3 P2 P1 P0 C0"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c06",
@@ -7152,7 +10583,36 @@
       "Booth算术右移补位错误",
       "最后一步误移位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）+11 = 01011B，故 6 位双符号位 [-x]变补 = 001011，[x]变补 = 110101"
+        },
+        {
+          "title": "核心推演",
+          "detail": "+13 = 01101B，故 5 位 [y]补 = 10011，附加位 y5 = 0，乘数初始 10011 0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）初始部分积 P = 000000，乘数 Q = 10011 (y5=0)："
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 第 1 步：检 10 → P + [-x] = 000000 + 001011 = 001011"
+        },
+        {
+          "title": "得出结论",
+          "detail": "算术右移 1 位 → P=000101, Q=11001 (1)"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c07",
@@ -7209,7 +10669,36 @@
       "余数忘记乘2^-n",
       "移位时双符号位遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）|x| = 11/16 < |y| = 13/16，满足 |x| < |y| 不溢出"
+        },
+        {
+          "title": "核心推演",
+          "detail": "|x| = 0.1011，|y| = 0.1101，[-|y|]补 = 1.0011"
+        },
+        {
+          "title": "关键计算",
+          "detail": "商符号位 Qs = 1 ⊕ 0 = 1（负）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）加减交替过程（5 位含符号位）："
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 初试：R0 = 0.1011 + 1.0011 = 1.1110 (<0) → 上商 q0 = 0（确认不溢出）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c08",
@@ -7267,7 +10756,36 @@
       "左规阶码减1遗漏",
       "ULP权值算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）X = 41A40000H = 0 10000011 0100100...0B：S=0, E=131 (e=4), 尾数 1.01001B = 1.28125 → X = 1.28125 × 16 = +20.5"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Y = C0B00000H = 1 10000001 0110000...0B：S=1, E=129 (e=2), 尾数 1.011B = 1.375 → Y = -1.375 × 4 = -5.5"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）求阶差：4 - 2 = 2，小阶 Y 向大阶 X 看齐，Y 尾数右移 2 位得 -0.01011B × 2^4"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "尾数相加：1.01001B - 0.01011B = 0.11110B × 2^4"
+        },
+        {
+          "title": "得出结论",
+          "detail": "左规 1 位：1.1110B × 2^3（= 15.0）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c09",
@@ -7325,7 +10843,34 @@
       "偶舍入边界判断错误",
       "无穷大加减误判为0"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）00000001H：E=0, M=1 → 非规格化数，真值 = 2^(-23) × 2^(-126) = 2^(-149)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "00800000H：E=1, M=0 → 最小正规格化数，真值 = 1.0 × 2^(-126)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）A = 2^24 时，尾数最低位权值 ULP = 2^(24 - 23) = 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- A + 1.0f：精确值 2^24 + 1，处于 2^24（LSB=0 偶）和 2^24 + 2（LSB=1 奇）的正中间，向偶数舍入得 2^24（4B800000H）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- A + 3.0f：精确值 2^24 + 3，处于 2^24 + 2（LSB=1 奇）和 2^24 + 4（LSB=0 偶）的正中间，向偶数舍入进位得 2^24 + 4（4B800002H）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c10",
@@ -7396,7 +10941,36 @@
     "errorTags": [
       "INT_MAX转float进位忘记右规"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）True：32 位 int 至多需 32 位有效位，double 尾数含隐藏位共 53 位，能无损表示一切 int"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）False：float 仅 24 位有效位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "取 x = 2^24 + 1 = 16777217，转 float 偶舍入为 2^24 = 16777216，再转回 int 不相等"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（3）False：double 转 float 既可能丢失精度（如 1 + 2^(-30)），也可能阶码上溢成 ∞（如 10^50）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（4）False：浮点加法不满足结合律"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c11",
@@ -7462,7 +11036,34 @@
       "浮点数小端反转顺序错",
       "尾填充遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）tag(1B) 偏移 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "len(2B) 须 2 对齐，填 1B（偏移 1）后占 2..3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "val(4B) 须 4 对齐，恰好占 4..7"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "flag(1B) 占 8"
+        },
+        {
+          "title": "得出结论",
+          "detail": "整体按最大成员 4B 对齐，尾部填 3B（偏移 9..11），sizeof = 12 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c12",
@@ -7533,7 +11134,34 @@
       "刷新占比数量级错",
       "分散刷新遍耗时漏乘2"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）阵列 4096 行 × 4096 列，log2(4096) = 12，故行、列地址各 12 位，复用 12 根地址引脚"
+        },
+        {
+          "title": "核心推演",
+          "detail": "数据位宽 8 位 → 8 根数据引脚"
+        },
+        {
+          "title": "关键计算",
+          "detail": "需行选通信号 RAS 和列选通信号 CAS 分时锁存行列地址"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）① 集中刷新死时间 = 4096 × 80 ns = 327680 ns = 327.68 μs"
+        },
+        {
+          "title": "得出结论",
+          "detail": "② 分散刷新将系统周期加倍为 80 + 80 = 160 ns，无死区但每 160 ns 刷 1 行，4096 × 160 ns = 655.36 μs 即刷完一遍（过度刷新近百倍）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c13",
@@ -7597,7 +11225,34 @@
       "RAM组内两片误接不同Y端",
       "MREQ作用遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）ROM 区间 0000H~1FFFH 大小 = 2000H = 8 KB，1 片 8K×8 即可"
+        },
+        {
+          "title": "核心推演",
+          "detail": "RAM 区间 2000H~5FFFH 大小 = 4000H = 16 KB，每组需 2 片 8K×4 并联位扩展成 8K×8，共需 2 组字扩展，总计 4 片"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）每片容量均按 8K = 2^13 寻址，故低 13 位 A12 ~ A0 并联接所有芯片地址端"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "高 3 位 A15, A14, A13 分别接 3-8 译码器输入 C, B, A，将 64 KB 空间均分为 8 个 8 KB 段"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）Y0(CBA=000): 0000H~1FFFH → 接 EPROM 的 CS"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c14",
@@ -7653,7 +11308,34 @@
     "errorTags": [
       "步长冲突时间轴画错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）m_min = T / τ = 160 / 40 = 4 个存储体"
+        },
+        {
+          "title": "核心推演",
+          "detail": "顺序读 16 个字无冲突，耗时 = T + (16 - 1)τ = 160 + 600 = 760 ns"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总数据量 = 16 × 8 B = 128 B，有效带宽 = 128 B / (760 × 10^(-9) s) ≈ 168.42 × 10^6 B/s ≈ 168.42 MB/s"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）m = 8，步长 2 时体号序列：0, 2, 4, 6, 0, 2, 4, 6，周期为 4 个不同存储体！第 1 个字（体 0）在 t=0 启动（0~160 ns），第 5 个字（体 0）在 t = 4×40 = 160 ns 启动，此时体 0 恰好释放完成，完全无冲突！总耗时 = 160 + 7×40 = 440 ns"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）步长 4 时体号序列：0, 4, 0, 4, 0, 4, 0, 4，实际仅用体 0 和体 4（有效体数 2 < 4，发生冲突）："
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c15",
@@ -7718,7 +11400,34 @@
       "十六进制右移14位算错",
       "直接映射误加LRU位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）块大小 64 B = 2^6 B → Offset = 6 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总行数 = 64 KB / 64 B = 1024 行"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 直接映射：Index = 10 位，Tag = 32 - 10 - 6 = 16 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 4 路组相联：组数 = 1024 / 4 = 256 = 2^8 → Index = 8 位，Tag = 32 - 8 - 6 = 18 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 全相联：Index = 0 位，Tag = 32 - 6 = 26 位"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c16",
@@ -7776,7 +11485,34 @@
       "干净块误计写回",
       "误以为LRU一定优于FIFO"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "组号 = 块号 mod 4：块 0, 4, 8, 12 全部映射到组 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "块 1, 5 映射到组 1（组 1 仅 2 块，不发生替换）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（1）逐次追踪（组 0 容量 2 路，左旧右新，*表示脏位 D=1）："
+        },
+        {
+          "title": "避坑核对",
+          "detail": "1. R 0 (组0)：缺，装 0 → 组0=[0]"
+        },
+        {
+          "title": "得出结论",
+          "detail": "2. W 4 (组0)：缺，写分配装 4 并置脏 → 组0=[0, 4*]"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c17",
@@ -7833,7 +11569,34 @@
     "errorTags": [
       "误以为2路组相联就能消除所有列冲突"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）总元素 = 128 × 64 = 8192 个，总大小 = 8192 × 4 B = 32 KB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每行 64 × 4 B = 256 B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每块 32 B / 4 B = 8 个 int"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）直接映射（容量 8 KB，256 块）："
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 行优先：顺序扫描，每 8 个 int 缺失 1 次，缺失 8192 / 8 = 1024 次，命中率 = 7 / 8 = 87.5%"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c18",
@@ -7897,7 +11660,72 @@
     "errorTags": [
       "非写分配误以为会把块调入Cache"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 【综合分步】写回+写分配 vs 写直达+非写分配的主存流量与缺失对比",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "数组共 256 × 4 B = 1024 B = 32 个 Cache 块（< 4 KB Cache，不发生冲突替换），每块 8 个 int",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（1）方案 A（写回 + 写分配）：",
+          "line": 1,
+          "vars": {
+            "step": "2/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 阶段一：每块第 1 个 int 写缺失 → 从主存读入该 32 B 块（共 32 次缺失），随后同块其余 7 个 int 写全命中并置脏位",
+          "line": 2,
+          "vars": {
+            "step": "3/5",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "阶段一命中 256 - 32 = 224 次，命中率 87.5%",
+          "line": 3,
+          "vars": {
+            "step": "4/5",
+            "line": 4
+          },
+          "badge": "行 4"
+        },
+        {
+          "title": "得出结论",
+          "detail": "主存流量 = 32 × 32 B = 1024 B（读）",
+          "line": 5,
+          "vars": {
+            "step": "5/5",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c19",
@@ -7954,7 +11782,34 @@
     "errorTags": [
       "基础CPI重复加L1命中时间"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）L1 缺失发往 L2 后的平均缺失惩罚 = T_L2 + M_L2 × T_Mem = 10 + 0.20 × 100 = 30 周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 取指 AMAT_I = 1 + 0.02 × 30 = 1.6 周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 数据 AMAT_D = 1 + 0.05 × 30 = 2.5 周期"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）每条指令都需取指（1 次），40% 指令需访数据："
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 每条指令平均取指停顿 = 1 × 0.02 × 30 = 0.6 周期"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c20",
@@ -8019,7 +11874,34 @@
       "TLB Tag与VPN混淆",
       "14位PA拼接位宽错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）页面大小 256 B = 2^8 B → 页内偏移 VPO = PPO = 8 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "- VA 16 位 → VPN = 8 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "TLB 8 项 2 路 → 4 组 → TLB Index = 2 位，TLB Tag = 8 - 2 = 6 位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- PA 14 位 → PPN = 14 - 8 = 6 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "Cache 512 B、块 16 B → 32 行，2 路 → 16 组 → Cache Index = 4 位，Cache Offset = 4 位，Cache Tag = 14 - 4 - 4 = 6 位"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c21",
@@ -8076,7 +11958,34 @@
       "页表项地址忘记乘4B",
       "二级页表忘记加页目录4KB"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）32 位地址划分为高 10 位 PDE 索引 + 中 10 位 PTE 索引 + 低 12 位 Offset"
+        },
+        {
+          "title": "核心推演",
+          "detail": "0x008053A0 展开为 32 位二进制："
+        },
+        {
+          "title": "关键计算",
+          "detail": "`0000 0000 10 | 00 0000 0101 | 0011 1010 0000`"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 一级页目录索引 = 0000000010B = 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 二级页表索引 = 0000000101B = 5"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c22",
@@ -8133,7 +12042,34 @@
     "errorTags": [
       "VIPT单路容量公式记错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）由于分页机制下页内偏移在虚实地址中完全一致，只要 Cache 的 Index + Offset 位完全位于页内偏移之内，Cache 就能直接用虚拟地址低位提前读出对应组的全部路数据和 Tag，与此同时 TLB 并行翻译出物理页框号 PPN"
+        },
+        {
+          "title": "核心推演",
+          "detail": "随后立即将物理 Tag 与读出的 Cache Tag 比较，省去串行等待 TLB 的周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "使用物理 Tag 则保证了不同进程相同虚拟地址不会误命中"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）页内偏移 = log2(4 KB) = 12 位，Offset = log2(64 B) = 6 位 → 允许的 Index 最大位数 = 12 - 6 = 6 位（最多 64 组）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "总行数 = 32 KB / 64 B = 512 行，故最小相联度 k = 512 / 64 = 8 路（等价于 32 KB / 4 KB = 8 路）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b2-c23",
@@ -8191,6 +12127,33 @@
     "errorTags": [
       "AoS跨块边界漏算缺失次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）结构体对齐：id(0..3)，x(4..7)，y(8..11)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "mass 占 8B 须按 8 对齐，填 4B 空洞（12..15）后占 16..23"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总长 24 B（已是最大成员 8B 的倍数）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "p[1024] 总占 1024 × 24 B = 24576 B = 24 KB"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）① 方式一（AoS）：24576 B / 64 B = 384 个连续的 64 B Cache 块"
+        }
+      ]
+    }
   }
 ]

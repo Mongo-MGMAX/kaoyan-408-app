@@ -39,7 +39,20 @@
     "knowledgeIds": [
       "cn.intro.arch"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "经典分层封装口诀（自上而下）：应用层「报文（Message）」→ 传输层「报文段（Segment，TCP）/用户数据报（UDP）」→ 网络层「分组/IP 数据报（Packet）」→ 数据链路层「帧（Frame）」→ 物理层「比特流（Bit）」"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-02",
@@ -82,7 +95,31 @@
     "knowledgeIds": [
       "cn.intro.switching"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-delay-bw",
+      "variant": "pipeline-delay",
+      "params": {
+        "bwMbps": 1,
+        "distKm": 480,
+        "pkts": 1000,
+        "pktBytes": 1000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单个分组发送时延 t = 1000 bit / 1 Mbps = 1 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 1 个分组走完 3 段链路耗时 3t = 3 ms"
+        },
+        {
+          "title": "关键计算",
+          "detail": "此后流水线每 1 ms 到达 1 个后续分组，余下 9 个分组再耗 9 ms，总时延 = (3 + 10 - 1) × 1 ms = 12 ms！（相比不分段的报文交换 3 × 10 = 30 ms，快了一倍多"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-03",
@@ -125,7 +162,31 @@
     "knowledgeIds": [
       "cn.intro.performance"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-delay-bw",
+      "variant": "pipeline-delay",
+      "params": {
+        "bwMbps": 100,
+        "distKm": 1000,
+        "pkts": 1000,
+        "pktBytes": 1000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "先算单向传播时延 τ = 1000 km / (2×10^8 m/s) = 10^6 / (2×10^8) = 0.005 s = 5 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "再用链路带宽乘以单向传播时延：100 × 10^6 bit/s × 0.005 s = 5 × 10^5 bit（即 500 kbit = 62.5 KB）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "注意：带宽时延积乘的是单向 τ，不是往返 2τ"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-04",
@@ -167,7 +228,44 @@
     "knowledgeIds": [
       "cn.phy.encoding"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "4B/5B 编码用 5 个码元表示 4 个有效数据比特，编码效率为 4/5 = 80%，显著高于曼彻斯特编码的 50%（D 错）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "同时 4B/5B 挑选的码字避免了长连 0，配合 NRZI 既能保持时钟同步又节约频带"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-05",
@@ -209,7 +307,44 @@
     "knowledgeIds": [
       "cn.dll.framing"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "规则：每扫描到连续 5 个 1，无论后面紧跟的是 0 还是 1，都必须立刻强制插入 1 个 0！原串拆解：0 + 11111(插0) + 0 + 11111(插0) + 10 → 0111110011111010（共插入 2 个 0，由 14 位变为 16 位）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最易错点就是漏掉紧跟原本就是 0 的第一组五个 1！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-06",
@@ -252,7 +387,26 @@
     "knowledgeIds": [
       "cn.dll.hamming"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-frame-mac",
+      "variant": "mac",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "代入海明不等式 2^r ≥ k + r + 1（k=16）：试 r=4 得 16 < 21（不够）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "试 r=5 得 32 ≥ 22（满足！），因此至少需要 5 位校验位，组成 (21, 16) 海明码"
+        },
+        {
+          "title": "关键计算",
+          "detail": "别忘了不等式右边必须加 1（表示“全部无错”这一状态）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-07",
@@ -295,7 +449,31 @@
     "knowledgeIds": [
       "cn.dll.arq"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-delay-bw",
+      "variant": "pipeline-delay",
+      "params": {
+        "bwMbps": 1,
+        "distKm": 480,
+        "pkts": 1000,
+        "pktBytes": 1000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "帧发送时间 T_D = 1000 bit / 1 Mbps = 1 ms，往返传播时延 RTT = 2τ = 4 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "停止-等待每轮周期为 T_D + 2τ = 5 ms，有效发送仅占 1 ms，利用率 = 1/5 = 20%"
+        },
+        {
+          "title": "关键计算",
+          "detail": "要填满整个 5 ms 周期达到 100% 利用率，发送窗口至少能连发 5 帧（W_T ≥ 5）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-08",
@@ -338,7 +516,18 @@
     "knowledgeIds": [
       "cn.dll.csmacd"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-frame-mac",
+      "variant": "mac",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "记住两个阈值：指数截断在 k=10（即 r 最大集合封顶为 0..1023），丢弃重传在 k=16！第 3 次冲突时从 {0, 1, ..., 2^3 - 1} = {0..7} 中随机抽 r，最大退避时间为 7 倍争用期（7 × 2τ），而不是 8 × 2τ"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-09",
@@ -381,7 +570,28 @@
     "knowledgeIds": [
       "cn.dll.ethernet"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "以太网 MAC 帧固定封装开销 = 目的 MAC(6B) + 源 MAC(6B) + 类型(2B) + FCS 校验(4B) = 18 字节"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此数据部分范围是 64-18 = 46 B 到 1518-18 = 1500 B（MTU）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "当 IP 数据报小于 46 B 时，由数据链路层填充 0 凑足 46 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-10",
@@ -423,7 +633,28 @@
     "knowledgeIds": [
       "cn.dll.switch"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "核心口诀：收帧学源 MAC，转发查目的 MAC！①H1→H3：学到 (H1, 口1)，查 H3 未命中 → 洪泛（向口2/3/4）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②H3→H1：学到 (H3, 口3)，查 H1 命中口1 → 精准单播转发"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③H2→H1：学到 (H2, 口2)，查 H1 命中口1 → 精准单播转发！故只有第 1 帧触发洪泛"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-11",
@@ -465,7 +696,18 @@
     "knowledgeIds": [
       "cn.dll.vlan"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-frame-mac",
+      "variant": "mac",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "不同 VLAN 属于完全隔离的不同二层广播域（不同 IP 子网），即使插在同一台纯二层交换机上也无法直接互通，必须经由路由器（如单臂路由）或三层交换机进行网络层路由转发（D 错）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-12",
@@ -507,7 +749,20 @@
     "knowledgeIds": [
       "cn.net.arp"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 必拿分铁律：主机按子网掩码“按位与”发现目的 IP 不在本网段时，IP 首部的目的 IP 始终填最终终点 H2（192.168.2.20），但 ARP 请求和链路层目的 MAC 只能找本网段内的下一跳——默认网关 R1（192.168.1.1）！ARP 广播绝不会跨路由器传播"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-13",
@@ -549,7 +804,32 @@
     "knowledgeIds": [
       "cn.net.dhcp"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DHCP 基于 UDP（服务端端口 67，客户端端口 68，A 错）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Discover 时客户端尚无 IP 也不知道服务器 IP，故源 IP=0.0.0.0、目的 IP=255.255.255.255（B 对）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "DHCP Request 仍采用广播，既确认选中的服务器，又顺带通知其他未中选的 DHCP 服务器收回预留 IP（C 错）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "DHCP 可一并下发 IP、掩码、网关、DNS（D 错）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-14",
@@ -592,7 +872,28 @@
     "knowledgeIds": [
       "cn.net.cidr"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 26
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "/26 表示主机位占 32 - 26 = 6 位，块大小为 2^6 = 64"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最后一个字节按 64 切分为 [0..63]、[64..127]、[128..191]、[192..255]"
+        },
+        {
+          "title": "关键计算",
+          "detail": "130 落在 [128..191]，故网络号 192.168.10.128，广播地址 192.168.10.191，扣除全 0 与全 1 后可用主机数为 64 - 2 = 62"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-15",
@@ -634,7 +935,24 @@
     "knowledgeIds": [
       "cn.net.ipv4"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "普通路由器（非 NAT）转发未分片 IPv4 包时，源/目的 IP 与标识/片偏移都不变，但每过一跳 TTL 必减 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "由于 IPv4 首部检验和覆盖整个首部（不检验数据载荷），TTL 改变必然连带重算首部检验和！另外牢记单位口诀：「首 4、总 1、片 8」"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-16",
@@ -676,7 +994,20 @@
     "knowledgeIds": [
       "cn.net.icmp"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "防止引发差错风暴的四大禁令：绝不对 ICMP 差错报文自身、非首个分片（仅对首片发）、多播/广播包、以及 127.0.0.0/0.0.0.0 特殊地址包发送 ICMP 差错报告！普通单播分组 TTL 减至 0 时，路由器会丢弃并回复「ICMP 时间超过」差错报文（D 对，这也是 Traceroute 的核心原理）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-17",
@@ -718,7 +1049,32 @@
     "knowledgeIds": [
       "cn.net.rip"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "第一步先把 R2 报来的跳数全 +1，下一跳改为 R2：(N1, 6, R2)、(N2, 4, R2)、(N3, 5, R2)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第二步按三大法则逐条比对：①N1 原下一跳就是 R2，无论变大变小必须无条件更新 → 6"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②N2 原下一跳是 R3（距离 5），新距离 4 < 5 更短 → 更新为 4"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③N3 原下一跳就是 R2，无条件更新 → 5！易错陷阱：看到 N1、N3 变大不敢更新就掉坑了！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-18",
@@ -760,7 +1116,20 @@
     "knowledgeIds": [
       "cn.net.ospf"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每隔 30 秒周期交换整张路由表且存在“坏消息传得慢”的是 RIP（距离向量协议）！OSPF 仅在链路状态发生变化时触发洪泛更新（以及周期性长间隔刷新），各节点掌握全网拓扑，收敛极快且无慢收敛计数到无穷问题（D 错）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-19",
@@ -802,7 +1171,24 @@
     "knowledgeIds": [
       "cn.net.bgp"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "BGP-4 属于路径向量协议（非链路状态、非单纯求最短跳数，而是综合商业与政治策略寻找“较好”可达路径），封装在 TCP（端口 179）之上以保证可靠"
+        },
+        {
+          "title": "核心推演",
+          "detail": "利用携带的完整自治系统序列 AS-PATH 轻松杜绝跨 AS 路由环路（C 对）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-20",
@@ -845,7 +1231,20 @@
     "knowledgeIds": [
       "cn.net.multicast"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "IPv4 组播地址共有 32 - 4 = 28 位可变组号，但以太网组播 MAC 只腾出了低 23 位来存放，中间被丢弃的 28 - 23 = 5 位任意组合都会撞到同一个组播 MAC，因此是 2^5 = 32 对 1 映射！故主机网卡收到组播帧后，网络层 IP 模块仍需再次比对完整目的 IP 过滤掉误收分组"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-21",
@@ -887,7 +1286,40 @@
     "knowledgeIds": [
       "cn.trans.flow_control"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TCP 四大计时器必考分工：重传计时器（防丢包）、持续计时器（防零窗口更新丢失导致死锁，定期发 1B 探测包）、保活计时器（测长时间空闲对端是否崩溃）、时间等待计时器（2MSL）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-22",
@@ -929,7 +1361,48 @@
     "knowledgeIds": [
       "cn.trans.tcp_seq"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TCP 采用累积确认：ack 永远等于「期望收到的下一个按序字节序号」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 1 段包含字节 100~299，故收到第 1 段后乙期望 300"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 2 段（300~599）丢失，第 3 段（600~999）虽乱序到达并被暂存在接收缓存中，但 300 号字节仍缺失，因此乙仍必须回复冗余确认 ack = 300！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-23",
@@ -971,7 +1444,48 @@
     "knowledgeIds": [
       "cn.trans.rto"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "重传报文和原报文序号完全一样，收到 ACK 时无法分辨确认的是哪一次发送，盲目采入样本会严重扭曲 RTT_S"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Karn 算法规定：凡是重传过的报文段，其 RTT 样本一律不采纳"
+        },
+        {
+          "title": "关键计算",
+          "detail": "同时修正版 Karn 算法规定每重传一次就将 RTO 翻倍（指数退避），直到无重传的新样本回来再恢复计算"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-24",
@@ -1014,7 +1528,44 @@
     "knowledgeIds": [
       "cn.trans.congestion"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "核对轮次演变：轮1(1) → 轮2(2) → 轮3(4) → 轮4(8，达门限转线性加1) → 轮5(9) → 轮6(10)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "遇到「3 个冗余 ACK」触发快恢复而非超时：ssthresh 减半为 10/2 = 5 MSS，同时 cwnd 直接降为新 ssthresh = 5 MSS 并线性增长（只有发生「超时」时 cwnd 才会跌回 1 MSS）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-25",
@@ -1056,7 +1607,48 @@
     "knowledgeIds": [
       "cn.trans.tcp_mss"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MSS 仅指 TCP 数据载荷的最大字节数（不含 TCP 首部！），标准以太网 MTU=1500 B，减去 20B IP 首部和 20B TCP 首部恰好得 MSS = 1460 B（B 对、A 错）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "TCP 面向无边界字节流，不保证读写次数一一对应（C 错）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "MSS 在三次握手的 SYN 报文中协商（D 错）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-26",
@@ -1098,7 +1690,40 @@
     "knowledgeIds": [
       "cn.app.ftp"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FTP 服务器必须在整个控制连接会话期间持续维护用户的登录身份、当前工作目录等状态信息，属于典型的「有状态协议」（D 错），这与无状态的 HTTP 形成鲜明对比"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-27",
@@ -1140,7 +1765,53 @@
     "knowledgeIds": [
       "cn.app.dns"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "dns",
+      "params": {
+        "leftNode": "客户端 / 本地域名",
+        "rightNode": "服务器 / 权威域名",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "TCP SYN / 查询请求",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "SYN+ACK 建连确认",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "发送应用层请求报文",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "返回解析/响应结果",
+            "kind": "ack"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DNS 速记：UDP 53 负责日常低延迟查询，TCP 53 负责主从区域传送及超长应答（A 对）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "四大记录辨析：A→IPv4，AAAA→IPv6，CNAME→规范别名，MX→邮件服务器域名，NS→权威域名服务器（B、C 错）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "根服务器只知顶级域名服务器（.com/.cn 等）地址，不存每台终端（D 错）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-28",
@@ -1182,7 +1853,53 @@
     "knowledgeIds": [
       "cn.app.http"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "dns",
+      "params": {
+        "leftNode": "客户端 / 本地域名",
+        "rightNode": "服务器 / 权威域名",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "TCP SYN / 查询请求",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "SYN+ACK 建连确认",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "发送应用层请求报文",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "返回解析/响应结果",
+            "kind": "ack"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "HTTP/2 消除了 HTTP/1.1 的应用层队头阻塞，但多个流共享同一条 TCP 字节流，只要 1 个 TCP 包丢失仍会卡住所有流（即传输层队头阻塞，A 错）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "HTTP/3 改用基于 UDP 的 QUIC，自带流级独立重传与 TLS 1.3 加密握手，真正根除队头阻塞（B 对、D 错）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "HTTP/1.1 流水线要求响应必须严格按请求顺序返回（C 错）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-29",
@@ -1210,7 +1927,36 @@
       "cn.net.cidr",
       "cn.net.nat"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "nat",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "VLSM 核心原则：「按需求从大到小切，每块大小必须是 2 的幂次，且起始偏移必须对齐自身块大小！」①研发部需 ≥102 地址 → 选 128 块 (/25)：202.118.2.0/25"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②测试部需 ≥52 地址 → 选 64 块 (/26)：紧接 128 起始得 202.118.2.128/26"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③行政部需 ≥27 地址 → 选 32 块 (/27)：紧接 192 起始得 202.118.2.192/27"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "由于全部属于 202.118.2.0/24 且剩余 2.224/27 仍归本企业，对外可整体聚合为 202.118.2.0/24"
+        },
+        {
+          "title": "得出结论",
+          "detail": "经过 NAPT 后源 IP 与源端口被替换为公网 IP 114.25.10.2 及映射端口 60001，目的 IP 与目的端口保持不变"
+        }
+      ]
+    }
   },
   {
     "id": "408-mcn-30",
@@ -1238,6 +1984,26 @@
       "cn.trans.congestion",
       "cn.trans.flow_control"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-delay-bw",
+      "variant": "pipeline-delay",
+      "params": {
+        "bwMbps": 20,
+        "distKm": 480,
+        "pkts": 1000,
+        "pktBytes": 1000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "牢记发送窗口公式 swnd = min(cwnd, rwnd)！当 rwnd = 16 KB 足够大时，受 cwnd 主导：第 1~4 轮处于慢开始（1, 2, 4, 8 KB，累计 15 KB），第 4 轮触及 ssthresh=8 KB 转入拥塞避免，第 5 轮发 9 KB（累计 24 KB），第 6 轮 cwnd=10 KB 发完剩余 6 KB，收到第 6 轮 ACK 共耗 6 RTT = 120 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 rwnd 收紧为 4 KB 时，第 1 轮发 1 KB、第 2 轮发 2 KB，从第 3 轮起每轮上限被 rwnd 卡死为 4 KB，剩余 27 KB 需 ceil(27/4) = 7 轮，总计 2 + 7 = 9 RTT = 180 ms！"
+        }
+      ]
+    }
   }
 ]

@@ -110,6 +110,42 @@ export interface QuestionDynamicStep {
   itemCount?: number;
 }
 
+export type QuestionDemoEngine =
+  | 'code-flow'
+  | 'cn-protocol-seq'
+  | 'cn-ip-route'
+  | 'cn-frame-mac'
+  | 'cn-delay-bw'
+  | 'co-isa-branch'
+  | 'co-bits-float'
+  | 'co-pipeline-cpu'
+  | 'co-cache-mem'
+  | 'ds-tree-heap'
+  | 'ds-graph'
+  | 'ds-sort-search'
+  | 'ds-linear-stack'
+  | 'os-sched-sync'
+  | 'os-vm-page'
+  | 'os-fs-disk';
+
+export interface QuestionDemoStep {
+  title: string;
+  detail: string;
+  line?: number;
+  vars?: Record<string, string | number>;
+  highlight?: string[];
+  badge?: string;
+}
+
+export interface QuestionDemoSpec {
+  engine: QuestionDemoEngine;
+  variant?: string;
+  title?: string;
+  params?: Record<string, unknown>;
+  codeLines?: string[];
+  steps: QuestionDemoStep[];
+}
+
 export interface QuestionItem {
   id: string;
   revision: number;
@@ -130,6 +166,8 @@ export interface QuestionItem {
   figure?: QuestionFigureSpec;
   /** Ordered dynamic step demo driving the right-side animation panel */
   dynamicSteps?: QuestionDynamicStep[];
+  /** Per-question interactive animation spec across all 2185 questions */
+  demoSpec?: QuestionDemoSpec;
   options?: QuestionOption[];
   /** Hidden in UI during exam mode until submitted */
   correctOptionId?: string;

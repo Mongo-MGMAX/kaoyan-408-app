@@ -10,6 +10,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Sun,
+  ClipboardCheck,
   Swords,
   Wind,
 } from 'lucide-react';
@@ -24,6 +25,7 @@ import { EXPANDED_BASELINE_QUESTIONS } from './data/expandedBank';
 import { CodeStudioView } from './components/CodeStudioView';
 import { LessonPlayer } from './components/LessonPlayer';
 import { PaperView } from './components/PaperView';
+import { MemoryExamView } from './components/MemoryExamView';
 import { getManual } from './data/progressMemory';
 import { RegradeDrawer, ReviewUpdateView } from './components/ReviewUpdateView';
 import type {
@@ -35,7 +37,7 @@ import type {
 
 const Ultimate = lazy(() => import('./ultimate/Ultimate'));
 
-type ActiveRoute = 'ultimate' | 'lab' | 'code' | 'papers' | 'subjects' | 'review';
+type ActiveRoute = 'ultimate' | 'memory-exam' | 'lab' | 'code' | 'papers' | 'subjects' | 'review';
 
 function mergeQuestionBanks(
   builtIn: QuestionItem[],
@@ -174,7 +176,8 @@ export function App() {
     code: '选一道练习，先猜结果，再运行代码验证',
     papers: `历年真题模考 · ${yearSpanLabel} 全卷（真题 ${realExamCount} 题 / 总库 ${allQuestions.length} 题）`,
     subjects: `四科专项题库 · DS / CO / OS / CN（专项精题 ${specialtyCount} 题 / 含真题共 ${allQuestions.length} 题）`,
-    ultimate: '终极 GPT 计划 · 独立推演与隔日复测',
+    ultimate: '计算机学科专业基础 408 综合冲刺与预测（160 题双变体复测）',
+    'memory-exam': '记忆抽测 · 考试模式（根据已答记忆随机组卷 + 附加终极题库）',
     review: '知识图谱与离线签名题库包管理',
   };
 
@@ -326,13 +329,29 @@ export function App() {
               className="nav-item"
               data-active={route === 'ultimate'}
               onClick={() => setRoute('ultimate')}
-              title="终极 GPT 计划"
+              title="408 综合冲刺与预测"
             >
               <Swords size={17} />
               {!railCollapsed && (
                 <>
-                  <span>终极 GPT 计划</span>
-                  <span className="nav-item-meta">120题</span>
+                  <span>408 综合冲刺与预测</span>
+                  <span className="nav-item-meta">160题</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              className="nav-item"
+              data-active={route === 'memory-exam'}
+              onClick={() => setRoute('memory-exam')}
+              title="记忆抽测 · 考试模式"
+            >
+              <ClipboardCheck size={17} />
+              {!railCollapsed && (
+                <>
+                  <span>记忆抽测 · 考试模式</span>
+                  <span className="nav-item-meta">随机组卷</span>
                 </>
               )}
             </button>
@@ -373,6 +392,7 @@ export function App() {
               <Ultimate />
             </Suspense>
           )}
+          {route === 'memory-exam' && <MemoryExamView questions={allQuestions} />}
           {route === 'lab' && (
             <LessonPlayer
               lessons={ALL_INTERACTIVE_LESSONS}

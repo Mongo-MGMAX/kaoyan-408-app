@@ -2,12 +2,18 @@ import { paperCO } from "./paperCO";
 import { paperOS } from "./paperOS";
 import { paperDS } from "./paperDS";
 import { paperCN } from "./paperCN";
+import { trendCO, trendOS, trendDS, trendCN } from "./paperTrend2027";
 import type { Question, Discipline } from "./format";
 export const order: Discipline[] = ["CO", "OS", "DS", "CN"];
-const build = { CO: paperCO, OS: paperOS, DS: paperDS, CN: paperCN };
+const build = {
+  CO: (v: boolean) => [...paperCO(v), ...trendCO(v)],
+  OS: (v: boolean) => [...paperOS(v), ...trendOS(v)],
+  DS: (v: boolean) => [...paperDS(v), ...trendDS(v)],
+  CN: (v: boolean) => [...paperCN(v), ...trendCN(v)],
+};
 export const letters = "ABCD";
-function arrange(seed: number) {
-  const positions = Array.from({ length: 102 }, (_, i) => i % 4);
+function arrange(seed: number, totalSingle: number) {
+  const positions = Array.from({ length: totalSingle }, (_, i) => i % 4);
   for (let i = positions.length - 1; i > 0; i--) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     const j = seed % (i + 1);
@@ -15,7 +21,16 @@ function arrange(seed: number) {
   }
   return positions;
 }
-const lists = [arrange(917), arrange(6059)];
+const rawBySubj = order.map((subject) => ({
+  subject,
+  a: build[subject](false),
+  b: build[subject](true),
+}));
+const totalSingleCount = rawBySubj.reduce(
+  (sum, item) => sum + item.a.filter((q) => q.options.length > 0).length,
+  0,
+);
+const lists = [arrange(917, totalSingleCount), arrange(6059, totalSingleCount)];
 function place(q: Question, i: number) {
   if (!q.options.length) return q;
   const correct = lists[i].pop()!;
@@ -23,9 +38,7 @@ function place(q: Question, i: number) {
   options.splice(correct, 0, ...options.splice(q.correct, 1));
   return { ...q, options, correct };
 }
-export const papers = order.flatMap((subject) => {
-  const a = build[subject](false),
-    b = build[subject](true);
+const orderedPapers = rawBySubj.flatMap(({ subject, a, b }) => {
   return a.map((x, i) => ({
     id: subject + "-" + String(i + 1).padStart(2, "0"),
     subject,
@@ -35,6 +48,17 @@ export const papers = order.flatMap((subject) => {
     forms: [place(x, 0), place(b[i], 1)],
   }));
 });
+// 四科纯随机穿插排序（确定性种子保证学习进度与复测位置稳定）
+export const papers = (() => {
+  const arr = orderedPapers.slice();
+  let seed = 20270408;
+  for (let i = arr.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+})();
 export type Paper = (typeof papers)[number];
 export const KEY = "408.ultimate.paper.v1";
 export const DAY = 86400000;

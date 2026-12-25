@@ -4,6 +4,11 @@ import { ALL_INTERACTIVE_LESSONS, findLabForQuestion } from '../data/labs';
 import type { QuestionDynamicStep, QuestionItem } from '../types/uiBridge';
 import { FigureStage } from './FigureStage';
 import { QuestionFigure } from './QuestionFigure';
+import {
+  InteractiveQuestionDemo,
+  hasRichInteractiveDemo,
+  isPlaceholderFigure,
+} from './InteractiveQuestionDemo';
 
 interface DynamicStepsPanelProps {
   question: QuestionItem;
@@ -50,11 +55,17 @@ export function DynamicStepsPanel({ question, mute = false, compact = false }: D
 
   const derived = useMemo(() => deriveSteps(question), [question]);
 
-  const mode: 'figure' | 'lab' | 'text' = question.figure
-    ? 'figure'
-    : labSteps.length > 0
-      ? 'lab'
-      : 'text';
+  const realFigure =
+    question.figure && !isPlaceholderFigure(question.figure) ? question.figure : undefined;
+  const useInteractive = hasRichInteractiveDemo(question) || !realFigure;
+
+  const mode: 'interactive' | 'figure' | 'lab' | 'text' = useInteractive
+    ? 'interactive'
+    : realFigure
+      ? 'figure'
+      : labSteps.length > 0
+        ? 'lab'
+        : 'text';
 
   const count =
     mode === 'figure'
@@ -86,6 +97,24 @@ export function DynamicStepsPanel({ question, mute = false, compact = false }: D
   const figStep = question.dynamicSteps?.[safeIdx];
   const labStep = labSteps[safeIdx];
   const textStep = derived[safeIdx];
+
+  if (mode === 'interactive') {
+    return (
+      <section className={`dyn-panel${compact ? ' dyn-compact' : ''}`} aria-label="本题交互式动态推演">
+        <header className="dyn-head">
+          <span className="dyn-title">
+            <Activity size={14} /> 交互式动态推演
+          </span>
+          <span className="mono dyn-count">{mute ? '未解锁' : '可交互'}</span>
+        </header>
+        {mute ? (
+          <p className="dyn-lock">防剧透保护中：作答或揭晓解析后解锁交互式动态推演。</p>
+        ) : (
+          <InteractiveQuestionDemo question={question} />
+        )}
+      </section>
+    );
+  }
 
   return (
     <section className={`dyn-panel${compact ? ' dyn-compact' : ''}`} aria-label="本题动态步骤解析">

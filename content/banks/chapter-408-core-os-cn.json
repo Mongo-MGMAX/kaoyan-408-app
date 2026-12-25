@@ -13,15 +13,48 @@
     "title": "用户态到内核态切换的唯一合法途径与特权指令",
     "stemText": "操作系统运行过程中，CPU 从用户态（目态）切换到内核态（管态）可以通过下列哪些事件触发？\nⅠ. 应用程序执行系统调用（trap 陷入指令）\nⅡ. 执行除法指令时除数为 0\nⅢ. 外设 I/O 完成发出外部中断\nⅣ. 应用程序直接修改 PSW 状态字寄存器",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "仅Ⅰ、Ⅱ、Ⅲ" },
-      { "id": "opt-b", "label": "B", "textMd": "仅Ⅰ、Ⅲ" },
-      { "id": "opt-c", "label": "C", "textMd": "仅Ⅰ、Ⅳ" },
-      { "id": "opt-d", "label": "D", "textMd": "Ⅰ、Ⅱ、Ⅲ、Ⅳ" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仅Ⅰ、Ⅱ、Ⅲ"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "仅Ⅰ、Ⅲ"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅Ⅰ、Ⅳ"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "用户态切内核态的唯一硬件入口是「中断或异常」（含访管系统调用、除零/缺页异常、外部中断）。直接修改 PSW 属于特权指令，用户态尝试执行只会触发非法指令异常，不能由用户程序直接切态。",
-    "knowledgeIds": ["os.intro.kernel-mode"],
-    "sources": []
+    "knowledgeIds": [
+      "os.intro.kernel-mode"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "用户态切内核态的唯一硬件入口是「中断或异常」（含访管系统调用、除零/缺页异常、外部中断）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "直接修改 PSW 属于特权指令，用户态尝试执行只会触发非法指令异常，不能由用户程序直接切态"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-02",
@@ -37,15 +70,48 @@
     "title": "进程三态模型中不可能发生的直接状态转换",
     "stemText": "在操作系统的进程基本状态（就绪、运行、阻塞）转换图中，下列哪种直接状态转换是绝不可能发生的？",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "运行态 → 就绪态（时间片用完或被高优先级抢占）" },
-      { "id": "opt-b", "label": "B", "textMd": "运行态 → 阻塞态（主动等待 I/O 或资源）" },
-      { "id": "opt-c", "label": "C", "textMd": "阻塞态 → 就绪态（等待的 I/O 事件完成）" },
-      { "id": "opt-d", "label": "D", "textMd": "阻塞态 → 运行态（事件完成后跳过就绪队列直接上 CPU）" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "运行态 → 就绪态（时间片用完或被高优先级抢占）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "运行态 → 阻塞态（主动等待 I/O 或资源）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "阻塞态 → 就绪态（等待的 I/O 事件完成）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "阻塞态 → 运行态（事件完成后跳过就绪队列直接上 CPU）"
+      }
     ],
     "correctOptionId": "opt-d",
     "analysisMd": "阻塞进程等来事件后，必须先进入「就绪态」排队等待调度器选中，绝不能直接从阻塞态跳到运行态；同样，就绪态也不会直接进入阻塞态（只有正在运行的进程才会发起阻塞请求）。",
-    "knowledgeIds": ["os.process.states"],
-    "sources": []
+    "knowledgeIds": [
+      "os.process.states"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "阻塞进程等来事件后，必须先进入「就绪态」排队等待调度器选中，绝不能直接从阻塞态跳到运行态"
+        },
+        {
+          "title": "核心推演",
+          "detail": "同样，就绪态也不会直接进入阻塞态（只有正在运行的进程才会发起阻塞请求）"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-03",
@@ -61,15 +127,48 @@
     "title": "同一进程内多线程共享与独占资源区分",
     "stemText": "同一进程下的多个线程并发执行时，下列资源中属于每个线程「私有（不共享）」的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "进程代码段与全局变量" },
-      { "id": "opt-b", "label": "B", "textMd": "打开的文件描述符表与动态分配的堆区" },
-      { "id": "opt-c", "label": "C", "textMd": "线程 ID、寄存器上下文（含 PC）与独立线程栈" },
-      { "id": "opt-d", "label": "D", "textMd": "进程的虚拟地址空间页表" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "进程代码段与全局变量"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "打开的文件描述符表与动态分配的堆区"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "线程 ID、寄存器上下文（含 PC）与独立线程栈"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "进程的虚拟地址空间页表"
+      }
     ],
     "correctOptionId": "opt-c",
     "analysisMd": "线程是调度基本单位，只私有极少量维持独立执行流的状态：线程 ID、寄存器现场（含 PC、SP）和各自的函数调用栈；代码段、数据段、堆、页表及打开文件表均在同进程线程间共享。",
-    "knowledgeIds": ["os.process.threads"],
-    "sources": []
+    "knowledgeIds": [
+      "os.process.threads"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "线程是调度基本单位，只私有极少量维持独立执行流的状态：线程 ID、寄存器现场（含 PC、SP）和各自的函数调用栈"
+        },
+        {
+          "title": "核心推演",
+          "detail": "代码段、数据段、堆、页表及打开文件表均在同进程线程间共享"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-04",
@@ -85,15 +184,56 @@
     "title": "用户级线程与内核级线程的阻塞与多核并行差异",
     "stemText": "某进程创建了 4 个纯用户级线程（ULT，多对一模型）运行在 4 核处理器上。当其中 1 个用户级线程发起阻塞式磁盘读系统调用时：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "其余 3 个线程可在其他 3 个 CPU 核心上继续并行运行" },
-      { "id": "opt-b", "label": "B", "textMd": "整个进程都会被内核阻塞，其余 3 个线程也无法继续执行" },
-      { "id": "opt-c", "label": "C", "textMd": "内核会自动把该线程迁移为内核级线程继续执行" },
-      { "id": "opt-d", "label": "D", "textMd": "线程切换必须陷入内核态完成，开销大于内核级线程" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "其余 3 个线程可在其他 3 个 CPU 核心上继续并行运行"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "整个进程都会被内核阻塞，其余 3 个线程也无法继续执行"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "内核会自动把该线程迁移为内核级线程继续执行"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "线程切换必须陷入内核态完成，开销大于内核级线程"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "纯用户级线程对内核透明，内核只看到一个进程实体。因此任一用户线程陷入阻塞系统调用，内核就会阻塞整个进程；且多对一模型无法利用多核并行。其优点是用户态切换无需进内核，极快。",
-    "knowledgeIds": ["os.process.threads"],
-    "sources": []
+    "knowledgeIds": [
+      "os.process.threads"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "纯用户级线程对内核透明，内核只看到一个进程实体"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此任一用户线程陷入阻塞系统调用，内核就会阻塞整个进程"
+        },
+        {
+          "title": "关键计算",
+          "detail": "且多对一模型无法利用多核并行"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "其优点是用户态切换无需进内核，极快"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-05",
@@ -109,15 +249,48 @@
     "title": "CPU 调度算法饥饿现象与平均等待时间最优性",
     "stemText": "在单处理器批处理系统中，若所有作业同时到达，能使平均等待时间与平均周转时间最小的调度算法，以及可能引发长作业“饥饿”的算法分别是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "SJF（短作业优先），SJF / 优先级调度" },
-      { "id": "opt-b", "label": "B", "textMd": "FCFS（先来先服务），时间片轮转（RR）" },
-      { "id": "opt-c", "label": "C", "textMd": "时间片轮转（RR），高响应比优先（HRRN）" },
-      { "id": "opt-d", "label": "D", "textMd": "高响应比优先（HRRN），FCFS" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SJF（短作业优先），SJF / 优先级调度"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "FCFS（先来先服务），时间片轮转（RR）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "时间片轮转（RR），高响应比优先（HRRN）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "高响应比优先（HRRN），FCFS"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "同时到达时，SJF（以及动态到达时的抢占式 SRTF）平均等待/周转时间理论最优，但源源不断的短作业会让长作业饥饿；FCFS、RR 和 HRRN（等待越久响应比越高）都不会饥饿。",
-    "knowledgeIds": ["os.cpu.scheduling"],
-    "sources": []
+    "knowledgeIds": [
+      "os.cpu.scheduling"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同时到达时，SJF（以及动态到达时的抢占式 SRTF）平均等待/周转时间理论最优，但源源不断的短作业会让长作业饥饿"
+        },
+        {
+          "title": "核心推演",
+          "detail": "FCFS、RR 和 HRRN（等待越久响应比越高）都不会饥饿"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-06",
@@ -133,15 +306,44 @@
     "title": "Peterson 算法与硬件自旋锁的临界区四原则",
     "stemText": "在实现临界区互斥访问时，使用硬件原子指令 TestAndSet（TAS）或 CompareAndSwap（CAS）构造自旋锁，主要违背了同步机制四项原则中的哪一条？",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "空闲让进" },
-      { "id": "opt-b", "label": "B", "textMd": "忙则等待" },
-      { "id": "opt-c", "label": "C", "textMd": "让权等待" },
-      { "id": "opt-d", "label": "D", "textMd": "互斥访问" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "空闲让进"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "忙则等待"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "让权等待"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "互斥访问"
+      }
     ],
     "correctOptionId": "opt-c",
     "analysisMd": "TAS/CAS 自旋锁在拿不到锁时会在 while 循环里不断空转消耗 CPU 时间片，不主动放弃处理器，因此违背「让权等待」（且在无队列排队时也不一定保证有限等待）。",
-    "knowledgeIds": ["os.sync.mutex"],
-    "sources": []
+    "knowledgeIds": [
+      "os.sync.mutex"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TAS/CAS 自旋锁在拿不到锁时会在 while 循环里不断空转消耗 CPU 时间片，不主动放弃处理器，因此违背「让权等待」（且在无队列排队时也不一定保证有限等待）"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-07",
@@ -157,15 +359,44 @@
     "title": "记录型信号量负值物理含义与阻塞队列长度",
     "stemText": "某系统中记录型互斥信号量 S 的初值为 1，经过若干次 P/V 操作后当前值为 -3。此时正在临界区内执行的进程数与在 S 的等待队列中阻塞的进程数分别为：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "1 个，3 个" },
-      { "id": "opt-b", "label": "B", "textMd": "0 个，3 个" },
-      { "id": "opt-c", "label": "C", "textMd": "3 个，1 个" },
-      { "id": "opt-d", "label": "D", "textMd": "1 个，2 个" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1 个，3 个"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "0 个，3 个"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "3 个，1 个"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "1 个，2 个"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "记录型信号量当 S < 0 时，|S| 精确表示阻塞在该信号量等待队列中的进程个数（3 个），而初值为 1 的互斥锁此时已被 1 个进程持有并正在临界区内执行。",
-    "knowledgeIds": ["os.sync.semaphore"],
-    "sources": []
+    "knowledgeIds": [
+      "os.sync.semaphore"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "记录型信号量当 S < 0 时，|S| 精确表示阻塞在该信号量等待队列中的进程个数（3 个），而初值为 1 的互斥锁此时已被 1 个进程持有并正在临界区内执行"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-08",
@@ -182,15 +413,48 @@
     "stemText": "某系统有 4 个并发进程共享同一类不可抢占资源，每个进程最多需要 3 个该类资源才能完成运行。为保证系统绝不发生死锁，系统至少应配备该类资源的总数为：",
     "mathLatex": "R_{\\min} = \\sum (M_i - 1) + 1 = 4 \\times (3 - 1) + 1 = 9",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "8" },
-      { "id": "opt-b", "label": "B", "textMd": "9" },
-      { "id": "opt-c", "label": "C", "textMd": "10" },
-      { "id": "opt-d", "label": "D", "textMd": "12" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "8"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "9"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "10"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "12"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "最坏情况是 4 个进程每人恰好拿到 2 个资源（都差 1 个就能跑完），共占 8 个；只要系统再多配 1 个（共 9 个），就必然能满足其中一个进程完成并归还全部资源，打破死锁！",
-    "knowledgeIds": ["os.deadlock.prevention"],
-    "sources": []
+    "knowledgeIds": [
+      "os.deadlock.prevention"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "最坏情况是 4 个进程每人恰好拿到 2 个资源（都差 1 个就能跑完），共占 8 个"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只要系统再多配 1 个（共 9 个），就必然能满足其中一个进程完成并归还全部资源，打破死锁！"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-09",
@@ -206,15 +470,52 @@
     "title": "连续内存动态分区分配算法碎片对比",
     "stemText": "在连续内存动态分区分配中，把空闲分区按地址递增排列、每次从低址开始顺序查找第一个满足大小要求的空闲区的算法是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "首次适应算法（First Fit），通常综合性能最好" },
-      { "id": "opt-b", "label": "B", "textMd": "最佳适应算法（Best Fit），最不容易产生微小外部碎片" },
-      { "id": "opt-c", "label": "C", "textMd": "最坏适应算法（Worst Fit），最容易保留大块连续空闲区" },
-      { "id": "opt-d", "label": "D", "textMd": "邻近适应算法（Next Fit），永远从内存最低地址重新扫描" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "首次适应算法（First Fit），通常综合性能最好"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "最佳适应算法（Best Fit），最不容易产生微小外部碎片"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "最坏适应算法（Worst Fit），最容易保留大块连续空闲区"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "邻近适应算法（Next Fit），永远从内存最低地址重新扫描"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "首次适应（First Fit）按地址递增排序，保留高地址大空闲区，实践效果往往最佳；Best Fit 按容量递增排序，反而最容易切割出大量无法利用的极小外部碎片；Worst Fit 会迅速消耗掉最大空闲区。",
-    "knowledgeIds": ["os.memory.contiguous"],
-    "sources": []
+    "knowledgeIds": [
+      "os.memory.contiguous"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "首次适应（First Fit）按地址递增排序，保留高地址大空闲区，实践效果往往最佳"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Best Fit 按容量递增排序，反而最容易切割出大量无法利用的极小外部碎片"
+        },
+        {
+          "title": "关键计算",
+          "detail": "Worst Fit 会迅速消耗掉最大空闲区"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-10",
@@ -231,15 +532,52 @@
     "stemText": "某分页系统访问一次内存耗时 100 ns，访问快表（TLB）耗时 10 ns。若 TLB 命中率为 90%（不考虑缺页，且采用先查 TLB 失败再查内存页表方式），则有效访问时间 EAT 为：",
     "mathLatex": "\\text{EAT} = 0.9 \\times (10 + 100) + 0.1 \\times (10 + 100 + 100) = 120\\text{ ns}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "110 ns" },
-      { "id": "opt-b", "label": "B", "textMd": "120 ns" },
-      { "id": "opt-c", "label": "C", "textMd": "130 ns" },
-      { "id": "opt-d", "label": "D", "textMd": "190 ns" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "110 ns"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "120 ns"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "130 ns"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "190 ns"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "TLB 命中（90%）：查 TLB 10ns + 访存 100ns = 110ns；TLB 缺失（10%）：查 TLB 10ns + 查内存页表 100ns + 访数据 100ns = 210ns。加权平均 = 0.9×110 + 0.1×210 = 99 + 21 = 120 ns。",
-    "knowledgeIds": ["os.memory.tlb"],
-    "sources": []
+    "knowledgeIds": [
+      "os.memory.tlb"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TLB 命中（90%）：查 TLB 10ns + 访存 100ns = 110ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "TLB 缺失（10%）：查 TLB 10ns + 查内存页表 100ns + 访数据 100ns = 210ns"
+        },
+        {
+          "title": "关键计算",
+          "detail": "加权平均 = 0.9×110 + 0.1×210 = 99 + 21 = 120 ns"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-11",
@@ -255,15 +593,48 @@
     "title": "页面置换算法 Belady 异常与堆栈类算法",
     "stemText": "在请求分页虚拟存储管理中，增加分配给进程的物理页框数后，反而可能导致缺页次数增加（Belady 异常）的页面置换算法是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "FIFO（先进先出置换算法）" },
-      { "id": "opt-b", "label": "B", "textMd": "LRU（最近最久未使用算法）" },
-      { "id": "opt-c", "label": "C", "textMd": "OPT（最佳置换算法）" },
-      { "id": "opt-d", "label": "D", "textMd": "LRU 与 OPT 均会出现 Belady 异常" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "FIFO（先进先出置换算法）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "LRU（最近最久未使用算法）"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "OPT（最佳置换算法）"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "LRU 与 OPT 均会出现 Belady 异常"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "OPT 与 LRU 满足包含性质（堆栈类算法），分配页框越多缺页率必单调不增，绝不会发生 Belady 异常；只有 FIFO（以及某些非堆栈算法）可能出现 Belady 异常。",
-    "knowledgeIds": ["os.memory.page-replacement"],
-    "sources": []
+    "knowledgeIds": [
+      "os.memory.page-replacement"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "OPT 与 LRU 满足包含性质（堆栈类算法），分配页框越多缺页率必单调不增，绝不会发生 Belady 异常"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只有 FIFO（以及某些非堆栈算法）可能出现 Belady 异常"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-12",
@@ -279,15 +650,44 @@
     "title": "改进型 Clock（二次机会）页面置换淘汰优先级",
     "stemText": "在改进型 Clock 页面置换算法中，每个页面用 (访问位 A, 修改位 M) 表示。当内存已满需要淘汰页面时，系统最优先淘汰与最后才淘汰的页面状态分别是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "最优先 (0, 0)，最后 (1, 1)" },
-      { "id": "opt-b", "label": "B", "textMd": "最优先 (0, 1)，最后 (1, 0)" },
-      { "id": "opt-c", "label": "C", "textMd": "最优先 (1, 0)，最后 (0, 1)" },
-      { "id": "opt-d", "label": "D", "textMd": "最优先 (1, 1)，最后 (0, 0)" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "最优先 (0, 0)，最后 (1, 1)"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "最优先 (0, 1)，最后 (1, 0)"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "最优先 (1, 0)，最后 (0, 1)"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "最优先 (1, 1)，最后 (0, 0)"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "改进型 Clock 尽量避免换出近期访问过（A=1）且需写回磁盘（M=1）的脏页，严格按 (0,0) → (0,1) → (1,0) → (1,1) 四档优先级淘汰。",
-    "knowledgeIds": ["os.memory.clock"],
-    "sources": []
+    "knowledgeIds": [
+      "os.memory.clock"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "改进型 Clock 尽量避免换出近期访问过（A=1）且需写回磁盘（M=1）的脏页，严格按 (0,0) → (0,1) → (1,0) → (1,1) 四档优先级淘汰"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-13",
@@ -303,15 +703,48 @@
     "title": "工作集模型与抖动（Thrashing）预防",
     "stemText": "某进程在最近工作集窗口 Δ = 5 次页面访问序列为 {2, 3, 2, 1, 5, 2, 4, 5, 3, 2}，在访问完最后一个页面 2 时刻，该进程的工作集大小为：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "3" },
-      { "id": "opt-b", "label": "B", "textMd": "4" },
-      { "id": "opt-c", "label": "C", "textMd": "5" },
-      { "id": "opt-d", "label": "D", "textMd": "2" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "4"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "5"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "取最后 Δ = 5 次访问的页面子序列 {2, 4, 5, 3, 2}，去重得到工作集 W = {2, 3, 4, 5}，大小为 4。为防止抖动，分配给进程的驻留集页框数一般应不小于工作集大小。",
-    "knowledgeIds": ["os.memory.thrashing"],
-    "sources": []
+    "knowledgeIds": [
+      "os.memory.thrashing"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "取最后 Δ = 5 次访问的页面子序列 {2, 4, 5, 3, 2}，去重得到工作集 W = {2, 3, 4, 5}，大小为 4"
+        },
+        {
+          "title": "核心推演",
+          "detail": "为防止抖动，分配给进程的驻留集页框数一般应不小于工作集大小"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-14",
@@ -328,15 +761,48 @@
     "stemText": "某类 UNIX 文件系统磁盘块大小为 4 KB，磁盘块地址占 4 B。每个文件索引节点（inode）包含 10 个直接地址项、1 个一次间接地址项和 1 个二次间接地址项。该文件系统支持的最大文件长度约为：",
     "mathLatex": "\\text{每块地址数} = \\frac{4\\text{ KB}}{4\\text{ B}} = 1024,\\quad \\text{总块数} = 10 + 1024 + 1024^2",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "约 4 GB（准确为 (10 + 1024 + 1024^2) × 4 KB）" },
-      { "id": "opt-b", "label": "B", "textMd": "约 4 MB" },
-      { "id": "opt-c", "label": "C", "textMd": "约 4 TB" },
-      { "id": "opt-d", "label": "D", "textMd": "约 16 GB" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "约 4 GB（准确为 (10 + 1024 + 1024^2) × 4 KB）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "约 4 MB"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "约 4 TB"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "约 16 GB"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "一个 4KB 间接块可存 4096/4 = 1024 个盘块号。二次间接索引指向 1024^2 = 2^20 个数据块，乘以每块 4 KB = 2^12 B 即 2^32 B = 4 GB，再加上直接和一次间接块共约 4 GB。",
-    "knowledgeIds": ["os.fs.inode"],
-    "sources": []
+    "knowledgeIds": [
+      "os.fs.inode"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "一个 4KB 间接块可存 4096/4 = 1024 个盘块号"
+        },
+        {
+          "title": "核心推演",
+          "detail": "二次间接索引指向 1024^2 = 2^20 个数据块，乘以每块 4 KB = 2^12 B 即 2^32 B = 4 GB，再加上直接和一次间接块共约 4 GB"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-15",
@@ -352,15 +818,48 @@
     "title": "硬链接（Hard Link）与软链接（Symbolic Link）删除行为",
     "stemText": "在支持索引节点（inode）的 Linux 文件系统中，为文件 A 创建了硬链接 B 和软链接（符号链接）C。若随后执行 rm A 删除原文件名 A，则：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "仍可通过 B 正常读取原文件内容，但通过 C 访问会报错（悬空链接）" },
-      { "id": "opt-b", "label": "B", "textMd": "B 和 C 均失效，原文件磁盘块立即释放" },
-      { "id": "opt-c", "label": "C", "textMd": "B 失效，但仍可通过 C 正常读取原文件内容" },
-      { "id": "opt-d", "label": "D", "textMd": "B 和 C 均不受影响，都能正常读取原文件内容" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "仍可通过 B 正常读取原文件内容，但通过 C 访问会报错（悬空链接）"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "B 和 C 均失效，原文件磁盘块立即释放"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "B 失效，但仍可通过 C 正常读取原文件内容"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "B 和 C 均不受影响，都能正常读取原文件内容"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "硬链接 B 与 A 共享同一个 inode，删除 A 只使链接计数 count 从 2 减为 1，文件数据完好无损；软链接 C 存的是路径字符串 \"A\"，原名删除后 C 变成失效断链。",
-    "knowledgeIds": ["os.fs.links"],
-    "sources": []
+    "knowledgeIds": [
+      "os.fs.links"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "硬链接 B 与 A 共享同一个 inode，删除 A 只使链接计数 count 从 2 减为 1，文件数据完好无损"
+        },
+        {
+          "title": "核心推演",
+          "detail": "软链接 C 存的是路径字符串 \"A\"，原名删除后 C 变成失效断链"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-16",
@@ -376,15 +875,48 @@
     "title": "多进程共享打开文件表与读写偏移指针",
     "stemText": "进程 P1 以读写方式打开文件 F 后调用 fork() 创建子进程 P2；同时无关进程 P3 也独立调用 open() 打开同一个文件 F。则关于文件读写指针的说法正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "P1 与 P2 共享同一个系统打开文件表项（共享读写偏移），P3 拥有独立的读写偏移" },
-      { "id": "opt-b", "label": "B", "textMd": "P1、P2、P3 三者共享同一个读写偏移" },
-      { "id": "opt-c", "label": "C", "textMd": "P1、P2、P3 三者各自拥有完全独立的读写偏移" },
-      { "id": "opt-d", "label": "D", "textMd": "P1 与 P3 共享同一个系统打开文件表项，P2 独立" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "P1 与 P2 共享同一个系统打开文件表项（共享读写偏移），P3 拥有独立的读写偏移"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "P1、P2、P3 三者共享同一个读写偏移"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "P1、P2、P3 三者各自拥有完全独立的读写偏移"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "P1 与 P3 共享同一个系统打开文件表项，P2 独立"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "fork() 会复制父进程的文件描述符表，指向「同一个」系统打开文件表项，因此父子共享读写偏移指针；独立调用 open() 会新建系统打开文件表项（独立偏移），但最终都指向同一个内存 inode。",
-    "knowledgeIds": ["os.fs.open-table"],
-    "sources": []
+    "knowledgeIds": [
+      "os.fs.open-table"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "fork() 会复制父进程的文件描述符表，指向「同一个」系统打开文件表项，因此父子共享读写偏移指针"
+        },
+        {
+          "title": "核心推演",
+          "detail": "独立调用 open() 会新建系统打开文件表项（独立偏移），但最终都指向同一个内存 inode"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-17",
@@ -401,15 +933,52 @@
     "stemText": "磁头当前位于 100 号柱面且正在向磁道号增大方向移动，待访问请求队列为 {55, 58, 39, 18, 90, 160, 150, 38, 184}（磁道范围 0~199）。采用 LOOK（优化电梯，到达最远请求即折返）算法，磁头移动总磁道数为：",
     "mathLatex": "(184 - 100) + (184 - 18) = 84 + 166 = 250",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "250" },
-      { "id": "opt-b", "label": "B", "textMd": "280" },
-      { "id": "opt-c", "label": "C", "textMd": "310" },
-      { "id": "opt-d", "label": "D", "textMd": "184" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "250"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "280"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "310"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "184"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "LOOK 算法先向右访问 150 → 160 → 184（不用空走到 199 边界），移动 84 柱面；再折返向左访问 90 → 58 → 55 → 39 → 38 → 18，移动 184 - 18 = 166 柱面；总计 84 + 166 = 250。",
-    "knowledgeIds": ["os.io.disk-scheduling"],
-    "sources": []
+    "knowledgeIds": [
+      "os.io.disk-scheduling"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "LOOK 算法先向右访问 150 → 160 → 184（不用空走到 199 边界），移动 84 柱面"
+        },
+        {
+          "title": "核心推演",
+          "detail": "再折返向左访问 90 → 58 → 55 → 39 → 38 → 18，移动 184 - 18 = 166 柱面"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总计 84 + 166 = 250"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-18",
@@ -425,15 +994,44 @@
     "title": "SPOOLing（假脱机）技术将独占设备改造为共享设备",
     "stemText": "操作系统利用 SPOOLing（假脱机）技术将一台物理打印机虚拟为多台逻辑打印机供多用户共享，其核心硬件支撑是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "在磁盘上开辟输入井与输出井，并用高速内存作缓冲区" },
-      { "id": "opt-b", "label": "B", "textMd": "为每个用户进程分配一台独立物理打印机" },
-      { "id": "opt-c", "label": "C", "textMd": "让用户进程直接通过轮询方式独占控制打印端口" },
-      { "id": "opt-d", "label": "D", "textMd": "取消操作系统设备驱动程序以减少延迟" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "在磁盘上开辟输入井与输出井，并用高速内存作缓冲区"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "为每个用户进程分配一台独立物理打印机"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "让用户进程直接通过轮询方式独占控制打印端口"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "取消操作系统设备驱动程序以减少延迟"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "SPOOLing 用磁盘高速空间（输入井/输出井）+ 内存缓冲 + 后台预输入/缓输出进程，实现“以空间换时间”，把低速独占设备（如打印机）虚拟成可并发提交任务的共享设备。",
-    "knowledgeIds": ["os.io.spooling"],
-    "sources": []
+    "knowledgeIds": [
+      "os.io.spooling"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SPOOLing 用磁盘高速空间（输入井/输出井）+ 内存缓冲 + 后台预输入/缓输出进程，实现“以空间换时间”，把低速独占设备（如打印机）虚拟成可并发提交任务的共享设备"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-19",
@@ -449,15 +1047,48 @@
     "title": "固态硬盘 SSD 闪存磨损均衡与读写擦除粒度",
     "stemText": "关于现代固态硬盘（SSD，基于 NAND 闪存）读写与擦除特性的叙述中，正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "SSD 以「页（Page）」为单位读写，以更大的「块（Block）」为单位擦除，且支持异地更新与磨损均衡" },
-      { "id": "opt-b", "label": "B", "textMd": "SSD 存在机械磁头寻道时间和盘片旋转延迟" },
-      { "id": "opt-c", "label": "C", "textMd": "SSD 可以无限次原地覆写同一字节而无需先擦除" },
-      { "id": "opt-d", "label": "D", "textMd": "随机读性能远低于顺序读，与机械硬盘完全一致" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SSD 以「页（Page）」为单位读写，以更大的「块（Block）」为单位擦除，且支持异地更新与磨损均衡"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "SSD 存在机械磁头寻道时间和盘片旋转延迟"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "SSD 可以无限次原地覆写同一字节而无需先擦除"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "随机读性能远低于顺序读，与机械硬盘完全一致"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "408 新增高频考点！NAND 闪存不能直接覆写已有数据的页，必须先以“块”为单位擦除再以“页”为单位写入；闪存翻译层（FTL）负责逻辑块到物理页映射、垃圾回收及动态/静态磨损均衡以延长寿命。",
-    "knowledgeIds": ["os.io.ssd"],
-    "sources": []
+    "knowledgeIds": [
+      "os.io.ssd"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 新增高频考点！NAND 闪存不能直接覆写已有数据的页，必须先以“块”为单位擦除再以“页”为单位写入"
+        },
+        {
+          "title": "核心推演",
+          "detail": "闪存翻译层（FTL）负责逻辑块到物理页映射、垃圾回收及动态/静态磨损均衡以延长寿命"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-os-20",
@@ -473,15 +1104,44 @@
     "title": "文件系统引导流程（BIOS/UEFI → MBR → 引导程序 → 内核）",
     "stemText": "计算机加电启动并加载操作系统的典型顺序是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "ROM 中固化自举程序（BIOS/UEFI）→ 读主引导记录 MBR / EFI 分区 → 活动分区引导加载程序 → 加载 OS 内核" },
-      { "id": "opt-b", "label": "B", "textMd": "直接运行硬盘根目录下的用户 Shell → 再初始化 BIOS" },
-      { "id": "opt-c", "label": "C", "textMd": "先创建全部用户进程 → 再加载操作系统内核" },
-      { "id": "opt-d", "label": "D", "textMd": "先挂载虚拟内存交换区 → 再通电自检 POST" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ROM 中固化自举程序（BIOS/UEFI）→ 读主引导记录 MBR / EFI 分区 → 活动分区引导加载程序 → 加载 OS 内核"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "直接运行硬盘根目录下的用户 Shell → 再初始化 BIOS"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "先创建全部用户进程 → 再加载操作系统内核"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "先挂载虚拟内存交换区 → 再通电自检 POST"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "通电后 CPU 从 ROM 固定地址执行 BIOS/UEFI 自检（POST），再读取磁盘引导扇区（MBR 或 GPT/EFI 分区）中的引导加载程序（如 GRUB），最终把操作系统内核读入内存并移交控制权。",
-    "knowledgeIds": ["os.intro.boot"],
-    "sources": []
+    "knowledgeIds": [
+      "os.intro.boot"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "通电后 CPU 从 ROM 固定地址执行 BIOS/UEFI 自检（POST），再读取磁盘引导扇区（MBR 或 GPT/EFI 分区）中的引导加载程序（如 GRUB），最终把操作系统内核读入内存并移交控制权"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-01",
@@ -498,15 +1158,57 @@
     "stemText": "某低通信道带宽 W = 4 kHz，信噪比 S/N = 30 dB（即 S/N = 1000）。若采用 16 进制码元调制，忽略噪声时的奈奎斯特极限速率与有噪时的香农极限速率分别约为：",
     "mathLatex": "C_{\\text{Nyquist}} = 2W\\log_2 V = 32\\text{ kbps},\\quad C_{\\text{Shannon}} = W\\log_2(1 + 1000) \\approx 40\\text{ kbps}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "32 kbps，约 40 kbps" },
-      { "id": "opt-b", "label": "B", "textMd": "16 kbps，约 40 kbps" },
-      { "id": "opt-c", "label": "C", "textMd": "32 kbps，约 120 kbps" },
-      { "id": "opt-d", "label": "D", "textMd": "8 kbps，约 32 kbps" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "32 kbps，约 40 kbps"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "16 kbps，约 40 kbps"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "32 kbps，约 120 kbps"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "8 kbps，约 32 kbps"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "奈奎斯特极限速率 = 2W log2(16) = 2 × 4k × 4 = 32 kbps；香农定理先将 30 dB 转为比值 10^(30/10) = 1000，C = 4k × log2(1001) ≈ 4k × 10 = 40 kbps。实际最大无差错速率取两者较小值。",
-    "knowledgeIds": ["cn.physical.capacity"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.physical.capacity"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-delay-bw",
+      "variant": "pipeline-delay",
+      "params": {
+        "bwMbps": 20,
+        "distKm": 480,
+        "pkts": 1000,
+        "pktBytes": 1000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "奈奎斯特极限速率 = 2W log2(16) = 2 × 4k × 4 = 32 kbps"
+        },
+        {
+          "title": "核心推演",
+          "detail": "香农定理先将 30 dB 转为比值 10^(30/10) = 1000，C = 4k × log2(1001) ≈ 4k × 10 = 40 kbps"
+        },
+        {
+          "title": "关键计算",
+          "detail": "实际最大无差错速率取两者较小值"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-02",
@@ -522,15 +1224,49 @@
     "title": "曼彻斯特编码波特率与比特率关系",
     "stemText": "在传统 10 Mbps 以太网中采用曼彻斯特编码，每个比特周期中间都发生一次电平跳变，则该信道上的信号调制速率（波特率）为：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "5 MBaud" },
-      { "id": "opt-b", "label": "B", "textMd": "10 MBaud" },
-      { "id": "opt-c", "label": "C", "textMd": "20 MBaud" },
-      { "id": "opt-d", "label": "D", "textMd": "40 MBaud" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "5 MBaud"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "10 MBaud"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "20 MBaud"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "40 MBaud"
+      }
     ],
     "correctOptionId": "opt-c",
     "analysisMd": "曼彻斯特编码用两个相反电平（2 个码元）表示 1 个比特，自带时钟同步但频带利用率只有 50%，因此波特率 = 2 × 比特率 = 20 MBaud。",
-    "knowledgeIds": ["cn.physical.encoding"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.physical.encoding"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-delay-bw",
+      "variant": "pipeline-delay",
+      "params": {
+        "bwMbps": 10,
+        "distKm": 480,
+        "pkts": 1000,
+        "pktBytes": 1000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "曼彻斯特编码用两个相反电平（2 个码元）表示 1 个比特，自带时钟同步但频带利用率只有 50%，因此波特率 = 2 × 比特率 = 20 MBaud"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-03",
@@ -546,15 +1282,44 @@
     "title": "CRC 循环冗余校验码余数与检错能力",
     "stemText": "采用生成多项式 G(x) = x^3 + x + 1（对应二进制 1011）对数据比特串 110101 进行 CRC 编码，附加在数据末尾的 3 位校验帧（FCS）是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "011" },
-      { "id": "opt-b", "label": "B", "textMd": "111" },
-      { "id": "opt-c", "label": "C", "textMd": "001" },
-      { "id": "opt-d", "label": "D", "textMd": "101" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "011"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "111"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "001"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "101"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "在数据 110101 后补 3 个 0 得 110101000，用生成多项式 1011 执行模 2 除法（逐位异或）：1101⊕1011=0110，拉 0 得 1100⊕1011=0111，拉 1 得 1111⊕1011=0100，拉 0 得 1000⊕1011=0011，拉 0 得 0110（商 0），再拉最后一位 0 得 1100⊕1011=0111，故 3 位余数（FCS）为 111。",
-    "knowledgeIds": ["cn.datalink.crc"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.datalink.crc"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-frame-mac",
+      "variant": "mac",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在数据 110101 后补 3 个 0 得 110101000，用生成多项式 1011 执行模 2 除法（逐位异或）：1101⊕1011=0110，拉 0 得 1100⊕1011=0111，拉 1 得 1111⊕1011=0100，拉 0 得 1000⊕1011=0011，拉 0 得 0110（商 0），再拉最后一位 0 得 1100⊕1011=0111，故 3 位余数（FCS）为 111"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-04",
@@ -571,15 +1336,52 @@
     "stemText": "在数据链路层采用 4 比特对帧进行顺序编号（序号 0~15）。为避免新旧帧序号混淆，后退 N 帧（GBN）协议和选择重传（SR）协议允许的最大发送窗口大小分别为：",
     "mathLatex": "W_{\\text{GBN}} \\le 2^n - 1 = 15,\\quad W_{\\text{SR}} \\le 2^{n-1} = 8",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "15，8" },
-      { "id": "opt-b", "label": "B", "textMd": "16，8" },
-      { "id": "opt-c", "label": "C", "textMd": "15，15" },
-      { "id": "opt-d", "label": "D", "textMd": "8，8" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "15，8"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "16，8"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "15，15"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "8，8"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "n 位编号空间大小为 2^n = 16。GBN 接收窗口固定为 1，发送窗口上限为 2^n - 1 = 15；SR 要求发送窗口 + 接收窗口 ≤ 2^n 且通常对称相等，故发送窗口上限为 2^(n-1) = 8。",
-    "knowledgeIds": ["cn.datalink.sliding-window"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.datalink.sliding-window"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-frame-mac",
+      "variant": "mac",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "n 位编号空间大小为 2^n = 16"
+        },
+        {
+          "title": "核心推演",
+          "detail": "GBN 接收窗口固定为 1，发送窗口上限为 2^n - 1 = 15"
+        },
+        {
+          "title": "关键计算",
+          "detail": "SR 要求发送窗口 + 接收窗口 ≤ 2^n 且通常对称相等，故发送窗口上限为 2^(n-1) = 8"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-05",
@@ -596,15 +1398,49 @@
     "stemText": "某采用 CSMA/CD 协议的总线型局域网，数据传输率为 100 Mbps，单程最大传播时延 τ = 10 μs，则该网络规定的最小帧长为：",
     "mathLatex": "L_{\\min} = 2\\tau \\times R = 20\\,\\mu\\text{s} \\times 100\\text{ Mbps} = 2000\\text{ bit} = 250\\text{ B}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "125 字节" },
-      { "id": "opt-b", "label": "B", "textMd": "250 字节" },
-      { "id": "opt-c", "label": "C", "textMd": "64 字节" },
-      { "id": "opt-d", "label": "D", "textMd": "500 字节" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "125 字节"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "250 字节"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "64 字节"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "500 字节"
+      }
     ],
     "correctOptionId": "opt-b",
     "analysisMd": "必须保证发送端在帧发送结束前能够检测到最远端传回的冲突信号（即传输时延 ≥ 2τ），故 L_min = 2 × 10×10^-6 s × 100×10^6 bps = 2000 bit = 250 字节。",
-    "knowledgeIds": ["cn.datalink.csmacd"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.datalink.csmacd"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-delay-bw",
+      "variant": "pipeline-delay",
+      "params": {
+        "bwMbps": 100,
+        "distKm": 480,
+        "pkts": 1000,
+        "pktBytes": 1000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "必须保证发送端在帧发送结束前能够检测到最远端传回的冲突信号（即传输时延 ≥ 2τ），故 L_min = 2 × 10×10^-6 s × 100×10^6 bps = 2000 bit = 250 字节"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-06",
@@ -620,15 +1456,44 @@
     "title": "802.11 无线局域网 CSMA/CA 与 RTS/CTS 隐蔽站问题",
     "stemText": "IEEE 802.11 无线局域网不采用 CSMA/CD 而采用 CSMA/CA（碰撞避免），主要原因是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "无线信号衰减严重，发送端难以边发边检碰撞，且存在隐蔽站问题" },
-      { "id": "opt-b", "label": "B", "textMd": "无线信道传输速率太高，无法计算最小帧长" },
-      { "id": "opt-c", "label": "C", "textMd": "802.11 协议不使用 MAC 地址" },
-      { "id": "opt-d", "label": "D", "textMd": "无线网络本身永远不会发生信号碰撞" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "无线信号衰减严重，发送端难以边发边检碰撞，且存在隐蔽站问题"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "无线信道传输速率太高，无法计算最小帧长"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "802.11 协议不使用 MAC 地址"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "无线网络本身永远不会发生信号碰撞"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "无线网卡本地发射功率远大于接收信号，硬件难以边发送边检测远端碰撞，且存在 A 和 C 互相听不见却同时发给 B 的「隐蔽站」问题，故用 CSMA/CA + ACK + 可选 RTS/CTS 预约信道。",
-    "knowledgeIds": ["cn.datalink.wifi"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.datalink.wifi"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-frame-mac",
+      "variant": "wifi",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无线网卡本地发射功率远大于接收信号，硬件难以边发送边检测远端碰撞，且存在 A 和 C 互相听不见却同时发给 B 的「隐蔽站」问题，故用 CSMA/CA + ACK + 可选 RTS/CTS 预约信道"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-07",
@@ -644,15 +1509,54 @@
     "title": "集线器、以太网交换机与路由器的冲突域/广播域隔离",
     "stemText": "一台 8 口集线器（Hub）、一台 8 口二层交换机（未划 VLAN）和一台 4 口路由器，各自能够隔离的域分别是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "集线器均不隔离；交换机隔离冲突域不隔离广播域；路由器既隔离冲突域又隔离广播域" },
-      { "id": "opt-b", "label": "B", "textMd": "集线器隔离冲突域；交换机隔离广播域；路由器均隔离" },
-      { "id": "opt-c", "label": "C", "textMd": "三者都能隔离冲突域和广播域" },
-      { "id": "opt-d", "label": "D", "textMd": "交换机既隔离冲突域又隔离广播域，路由器只隔离冲突域" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "集线器均不隔离；交换机隔离冲突域不隔离广播域；路由器既隔离冲突域又隔离广播域"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "集线器隔离冲突域；交换机隔离广播域；路由器均隔离"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "三者都能隔离冲突域和广播域"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "交换机既隔离冲突域又隔离广播域，路由器只隔离冲突域"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "经典 408 必背分层规律：物理层（集线器/中继器）什么都不隔离；数据链路层（交换机/网桥）每端口一个独立冲突域，但同属一个广播域（划 VLAN 才隔广播域）；网络层（路由器）双隔离。",
-    "knowledgeIds": ["cn.datalink.devices"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.datalink.devices"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "经典 408 必背分层规律：物理层（集线器/中继器）什么都不隔离"
+        },
+        {
+          "title": "核心推演",
+          "detail": "数据链路层（交换机/网桥）每端口一个独立冲突域，但同属一个广播域（划 VLAN 才隔广播域）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "网络层（路由器）双隔离"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-08",
@@ -669,15 +1573,58 @@
     "stemText": "一个总长度为 3820 字节的 IPv4 数据报（首部 20 字节，数据 3800 字节）经过 MTU = 1420 字节的链路进行分片。则第 2 个分片的总长度与片偏移（MF 标志及偏移值）分别为：",
     "mathLatex": "\\text{单片最大数据} = \\lfloor (1420 - 20)/8 \\rfloor \\times 8 = 1400\\text{ B},\\quad \\text{片偏移}_2 = 1400 / 8 = 175",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "总长 1420 B，MF=1，片偏移=175" },
-      { "id": "opt-b", "label": "B", "textMd": "总长 1420 B，MF=1，片偏移=1400" },
-      { "id": "opt-c", "label": "C", "textMd": "总长 1020 B，MF=0，片偏移=350" },
-      { "id": "opt-d", "label": "D", "textMd": "总长 1400 B，MF=1，片偏移=175" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "总长 1420 B，MF=1，片偏移=175"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "总长 1420 B，MF=1，片偏移=1400"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "总长 1020 B，MF=0，片偏移=350"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "总长 1400 B，MF=1，片偏移=175"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "每片数据最大为 ≤1400 且为 8 的倍数，恰好 1400 B。3800 B 分为三片：片1(0~1399, 偏移 0, MF=1, 总长 1420)；片2(1400~2799, 偏移 1400/8=175, MF=1, 总长 1420)；片3(2800~3799, 偏移 350, MF=0, 总长 1020)。",
-    "knowledgeIds": ["cn.network.ip-fragment"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.network.ip-fragment"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每片数据最大为 ≤1400 且为 8 的倍数，恰好 1400 B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "3800 B 分为三片：片1(0~1399, 偏移 0, MF=1, 总长 1420)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "片2(1400~2799, 偏移 1400/8=175, MF=1, 总长 1420)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "片3(2800~3799, 偏移 350, MF=0, 总长 1020)"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-09",
@@ -693,15 +1640,46 @@
     "title": "CIDR 无分类路由聚合与最长前缀匹配",
     "stemText": "将四个连续子网 192.168.4.0/24、192.168.5.0/24、192.168.6.0/24、192.168.7.0/24 进行最紧凑的 CIDR 路由聚合，聚合后的网络前缀为：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "192.168.4.0/22" },
-      { "id": "opt-b", "label": "B", "textMd": "192.168.4.0/23" },
-      { "id": "opt-c", "label": "C", "textMd": "192.168.0.0/21" },
-      { "id": "opt-d", "label": "D", "textMd": "192.168.4.0/21" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "192.168.4.0/22"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "192.168.4.0/23"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "192.168.0.0/21"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "192.168.4.0/21"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "将第三字节 4, 5, 6, 7 写成二进制：00000100、00000101、00000110、00000111，前 6 位完全相同（000001），加上前两字节 16 位共 22 位公共前缀，故聚合为 192.168.4.0/22。",
-    "knowledgeIds": ["cn.network.cidr"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.network.cidr"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "将第三字节 4, 5, 6, 7 写成二进制：00000100、00000101、00000110、00000111，前 6 位完全相同（000001），加上前两字节 16 位共 22 位公共前缀，故聚合为 192.168.4.0/22"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-10",
@@ -717,15 +1695,46 @@
     "title": "NAT 网络地址与端口转换（NAPT）字段修改",
     "stemText": "当内网主机 192.168.1.10:50000 经过支持端口转换的 NAT（NAPT）路由器访问公网服务器 8.8.8.8:80 时，出站分组经过 NAT 路由器后必然被修改的字段是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "源 IP 地址（以及可能修改的源端口号）与校验和" },
-      { "id": "opt-b", "label": "B", "textMd": "目的 IP 地址与目的端口号" },
-      { "id": "opt-c", "label": "C", "textMd": "仅修改数据链路层源 MAC，绝不修改 IP 首部" },
-      { "id": "opt-d", "label": "D", "textMd": "传输层序列号 seq" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "源 IP 地址（以及可能修改的源端口号）与校验和"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "目的 IP 地址与目的端口号"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "仅修改数据链路层源 MAC，绝不修改 IP 首部"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "传输层序列号 seq"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "NAPT 把私网源 IP 与源端口映射为公网出口 IP 与新分配端口，并同步重算 IP 首部检验和及 TCP/UDP 检验和，同时在 NAT 转换表中登记映射供回包还原。",
-    "knowledgeIds": ["cn.network.nat"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.network.nat"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "nat",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "NAPT 把私网源 IP 与源端口映射为公网出口 IP 与新分配端口，并同步重算 IP 首部检验和及 TCP/UDP 检验和，同时在 NAT 转换表中登记映射供回包还原"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-11",
@@ -741,15 +1750,54 @@
     "title": "RIP、OSPF 与 BGP 三大路由协议封装层次对比",
     "stemText": "下列关于三大路由协议 RIP、OSPF、BGP 底层报文封装方式的对应关系，完全正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "RIP 用 UDP，OSPF 直接封装在 IP 数据报中，BGP 用 TCP" },
-      { "id": "opt-b", "label": "B", "textMd": "RIP 用 TCP，OSPF 用 UDP，BGP 直接封装在 IP 中" },
-      { "id": "opt-c", "label": "C", "textMd": "三者全部封装在 UDP 报文中" },
-      { "id": "opt-d", "label": "D", "textMd": "RIP 直接封装在 IP 中，OSPF 用 TCP，BGP 用 UDP" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "RIP 用 UDP，OSPF 直接封装在 IP 数据报中，BGP 用 TCP"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "RIP 用 TCP，OSPF 用 UDP，BGP 直接封装在 IP 中"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "三者全部封装在 UDP 报文中"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "RIP 直接封装在 IP 中，OSPF 用 TCP，BGP 用 UDP"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "408 高频必考！RIP 属应用层基于 UDP 520 端口；OSPF 属网络层直接封装在 IP 分组中（协议号 89）；BGP 属应用层基于可靠的 TCP 179 端口。",
-    "knowledgeIds": ["cn.routing.protocols"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.routing.protocols"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 高频必考！RIP 属应用层基于 UDP 520 端口"
+        },
+        {
+          "title": "核心推演",
+          "detail": "OSPF 属网络层直接封装在 IP 分组中（协议号 89）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "BGP 属应用层基于可靠的 TCP 179 端口"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-12",
@@ -765,15 +1813,46 @@
     "title": "IPv6 首部固定长度与取消路由器分片机制",
     "stemText": "下列关于 IPv6 协议改进特性的叙述中，错误的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "IPv6 地址长度扩展至 128 位，基本首部固定为 40 字节" },
-      { "id": "opt-b", "label": "B", "textMd": "IPv6 取消了基本首部校验和，加快路由器转发速度" },
-      { "id": "opt-c", "label": "C", "textMd": "IPv6 不允许中间路由器对分组执行分片，分片仅能在源主机完成" },
-      { "id": "opt-d", "label": "D", "textMd": "IPv6 保留了 IPv4 的广播地址机制以支持 ARP 广播" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "IPv6 地址长度扩展至 128 位，基本首部固定为 40 字节"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "IPv6 取消了基本首部校验和，加快路由器转发速度"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "IPv6 不允许中间路由器对分组执行分片，分片仅能在源主机完成"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "IPv6 保留了 IPv4 的广播地址机制以支持 ARP 广播"
+      }
     ],
     "correctOptionId": "opt-d",
     "analysisMd": "IPv6 彻底取消了广播（Broadcast），改用组播（Multicast）与任播（Anycast），并用基于 ICMPv6 的邻居发现协议（NDP）取代了 ARP 广播。",
-    "knowledgeIds": ["cn.network.ipv6"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.network.ipv6"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-ip-route",
+      "variant": "cidr",
+      "params": {
+        "prefixLen": 24
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "IPv6 彻底取消了广播（Broadcast），改用组播（Multicast）与任播（Anycast），并用基于 ICMPv6 的邻居发现协议（NDP）取代了 ARP 广播"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-13",
@@ -789,15 +1868,66 @@
     "title": "SDN 软件定义网络控制平面与数据平面分离",
     "stemText": "在软件定义网络（SDN）架构中，负责依据流表执行「匹配 + 动作」高速分组转发的部件和负责下发流表的南向接口协议分别是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "SDN 交换机（数据平面），OpenFlow" },
-      { "id": "opt-b", "label": "B", "textMd": "SDN 控制器（控制平面），SMTP" },
-      { "id": "opt-c", "label": "C", "textMd": "传统集线器，RIP" },
-      { "id": "opt-d", "label": "D", "textMd": "DNS 根服务器，BGP" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SDN 交换机（数据平面），OpenFlow"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "SDN 控制器（控制平面），SMTP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "传统集线器，RIP"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "DNS 根服务器，BGP"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "SDN 将逻辑集中的控制平面（SDN 控制器）与分布式数据平面（SDN 交换机）解耦，控制器通过 OpenFlow 等南向接口向交换机下发「匹配-动作」广义流表。",
-    "knowledgeIds": ["cn.network.sdn"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.network.sdn"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SDN 将逻辑集中的控制平面（SDN 控制器）与分布式数据平面（SDN 交换机）解耦，控制器通过 OpenFlow 等南向接口向交换机下发「匹配-动作」广义流表"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-14",
@@ -813,15 +1943,66 @@
     "title": "TCP 三次握手防历史滞留连接请求与序号消耗",
     "stemText": "TCP 建立连接采用三次握手（而非两次握手），其最核心的设计目的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "防止已失效的历史连接请求报文段突然到达服务器，导致服务端盲目分配资源建立半开连接" },
-      { "id": "opt-b", "label": "B", "textMd": "为了在握手阶段顺便传输全部 HTTP 文件正文" },
-      { "id": "opt-c", "label": "C", "textMd": "因为 IP 层不支持双向通信，必须靠三次握手模拟全双工" },
-      { "id": "opt-d", "label": "D", "textMd": "保证第三次握手的纯 ACK 报文也必须消耗一个字节序号" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "防止已失效的历史连接请求报文段突然到达服务器，导致服务端盲目分配资源建立半开连接"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "为了在握手阶段顺便传输全部 HTTP 文件正文"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "因为 IP 层不支持双向通信，必须靠三次握手模拟全双工"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "保证第三次握手的纯 ACK 报文也必须消耗一个字节序号"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "三次握手让双方确认彼此收发能力并同步初始序号，关键是拦截网络中滞留的旧 SYN 包！注意：SYN=1 和 FIN=1 即使不带数据也要消耗 1 个序号，但第三次握手的纯 ACK（不携带数据时）不消耗序号。",
-    "knowledgeIds": ["cn.tcp.handshake"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.tcp.handshake"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "三次握手让双方确认彼此收发能力并同步初始序号，关键是拦截网络中滞留的旧 SYN 包！注意：SYN=1 和 FIN=1 即使不带数据也要消耗 1 个序号，但第三次握手的纯 ACK（不携带数据时）不消耗序号"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-15",
@@ -837,15 +2018,70 @@
     "title": "TCP 四次挥手 TIME-WAIT 等待 2MSL 的原因",
     "stemText": "TCP 主动关闭连接的一方在发送最后一个 ACK 后，必须进入 TIME-WAIT 状态并等待 2MSL（最长报文段寿命的 2 倍），下列原因中正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "确保最后发送的 ACK 若丢失能重传以让被动方正常关闭，同时让本次连接残留旧报文在网络中自然消逝" },
-      { "id": "opt-b", "label": "B", "textMd": "等待路由器重新计算 OSPF 最短路径" },
-      { "id": "opt-c", "label": "C", "textMd": "被动关闭方必须等待 2MSL 才能发送 FIN" },
-      { "id": "opt-d", "label": "D", "textMd": "强制清空操作系统的 DNS 缓存" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "确保最后发送的 ACK 若丢失能重传以让被动方正常关闭，同时让本次连接残留旧报文在网络中自然消逝"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "等待路由器重新计算 OSPF 最短路径"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "被动关闭方必须等待 2MSL 才能发送 FIN"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "强制清空操作系统的 DNS 缓存"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "TIME-WAIT 的 2MSL 解决两大问题：① 万一最后这个 ACK 丢了，被动方会重发 FIN，主动方必须在 2MSL 内守候并重发 ACK；② 保证本连接产生的所有旧报文段在网络中完全消失，不干扰后续复用同四元组的新连接。",
-    "knowledgeIds": ["cn.tcp.teardown"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.tcp.teardown"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TIME-WAIT 的 2MSL 解决两大问题：① 万一最后这个 ACK 丢了，被动方会重发 FIN，主动方必须在 2MSL 内守候并重发 ACK"
+        },
+        {
+          "title": "核心推演",
+          "detail": "② 保证本连接产生的所有旧报文段在网络中完全消失，不干扰后续复用同四元组的新连接"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-16",
@@ -862,15 +2098,70 @@
     "stemText": "某 TCP 连接当前拥塞窗口 cwnd = 24 MSS，慢开始门限 ssthresh = 16 MSS。若发送端收到 3 个冗余 ACK（触发快重传与快恢复，Reno 版本），则新的 ssthresh 和 cwnd 分别变为：",
     "mathLatex": "\\text{ssthresh}' = \\lfloor 24/2 \\rfloor = 12\\text{ MSS},\\quad \\text{cwnd}' = 12\\text{ MSS}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "ssthresh = 12 MSS，cwnd = 12 MSS" },
-      { "id": "opt-b", "label": "B", "textMd": "ssthresh = 12 MSS，cwnd = 1 MSS" },
-      { "id": "opt-c", "label": "C", "textMd": "ssthresh = 8 MSS，cwnd = 8 MSS" },
-      { "id": "opt-d", "label": "D", "textMd": "ssthresh = 16 MSS，cwnd = 25 MSS" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "ssthresh = 12 MSS，cwnd = 12 MSS"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "ssthresh = 12 MSS，cwnd = 1 MSS"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "ssthresh = 8 MSS，cwnd = 8 MSS"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "ssthresh = 16 MSS，cwnd = 25 MSS"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "牢记 408 两条分支：① 发生「超时」：ssthresh = cwnd/2，cwnd 暴跌回 1 MSS 重新慢开始；② 收到「3 个冗余 ACK（快恢复）」：ssthresh = cwnd/2 = 12 MSS，cwnd 直接置为新 ssthresh = 12 MSS 进入拥塞避免线性加 1！",
-    "knowledgeIds": ["cn.tcp.congestion"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.tcp.congestion"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "牢记 408 两条分支：① 发生「超时」：ssthresh = cwnd/2，cwnd 暴跌回 1 MSS 重新慢开始"
+        },
+        {
+          "title": "核心推演",
+          "detail": "② 收到「3 个冗余 ACK（快恢复）」：ssthresh = cwnd/2 = 12 MSS，cwnd 直接置为新 ssthresh = 12 MSS 进入拥塞避免线性加 1！"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-17",
@@ -886,15 +2177,70 @@
     "title": "UDP 首部 8 字节结构与伪首部校验和",
     "stemText": "下列关于用户数据报协议（UDP）的叙述中，正确的是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "UDP 首部固定仅 8 字节，面向报文且支持一对多组播与广播" },
-      { "id": "opt-b", "label": "B", "textMd": "UDP 校验和只覆盖数据部分，不涵盖 IP 伪首部" },
-      { "id": "opt-c", "label": "C", "textMd": "UDP 会自动拆分应用层报文并按序重排" },
-      { "id": "opt-d", "label": "D", "textMd": "UDP 必须使用三次握手建立连接" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "UDP 首部固定仅 8 字节，面向报文且支持一对多组播与广播"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "UDP 校验和只覆盖数据部分，不涵盖 IP 伪首部"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "UDP 会自动拆分应用层报文并按序重排"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "UDP 必须使用三次握手建立连接"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "UDP 首部固定 8B（源端口、目的端口、长度、检验和各 2B），无连接、面向报文（不拆不合）、支持多播广播；其可选校验和会加上 12B IP 伪首部、首部与数据一起反码求和。",
-    "knowledgeIds": ["cn.transport.udp"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.transport.udp"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "UDP 首部固定 8B（源端口、目的端口、长度、检验和各 2B），无连接、面向报文（不拆不合）、支持多播广播"
+        },
+        {
+          "title": "核心推演",
+          "detail": "其可选校验和会加上 12B IP 伪首部、首部与数据一起反码求和"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-18",
@@ -910,15 +2256,75 @@
     "title": "DNS 递归查询与迭代查询报文交互次数",
     "stemText": "主机访问 www.example.edu.cn 时，本地 DNS 缓存未命中。若主机到本地 DNS 服务器采用「递归查询」，而本地 DNS 服务器向根、顶级域（.cn / .edu.cn）和权威域名服务器采用「迭代查询」，则主机本身总共向本地 DNS 发送的查询报文数为：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "1 次" },
-      { "id": "opt-b", "label": "B", "textMd": "3 次" },
-      { "id": "opt-c", "label": "C", "textMd": "4 次" },
-      { "id": "opt-d", "label": "D", "textMd": "至少 5 次" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "1 次"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "3 次"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "4 次"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "至少 5 次"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "主机委托本地 DNS 递归代办，所以主机只需要发 1 次请求然后静等最终 IP；后面的多次迭代问询（根 → 顶级域 → 权威）全由本地 DNS 服务器替主机完成。",
-    "knowledgeIds": ["cn.app.dns"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.app.dns"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "dns",
+      "params": {
+        "leftNode": "客户端 / 本地域名",
+        "rightNode": "服务器 / 权威域名",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "TCP SYN / 查询请求",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "SYN+ACK 建连确认",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "发送应用层请求报文",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "返回解析/响应结果",
+            "kind": "ack"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "主机委托本地 DNS 递归代办，所以主机只需要发 1 次请求然后静等最终 IP"
+        },
+        {
+          "title": "核心推演",
+          "detail": "后面的多次迭代问询（根 → 顶级域 → 权威）全由本地 DNS 服务器替主机完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-19",
@@ -935,15 +2341,57 @@
     "stemText": "浏览器请求一个含 3 张小图片的 HTML 页面（忽略文件传输时延，已知 RTT 固定且 DNS 已缓存）。采用 HTTP/1.1「持久连接 + 流水线（Pipelining）」方式获取完整网页共需多少个 RTT？",
     "mathLatex": "1\\text{ (TCP 握手)} + 1\\text{ (取 HTML)} + 1\\text{ (流水并发取 3 图)} = 3\\text{ RTT}",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "3 RTT" },
-      { "id": "opt-b", "label": "B", "textMd": "5 RTT" },
-      { "id": "opt-c", "label": "C", "textMd": "8 RTT" },
-      { "id": "opt-d", "label": "D", "textMd": "2 RTT" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "3 RTT"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "5 RTT"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "8 RTT"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "2 RTT"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "对比 408 三大 HTTP 计算：① 非持久连接（串行）：1 HTML(2RTT) + 3 图(各 2RTT) = 8 RTT；② 持久非流水：1 TCP + 1 HTML + 3 图逐个取 = 5 RTT；③ 持久流水线：1 TCP + 1 HTML + 1 RTT 连续发出 3 图请求 = 3 RTT！",
-    "knowledgeIds": ["cn.app.http"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.app.http"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-delay-bw",
+      "variant": "pipeline-delay",
+      "params": {
+        "bwMbps": 20,
+        "distKm": 480,
+        "pkts": 1000,
+        "pktBytes": 1000
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "对比 408 三大 HTTP 计算：① 非持久连接（串行）：1 HTML(2RTT) + 3 图(各 2RTT) = 8 RTT"
+        },
+        {
+          "title": "核心推演",
+          "detail": "② 持久非流水：1 TCP + 1 HTML + 3 图逐个取 = 5 RTT"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③ 持久流水线：1 TCP + 1 HTML + 1 RTT 连续发出 3 图请求 = 3 RTT！"
+        }
+      ]
+    }
   },
   {
     "id": "408-core-cn-20",
@@ -959,14 +2407,73 @@
     "title": "SMTP、POP3、IMAP 与 MIME 电子邮件协议分工",
     "stemText": "用户通过桌面邮箱客户端（如 Outlook）向好友发送一封带 PDF 附件的邮件，好友再用手机端收取并保留服务器副本。整个流程中负责「发送推邮件」「把 PDF 编码为 ASCII 文本」「多端同步收取」的协议依次是：",
     "options": [
-      { "id": "opt-a", "label": "A", "textMd": "SMTP、MIME、IMAP" },
-      { "id": "opt-b", "label": "B", "textMd": "POP3、SMTP、HTTP" },
-      { "id": "opt-c", "label": "C", "textMd": "IMAP、FTP、SMTP" },
-      { "id": "opt-d", "label": "D", "textMd": "SMTP、UDP、POP3" }
+      {
+        "id": "opt-a",
+        "label": "A",
+        "textMd": "SMTP、MIME、IMAP"
+      },
+      {
+        "id": "opt-b",
+        "label": "B",
+        "textMd": "POP3、SMTP、HTTP"
+      },
+      {
+        "id": "opt-c",
+        "label": "C",
+        "textMd": "IMAP、FTP、SMTP"
+      },
+      {
+        "id": "opt-d",
+        "label": "D",
+        "textMd": "SMTP、UDP、POP3"
+      }
     ],
     "correctOptionId": "opt-a",
     "analysisMd": "SMTP（TCP 25）只负责“推送”发送纯 7 位 ASCII 邮件；MIME 扩展将非 ASCII 中文和二进制 PDF 附件编码嵌入；IMAP 支持多终端双向同步并在线管理服务器文件夹（POP3 偏单端拉取）。",
-    "knowledgeIds": ["cn.app.email"],
-    "sources": []
+    "knowledgeIds": [
+      "cn.app.email"
+    ],
+    "sources": [],
+    "demoSpec": {
+      "engine": "cn-protocol-seq",
+      "variant": "tcp",
+      "params": {
+        "leftNode": "发送方 / 主机甲",
+        "rightNode": "接收方 / 主机乙",
+        "winSize": 4,
+        "seqTotal": 8,
+        "packets": [
+          {
+            "from": "L",
+            "label": "发送报文段 (seq=x)",
+            "kind": "ok"
+          },
+          {
+            "from": "R",
+            "label": "确认报文段 (ack=x+1)",
+            "kind": "ack"
+          },
+          {
+            "from": "L",
+            "label": "后续数据 / 窗口更新",
+            "kind": "ok"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SMTP（TCP 25）只负责“推送”发送纯 7 位 ASCII 邮件"
+        },
+        {
+          "title": "核心推演",
+          "detail": "MIME 扩展将非 ASCII 中文和二进制 PDF 附件编码嵌入"
+        },
+        {
+          "title": "关键计算",
+          "detail": "IMAP 支持多终端双向同步并在线管理服务器文件夹（POP3 偏单端拉取）"
+        }
+      ]
+    }
   }
 ]

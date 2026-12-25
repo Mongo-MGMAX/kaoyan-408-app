@@ -45,7 +45,26 @@
     "errorTags": [
       "连通图最少边数与确保连通混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "要保证「在任何边分布下」都连通，需考虑最坏的非连通情形：9 个顶点构成完全图 K_9（共 9×8/2 = 36 条边），第 10 个顶点为孤立点"
+        },
+        {
+          "title": "核心推演",
+          "detail": "此时再增加 1 条边即 37 条边，必定将该孤立点连入图中使整图连通"
+        },
+        {
+          "title": "关键计算",
+          "detail": "注意 9 条边只是连通图的最少边数，而非「确保连通」的最少边数"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m002",
@@ -93,7 +112,18 @@
     "errorTags": [
       "邻接矩阵幂次与简单路径混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按矩阵乘法定义，(A^3)[i][j] = Σ_u Σ_v A[i][u]·A[u][v]·A[v][j]，统计的是所有形如 i→u→v→j 的长度为 3 的有向通路（路径）条数，其中允许经过重复顶点或重复边（即不要求是简单路径）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m003",
@@ -141,7 +171,30 @@
     "errorTags": [
       "无向图邻接表空间复杂度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "邻接矩阵始终占 O(n^2) 空间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "无向图邻接表虽含 2e 个边表结点，但在渐近复杂度记法中 O(n + 2e) 等价于 O(n + e)，且 408 规范写法为 O(n + e)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "但需注意若题目问具体边结点个数，无向图邻接表是 2e 个"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "本题问空间复杂度，规范答案为 O(n^2) 与 O(n + e)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m004",
@@ -188,7 +241,26 @@
     "errorTags": [
       "邻接表出入度复杂度混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "有向图普通邻接表仅记录各顶点的出边"
+        },
+        {
+          "title": "核心推演",
+          "detail": "要统计顶点 v 的入度，必须遍历全部 n 个顶点表头及其挂载的全部 e 条出边结点，统计指向 v 的边数，时间复杂度为 O(n + e)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若需快速求入度，应使用逆邻接表或十字链表"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m005",
@@ -235,7 +307,26 @@
     "errorTags": [
       "十字链表与邻接多重表混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "十字链表是有向图的链式存储结构，融合了邻接表与逆邻接表，顶点结点含 firstin 与 firstout 指针，弧结点含 tailvex、headvex、hlink、tlink，空间复杂度为 O(n + e)，出入度均可直接沿链表统计"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但因各链表中弧结点顺序不唯一，表示形式不唯一"
+        },
+        {
+          "title": "关键计算",
+          "detail": "无向图对应的单边结点链式结构是邻接多重表"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m006",
@@ -282,7 +373,26 @@
     "errorTags": [
       "邻接多重表优势理解不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无向图普通邻接表中每条边在两个顶点的边表中各存一次，删除边或给边打访问标记时需同时修改两处结点"
+        },
+        {
+          "title": "核心推演",
+          "detail": "邻接多重表让每条无向边只存一个结点（含 ivex, ilink, jvex, jlink），直接解决边删除与标记的冗余维护问题"
+        },
+        {
+          "title": "关键计算",
+          "detail": "判断两顶点是否有边仍需遍历链表，不是 O(1)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m007",
@@ -329,7 +439,18 @@
     "errorTags": [
       "完全图边数公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "n 个顶点的无向完全图边数为 n(n-1)/2，有向完全图每对不同顶点间有两条方向相反的弧，边数为 n(n-1)，恰为无向完全图边数的 2 倍"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m008",
@@ -376,7 +497,22 @@
     "errorTags": [
       "强连通图最少边数误记为n-1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "n 个顶点首尾相接构成一个长度为 n 的有向大环（v_1→v_2→...→v_n→v_1），任意两顶点间均相互可达，此时仅需 n 条有向边即可强连通"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若少于 n 条边，必存在出度为 0 或入度为 0 的顶点，无法强连通"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m009",
@@ -424,7 +560,22 @@
     "errorTags": [
       "生成森林边数公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "设 4 个连通分量的顶点数分别为 n_1, n_2, n_3, n_4（和为 15）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每个连通分量的生成树边数为 n_i - 1，故生成森林总边数 = Σ(n_i - 1) = n - c = 15 - 4 = 11"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m010",
@@ -471,7 +622,18 @@
     "errorTags": [
       "对称矩阵是否含主对角线"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "简单无向图邻接矩阵为对称矩阵且主对角线恒为 0，仅需存储严格下三角（或严格上三角），元素个数为 1 + 2 + ... + (n - 1) = n(n - 1)/2"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m011",
@@ -519,7 +681,22 @@
     "errorTags": [
       "存储表示唯一性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "一旦顶点编号确定，任意两顶点 (i, j) 之间有无边就唯一确定了 A[i][j] 的值，故邻接矩阵唯一"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而邻接表中每个顶点的边表结点排列顺序取决于建图时边的输入顺序（头插或尾插），因此邻接表不唯一"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m012",
@@ -567,7 +744,26 @@
     "errorTags": [
       "握手定理漏算已有顶点数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由握手定理，无向图所有顶点度数之和等于 2e = 2×12 = 24"
+        },
+        {
+          "title": "核心推演",
+          "detail": "已知度为 3 和度为 2 的顶点贡献度数 4×3 + 3×2 = 18，剩余度数为 24 - 18 = 6，均由度为 1 的顶点提供，故度为 1 的顶点有 6 个"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总顶点数 = 4 + 3 + 6 = 13"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m013",
@@ -615,7 +811,22 @@
     "errorTags": [
       "遍历时间复杂度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "BFS 与 DFS 均需访问每个顶点一次并检查每条边：邻接矩阵下为每个顶点查找邻接点需扫描一行 O(n)，总计 O(n^2)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "邻接表下扫描全部顶点表和边表，总计 O(n + e)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m014",
@@ -662,7 +873,30 @@
     "errorTags": [
       "BFS无权最短路性质"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "BFS 按距离源点 s 由近及远逐层扩展，首次访问到顶点 v 时的层数即为 s 到 v 的最少边数（最短路径长度），邻接表下仅需 O(V + E) 时间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "DFS 不能保证首次到达即最短"
+        },
+        {
+          "title": "关键计算",
+          "detail": "Prim 求最小生成树"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "Floyd 需 O(V^3)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m015",
@@ -710,7 +944,18 @@
     "errorTags": [
       "BFS与DFS生成树高度比较"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在 BFS 生成树中，根 v 到任意顶点 u 的路径均为图 G 中 v 到 u 的最短路径（边数最少），因此任意其他生成树（含 DFS 生成树）中 v 到 u 的路径长度均不小于 BFS 生成树中的长度，取所有顶点最大值必有 h_BFS ≤ h_DFS（当 G 本身是树时取等号）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m016",
@@ -759,7 +1004,22 @@
     "errorTags": [
       "连通分量与遍历调用次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每次从尚未访问的顶点出发调用一次 BFS(G, v) 或 DFS(G, v)，恰好遍历完该顶点所在的整个连通分量"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此外层循环总共触发 k 次调用，这也是用遍历统计无向图连通分量个数的原理"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m017",
@@ -806,7 +1066,26 @@
     "errorTags": [
       "有向图判环误把交叉边当成环"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在有向图 DFS 中，可将顶点分为未访问（白）、正在递归栈中（灰）、已完全退出（黑）三色"
+        },
+        {
+          "title": "核心推演",
+          "detail": "仅当遇到指向灰色顶点（当前递归路径上的祖先）的回边时，才构成有向环"
+        },
+        {
+          "title": "关键计算",
+          "detail": "指向已退出黑色顶点的前向边或交叉边不会形成有向环"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m018",
@@ -854,7 +1133,26 @@
     "errorTags": [
       "DFS完成时间正序与逆拓扑混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在 DAG 中，对于任意有向边 <u, v>，顶点 v 的 DFS 递归调用必定先于 u 完成并返回（即 finish(v) < finish(u)）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此按退出时间先后输出的序列中，后继 v 排在前驱 u 之前，恰为逆拓扑排序序列"
+        },
+        {
+          "title": "关键计算",
+          "detail": "将其逆置即得合法的拓扑排序序列"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m019",
@@ -901,7 +1199,26 @@
     "errorTags": [
       "非递归DFS栈空间上界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "递归 DFS 栈深度最多为 O(n)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但非递归 DFS 若采用「出栈时才标记 visited、入栈时把所有未访问邻居压栈」的写法，每条边最多导致一次入栈，最坏空间为 O(e)（而如果在入栈时立即标记 visited 则为 O(n)，但此时遍历顺序可能不同于标准递归 DFS）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "本题明确指出允许重复压栈，故最坏栈空间为 O(e)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m020",
@@ -948,7 +1265,26 @@
     "errorTags": [
       "BFS同层队列先后顺序约束"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "从 1 出发，第 1 层是 {2, 3}"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若队列中 2 先于 3 出队（序列前三位为 1, 2, 3），则 2 出队时必定先将它的唯一未访问邻居 4 入队，之后 3 出队才将 5 入队，故 4 必在 5 之前被访问，只能得到 1, 2, 3, 4, 5，绝不可能得到 1, 2, 3, 5, 4"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若 3 先于 2 出队（前三位 1, 3, 2），由于 3 同时邻接 4 和 5，4 与 5 入队顺序均可，故 B 和 D 均合法"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m021",
@@ -996,7 +1332,30 @@
     "errorTags": [
       "非连通图判环忽略连通分量数c"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无向无环图即森林，其边数严格等于 n - c"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只要边数 e > n - c，必至少有一个连通分量的边数超过其顶点数减 1，从而一定存在环"
+        },
+        {
+          "title": "关键计算",
+          "detail": "反之若无环则必为森林，e = n - c"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "当图不连通（c > 1）时，即使 e < n - 1 也可能含环（例如一个三角形加 5 个孤立点，n=8, e=3, c=6, 3 > 8-6=2）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m022",
@@ -1043,7 +1402,22 @@
     "errorTags": [
       "二分图奇环判定"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "图论基本定理：无向图 G 是二分图当且仅当 G 中不含奇环（长度为奇数的简单环）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "算法上只需对每个连通分量做 BFS/DFS 黑白交替染色，若出现同色相邻顶点则存在奇环，非二分图，时间复杂度 O(V + E)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m023",
@@ -1090,7 +1464,18 @@
     "errorTags": [
       "树的充要条件反例构造"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "反例：5 个顶点，由一个三角形（3 顶点 3 边）加一条独立边（2 顶点 1 边）组成，共有 4 = 5 - 1 条边且无孤立顶点，但它既不连通又含环，不是树！A、B、C 均为树的经典充要条件"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m024",
@@ -1137,7 +1522,26 @@
     "errorTags": [
       "BFS队列最大长度误记为n"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "考察星形图（菊花图）：中心顶点 v_0 与其余 n - 1 个顶点相连"
+        },
+        {
+          "title": "核心推演",
+          "detail": "从 v_0 出发，v_0 入队（队列长 1）后立即出队，再将其全部 n - 1 个邻接点依次入队，此时队列中同时存在 n - 1 个顶点"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因 v_0 出队后才将其他顶点入队，任何时刻队列中都不会同时包含全部 n 个顶点，故最大同时元素数为 n - 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m025",
@@ -1184,7 +1588,34 @@
     "errorTags": [
       "MST唯一性充分与必要条件混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若所有边权互不相同，由割性质与 Kruskal 贪心过程可知 MST 必唯一，故 B 正确"
+        },
+        {
+          "title": "核心推演",
+          "detail": "反例证 A、C 错：若 G 本身就是一棵树且所有边权均为 1，存在等权边但 MST 唯一"
+        },
+        {
+          "title": "关键计算",
+          "detail": "对于 D，若权值最小的边唯一则必在所有 MST 中"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "若有多条并列最小权边，某条并列最小权边可能不在某个 MST 中（如三边全为 1 的三角形），但命题 B 无条件成立且是 408 核心结论"
+        },
+        {
+          "title": "得出结论",
+          "detail": "注意 D 说的「权值最小的边」在 408 语境下易有歧义，B 是绝对严谨的真命题"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m026",
@@ -1232,7 +1663,22 @@
     "errorTags": [
       "Prim与Kruskal适用场景混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 教材标准结论：朴素 Prim 算法与边数无关，时间复杂度 O(V^2)，适合边多的稠密图"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Kruskal 算法按边权排序（或小根堆取边）并用并查集判环，时间复杂度 O(E log E)，与顶点数几乎无关，适合边少的稀疏图"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m027",
@@ -1279,7 +1725,22 @@
     "errorTags": [
       "Kruskal中间状态连通分量数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Kruskal 算法初始有 8 个孤立顶点（8 个连通分量），每成功加入一条不构成环的边，连通分量数恰好减少 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "加入 4 条边后，连通分量数 = 8 - 4 = 4，且无环，故必为含 4 个连通分量的森林（不一定是一棵 5 顶点的树，可能是多棵分离的小树）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m028",
@@ -1327,7 +1788,26 @@
       "MST与最短路径混淆",
       "单调变换对MST的影响"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MST 保证总权最小而非任意两点最短路（如三角形边权 3, 3, 5，MST 选 3+3=6，但两点直连最短路为 5）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "MST 满足经典的「最小瓶颈路（Minimax Path）」性质：T 中任意两点 u 到 v 路径上的最大边权，不超过 G 中其他任何 u 到 v 路径上的最大边权"
+        },
+        {
+          "title": "关键计算",
+          "detail": "将正边权取倒数会反转大小顺序，原 MST 会变为最大生成树而非最小生成树"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m029",
@@ -1374,7 +1854,22 @@
     "errorTags": [
       "最小生成树环性质"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由环性质（破圈法原理）：假设某生成树 T 包含环 C 上权值严格最大的边 e，删去 e 后 T 分裂为两个连通分量，环 C 上必有另一条边 e' 跨接这两个分量且 w(e') < w(e)，用 e' 替换 e 得到总权更小的生成树，矛盾！故 e 必不在任何 MST 中"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因 e 在环上，删去 e 不影响连通性（C 错）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m030",
@@ -1422,7 +1917,22 @@
     "errorTags": [
       "误将Dijkstra负权限制套用到MST"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "将所有边权统一加上一个足够大的正常数 C，由于任意生成树均恰含 n - 1 条边，所有生成树的总权值同步增加 (n - 1)C，大小顺序完全不变！Prim 与 Kruskal 均只依赖边权的相对比较（割性质），对负权边完全免疫"
+        },
+        {
+          "title": "核心推演",
+          "detail": "易与 Dijkstra（不能处理负权边）混淆！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m031",
@@ -1469,7 +1979,34 @@
     "errorTags": [
       "Prim候选边权未及时松弛更新"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "从 A 出发：U={A}，候选边 (A,B)=2, (A,C)=5 → 选 B（权 2）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "U={A,B}，候选最小边为 (B,C)=1, (B,D)=4 → 选 C（权 1）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "U={A,B,C}，更新到 D 的最小边为 (C,D)=3，到 E 为 (C,E)=6 → 选 D（权 3）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "U={A,B,C,D}，更新到 E 的最小边为 (D,E)=2 → 选 E（权 2）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "加入顺序为 A, B, C, D, E，总权 = 2+1+3+2 = 8"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m032",
@@ -1516,7 +2053,22 @@
     "errorTags": [
       "删非树边与删树边混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "删去非树边后，原最小生成树 T 中的所有边均完好保留，T 仍是新图的合法生成树"
+        },
+        {
+          "title": "核心推演",
+          "detail": "且新图的生成树集合是原图生成树集合的子集，不可能出现总权小于 20 的生成树，故新图 MST 总权值仍等于 20"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m033",
@@ -1563,7 +2115,22 @@
     "errorTags": [
       "Dijkstra负权失效机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Dijkstra 算法基于「边权非负 ⇒ 路径越长不会越短」的贪心前提，一旦选出未确定集合中 dist 最小的顶点 u 并加入集合 S，就认为 dist[u] 已经最终确定，不再回头松弛 u"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若存在负权边（如 s→u 权 5，s→v 权 6，v→u 权 -3），先确定 u 为 5，后确定 v 为 6，再走 v→u 得 3 < 5，从而出错"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m034",
@@ -1610,7 +2177,22 @@
     "errorTags": [
       "Dijkstra时间复杂度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "朴素 Dijkstra 共需迭代 n - 1 轮（或 n 轮），每轮在未确定顶点中线性扫描找 dist 最小值耗时 O(n)，再用该顶点松弛所有邻接点耗时 O(n)，总时间复杂度为 O(n^2)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "注意即使改用邻接表，若不用堆优化找最小值，总复杂度仍为 O(n^2)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m035",
@@ -1657,7 +2239,18 @@
     "errorTags": [
       "Dijkstra顶点确定顺序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由于边权非负，每次松弛产生的新距离都不小于当前出队顶点 u 的 dist[u]，因此 Dijkstra 算法严格按照最短路径长度 dist[v] 从小到大（非递减）的顺序依次永久确定各个顶点"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m036",
@@ -1705,7 +2298,30 @@
     "errorTags": [
       "Floyd循环顺序把k写到最内层"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Floyd 算法是动态规划，状态 D^(k)[i][j] 表示「只允许经过编号 0..k 的顶点作为中间点时 i 到 j 的最短路」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "必须按阶段 k 从小到大逐层推进，故 k 必须放在最外层循环"
+        },
+        {
+          "title": "关键计算",
+          "detail": "i 和 j 的内外层顺序可互换"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "若把 k 放内层，状态转移时依赖的较长子路径尚未算出，会导致错误"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m037",
@@ -1752,7 +2368,22 @@
     "errorTags": [
       "Floyd负权边与负权环边界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Floyd 算法基于动态规划，允许存在负权边，只要图中没有负权回路就能正确求出任意两点间最短路径（且算法结束后若出现 D[i][i] < 0，即可判定存在负权回路）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若存在负权回路，沿该回路绕行可使路径长度趋于 -∞，最短路径无定义"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m038",
@@ -1799,7 +2430,30 @@
     "errorTags": [
       "误以为边权同加常数不改变最短路"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "反例：路径 P1 为 s→u→t（2 条边，权 1+1=2），路径 P2 为 s→t（1 条边，权 3）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "原图最短路为 P1（长 2）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每条边加 10 后，P1 变为 11+11=22，P2 变为 13，最短路切换为 P2！原因在于不同路径边数不同，同加常数对边数多的路径惩罚更大"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "注意与 MST（所有生成树边数恒为 n-1）做对比！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m039",
@@ -1847,7 +2501,26 @@
     "errorTags": [
       "全源最短路复杂度对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单次堆优化 Dijkstra 复杂度为 O((n + e) log n)，当 e = O(n) 时为 O(n log n)，执行 n 次总复杂度为 O(n^2 log n)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 Floyd 算法无论稠密稀疏恒为 O(n^3)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故稀疏非负权图求全源最短路，n 次堆优化 Dijkstra 明显优于 Floyd"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m040",
@@ -1894,7 +2567,34 @@
     "errorTags": [
       "Dijkstra多次松弛遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "初始 dist=[0, 4, 1, ∞]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 1 轮选 2（dist[2]=1），松弛 1 得 min(4, 1+2)=3（前驱 2），松弛 3 得 min(∞, 1+5)=6（前驱 2）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 2 轮选 1（dist[1]=3），松弛 3 得 min(6, 3+1)=4（前驱 1）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "第 3 轮选 3（dist[3]=4）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故最短路为 0 → 2 → 1 → 3，长度 4"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m041",
@@ -1941,7 +2641,26 @@
     "errorTags": [
       "拓扑序唯一性误判为单源单汇"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "A 错：反例为菱形图 1→2, 1→3, 2→4, 3→4，只有一个源点 1 和汇点 4，但有 1,2,3,4 和 1,3,2,4 两个拓扑序"
+        },
+        {
+          "title": "核心推演",
+          "detail": "C 错：邻接矩阵为上三角只能保证「存在」拓扑序（编号顺排即为一个拓扑序），不能保证唯一（如含孤立顶点或并行分支时仍为上三角）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "B 正确（等价于图中存在一条经过所有顶点的有向哈密顿路径）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m042",
@@ -1988,7 +2707,26 @@
     "errorTags": [
       "拓扑排序复杂度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "邻接表下初始化各顶点入度需遍历全部顶点和弧 O(n + e)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每个顶点最多入队出队一次 O(n)，每条弧最多导致一次入度减一操作 O(e)，总时间复杂度 O(n + e)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若采用邻接矩阵则为 O(n^2)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m043",
@@ -2036,7 +2774,18 @@
     "errorTags": [
       "上三角邻接矩阵与拓扑序列关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "主对角线及以下全为 0，意味着所有有向边 <v_i, v_j> 都满足 i < j，因此不可能出现向小编号回指的边，G 必无有向环（DAG），且编号自然顺序 v_0, v_1, ..., v_{n-1} 满足所有边的方向约束，必定是一个合法的拓扑序列（但不一定唯一）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m044",
@@ -2083,7 +2832,22 @@
     "errorTags": [
       "多条关键路径缩工期陷阱"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "AOE 网可能存在多条并行的关键路径，仅缩短其中一条关键路径上的活动，其余关键路径长度不变，总工期不会缩短，必须同时缩短所有关键路径（例如缩短它们公共的关键活动）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "关键活动是时间余量 d(i) = l(i) - e(i) = 0 的活动"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m045",
@@ -2131,7 +2895,22 @@
     "errorTags": [
       "ve取max与vl取min方向混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-linear-stack",
+      "variant": "linear",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "ve() 从源点出发按拓扑正序取 max 递推"
+        },
+        {
+          "title": "核心推演",
+          "detail": "vl() 从汇点（vl(汇点)=ve(汇点)）出发按逆拓扑顺序，对所有出边 <k, j> 取 min{ vl(j) - dut(<k, j>) }，确保不延误任何后继事件的最迟发生时间"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m046",
@@ -2179,7 +2958,30 @@
     "errorTags": [
       "活动余量误算为事件余量"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-linear-stack",
+      "variant": "linear",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "活动 a_i = <u, v> 的最早开始时间 e(a_i) = ve(u) = 4"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最迟开始时间 l(a_i) = vl(v) - dut(<u, v>) = 15 - 6 = 9"
+        },
+        {
+          "title": "关键计算",
+          "detail": "时间余量 = l(a_i) - e(a_i) = 9 - 4 = 5"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "切忌误用 vl(u) - ve(u) = 3！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m047",
@@ -2226,7 +3028,26 @@
     "errorTags": [
       "误以为关键事件间的边必为关键活动"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-linear-stack",
+      "variant": "linear",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "经典 408 易错点！反例：路径 u→w→v 耗时 3+4=7（关键路径），另有直连活动 a=<u, v> 耗时 5"
+        },
+        {
+          "title": "核心推演",
+          "detail": "此时 u、v 均为关键事件（ve(u)=vl(u)=0, ve(v)=vl(v)=7），但活动 a 的 e(a)=0, l(a)=7-5=2，余量为 2 ≠ 0，不是关键活动"
+        },
+        {
+          "title": "关键计算",
+          "detail": "关键活动必须严格满足 l(a) = e(a)，即 ve(u) + dut(<u, v>) = vl(v)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m048",
@@ -2273,7 +3094,22 @@
     "errorTags": [
       "非关键活动超额延期计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-linear-stack",
+      "variant": "linear",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "活动 a 的时间余量（总时差）为 4 天，意味着 a 最多可延期 4 天而不影响总工期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当延期 6 天时，超出其总时差 6 - 4 = 2 天，故经由活动 a 的最长路径将变为 25 + 2 = 27 天，从而使整个工程总工期变为 27 天（且 a 成为新的关键活动）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m049",
@@ -2321,7 +3157,26 @@
     "errorTags": [
       "有序顺序查找失败最后区间比较次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "有序表顺序查找的 n + 1 个失败区间中：落在前 n 个间隙（<a_1, (a_1,a_2), ..., (a_{n-1},a_n)）分别需比较 1, 2, ..., n 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "落在最后一个区间（>a_n）也需比较 n 次（比完 a_n 越界即停）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故总比较次数 = n(n+1)/2 + n，除以 n+1 得 n/2 + n/(n+1)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m050",
@@ -2368,7 +3223,22 @@
     "errorTags": [
       "误以为折半判定树必为完全二叉树"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当 mid = floor((low+high)/2) 时，每个结点右子树结点数 - 左子树结点数 ∈ {0, 1}，因此绝不会出现仅有左孩子无右孩子的结点（如 n=2 时根只有右孩子），显然不一定是完全二叉树（反例 n=2 或 n=4）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但判定树一定是平衡二叉树（AVL），且失败结点全在最下两层"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m051",
@@ -2416,7 +3286,22 @@
     "errorTags": [
       "折半判定树各层结点数统计"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "bsearch",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "11 个结点的折半查找判定树满前 3 层（1 + 2 + 4 = 7 个结点），第 4 层有 11 - 7 = 4 个结点"
+        },
+        {
+          "title": "核心推演",
+          "detail": "查找成功总比较次数 = 1×1 + 2×2 + 4×3 + 4×4 = 1 + 4 + 12 + 16 = 33，故 ASL_succ = 33 / 11 = 3"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m052",
@@ -2463,7 +3348,30 @@
     "errorTags": [
       "折半查找区间上下界约束"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "bsearch",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "折半查找每次比较都会收缩上下界区间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "选项 C 中：先比 50 再比 30，说明目标 x < 50"
+        },
+        {
+          "title": "关键计算",
+          "detail": "接着比 45，说明 x > 30，此时确定 30 < x < 50"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "接着再比 25，但 25 已经在当前区间 (30, 45) 之外，不可能出现！其余 A、B、D 均满足区间单调收缩"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m053",
@@ -2510,7 +3418,22 @@
     "errorTags": [
       "链表不能做O(logn)折半查找"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "bsearch",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "折半查找要求两个前提：关键字有序，且支持 O(1) 随机存取以快速定位 mid = (low + high) / 2"
+        },
+        {
+          "title": "核心推演",
+          "detail": "链表无法 O(1) 随机存取，定位中点需 O(n)，总耗时退化为 O(n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m054",
@@ -2558,7 +3481,22 @@
     "errorTags": [
       "分块查找最优块长公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "设块数为 b = n/s，索引表与块内均顺序查找时 ASL = (b+1)/2 + (s+1)/2 = (n/s + s)/2 + 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "由均值不等式，当 s = √n = √10000 = 100 时取最小值 √n + 1 = 101"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m055",
@@ -2605,7 +3543,22 @@
     "errorTags": [
       "分块折半查找落块位置误选high"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "bsearch",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "折半查找失败退出循环时必有 low = high + 1，且 index[high] < key < index[low]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "由于索引项存的是每块最大关键字，key 大于 high 块最大值而小于等于 low 块最大值，故 key 若存在必在 low 指向的块中（若 low 超出索引表长度则查找失败）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m056",
@@ -2653,7 +3606,22 @@
     "errorTags": [
       "折半查找最多比较次数加1遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "bsearch",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "折半查找判定树的高度（内部结点层数）为 h = floor(log_2 n) + 1 = ceil(log_2(n + 1))"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对 n = 1000，2^9 = 512 ≤ 1000 < 1024 = 2^10，故 h = 9 + 1 = 10，最多比较 10 次即可确定成功或失败"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m057",
@@ -2701,7 +3669,34 @@
     "errorTags": [
       "折半查找失败结点比较次数多算1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "bsearch",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "6 个结点（索引 1..6）的折半判定树：根为 3"
+        },
+        {
+          "title": "核心推演",
+          "detail": "左子树 [1..2] 根为 1、右孩子 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "右子树 [4..6] 根为 5、左孩子 4、右孩子 6"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "第 1 层 1 个结点（3），第 2 层 2 个结点（1, 5），第 3 层 3 个结点（2, 4, 6）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "结点 1 缺左孩子（产生 1 个第 3 层失败结点，比较 2 次）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m058",
@@ -2748,7 +3743,18 @@
     "errorTags": [
       "哨兵不改变渐近复杂度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "将目标值存入 A[0] 后从后向前扫描，循环条件只需写 A[i] != key，无需判断 i >= 1，省去了每轮循环的下标越界判断，降低了常数因子，但关键字比较次数和渐近复杂度 O(n) 不变"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m059",
@@ -2795,7 +3801,22 @@
     "errorTags": [
       "BST判定误只查局部父子"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "仅检查局部父子关系会漏判跨层违例（如根为 10，左孩子 5，5 的右孩子 12 > 10）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "中序遍历严格递增是 BST 的充要条件"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m060",
@@ -2842,7 +3863,22 @@
     "errorTags": [
       "BST删除再插入形态变化规律"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若 x 原来是叶子结点，删除它不引起其他结点移位，再重新插入 x 时沿完全相同的比较路径落回原叶位置，两树形态完全相同"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若 x 原来是非叶结点（如根结点），删除时由子结点或中序前驱/后继替补，再重新插入 x 时 x 必成为新的叶子结点，形态发生改变"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m061",
@@ -2889,7 +3925,18 @@
     "errorTags": [
       "BST删除替代结点左右最值混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "为保持中序遍历有序性，双分支结点 p 必须由其左子树最大值（中序直接前驱，无右孩子）或右子树最小值（中序直接后继，无左孩子）替代，从而将双分支删除归约为叶子或单分支结点的删除"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m062",
@@ -2937,7 +3984,18 @@
     "errorTags": [
       "BST退化单支树ASL"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "严格递增序列依次插入 BST 会退化为一棵只有右分支的单支斜树（高为 n），各结点深度依次为 1, 2, ..., n，等概率查找成功 ASL = (1+2+...+n)/n = (n+1)/2，退化为线性查找"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m063",
@@ -2985,7 +4043,22 @@
     "errorTags": [
       "AVL最少结点递推漏加根结点1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "AVL 树高度 h 的最少结点数满足递推 N_h = N_{h-1} + N_{h-2} + 1，初值 N_0=0, N_1=1, N_2=2"
+        },
+        {
+          "title": "核心推演",
+          "detail": "依次推得：N_3=4, N_4=7, N_5=12, N_6=12+7+1=20（即 F_{h+2} - 1）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m064",
@@ -3032,7 +4105,18 @@
     "errorTags": [
       "AVL最大高度与最少结点互推"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由 AVL 最少结点数序列 N_4=7, N_5=12, N_6=20 可知，12 ≤ 15 < 20，故 15 个结点最多能搭出高度为 5 的 AVL 树（达不到高度 6 所需的至少 20 个结点）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m065",
@@ -3079,7 +4163,34 @@
     "errorTags": [
       "LR与RL旋转方向混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "插 30 为根"
+        },
+        {
+          "title": "核心推演",
+          "detail": "插 10 为 30 的左孩子"
+        },
+        {
+          "title": "关键计算",
+          "detail": "插 20 为 10 的右孩子"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "此时 30 的平衡因子变为 +2（左高），插入位置在 30 的左孩子的右子树（LR 型）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "先对 10 左旋、再对 30 右旋，中位数 20 上浮成为新根，左孩子 10、右孩子 30"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m066",
@@ -3126,7 +4237,22 @@
     "errorTags": [
       "AVL删除回溯多次旋转特性"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "AVL 树插入导致某最小不平衡子树高度加 1，经一次单旋或双旋调整后该子树高度恢复原值，不再向上传播，故插入最多调整 1 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而删除操作经一次旋转调整后，子树高度可能减 1，进而引发更高层祖先失衡，最坏需沿根路径回溯调整 O(log n) 次！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m067",
@@ -3173,7 +4299,22 @@
     "errorTags": [
       "平衡因子全0即满二叉树"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "任意结点的左右子树高度完全相等，对整棵树按高度归纳可知：高度为 1 是满二叉树（1 个结点）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "高度为 h 时左右子树均为高度 h-1 的满二叉树，故整棵树必为满二叉树（结点数 2^h - 1）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m068",
@@ -3220,7 +4361,34 @@
     "errorTags": [
       "AVL局部旋转误判整树换根"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "插 10, 20, 30 → RR 旋，根为 20（左 10，右 30）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "插 40 为 30 右孩子，未失衡"
+        },
+        {
+          "title": "关键计算",
+          "detail": "插 50 为 40 右孩子，30 处 RR 失衡（bf=-2），对 30 左旋，30 的位置由 40 取代（左 30，右 50）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "最终树结构：根 20，左孩子 10，右孩子 40（左 30，右 50）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "叶子结点为 10, 30, 50 共 3 个，根仍为 20！故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m069",
@@ -3267,7 +4435,22 @@
     "errorTags": [
       "LR与RL双旋先后次序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "LR 型（左子树的右子树插高）：先对失衡结点的左孩子做左旋（转为 LL 型），再对失衡结点做右旋"
+        },
+        {
+          "title": "核心推演",
+          "detail": "RL 型（右子树的左子树插高）：先对失衡结点的右孩子做右旋（转为 RR 型），再对失衡结点做左旋"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m070",
@@ -3314,7 +4497,26 @@
     "errorTags": [
       "BST最近公共祖先性质"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "从根向下搜索：若当前结点值大于 k2，则 k1, k2 都在左子树"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若小于 k1，则都在右子树"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第一个满足 k1 ≤ node.val ≤ k2 的结点处，两者分道扬镳（或其中之一就是该结点），必为最近公共祖先"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m071",
@@ -3362,7 +4564,22 @@
     "errorTags": [
       "卡特兰数与BST形态数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由于中序遍历序列唯一确定（升序），n 个不同关键字能构成的 BST 形态数等于 n 个结点的不同二叉树形态数，即第 n 个卡特兰数 C_n = C(2n, n)/(n+1)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "C_4 = C(8,4)/5 = 70/5 = 14"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m072",
@@ -3409,7 +4626,22 @@
     "errorTags": [
       "AVL删除bf(B)=0情形高度不变"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "这是 AVL 删除的经典考点！当 bf(A)=+2 且 bf(B)=0 时，设 B 的左右子树高均为 h，A 的右子树删除后高为 h-1（删前总高 h+2）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对 A 执行 LL 右单旋后：B 为新根，B 的左子树高 h，B 的右孩子 A 的左右子树分别高 h 和 h-1（故 A 树高 h+1），整棵子树新高度仍为 h+2，与删除前完全一致！因此不会引起更高层失衡，回溯立即终止"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m073",
@@ -3456,7 +4688,22 @@
     "errorTags": [
       "红黑树与AVL平衡条件混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "红黑树是「弱平衡」二叉排序树，保证的是从根到叶子的最长路径不超过最短路径的 2 倍，而不要求左右子树高度差 ≤ 1（那是 AVL 树的强平衡条件）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "A、B、C 均是红黑树的标准性质（「左根右，根叶黑，不红红，黑路同」）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m074",
@@ -3504,7 +4751,26 @@
     "errorTags": [
       "红黑树高度上界公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "设红黑树黑高为 bh，由「不红红」性质知树高 h ≤ 2·bh"
+        },
+        {
+          "title": "核心推演",
+          "detail": "又以根为起点至少包含一棵高为 bh 的满黑色二叉树，故内部结点数 n ≥ 2^bh - 1 ⇒ bh ≤ log_2(n + 1) ⇒ h ≤ 2 log_2(n + 1)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "选项 C 是 AVL 树的高界"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m075",
@@ -3552,7 +4818,26 @@
     "errorTags": [
       "红黑树黑高与最少结点数公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按王道/CLRS 定义，结点 x 的黑高 bh(x) 是从 x 出发（不含 x 本身）到达任一外部 NIL 叶结点的路径上的黑色结点个数（含 NIL）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "此时以 x 为根的子树至少包含 2^{bh(x)} - 1 个内部结点（全黑满二叉树）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "当 bh = 3 时，至少含 2^3 - 1 = 7 个内部结点"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m076",
@@ -3599,7 +4884,26 @@
     "errorTags": [
       "红黑树插入初始染红原因"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若把新结点染黑，必然使所在路径黑高加 1，直接破坏「黑路同」性质（每插入必调整）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而初始染红不改变任何路径的黑高，仅当父结点也为红时才触发「不红红」冲突，修复代价小"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若是空树插入成为根，则直接染黑"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m077",
@@ -3646,7 +4950,22 @@
     "errorTags": [
       "红黑树红叔与黑叔修复混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "红黑树插入调整口诀：「黑叔旋转再染色，红叔染色往上爬」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "叔结点为红时无需旋转，只需把父、叔变黑，爷变红，然后把爷视为新插入的红结点继续向上判断（若爷是根则改回黑色）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m078",
@@ -3693,7 +5012,26 @@
     "errorTags": [
       "红黑树单分支结点颜色推论"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "x 有一侧直接是 NIL，故从 x 走空侧到 NIL 经过的黑结点数（不含 x）为 1（仅 NIL）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "由「黑路同」性质，从 x 经 y 到 NIL 也只能有 1 个黑结点，因此 y 自身必须是红色且 y 不能再有非空子结点（否则那条路至少多一个黑结点，或出现双红）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "再由「不红红」性质，y 为红则其父 x 必为黑！这是 408 高频推论"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m079",
@@ -3741,7 +5079,22 @@
     "errorTags": [
       "红黑树与AVL旋转次数对比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "AVL 树平衡更严格，纯查找略快，但删除时可能触发 O(log n) 次旋转"
+        },
+        {
+          "title": "核心推演",
+          "detail": "红黑树放宽了平衡度，插入最多 2 次旋转、删除最多 3 次旋转（常数级旋转），在插删频繁的综合场景下性能更稳定"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m080",
@@ -3788,7 +5141,30 @@
     "errorTags": [
       "红黑树黑叔旋转变色"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "插 10 为根染黑"
+        },
+        {
+          "title": "核心推演",
+          "detail": "插 20 为 10 右孩子染红，合法"
+        },
+        {
+          "title": "关键计算",
+          "detail": "插 30 为 20 右孩子染红，出现双红（20-30），此时 30 的叔结点（10 的左孩子 NIL）为黑色，属 RR 黑叔型：对 10 左旋，新根 20 染黑，原根 10 染红，30 保持红色"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "最终根 20（黑），左 10（红），右 30（红）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m081",
@@ -3836,7 +5212,22 @@
     "errorTags": [
       "B树关键字数与分支数上下界混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "m 阶 B 树中，非根结点子树个数在 [ceil(m/2), m]，对应关键字个数在 [ceil(m/2) - 1, m - 1]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 m = 5 时，ceil(5/2) - 1 = 3 - 1 = 2，上限为 5 - 1 = 4，即 2 ≤ k ≤ 4"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m082",
@@ -3884,7 +5275,26 @@
     "errorTags": [
       "B树最大高度与最小高度公式混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "为使高度 h 最大，让每个结点分支数取最小：根至少 2 叉，第 2 层起至少 k = ceil(m/2) 叉，故第 h+1 层失败结点数（等于 n+1）至少为 2·k^{h-1}"
+        },
+        {
+          "title": "核心推演",
+          "detail": "由 n + 1 ≥ 2·k^{h-1} 解得 h ≤ log_k((n+1)/2) + 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "而选项 A 是最小高度下界"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m083",
@@ -3932,7 +5342,22 @@
     "errorTags": [
       "B树最少关键字数计算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "3 阶 B 树每个非根结点最少含 ceil(3/2)-1 = 1 个关键字（2 叉），根结点最少含 1 个关键字（2 叉）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故高度为 3 时最少是一棵高为 3 的满二叉树：第 1 层 1 个结点、第 2 层 2 个结点、第 3 层 4 个结点，每个结点 1 个关键字，共 1 + 2 + 4 = 7 个关键字（也可直接用失败结点公式 2·2^{3-1} - 1 = 7）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m084",
@@ -3980,7 +5405,22 @@
     "errorTags": [
       "B树分裂中间关键字上移位置"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "m 阶 B 树上溢（达 m 个关键字）时，将第 ceil(m/2) 个关键字提拔至父结点，左半部分保留前 ceil(m/2)-1 个，右半部分保留剩余关键字"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对 m=4，ceil(4/2)=2，左留 1 个、右留 2 个，均满足 [1, 3] 的合法范围（取第 3 个上移左 2 右 1 亦合法）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m085",
@@ -4027,7 +5467,22 @@
     "errorTags": [
       "B树删除借兄弟与合并触发条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "5 阶 B 树非根结点最少需 2 个关键字"
+        },
+        {
+          "title": "核心推演",
+          "detail": "左右兄弟都恰好只有 2 个关键字（不够借），只能合并：当前结点（1 个）+ 父结点分隔关键字（1 个）+ 某兄弟结点（2 个）= 4 个关键字（≤ 4 合法），合并后父结点关键字数减 1，若父结点下溢则继续向上处理"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m086",
@@ -4074,7 +5529,18 @@
     "errorTags": [
       "B+树非叶命中不能提前终止"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "B+ 树的非叶结点仅存索引（子树最大/最小关键字副本）而不存数据记录指针，因此即使在非叶结点遇到相等关键字也不能停止，必须一路查找到最底层叶子结点才能拿到记录指针（每次查找路径长度严格等于树高）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m087",
@@ -4121,7 +5587,18 @@
     "errorTags": [
       "B树失败结点数恒为N+1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "N 个互异关键字将实数轴划分为 N + 1 个开区间，每个开区间精确对应一个外部查找失败结点，与 B 树的阶数 m 及具体形态无关"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m088",
@@ -4168,7 +5645,18 @@
     "errorTags": [
       "B树非终端结点删除归约"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "与 BST 删除双分支结点思想一致，B 树中删除非终端结点的关键字 k 时，用其直接前驱或直接后继覆盖 k，然后删除位于最底层终端结点中的那个前驱或后继，最后按终端结点下溢规则调整即可"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m089",
@@ -4215,7 +5703,18 @@
     "errorTags": [
       "B+树双入口查找方式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "B+ 树维护两个头指针：root 指向根结点用于单点随机查找，sqt 指向最左侧（最小关键字）叶子结点用于沿叶链表顺序扫描或范围查询"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m090",
@@ -4262,7 +5761,22 @@
     "errorTags": [
       "除留余数法p取值大于表长或取合数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "除留余数法中 p 应取不大于表长 m 的最大质数（或不含小于 20 质因子的合数），以使余数分布更均匀且不越界"
+        },
+        {
+          "title": "核心推演",
+          "detail": "表长 m = 16 时，p 不能取 17（会越界），不大于 16 的最大质数为 13"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m091",
@@ -4310,7 +5824,34 @@
     "errorTags": [
       "查找失败ASL分母误用表长而非mod值p"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "先放元素：14%7=0→存[0]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "21%7=0冲突→存[1]"
+        },
+        {
+          "title": "关键计算",
+          "detail": "1%7=1冲突→存[2]"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "8%7=1冲突→存[3]"
+        },
+        {
+          "title": "得出结论",
+          "detail": "2%7=2冲突→存[4]"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m092",
@@ -4357,7 +5898,26 @@
     "errorTags": [
       "开放定址物理删除截断探测链"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "开放定址法查找时遇到「空单元」即停止并判定失败"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若将探测路径中间的元素物理清空，位于其后的冲突元素将无法被探测到"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此必须做逻辑删除标记：查找时跳过墓碑继续探测，插入时可复用墓碑槽位"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m093",
@@ -4404,7 +5964,22 @@
     "errorTags": [
       "同义词冲突与非同义词堆积混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "线性探测法中，原本散列地址不同的非同义词（如 H(k1)=1 和 H(k2)=2）在探测时可能汇聚到同一片连续占用区，形成雪球效应，称为堆积（聚集）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "平方探测法或再散列法可有效缓解堆积"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m094",
@@ -4451,7 +6026,22 @@
     "errorTags": [
       "平方探测表长4k+3素数条件"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "数论与 408 教材标准结论：使用平方探测法（±i^2）时，当表长 m 是可表示为 4k + 3（如 7, 11, 19, 23）的素数时，能够保证探测到表中的全部位置"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若 m 为任意素数则至少能探测一半位置"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m095",
@@ -4498,7 +6088,18 @@
     "errorTags": [
       "拉链法失败ASL与装填因子关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "拉链法中，平均每条同义词链表的长度为装填因子 α = n / m，查找失败时（若只计关键字比较次数）平均需遍历整条链表，ASL_unsucc ≈ α（若计空指针比较则约为 α + 1），显然直接取决于装填因子 α！A、B、C 均为拉链法的正确特性"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m096",
@@ -4545,7 +6146,18 @@
     "errorTags": [
       "散列ASL依赖装填因子而非单纯表长"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "散列查找的 ASL 是装填因子 α = n/m 的函数（而非单纯是 n 或 m 的函数），同时受散列函数均匀性与冲突解决策略（线性探测、平方探测、拉链法等）影响"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m097",
@@ -4593,7 +6205,34 @@
     "errorTags": [
       "拉链法各链成功比较次数求和"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "各关键字余数：7, 14, 21 模 7 均得 0（链长 3，查找比较次数 1, 2, 3，和为 6）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "8, 15 模 7 均得 1（链长 2，比较次数 1, 2，和为 3）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "2 模 7 得 2（链长 1，比较 1 次）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "10 模 7 得 3（链长 1，比较 1 次）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "总比较次数 = 6 + 3 + 1 + 1 = 11，共 7 个元素，故 ASL_succ = 11/7"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m098",
@@ -4640,7 +6279,22 @@
     "errorTags": [
       "双散列法步长与表长互质"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若 gcd(H_2(key), m) = 1（互质），则 i = 0, 1, ..., m-1 时 (H_1 + i·H_2) % m 恰好构成模 m 的完全剩余系，保证遍历表中全部 m 个槽位而不提前循环"
+        },
+        {
+          "title": "核心推演",
+          "detail": "通常取 m 为素数且 H_2(key) = m - (key % m) 或 p - (key % p)（p < m）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m099",
@@ -4687,7 +6341,22 @@
     "errorTags": [
       "直接插入排序最好时间复杂度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "直接插入排序当序列已正序时，每个元素只需与前一个元素比较 1 次即停，共比较 n - 1 次、移动 0 次，时间复杂度 O(n)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "逆序时比较和移动次数均达 n(n-1)/2，为 O(n^2)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m100",
@@ -4734,7 +6403,22 @@
     "errorTags": [
       "误以为折半插入总复杂度为O(nlogn)"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "bsearch",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "折半插入排序通过二分查找确定插入位置，将总比较次数降为 O(n log n)（且与初始排列无关）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但找到位置后仍需顺序后移元素腾出空位，最坏/平均移动次数仍为 O(n^2)，故总时间复杂度仍为 O(n^2)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m101",
@@ -4781,7 +6465,30 @@
     "errorTags": [
       "希尔排序稳定性误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "希尔排序按步长 d 分组插入，相同关键字可能落入不同子表而颠倒相对次序，因此不稳定"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因需按步长跳跃定位，只适合顺序存储"
+        },
+        {
+          "title": "关键计算",
+          "detail": "增量序列必须递减且以 1 结尾才能保证最终全局有序"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "前几趟排序不保证任何元素到达最终位置"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m102",
@@ -4828,7 +6535,34 @@
     "errorTags": [
       "希尔排序分组下标错位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "d = 4 时分 4 个子表：(0,4)={49,76}→{49,76}"
+        },
+        {
+          "title": "核心推演",
+          "detail": "(1,5)={38,13}→{13,38}"
+        },
+        {
+          "title": "关键计算",
+          "detail": "(2,6)={65,27}→{27,65}"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "(3,7)={97,49*}→{49*,97}"
+        },
+        {
+          "title": "得出结论",
+          "detail": "拼回原下标位置得：49, 13, 27, 49*, 76, 38, 65, 97"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m103",
@@ -4875,7 +6609,26 @@
     "errorTags": [
       "插入排序移动次数与逆序对数关系"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "直接插入排序每将有序区中的一个元素向右挪动一位，恰好消除当前待插元素与该元素构成的 1 个逆序对"
+        },
+        {
+          "title": "核心推演",
+          "detail": "全过程结束时所有逆序对消除为 0，故元素向右后移的总次数严格等于原序列的逆序对数 I"
+        },
+        {
+          "title": "关键计算",
+          "detail": "这也是直接插入排序复杂度为 O(n + I) 的根源"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m104",
@@ -4923,7 +6676,22 @@
     "errorTags": [
       "基本有序时直接插入优于折半插入"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "bsearch",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "已完全有序时，直接插入排序每次仅比 1 次即停，共比较 n - 1 次，为 O(n)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而折半插入排序每次都要走完整个二分判定路径才能确定插在末尾，共比较 O(n log n) 次！所以序列基本有序时直接插入反而比折半插入快"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m105",
@@ -4970,7 +6738,22 @@
     "errorTags": [
       "直接插入排序趟数定义"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "直接插入排序第 k 趟将第 k+1 个元素插入前 k 个已排好的有序子序列中，其余后续元素完全不动"
+        },
+        {
+          "title": "核心推演",
+          "detail": "经过 3 趟后，前 4 个元素 {28, 16, 32, 12} 内部有序变为 {12, 16, 28, 32}，后 4 个元素 {60, 2, 5, 72} 保持原样"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m106",
@@ -5017,7 +6800,22 @@
     "errorTags": [
       "链表适配的排序算法"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "堆排序、希尔排序、折半插入排序均高度依赖数组的 O(1) 随机访问下标"
+        },
+        {
+          "title": "核心推演",
+          "detail": "二路归并排序仅需快慢指针找中点并顺次合并有序链表，在单链表上天然支持 O(n log n) 时间、稳定且只需 O(1) 辅助链表空间（自底向上迭代归并）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m107",
@@ -5064,7 +6862,34 @@
     "errorTags": [
       "每趟是否归位一个元素"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "冒泡排序每趟将最大（或最小）元素沉底归位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "简单选择排序每趟选出最小元素归位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "快速排序每趟 Partition 将枢轴 pivot 放到最终位置"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "堆排序每趟将堆顶极值换到末尾归位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "唯独直接插入排序、折半插入排序、希尔排序、归并排序在结束前不能保证某个元素处于最终位置"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m108",
@@ -5111,7 +6936,22 @@
     "errorTags": [
       "带标志冒泡最好比较次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "第一趟相邻两两比较共 n - 1 次，全程未发生任何交换，标志位 flag 保持 false，一趟结束即提前终止算法"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故比较 n - 1 次、交换 0 次，最好时间复杂度 O(n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m109",
@@ -5158,7 +6998,18 @@
     "errorTags": [
       "快排最坏情形是有序序列"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "固定取首元素为枢轴时，若输入已经有序（正序或逆序），每次划分都会得到长度为 0 和 n - 1 的极端不平衡子区间，递归树退化为深度 n 的单链，比较次数达 n(n-1)/2 = O(n^2)，栈空间也达 O(n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m110",
@@ -5205,7 +7056,26 @@
     "errorTags": [
       "快排空间复杂度误以为O(1)"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "快速排序虽然是原地划分，但递归调用需要使用系统栈保存区间边界"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最好/平均情况下递归树平衡，栈深 O(log n)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最坏情况下每次划分极度倾斜，栈深达 O(n)（若总是先递归较短区间、对较长区间做尾递归优化，可将最坏栈深压至 O(log n)）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m111",
@@ -5252,7 +7122,34 @@
     "errorTags": [
       "快排多趟枢轴归位判定"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "快速排序中，每趟划分确定至少 1 个枢轴到达其最终升序位置（左侧全小于它、右侧全大于它），2 趟结束后至少应有 2 个元素到达最终位置（若第 1 趟枢轴不在两端，则第 2 趟至少共 3 个元素归位）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "检查各选项处于最终位置的元素：A 中仅 4 归位（1 个）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "C 中仅 4 归位（1 个）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "D 中 0 个元素归位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "B 中 1, 5, 6, 7 均在最终位置，可由「第 1 趟选 5 归位得 {1,4,2,3} 与 {6,7}，第 2 趟左子表选 1 归位、右子表选 6 归位」合法生成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m112",
@@ -5299,7 +7196,34 @@
     "errorTags": [
       "快排双向填坑法步骤错位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "追踪双向填坑：pivot=45，low=0, high=6"
+        },
+        {
+          "title": "核心推演",
+          "detail": "① high 从 6 左移：50>45，到 index=5(33<45)，填 A[0]=33，序列 {33,28,60,15,72,_,50}"
+        },
+        {
+          "title": "关键计算",
+          "detail": "② low 从 0 右移：33,28<45，到 index=2(60>45)，填 A[5]=60，序列 {33,28,_,15,72,60,50}"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③ high 从 5 左移：72>45，到 index=3(15<45)，填 A[2]=15，序列 {33,28,15,_,72,60,50}"
+        },
+        {
+          "title": "得出结论",
+          "detail": "④ low 从 2 右移至 index=3 与 high 相遇，填 A[3]=45"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m113",
@@ -5346,7 +7270,22 @@
     "errorTags": [
       "三数取中不能消除理论最坏O(n^2)"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "三数取中法能有效避免在有序、逆序或近似有序序列中每次选到极值作为枢轴，大幅提升实际划分均衡度"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但它不能彻底消除最坏 O(n^2) 情况（理论上仍可构造对抗序列），也不能改变快排的不稳定性"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m114",
@@ -5394,7 +7333,22 @@
     "errorTags": [
       "QuickSelect平均复杂度O(n)"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每次 Partition 确定枢轴位置 p 后，只需根据 k 与 p 的大小关系递归进入单侧子区间（另一侧直接舍弃）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "平均每次规模减半，总工作量 n + n/2 + n/4 + ... = 2n = O(n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m115",
@@ -5441,7 +7395,34 @@
     "errorTags": [
       "冒泡排序逆向移动每趟只移一位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "经典「乌龟与兔子」现象！向右冒泡时，最大元素每趟能一路右移到位，但位于最右侧的最小元素 1 每趟只能向左移动 1 格！经过第 1 趟→{2,3,4,5,1,6}"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 2 趟→{2,3,4,1,5,6}"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 3 趟→{2,3,1,4,5,6}"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "第 4 趟→{2,1,3,4,5,6}"
+        },
+        {
+          "title": "得出结论",
+          "detail": "第 5 趟→{1,2,3,4,5,6}（此时剩余未确定区仅 1 个元素，循环结束，共 5 = n - 1 趟）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m116",
@@ -5488,7 +7469,18 @@
     "errorTags": [
       "全相等数组快排退化O(n^2)"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若跳过所有等于 pivot 的元素，指针会一路扫到数组尽头，每次划分出 0 和 n - 1 的极端不平衡区间，导致时间复杂度退化为 O(n^2)！而采用三路快排（Dutch National Flag）或遇相等元素停下交换的 Hoare 划分，则可保持 O(n) 或 O(n log n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m117",
@@ -5535,7 +7527,18 @@
     "errorTags": [
       "冒泡交换次数等于逆序对数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每次交换相邻的逆序元素 A[j] > A[j+1]，恰好使整个数组的逆序对总数严格减少 1，排序完成时逆序对数为 0，因此总交换次数精确等于原数组的逆序对总数"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m118",
@@ -5582,7 +7585,22 @@
     "errorTags": [
       "快排不稳定反例"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "对 {5, 5*, 3} 以首元素 5 为枢轴：high 从右找到 3 < 5，将 3 移至下标 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "low 从左扫过 5*（不大于 5）遇 high 在下标 2 停下，将 5 填入下标 2，得到 {3, 5*, 5}！原本在前的 5 跑到了 5* 的后面，直接破坏稳定性"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m119",
@@ -5629,7 +7647,26 @@
     "errorTags": [
       "简单选择排序不稳定反例"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "简单选择排序因远距离交换（如 {2, 2*, 1} 第一趟把 1 和第一个 2 交换得 {1, 2*, 2}）而不稳定"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每趟必扫完剩余无序区找最值，比较次数恒为 n(n-1)/2，与初始状态完全无关"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每趟最多交换 1 次，移动次数最多 3(n-1) = O(n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m120",
@@ -5677,7 +7714,22 @@
     "errorTags": [
       "自底向上建堆误记为O(nlogn)"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "自底向上建堆时，绝大多数结点位于树的底层，向下筛选高度很小，精确求和 Σ (n/2^{h+1})·2h ≤ 2n，故建堆时间复杂度为线性 O(n)（关键字比较次数不超过 4n，实际上不超过 2n）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "注意：若是逐个插入空堆（自顶向下建堆），最坏为 O(n log n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m121",
@@ -5724,7 +7776,18 @@
     "errorTags": [
       "小根堆最大值位置误选A[n]"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "小根堆中任意非叶结点的值都小于其子结点的值，因此全局最大值不可能有任何子结点，必位于某个叶子结点中（即下标 floor(n/2)+1 .. n 之间），但不一定是最后一个位置 A[n]"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m122",
@@ -5771,7 +7834,22 @@
     "errorTags": [
       "堆插入上浮与删除下沉方向"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "堆的插入：新元素挂在完全二叉树末尾（A[n+1]），与父结点比较并逐层上浮（SiftUp），最坏比较 floor(log_2 n) 次，O(log n)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "堆的删除：将堆尾元素填补到堆顶（A[1]），然后与左右孩子中较大者比较并逐层下沉（SiftDown），最坏 O(log n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m123",
@@ -5818,7 +7896,34 @@
     "errorTags": [
       "建堆下沉未继续到底"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "数组下标 1..6：{15, 28, 10, 40, 32, 25}，最后一个非叶结点下标 floor(6/2) = 3"
+        },
+        {
+          "title": "核心推演",
+          "detail": "① 调 i=3(10)：左孩 A[6]=25 > 10，交换得 {15, 28, 25, 40, 32, 10}"
+        },
+        {
+          "title": "关键计算",
+          "detail": "② 调 i=2(28)：子孩 A[4]=40, A[5]=32，最大 40 > 28，交换得 {15, 40, 25, 28, 32, 10}"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③ 调 i=1(15)：子孩 A[2]=40, A[3]=25，15 与 40 换得 {40, 15, 25, 28, 32, 10}"
+        },
+        {
+          "title": "得出结论",
+          "detail": "继续下沉 15，子孩 A[4]=28, A[5]=32，最大 32 > 15，交换得 {40, 32, 25, 28, 15, 10}"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m124",
@@ -5865,7 +7970,26 @@
     "errorTags": [
       "Top-K最大用小根堆还是大根堆混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "求最大的 k 个数，应维护一个大小为 k 的「小根堆」（堆顶是当前前 k 大中的门槛/最小值）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "扫描剩余 n - k 个元素：若新元素大于堆顶，则替换堆顶并下沉调整 O(log k)，否则直接丢弃"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总时间 O(k + (n-k)log k) = O(n log k)，空间仅 O(k)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m125",
@@ -5912,7 +8036,34 @@
     "errorTags": [
       "堆插入上浮比较次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "新元素 6 放在下标 8，父结点路径为 8 → 4(21) → 2(15) → 1(8)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "上浮比较过程：① 6 < 21 交换（1 次）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "② 6 < 15 交换（2 次）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③ 6 < 8 交换到达堆顶（3 次）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "共比较 3 次"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m126",
@@ -5959,7 +8110,32 @@
     "errorTags": [
       "堆排序最好最坏时空复杂度"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 堆排序的时间复杂度对初始有序性的不敏感性",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "堆排序建堆 O(n)，之后 n - 1 次取堆顶并下沉各耗时 O(log n)，最好、最坏、平均时间复杂度均为 O(n log n)，且整个过程原地调整（迭代 SiftDown），辅助空间为 O(1)",
+          "line": 0,
+          "vars": {
+            "step": "1/1",
+            "line": 1
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m127",
@@ -6006,7 +8182,30 @@
     "errorTags": [
       "堆判定漏查非叶结点左右孩子"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "检验每个非叶结点 i ∈ {1, 2, 3} 是否满足 A[i] ≥ A[2i] 且 A[i] ≥ A[2i+1]：A 中 A[3]=80 < A[6]=85 违例"
+        },
+        {
+          "title": "核心推演",
+          "detail": "C 中 A[2]=80 < A[4]=85 违例"
+        },
+        {
+          "title": "关键计算",
+          "detail": "D 中 A[2]=70 < A[5]=75 违例"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "B 中 90≥{85,70}, 85≥{60,75}, 70≥{50,65} 全部满足！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m128",
@@ -6053,7 +8252,26 @@
     "errorTags": [
       "堆下沉漏算左右孩子间的比较次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "堆大小为 9，树高为 4（下标 1 → 2/3 → 4/5/6/7 → 8/9）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "下沉最多走 3 条边（1→2→4→8 或 9）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "在下标 1、2、4 处每个结点都恰好有 2 个孩子！每次下沉先比较左右孩子大小（1 次），再将较大孩子与当前下沉元素比较（1 次），每层 2 次比较，共 3 × 2 = 6 次比较！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m129",
@@ -6101,7 +8319,52 @@
     "errorTags": [
       "归并排序趟数向上取整"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 二路归并排序的归并趟数、时间与空间复杂度",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每趟归并将有序段长度翻倍（1→2→4→...），共需 ceil(log_2 n) 趟",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每趟遍历全部 n 个元素耗时 O(n)，总时间恒为 O(n log n)",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "数组归并需要一个与原数组等长的临时数组，辅助空间为 O(n)",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m130",
@@ -6148,7 +8411,22 @@
     "errorTags": [
       "两有序表归并最值比较次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "最少比较次数：短表的所有元素都小于长表的第一个元素，短表比完即停，共比较 min(m, n) 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "最多比较次数：两表元素交替大小排列，每次比较输出 1 个元素，直到最后只剩 1 个元素无需比较，共比较 m + n - 1 次"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m131",
@@ -6196,7 +8474,22 @@
     "errorTags": [
       "比较排序下界判定树推导"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "n 个不同元素共有 n! 种排列，对应比较判定树至少有 n! 个叶子结点"
+        },
+        {
+          "title": "核心推演",
+          "detail": "高度为 h 的二叉树最多有 2^h 个叶子，故 2^h ≥ n! ⇒ 最坏比较次数 h ≥ ceil(log_2(n!)) = Ω(n log n)（由斯特林公式）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m132",
@@ -6244,7 +8537,52 @@
     "errorTags": [
       "基数排序时空复杂度公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 基数排序（LSD）的分配收集趟数与时空复杂度",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "LSD 链式基数排序共进行 d 趟「分配 + 收集」：每趟分配扫描 n 个结点 O(n)，收集串联 r 个桶队列 O(r)，总时间 O(d(n + r))",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "链式实现只需 r 个队头和 r 个队尾指针，辅助空间 O(r)",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "且每趟按队列先进先出收集，天然稳定，不需要关键字间的比较",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m133",
@@ -6291,7 +8629,18 @@
     "errorTags": [
       "非比较排序识别"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "基数排序（以及计数排序、桶排序）属于非比较类排序，不进行关键字两两比较，因此可以突破 Ω(n log n) 的比较排序下界"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m134",
@@ -6338,7 +8687,22 @@
     "errorTags": [
       "排序稳定性口诀混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "牢记 408 稳定性口诀「快些选一堆朋友来玩吧」：不稳定的 4 个算法是快速排序、希尔排序、简单选择排序、堆排序"
+        },
+        {
+          "title": "核心推演",
+          "detail": "其余（直接插入、折半插入、冒泡、归并、基数）均为稳定排序"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m135",
@@ -6385,7 +8749,26 @@
     "errorTags": [
       "比较次数与初始序列无关的算法"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "简单选择排序每趟必扫剩余全部元素，比较次数恒为 n(n-1)/2"
+        },
+        {
+          "title": "核心推演",
+          "detail": "折半插入排序对第 i 个元素总是在长度为 i-1 的有序区做完整二分定位，比较次数只与 n 有关而与初始序列无关（注意：基数排序比较次数恒为 0 也无关）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "直接插入、冒泡、快排、归并（归并时最少 min(m,n) 最多 m+n-1）的比较次数都受初始排列影响"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m136",
@@ -6433,7 +8816,26 @@
     "errorTags": [
       "最坏O(nlogn)与稳定性同时满足"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "快排最坏 O(n^2) 且不稳定"
+        },
+        {
+          "title": "核心推演",
+          "detail": "堆排序最坏 O(n log n) 但不稳定"
+        },
+        {
+          "title": "关键计算",
+          "detail": "二路归并排序最坏时间复杂度严格为 O(n log n) 且稳定（归并时遇相等元素优先取左段元素即可）"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m137",
@@ -6481,7 +8883,18 @@
     "errorTags": [
       "基本有序序列首选直接插入"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "基本有序时逆序对数 I = O(kn) = O(n)，直接插入排序耗时 O(n + I) = O(n)，达到线性时间！简单选择仍为 O(n^2)，固定首元素快排退化近 O(n^2)，堆排序仍为 O(n log n)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m138",
@@ -6528,7 +8941,18 @@
     "errorTags": [
       "归并求逆序对累加项错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由于左段 A[i..mid] 已递增有序，当 A[i] > A[j] 时，左段中从 A[i] 到 A[mid] 的全部 (mid - i + 1) 个元素都严格大于 A[j]，它们各自与 A[j] 构成一个逆序对，故累加 mid - i + 1，可在 O(n log n) 内求出全数组逆序对总数"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m139",
@@ -6576,7 +9000,30 @@
     "errorTags": [
       "外部排序归并趟数公式"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "对 r 个初始归并段进行 k 路平衡归并，所需归并趟数 S = ceil(log_k r)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当 r = 16 时，k = 2 需 ceil(log_2 16) = 4 趟"
+        },
+        {
+          "title": "关键计算",
+          "detail": "k = 4 需 ceil(log_4 16) = 2 趟"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "增大归并路数 k 可有效减少归并趟数从而大幅减少磁盘 I/O 次数"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m140",
@@ -6624,7 +9071,18 @@
     "errorTags": [
       "败者树单次选择比较次数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "k 路归并对应的败者树是一棵含 k 个叶子的完全二叉树（高度 ceil(log_2 k) + 1），每输出一个最小元素并补入新元素后，只需沿叶到根的路径与各父结点记录的「败者」比较一次，比较次数恒为 ceil(log_2 k)，使每趟内部比较总次数降为 O(n log_2 k)，从而整个归并过程总内部比较次数 S·n·log_2 k = log_k r · n · log_2 k = n log_2 r，几乎与 k 无关！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m141",
@@ -6671,7 +9129,22 @@
     "errorTags": [
       "归并路数k增大受限于内存缓冲区大小"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "k 路归并需在内存中同时划分 k 个输入缓冲区和 1 个（或 2 个）输出缓冲区"
+        },
+        {
+          "title": "核心推演",
+          "detail": "内存总量固定时，k 越大每个输入缓冲区就越小，每次从磁盘读入的块数减少，磁盘寻道与旋转等待次数反而激增，抵消了归并趟数减少的收益"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m142",
@@ -6718,7 +9191,22 @@
     "errorTags": [
       "置换选择排序平均段长2w"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "置换-选择排序通过小根堆（或败者树）不断输出 ≥ 上一个输出值 minimax 的最小元素，把小于 minimax 的新读入元素暂存为下一归并段"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对随机数据，生成的初始归并段不等长，且数学期望平均长度约为内存工作区容量的 2 倍（2w），从而将初始归并段数量减半"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m143",
@@ -6765,7 +9253,34 @@
     "errorTags": [
       "置换选择排序minimax比较追踪"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "初始装入 WA={51, 49, 39}：① 选最小 39 输出（minimax=39），读入 46（46≥39，属本段），WA={51,49,46}"
+        },
+        {
+          "title": "核心推演",
+          "detail": "② 选本段最小 46 输出（minimax=46），读入 38（38<46，标为下段），WA={51,49,[38]}"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③ 选本段最小 49 输出（minimax=49），读入 29（29<49，标为下段），WA={51,[38],[29]}"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④ 选本段最小 51 输出（minimax=51），读入 14（14<51，标为下段），WA={[38],[29],[14]}"
+        },
+        {
+          "title": "得出结论",
+          "detail": "此时 WA 中已无本段可用元素，第 1 段结束！故第 1 个归并段为 {39, 46, 49, 51}"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m144",
@@ -6813,7 +9328,26 @@
     "errorTags": [
       "最佳归并树虚段数误取余数本身"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "严格 k 叉树的叶结点数 N 必须满足 (N - 1) % (k - 1) == 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "本题 n_0 = 8, k = 4，(8 - 1) % (4 - 1) = 7 % 3 = 1 ≠ 0，需要补充的虚段数 u = (k - 1) - 1 = 3 - 1 = 2（补后共 10 个叶结点，(10-1)%3=0，合并 3 次：4→1, 4→1, 4→1）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "切忌直接把余数 1 当成虚段数！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m145",
@@ -6861,7 +9395,22 @@
     "errorTags": [
       "最佳归并树读写次数漏乘2"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按哈夫曼树贪心原则，权值最小（为 0）的虚段应最先被选出合并，因此位于离根最远的最底层，把靠近根的短路径留给大归并段以最小化 WPL"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每个归并段在参与的每一趟归并中都需要读入一次并写出一次（共 2 次 I/O），故归并阶段总磁盘块读写次数 = 2 × WPL"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-m146",
@@ -6909,7 +9458,34 @@
     "errorTags": [
       "最佳归并树漏补虚段导致WPL偏大"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "n_0 = 4, k = 3：(4 - 1) % (3 - 1) = 3 % 2 = 1 ≠ 0，需补 (3 - 1) - 1 = 1 个虚段（权值 0），叶子集合变为 {0, 2, 3, 6, 9}"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 1 次选最小 3 个 {0, 2, 3} 合并得 5"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 2 次合并 {5, 6, 9} 得 20"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "WPL = 5 + 20 = 25（即 (0+2+3)×2 + (6+9)×1 = 25）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "每次归并一读一写，总磁盘块读写次数 = 2 × 25 = 50 次"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c01",
@@ -6974,7 +9550,69 @@
       "未检查全图连通只判无环",
       "无向边重复计数忘记乘2"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 思想：无向图是树 ⇔ 连通且边数为 V-1。从顶点 0 做一次 DFS 统计访问顶点数 vNum 与边端点计数 eNum。",
+        "(2) 代码实现 DFS + isTree 判断 vNum == V && eNum == 2*(V-1)。",
+        "(3) 时间复杂度 O(V^2)，空间复杂度 O(V)。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）设计思想：一个含 V 个顶点的无向图是树的充要条件是「连通且恰有 V - 1 条边」",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只需从顶点 0 出发执行一次深度优先搜索（DFS），记录访问到的顶点数 vNum 和扫描到的邻接边端点出现次数 eNum（每条无向边被两个端点各统计一次）",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "遍历结束后，若 vNum == G.numVertices（说明全图连通）且 eNum == 2 * (G.numVertices - 1)（说明恰有 V - 1 条边，无环），则 G 为树，否则不是",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）核心代码：",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "void DFS(MGraph G, int u, int visited[], int *vNum, int *eNum) {",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c02",
@@ -7033,7 +9671,34 @@
       "有等权边误判MST必不唯一",
       "Prim选边顺序错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）Prim 算法（起点 A）："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- U={A}：最小边 (A,C)=1 → U={A,C}"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- U={A,C}：候选边 (A,B)=6,(A,D)=5,(C,B)=5,(C,D)=5,(C,E)=6,(C,F)=4 → 选 (C,F)=4，U={A,C,F}"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- U={A,C,F}：更新到 D 最小为 (F,D)=2 → 选 (F,D)=2，U={A,C,F,D}"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- U={A,C,F,D}：到 B 最小 (C,B)=5，到 E 最小 (C,E)=6 → 选 (C,B)=5，U={A,C,F,D,B}"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c03",
@@ -7090,7 +9755,34 @@
       "Dijkstra松弛漏改path数组",
       "负权回路识别"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）初始化（S={v0}）：dist=[0, 2, 5, ∞, ∞, ∞]，path=[-1, 0, 0, -1, -1, -1]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 第 1 轮选 v1（dist[1]=2）：松弛 v2=min(5,2+2)=4(path=1), v3=min(∞,2+7)=9(path=1), v4=min(∞,2+1)=3(path=1)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "dist=[0, 2, 4, 9, 3, ∞]"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 第 2 轮选 v4（dist[4]=3）：松弛 v2=min(4,3+2)=4(不变), v5=min(∞,3+6)=9(path=4)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "dist=[0, 2, 4, 9, 3, 9]"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c04",
@@ -7146,7 +9838,34 @@
     "errorTags": [
       "vl计算误把非关键分支算成0余量"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）按拓扑序 v1, v2, v3, v4, v5, v6 算 ve："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- ve(1)=0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- ve(2)=ve(1)+3=3"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- ve(3)=ve(1)+2=2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- ve(4)=max(ve(2)+2, ve(3)+4)=max(5, 6)=6"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c05",
@@ -7202,7 +9921,34 @@
     "errorTags": [
       "Floyd某阶段漏松弛间接路径"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）k = 0（允许经过 0）：检查 D[i][0] + D[0][j]："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- i=1: D[1][0]=8，更新 D[1][3]=min(∞, 8+7)=15"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- i=2: D[2][0]=5，更新 D[2][1]=min(∞, 5+3)=8"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- i=3: D[3][0]=2，更新 D[3][1]=min(∞, 2+3)=5"
+        },
+        {
+          "title": "得出结论",
+          "detail": "故 D^(0) 为：[[0,3,∞,7], [8,0,2,15], [5,8,0,1], [2,5,∞,0]]"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c06",
@@ -7258,7 +10004,69 @@
     "errorTags": [
       "忘记判断count==n漏判含环图"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 思想：Kahn 拓扑排序中每轮队内元素数必须恒为 1，且最终输出 n 个顶点。",
+        "(2) 代码实现入度统计、队列维护与 rear - front > 1 提前返回 0。",
+        "(3) 时间 O(V + E)，空间 O(V)。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）设计思想：有向图存在唯一拓扑序列的充要条件是：该图无环（DAG），且在 Kahn 拓扑排序的每一步中，当前入度为 0 的可选顶点恰好只有 1 个（一旦同时出现 ≥ 2 个入度为 0 的顶点，它们先后顺序可互换，拓扑序必不唯一）",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）核心代码：",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "int hasUniqueTopoSort(ALGraph G) {",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "int n = G.vexnum;",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "int indegree[MAXV] = {0};",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c07",
@@ -7314,7 +10122,69 @@
     "errorTags": [
       "误用DFS求无权最短距离"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) BFS 首次到达即最短路，记录 dist[] 并在 dist[u]==k 时输出且停止扩展。",
+        "(2) 队列 BFS 代码。",
+        "(3) 时间 O(V + E)，空间 O(V)。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）设计思想：无权图中 BFS 严格按边数由近及远逐层访问，顶点 u 首次被访问时的层数即为 v0 到 u 的最短路径长度（而 DFS 可能沿绕远路径先到达 u）",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此用队列做 BFS，维护 dist[] 数组（初始化为 -1，dist[v0] = 0）",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "当出队顶点 u 满足 dist[u] == k 时输出 u",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "且由于只需要第 k 层顶点，对 dist[u] == k 的顶点不再将其未访问邻居入队，提前剪枝",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）核心代码：",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c08",
@@ -7372,7 +10242,34 @@
     "errorTags": [
       "A^2对角线元素含义不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）应选十字链表"
+        },
+        {
+          "title": "核心推演",
+          "detail": "该图为稀疏有向图，邻接矩阵需 10^8 个存储单元空间浪费极大"
+        },
+        {
+          "title": "关键计算",
+          "detail": "普通邻接表虽仅占 O(n + e) 空间，但每次查询顶点入度需遍历全表 O(n + e)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "十字链表空间复杂度同为 O(n + e)，每个顶点同时挂载 firstin 和 firstout 链表，求入度和出度分别仅耗时 O(inDeg) 和 O(outDeg)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）无向图普通邻接表中，边 (u, v) 存储了两个边结点，删除时需分别遍历 u 的边表删 v、遍历 v 的边表删 u"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c09",
@@ -7429,7 +10326,34 @@
       "LL与RL旋转判断失误",
       "AVL删除链式回溯机制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）前 5 个关键字："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 插 16, 3：16(左 3)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 插 7：为 3 的右孩子，16 处 bf=+2，属 LR 型！对 3 左旋再对 16 右旋 → 根 7（左 3，右 16），先序：7, 3, 16"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 插 11：为 16 左孩子，平衡"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 插 9：为 11 左孩子，16 处 bf=+2（11 bf=+1），属 LL 型！对 16 右单旋后：7 的右子树变为 11（左 9，右 16），整体先序：7, 3, 11, 9, 16"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c10",
@@ -7486,7 +10410,34 @@
       "B树根结点最少允许1个关键字遗忘",
       "不够借误强行借兄弟"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）m = 5：非根结点子树数 ∈ [ceil(5/2), 5] = [3, 5]，关键字数 ∈ [2, 4]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）插入过程："
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 插 10, 20, 30, 40 → 根 [10, 20, 30, 40]"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 插 50 → [10, 20, 30, 40, 50] 上溢，第 3 个关键字 30 上移：根 [30]，两子 [10, 20] 与 [40, 50]"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 插 60, 70 → 右子变为 [40, 50, 60, 70]"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c11",
@@ -7542,7 +10493,34 @@
     "errorTags": [
       "线性探测失败ASL分母误用16而非13"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）先算各关键字 H(key) = key % 13："
+        },
+        {
+          "title": "核心推演",
+          "detail": "19%13=6, 14%13=1, 23%13=10, 1%13=1, 68%13=3, 20%13=7, 84%13=6, 27%13=1, 55%13=3, 11%13=11, 10%13=10, 79%13=1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "线性探测（表长 16，下标 0..15）依次插入并记录探测次数："
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 19→[6] (1次)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 14→[1] (1次)"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c12",
@@ -7600,7 +10578,69 @@
       "BST判定只比较左右孩子忽略整个子树最值",
       "重复调用getHeight导致O(n^2)"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 后序递归同步回传高度与子树最值，避免重复求高。",
+        "(2) checkAVL 代码同时验证 lmax < data < rmin 与 |hl - hr| <= 1。",
+        "(3) 时间 O(n)，空间 O(h)（最坏 O(n)）。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）设计思想：若对每个结点单独求高度会退化为 O(n^2)",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "采用「后序自底向上」单次递归：每个结点向上返回 4 项信息——该子树是否合法 AVL、子树高度 h、子树最小值 minV 与最大值 maxV",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "对非空结点 T：先递归检查左右子树，若均合法且满足（左空或 lMax < T->data）且（右空或 T->data < rMin）且 |hl - hr| <= 1，则 T 合法，更新高度 1 + max(hl, hr) 与最值并返回",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "否则立即返回不合法",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）核心代码：",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c13",
@@ -7656,7 +10696,34 @@
     "errorTags": [
       "折半失败结点深度与比较次数混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）按 mid = floor((low+high)/2) 构造："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- [1..10]→mid=5(37) 为第 1 层根"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 左 [1..4]→mid=2(13)，右 [6..10]→mid=8(75)，为第 2 层"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- [1..1]→5，[3..4]→mid=3(19)，[6..7]→mid=6(56)，[9..10]→mid=9(80)，为第 3 层"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 19 的右子 [4..4]→21，56 的右子 [7..7]→64，80 的右子 [10..10]→88，为第 4 层"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c14",
@@ -7712,7 +10779,34 @@
     "errorTags": [
       "红叔变色忘记把根改回黑色"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）逐步追踪："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 插 10：根染黑 → 10(B)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 插 20：10 右孩染红，无冲突 → 10(B)-R:20(R)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 插 30：20 右孩染红，双红冲突，叔 NIL 为黑（RR 黑叔型）→ 对 10 左旋并互换原爷父颜色 → 根 20(B)，左 10(R)，右 30(R)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 插 15：10 右孩染红，双红冲突，叔 30 为红（红叔型）→ 父 10、叔 30 变黑，爷 20 变红"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c15",
@@ -7769,7 +10863,69 @@
       "进右子树忘记把k减去L+1",
       "未判lchild空指针直接取count"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 比较 k 与左子树结点数 L+1，决定返回、向左或向右查第 k-L-1 小。",
+        "(2) 迭代/递归 C 代码。",
+        "(3) 时间 O(h)（平衡时 O(log n)），迭代空间 O(1)，优于中序 O(k)。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）设计思想：对当前结点 T，记其左子树结点数 L = (T->lchild ? T->lchild->count : 0)",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "由于 BST 左子树所有结点均小于 T，因此 T 是当前子树中第 L + 1 小的结点：",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 若 k == L + 1，直接返回 T",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 若 k <= L，第 k 小必在左子树，令 T = T->lchild 继续找第 k 小",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 若 k > L + 1，第 k 小必在右子树，令 k = k - L - 1，T = T->rchild 继续查找",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c16",
@@ -7826,7 +10982,34 @@
     "errorTags": [
       "B+树非叶结点大小误算入记录指针"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）B+ 树非叶结点中，k 个子树对应 k 个 (Key, Pointer) 对（每对 8 + 6 = 14 B），最大阶数 m = floor(4096 / 14) = 292"
+        },
+        {
+          "title": "核心推演",
+          "detail": "10^6 条记录按每叶块 100 条需 10^4 个叶块"
+        },
+        {
+          "title": "关键计算",
+          "detail": "1 层根最多指向 292 个块，2 层索引最多指向 292^2 = 85264 个叶块 > 10^4，因此加上叶层总共只需 3 层（最多 3 次磁盘 I/O，若根常驻内存则仅 2 次 I/O）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）B 树非叶结点含 m' - 1 个 Key、m' - 1 个 RecordPtr 和 m' 个分支 Pointer，满足 (m' - 1)(8 + 6) + 6m' ≤ 4096 ⇒ 20m' - 14 ≤ 4096 ⇒ m' ≤ 205.5，故 m' = 205"
+        },
+        {
+          "title": "得出结论",
+          "detail": "B+ 树非叶结点不存记录指针，单页扇出更大（292 vs 205），同等数据量下树更矮胖，磁盘 I/O 次数更少"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c17",
@@ -7882,7 +11065,69 @@
     "errorTags": [
       "遇2交换后误执行mid++跳过未检元素"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 维护 low/mid/high 三指针不变量。",
+        "(2) while(mid<=high) 分别处理 0/1/2 三分支（遇 2 换 high 且 mid 不动）。",
+        "(3) 时间 O(n)，空间 O(1)；三路快排跳过相等区防止退化。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）设计思想：维护三个指针 low = 0, mid = 0, high = n - 1，始终保持循环不变量：",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "- A[0..low-1] 全为 0",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- A[low..mid-1] 全为 1",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- A[mid..high] 为尚未检查的区域",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- A[high+1..n-1] 全为 2",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c18",
@@ -7939,7 +11184,34 @@
       "升序排序误建小根堆",
       "下沉调整未将堆大小减1"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）升序排序应建立大根堆（每次把最大元素沉到数组末尾）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "初始 A[1..7] = {46, 79, 56, 38, 40, 84, 25}，最后非叶结点 floor(7/2)=3："
+        },
+        {
+          "title": "关键计算",
+          "detail": "- i=3(56)：子 A[6]=84, A[7]=25，56 与 84 换 → {46, 79, 84, 38, 40, 56, 25}"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- i=2(79)：子 A[4]=38, A[5]=40，79 最大，不动"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- i=1(46)：子 A[2]=79, A[3]=84，46 与 84 换 → {84, 79, 46, 38, 40, 56, 25}"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c19",
@@ -7997,7 +11269,34 @@
       "最佳归并树WPL计算错误",
       "总读写次数忘记乘2"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）置换-选择排序（w = 3）："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 初始 WA={51,49,39} → 输出 39 进 46 → 输出 46 进 [38] → 输出 49 进 [29] → 输出 51 进 [14] → 段 1 结束：{39, 46, 49, 51}（长 4）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 段 2 开始 WA={38,29,14} → 输出 14 进 61 → 输出 29 进 [15] → 输出 38 进 [30] → 输出 61（文件流已空）→ 段 2 结束：{14, 29, 38, 61}（长 4）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 段 3 开始 WA={15,30} → 依次输出 15, 30 → 段 3：{15, 30}（长 2）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）3 路最佳归并树：n0 = 6, k = 3"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c20",
@@ -8054,7 +11353,69 @@
       "A[i]==A[j]时误计为逆序对",
       "未用long long导致大数组溢出"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 分治归并，合并时 A[i]>A[j] 累加 mid-i+1。",
+        "(2) mergeCount + countInversions C 代码。",
+        "(3) 时间 O(n log n)，空间 O(n)。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）设计思想：利用二路归并排序的分治框架，将数组 A[left..right] 分为左右两半递归求逆序对并排序",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在合并左有序段 A[left..mid] 与右有序段 A[mid+1..right] 时：若 A[i] <= A[j]，则 A[i] 不与右段当前元素构成逆序对，直接写入临时数组",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若 A[i] > A[j]，由于左段递增，A[i..mid] 中所有 (mid - i + 1) 个元素均严格大于 A[j]，全部与 A[j] 构成逆序对，故将计数加上 mid - i + 1，并将 A[j] 写入临时数组",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）核心代码：",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "long long mergeCount(int A[], int tmp[], int left, int mid, int right) {",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c21",
@@ -8110,7 +11471,69 @@
     "errorTags": [
       "直接调用全排序O(nlogn)未达最优O(n)"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 用快排 Partition 找出前 floor(n/2) 小元素归入 A1，其余归入 A2。",
+        "(2) 迭代 Partition + 求和作差代码。",
+        "(3) 平均时间 O(n)，最坏 O(n^2)，空间 O(1)。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）设计思想：要使 |n1 - n2| 最小，需取 n1 = floor(n/2), n2 = ceil(n/2)",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "要使 |S1 - S2| 最大，只需把最小的 floor(n/2) 个元素归入 A1，其余最大的 ceil(n/2) 个元素归入 A2",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "利用快速排序的 Partition 划分函数，只需不断缩小区间直至枢轴最终落点 pos == floor(n/2) - 1（此时 A[0..pos] 全为最小的 floor(n/2) 个元素，A[pos+1..n-1] 全为较大的元素），无需对子区间继续排序，直接求和作差即可",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）核心代码：",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "int partition(int A[], int low, int high) {",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c22",
@@ -8166,7 +11589,34 @@
     "errorTags": [
       "基数排序同桶顺序颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）第 1 趟按个位分配到桶 0..9 并按队列先进先出收集："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 桶 0: 720"
+        },
+        {
+          "title": "关键计算",
+          "detail": "桶 5: 355"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "桶 6: 436"
+        },
+        {
+          "title": "得出结论",
+          "detail": "桶 7: 457, 657"
+        }
+      ]
+    }
   },
   {
     "id": "408-ds-b3-c23",
@@ -8232,6 +11682,69 @@
     "errorTags": [
       "稳定与原地O(1)无法在经典比较排序中兼得的认知盲区"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) A: 直接插入排序（基本有序 O(n)，原地 O(1)）。",
+        "(2) B: 二路归并排序（稳定且最坏 O(n log n)）。",
+        "(3) C: 堆排序（最坏 O(n log n) 且原地 O(1)）。",
+        "(4) D: 快排线性扫描 Cache 命中率高、内循环常数小。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）场景 A 选「直接插入排序」：直接插入排序时间复杂度为 O(n + I)（I 为逆序对数），当序列基本有序时接近 O(n) 线性时间，且只需 O(1) 额外空间",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而快排对基本有序序列易退化，堆排与归并仍需 O(n log n)",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）场景 B 选「二路归并排序」：保持同主键记录原有的次键顺序要求排序算法必须「稳定」，同时要求最坏 O(n log n)，只有二路归并排序同时满足这两点（堆排不稳定，快排既不稳定最坏又 O(n^2)）",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（3）场景 C 选「堆排序」：在内部比较排序中，同时满足最坏时间 O(n log n) 与辅助空间 O(1) 的只有堆排序（归并需 O(n) 空间，快排最坏 O(n^2) 且栈深最坏 O(n)）",
+          "line": 2,
+          "vars": {
+            "step": "4/5",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（4）场景 D：快速排序的 Partition 过程沿数组两端连续线性扫描，对 CPU 硬件预取和 Cache 空间局部性极为友好，且比较交换内循环指令极少",
+          "line": 3,
+          "vars": {
+            "step": "5/5",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   }
 ]

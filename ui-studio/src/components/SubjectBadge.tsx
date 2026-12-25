@@ -12,7 +12,7 @@ import type { ReviewStatus, SubjectCode } from '../types/uiBridge';
 
 const SUBJECT_META: Record<SubjectCode, { label: string; Icon: typeof GitBranch }> = {
   DS: { label: '数据结构', Icon: GitBranch },
-  CO: { label: '组成原理', Icon: Cpu },
+  CO: { label: '计算机组成原理', Icon: Cpu },
   OS: { label: '操作系统', Icon: Layers },
   CN: { label: '计算机网络', Icon: Network },
 };

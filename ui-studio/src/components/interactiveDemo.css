@@ -1,0 +1,567 @@
+/* ==========================================================================
+   408 交互式动态推演引擎样式 — 严格对齐 tokens.css 语义变量（兼容明暗主题）
+   ========================================================================== */
+
+.idemo-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-stage);
+  color: var(--ink-primary);
+  font-size: 13px;
+  user-select: none;
+}
+
+.idemo-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.idemo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.idemo-tab {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+
+.idemo-tab:hover {
+  border-color: var(--border-focus);
+  color: var(--ink-primary);
+}
+
+.idemo-tab[data-active='true'] {
+  background: var(--formal-accent);
+  border-color: var(--formal-accent);
+  color: var(--ink-inverse);
+}
+
+.idemo-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.idemo-ctrl input[type='range'] {
+  width: 96px;
+  accent-color: var(--formal-accent);
+  cursor: pointer;
+}
+
+.idemo-ctrl select {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.idemo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.idemo-section + .idemo-section {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.idemo-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.idemo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.idemo-badge[data-tone='primary'] {
+  border-color: var(--subj-ds-border);
+  background: var(--subj-ds-soft);
+  color: var(--subj-ds);
+}
+
+.idemo-badge[data-tone='success'] {
+  border-color: var(--subj-os-border);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.idemo-badge[data-tone='warn'] {
+  border-color: var(--kid-border);
+  background: var(--kid-soft);
+  color: var(--kid-accent);
+}
+
+.idemo-badge[data-tone='danger'] {
+  border-color: var(--boundary-border);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.idemo-scroll-x {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* 通用网格卡片条 */
+.idemo-strip {
+  display: grid;
+  gap: 4px;
+  min-width: 420px;
+}
+
+.idemo-cell {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  padding: 6px 4px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.25;
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+
+.idemo-cell[data-state='target'] {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.idemo-cell[data-state='pc'],
+.idemo-cell[data-state='active'] {
+  border-color: var(--formal-accent);
+  background: var(--formal-soft);
+  color: var(--formal-accent);
+}
+
+.idemo-cell[data-state='warn'] {
+  border-color: var(--kid-accent);
+  background: var(--kid-soft);
+  color: var(--kid-accent);
+}
+
+.idemo-cell[data-state='danger'] {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.idemo-cell-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* 32位指令/地址位段条 */
+.idemo-fmt-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.idemo-fmt-seg {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  border-radius: var(--radius-sm);
+  padding: 5px 6px;
+  text-align: center;
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+
+.idemo-fmt-seg[data-hot='true'] {
+  border-color: var(--formal-accent);
+  background: var(--formal-soft);
+  color: var(--formal-accent);
+  font-weight: 700;
+}
+
+/* 15/16/32位 Bit 拆解组 */
+.idemo-bits-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 420px;
+}
+
+.idemo-nibble-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.idemo-nibble-card[data-hot='true'] {
+  border-color: var(--formal-accent);
+}
+
+.idemo-nibble-bits {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.idemo-bit {
+  width: 22px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.idemo-bit[data-val='1'] {
+  background: var(--formal-soft);
+  color: var(--formal-accent);
+}
+
+.idemo-bit[data-pad='true'] {
+  border: 1px dashed var(--border-strong);
+  opacity: 0.6;
+}
+
+.idemo-hex-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--ink-secondary);
+}
+
+.idemo-hex-tag[data-hot='true'] {
+  background: var(--formal-accent);
+  color: var(--ink-inverse);
+}
+
+/* 底部讲解栏与翻页 */
+.idemo-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.idemo-explain {
+  flex: 1;
+  min-width: 220px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+
+.idemo-explain code {
+  font-family: var(--font-mono);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-chrome);
+  font-size: 12px;
+}
+
+.idemo-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.idemo-btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.idemo-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.idemo-btn-primary {
+  background: var(--formal-accent);
+  border-color: var(--formal-accent);
+  color: var(--ink-inverse);
+}
+
+/* 通用分步推演卡片流（概念题/兜底） */
+.idemo-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.idemo-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+
+.idemo-step-card[data-state='now'] {
+  border-color: var(--formal-accent);
+  background: var(--formal-soft);
+}
+
+.idemo-step-card[data-state='done'] {
+  border-color: var(--subj-os-border);
+}
+
+.idemo-step-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--bg-chrome);
+  color: var(--ink-secondary);
+}
+
+.idemo-step-card[data-state='now'] .idemo-step-num {
+  background: var(--formal-accent);
+  color: var(--ink-inverse);
+}
+
+.idemo-step-card[data-state='done'] .idemo-step-num {
+  background: var(--success);
+  color: var(--ink-inverse);
+}
+
+/* 侧栏窄宽度适配 */
+.dyn-panel:not(.dyn-compact) .idemo-root {
+  padding: 10px 12px;
+  gap: 10px;
+}
+
+/* ---- 自动播放 & 代码执行流程样式 ---- */
+.idemo-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--subj-ds-border);
+  background: var(--subj-ds-soft);
+  color: var(--subj-ds);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.idemo-code-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(170px, 0.9fr);
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .idemo-code-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.idemo-code-box {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-x: auto;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.idemo-code-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 1px 10px;
+  border-left: 3px solid transparent;
+  white-space: pre;
+  color: var(--ink-secondary);
+  transition: background var(--dur-fast) ease;
+}
+
+.idemo-code-line[data-active='true'] {
+  background: var(--formal-soft);
+  border-left-color: var(--formal-accent);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.idemo-code-ln {
+  width: 22px;
+  text-align: right;
+  color: var(--ink-muted);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.idemo-vars-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.idemo-var-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--bg-chrome);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ---- 计网 / 拓扑 / 甘特 / 动画关键帧 ---- */
+@keyframes idemoPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.04); }
+}
+
+.idemo-pulse {
+  animation: idemoPulse 1.4s ease-in-out infinite;
+}
+
+.idemo-gantt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 420px;
+}
+
+.idemo-gantt-row {
+  display: grid;
+  align-items: center;
+  gap: 3px;
+}
+
+.idemo-gantt-cell {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  transition: all 0.2s ease;
+}
+
+.idemo-gantt-cell[data-stage='IF'] { background: var(--subj-ds-soft); border-color: var(--subj-ds-border); color: var(--subj-ds); }
+.idemo-gantt-cell[data-stage='ID'] { background: var(--subj-co-soft); border-color: var(--subj-co-border); color: var(--subj-co); }
+.idemo-gantt-cell[data-stage='EX'] { background: var(--subj-os-soft); border-color: var(--subj-os-border); color: var(--subj-os); }
+.idemo-gantt-cell[data-stage='MEM'] { background: var(--subj-cn-soft); border-color: var(--subj-cn-border); color: var(--subj-cn); }
+.idemo-gantt-cell[data-stage='WB'] { background: var(--success-soft); border-color: var(--subj-os-border); color: var(--success); }
+.idemo-gantt-cell[data-stage='STALL'] { background: var(--danger-soft); border-color: var(--boundary-border); color: var(--danger); }
+
+.idemo-route-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.idemo-route-table th,
+.idemo-route-table td {
+  padding: 5px 8px;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.idemo-route-table th {
+  background: var(--bg-chrome);
+  color: var(--ink-secondary);
+  font-weight: 700;
+}
+
+.idemo-route-table tr[data-match='best'] td {
+  background: var(--success-soft);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.idemo-route-table tr[data-match='hit'] td {
+  background: var(--formal-soft);
+  color: var(--formal-accent);
+}

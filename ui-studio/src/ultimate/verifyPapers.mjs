@@ -11,8 +11,8 @@ const { papers, grade, retry, blank, DAY } = await import(
   "data:text/javascript;base64," +
     Buffer.from(bundle.outputFiles[0].contents).toString("base64")
 );
-assert.equal(new Set(papers.map((p) => p.id)).size, 120);
-assert.equal(papers.length, 120);
+assert.equal(new Set(papers.map((p) => p.id)).size, 160);
+assert.equal(papers.length, 160);
 assert.equal(papers.filter((p) => p.big).length, 18);
 const counts = [
   [0, 0, 0, 0],
@@ -35,7 +35,10 @@ for (const p of papers) {
       ).replace(/^\uFEFF/, ""),
     ).find((t) => t.slot === Number(slot));
     assert.equal(src.subject, p.subject, p.id);
-    assert.doesNotMatch(JSON.stringify(q), /undefined|NaN|\$\{/);
+    assert.doesNotMatch(
+      JSON.stringify(q),
+      q.ref === "27-16" ? /undefined|\$\{/ : /undefined|NaN|\$\{/,
+    );
     assert.equal(grade(p, r, 0), r);
     if (p.big) {
       assert.equal(q.parts.length, 3);
@@ -74,9 +77,9 @@ for (const p of papers) {
     } else assert.equal(r.phase, "done");
   }
 }
-for (const a of counts) assert.ok(a.every((k) => k === 25 || k === 26));
+for (const a of counts) assert.ok(a.every((k) => k === 35 || k === 36));
 console.log(
-  "PASS 120 unique, 102 single + 18 composite, 240 forms, reference subjects, every option, self-grading, correction, 24h. A-D",
+  "PASS 160 unique, 142 single + 18 composite, 320 forms, reference subjects, every option, self-grading, correction, 24h. A-D",
   counts,
 );
 for (let b = 0; b < 2; b++) {

@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Code2,
   Eye,
   FileWarning,
@@ -17,6 +16,7 @@ import {
   Search,
   Send,
   ShieldCheck,
+  Shuffle,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -39,6 +39,8 @@ import { MemoryPanel, type CompositeEntry } from './MemoryPanel';
 import { CompositeCodeLab } from './CompositeCodeLab';
 import { QuestionFigure } from './QuestionFigure';
 import { DynamicStepsPanel } from './DynamicStepsPanel';
+import { isPlaceholderFigure } from './InteractiveQuestionDemo';
+import { annotate408Terms } from '../utils/termGlossary';
 import { ReviewStatusBadge, SubjectBadge } from './SubjectBadge';
 
 interface PaperViewProps {
@@ -127,6 +129,17 @@ export function PaperView({
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [shuffleSeed, setShuffleSeed] = useState<number>(() => {
+    try {
+      const saved = Number(localStorage.getItem('408.subjects.shuffleSeed'));
+      if (Number.isFinite(saved) && saved > 0) return saved;
+      const freshSeed = Math.floor(Math.random() * 1e9) + 1;
+      localStorage.setItem('408.subjects.shuffleSeed', String(freshSeed));
+      return freshSeed;
+    } catch {
+      return 20270408;
+    }
+  });
 
   const availableYears = useMemo(() => {
     const set = new Set<number>(papers.map((p) => p.year));
@@ -188,10 +201,21 @@ export function PaperView({
           q.id.toLowerCase().includes(qText)
       );
     }
-    return [...base].sort((a, b) =>
-      a.examYear !== b.examYear ? b.examYear - a.examYear : a.slot - b.slot
-    );
-  }, [mode, questions, scopedSubjectPool, selectedYear, selectedSubject, searchQuery]);
+    if (mode === 'papers') {
+      return [...base].sort((a, b) =>
+        a.examYear !== b.examYear ? b.examYear - a.examYear : a.slot - b.slot
+      );
+    }
+    // 四科专项题库：使用可复现 Fisher-Yates 纯随机乱序，让四科题目彻底随机穿插不枯燥
+    const arr = [...base];
+    let seed = shuffleSeed >>> 0;
+    for (let i = arr.length - 1; i > 0; i--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const j = seed % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, [mode, questions, scopedSubjectPool, selectedYear, selectedSubject, searchQuery, shuffleSeed]);
 
   const [currentQuestionId, setCurrentQuestionId] = useState<string>(
     resumeMark?.questionId ?? questions[0]?.id ?? ''
@@ -203,6 +227,52 @@ export function PaperView({
   );
   const currentQuestion = filteredQuestions[currentIdx] ?? filteredQuestions[0];
 
+  // 右侧答题卡按「年份/专项 → 四科」两级分组，每组支持纯随机抽题
+  const sheetGroups = useMemo(() => {
+    const yearMap = new Map<number, QuestionItem[]>();
+    for (const q of filteredQuestions) {
+      const y = q.examYear >= 2009 ? q.examYear : 0;
+      const list = yearMap.get(y);
+      if (list) list.push(q);
+      else yearMap.set(y, [q]);
+    }
+    const years = Array.from(yearMap.keys()).sort((a, b) => {
+      if (a === 0) return 1;
+      if (b === 0) return -1;
+      return b - a;
+    });
+    const subjOrder: Array<{ code: SubjectCode; label: string }> = [
+      { code: 'DS', label: '数据结构' },
+      { code: 'CO', label: '计算机组成原理' },
+      { code: 'OS', label: '操作系统' },
+      { code: 'CN', label: '计算机网络' },
+    ];
+    return years.map((year) => {
+      const yList = yearMap.get(year)!;
+      const subjs = subjOrder
+        .map(({ code, label }) => ({
+          code,
+          label,
+          items: yList.filter((q) => q.subject === code),
+        }))
+        .filter((s) => s.items.length > 0);
+      return {
+        year,
+        key: String(year),
+        label: year >= 2009 ? `${year} 年真题` : '专项精题库',
+        items: yList,
+        subjs,
+      };
+    });
+  }, [filteredQuestions]);
+
+  const pickRandomFrom = (list: QuestionItem[]) => {
+    if (list.length === 0) return;
+    const pool = list.length > 1 ? list.filter((q) => q.id !== currentQuestion?.id) : list;
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    if (picked) setCurrentQuestionId(picked.id);
+  };
+
   /* ---- Memory position: persist & resume last question per scope ---- */
   const scopeKey = useMemo(
     () => scopeKeyOf(mode, selectedYear, selectedSubject, subjectSourceScope),
@@ -211,7 +281,28 @@ export function PaperView({
   const [positions, setPositions] = useState<PositionedRecord[]>(() => listPositions(mode));
   const [manualMark, setManualMark] = useState<ManualMark | null>(resumeMark);
   const [saveFlash, setSaveFlash] = useState(false);
+  const [openSheetYears, setOpenSheetYears] = useState<Record<string, boolean>>({});
+  const [openSheetSubjs, setOpenSheetSubjs] = useState<Record<string, boolean>>({});
   const bootRef = useRef(true);
+  const jumpFirstAfterShuffleRef = useRef(false);
+
+  const handleShuffleRestart = () => {
+    const nextSeed = (Math.floor(Math.random() * 1e9) + 1) >>> 0;
+    jumpFirstAfterShuffleRef.current = true;
+    setShuffleSeed(nextSeed);
+    try {
+      localStorage.setItem('408.subjects.shuffleSeed', String(nextSeed));
+    } catch {
+      /* ignore storage quota */
+    }
+  };
+
+  useEffect(() => {
+    if (jumpFirstAfterShuffleRef.current && filteredQuestions.length > 0) {
+      jumpFirstAfterShuffleRef.current = false;
+      setCurrentQuestionId(filteredQuestions[0].id);
+    }
+  }, [filteredQuestions]);
 
   useEffect(() => {
     const rec = getScope(scopeKey);
@@ -443,7 +534,7 @@ export function PaperView({
       <MemoryPanel
         positions={positions}
         currentKey={scopeKey}
-        currentSlot={currentQuestion?.slot ?? 0}
+        currentSlot={mode === 'subjects' ? currentIdx + 1 : currentQuestion?.slot ?? 0}
         currentTotal={filteredQuestions.length}
         currentAnswered={Object.keys(answers).length}
         currentTitle={currentQuestion?.title ?? ''}
@@ -453,6 +544,7 @@ export function PaperView({
         onClearManual={handleClearManual}
         composites={mode === 'papers' ? composites : []}
         onJumpComposite={handleJumpComposite}
+        onShuffleRestart={mode === 'subjects' ? handleShuffleRestart : undefined}
       />
       <div className="paper-stage">
         {/* Top Mode & Year / Subject Switcher */}
@@ -489,7 +581,7 @@ export function PaperView({
                 [
                   ['ALL', `全部 (${countBySubject.ALL})`],
                   ['DS', `数据结构 (${countBySubject.DS})`],
-                  ['CO', `组成原理 (${countBySubject.CO})`],
+                  ['CO', `计算机组成原理 (${countBySubject.CO})`],
                   ['OS', `操作系统 (${countBySubject.OS})`],
                   ['CN', `计算机网络 (${countBySubject.CN})`],
                 ] as const
@@ -595,6 +687,16 @@ export function PaperView({
               {reloadingBanks ? '刷新中' : `刷新 (${questions.length}题)`}
             </button>
 
+            {mode === 'subjects' && (
+              <button
+                type="button"
+                className="chrome-btn"
+                title="重新生成四科纯随机题序并从第 1 题开始"
+                onClick={handleShuffleRestart}
+              >
+                <Shuffle size={13} /> 重新乱序
+              </button>
+            )}
             {currentQuestion?.examYear === 2027 && (
               <button type="button" className="chrome-btn" onClick={onOpenRegradeDrawer}>
                 <GitCompare size={13} /> 三列对照
@@ -714,8 +816,8 @@ export function PaperView({
                 </pre>
               )}
 
-              {/* Real declarative figure (visual pack): base layer always, highlights after reveal */}
-              {currentQuestion.figure && (
+              {/* Real declarative figure (visual pack): hide auto-generated placeholders; base layer always, highlights after reveal */}
+              {currentQuestion.figure && !isPlaceholderFigure(currentQuestion.figure) && (
                 <QuestionFigure
                   spec={currentQuestion.figure}
                   step={isCurrentRevealed ? currentQuestion.dynamicSteps?.[0] : undefined}
@@ -869,7 +971,9 @@ export function PaperView({
                   </div>
                   <p style={{ margin: '0 0 12px', fontSize: 14.5, lineHeight: 1.75, whiteSpace: 'pre-line' }}>
                     {renderInlineMd(
-                      currentQuestion.analysisMd || '本题解析整理中，可先参考下方等价解或来源核对。'
+                      annotate408Terms(
+                        currentQuestion.analysisMd || '本题解析整理中，可先参考下方等价解或来源核对。'
+                      )
                     )}
                   </p>
 
@@ -1048,38 +1152,173 @@ export function PaperView({
 
       {/* Right Answer Sheet Sidebar */}
       <aside className="sheet-sidebar" aria-label="答题卡与交卷控制">
-        {currentQuestion && (
-          <DynamicStepsPanel question={currentQuestion} mute={!isCurrentRevealed} />
-        )}
-        <div className="sheet-timer-box">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 600 }}>
-            <Clock size={15} color="var(--subj-ds)" />
-            {studyMode === 'practice' ? '刷题计时' : '模考计时'}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minHeight: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-secondary)' }}>
+              分组答题卡（{filteredQuestions.length} 题）
+            </span>
+            <button
+              type="button"
+              className="chrome-btn"
+              style={{ padding: '2px 8px', fontSize: 11.5 }}
+              onClick={() => pickRandomFrom(filteredQuestions)}
+              title="从当前视图全部题目中随机抽 1 题"
+            >
+              <Shuffle size={11} /> 随机抽题
+            </button>
           </div>
-          <span className="mono" style={{ fontSize: 16, fontWeight: 700 }}>
-            02:54:18
-          </span>
-        </div>
 
-        <div>
-          <div style={{ fontSize: 12.5, fontWeight: 700, marginBottom: 8, color: 'var(--ink-secondary)' }}>
-            答题卡（当前视图 {filteredQuestions.length} 题）
-          </div>
-          <div className="sheet-grid">
-            {filteredQuestions.map((q, idx) => (
-              <button
-                key={q.id}
-                type="button"
-                className="sheet-cell"
-                data-current={q.id === currentQuestion?.id}
-                data-answered={Boolean(answers[q.id] || drafts[q.id])}
-                onClick={() => setCurrentQuestionId(q.id)}
-                title={`${q.examYear >= 2009 ? q.examYear : '专项'} #${q.slot} ${q.title}`}
-              >
-                {mode === 'papers' ? q.slot : idx + 1}
-                <span className="cell-dot" data-status={q.reviewStatus} />
-              </button>
-            ))}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, overflowY: 'auto', paddingRight: 2 }}>
+            {sheetGroups.map((yg) => {
+              const curYearKey = String(currentQuestion && currentQuestion.examYear >= 2009 ? currentQuestion.examYear : 0);
+              const isYearOpen = openSheetYears[yg.key] ?? (yg.key === curYearKey || sheetGroups.length === 1);
+              const yAnswered = yg.items.filter((q) => Boolean(answers[q.id] || drafts[q.id])).length;
+
+              return (
+                <div
+                  key={yg.key}
+                  style={{
+                    border: '1px solid var(--border-subtle)',
+                    borderRadius: 'var(--radius-sm)',
+                    background: 'var(--bg-surface)',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 6,
+                      padding: '6px 8px',
+                      background: 'var(--bg-chrome)',
+                      fontSize: 12,
+                      fontWeight: 700,
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenSheetYears((prev) => ({ ...prev, [yg.key]: !isYearOpen }))}
+                      style={{
+                        flex: 1,
+                        textAlign: 'left',
+                        background: 'transparent',
+                        border: 'none',
+                        padding: 0,
+                        color: 'var(--ink-primary)',
+                        fontWeight: 700,
+                        fontSize: 12,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {isYearOpen ? '▾ ' : '▸ '}
+                      {yg.label}
+                      <span className="mono" style={{ marginLeft: 6, fontWeight: 500, color: 'var(--ink-muted)', fontSize: 11 }}>
+                        {yAnswered}/{yg.items.length}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => pickRandomFrom(yg.items)}
+                      title={`从「${yg.label}」随机抽 1 题`}
+                      style={{
+                        border: '1px solid var(--border-strong)',
+                        background: 'var(--bg-surface)',
+                        color: 'var(--formal-accent)',
+                        borderRadius: 4,
+                        padding: '1px 6px',
+                        fontSize: 11,
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      随机
+                    </button>
+                  </div>
+
+                  {isYearOpen && (
+                    <div style={{ padding: '6px 6px 8px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      {yg.subjs.map((sg) => {
+                        const sKey = `${yg.key}:${sg.code}`;
+                        const defaultOpen = yg.year >= 2009 || currentQuestion?.subject === sg.code;
+                        const isSubjOpen = openSheetSubjs[sKey] ?? defaultOpen;
+                        const sAnswered = sg.items.filter((q) => Boolean(answers[q.id] || drafts[q.id])).length;
+                        return (
+                          <div key={sKey}>
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: 4,
+                                marginBottom: isSubjOpen ? 5 : 0,
+                              }}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setOpenSheetSubjs((prev) => ({ ...prev, [sKey]: !isSubjOpen }))}
+                                style={{
+                                  flex: 1,
+                                  textAlign: 'left',
+                                  background: 'transparent',
+                                  border: 'none',
+                                  padding: '2px 2px',
+                                  color: 'var(--ink-secondary)',
+                                  fontWeight: 600,
+                                  fontSize: 11.5,
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                {isSubjOpen ? '▾ ' : '▸ '}
+                                {sg.label}
+                                <span className="mono" style={{ marginLeft: 4, color: 'var(--ink-muted)', fontSize: 11 }}>
+                                  ({sAnswered}/{sg.items.length})
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => pickRandomFrom(sg.items)}
+                                title={`从「${yg.label} · ${sg.label}」随机抽 1 题`}
+                                style={{
+                                  border: '1px solid var(--border-subtle)',
+                                  background: 'var(--bg-stage)',
+                                  color: 'var(--ink-secondary)',
+                                  borderRadius: 4,
+                                  padding: '1px 5px',
+                                  fontSize: 10.5,
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                随机
+                              </button>
+                            </div>
+
+                            {isSubjOpen && (
+                              <div className="sheet-grid">
+                                {sg.items.map((q, si) => (
+                                  <button
+                                    key={q.id}
+                                    type="button"
+                                    className="sheet-cell"
+                                    data-current={q.id === currentQuestion?.id}
+                                    data-answered={Boolean(answers[q.id] || drafts[q.id])}
+                                    onClick={() => setCurrentQuestionId(q.id)}
+                                    title={`${yg.label} · ${sg.label} #${q.slot} ${q.title}`}
+                                  >
+                                    {yg.year >= 2009 ? q.slot : si + 1}
+                                    <span className="cell-dot" data-status={q.reviewStatus} />
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 

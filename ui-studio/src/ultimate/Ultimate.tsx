@@ -26,7 +26,7 @@ import {
 } from "./progress";
 import "./ultimate.css";
 
-const short = { CO: "组原", OS: "操作系统", DS: "数据结构", CN: "网络" };
+const short = { CO: "计算机组成原理", OS: "操作系统", DS: "数据结构", CN: "计算机网络" };
 const statuses = {
   initial: "首轮",
   proof: "核对推导",
@@ -160,7 +160,7 @@ function Legacy({ back }: { back: () => void }) {
     (x) => x !== active && (matches(x) || byId[x.id]?.stage !== "done"),
   );
   return (
-    <section className="ug" aria-label="终极 GPT 计划">
+    <section className="ug" aria-label="408 综合冲刺与预测（数值推演模式）">
       <header className="ug-head">
         <div className="ug-logo">
           <Swords size={21} />

@@ -40,7 +40,50 @@
     "knowledgeIds": [
       "ds.linear.two-pointers"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "int a[]={7,5,2,9}, *p=a;",
+        "int x=*p++;",
+        "int y=(*p)++;",
+        "printf(\"%d %d %d\",x,y,*++p);"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "第一句取出 7 后 p 指向 a[1]",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第二句先取 5 再把 a[1] 改为 6",
+          "line": 1,
+          "vars": {
+            "step": "2/3",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最后 ++p 移到 a[2]，所以三个输出是 7、5、2",
+          "line": 3,
+          "vars": {
+            "step": "3/3",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-02",
@@ -83,7 +126,43 @@
     "knowledgeIds": [
       "ds.linear.two-pointers"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "N d={4,0},c={2,&d},b={2,&c},a={1,&b};",
+        "N *head=&a, **pp=&head;",
+        "while(*pp){",
+        "  if((*pp)->v==2) *pp=(*pp)->next;",
+        "  else pp=&(*pp)->next;",
+        "}",
+        "printf(\"%d %d\",head->v,head->next->v);"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "pp 起初指向头指针，遇到 1 后改为指向 a.next",
+          "line": 0,
+          "vars": {
+            "step": "1/2",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "连续两次命中时 pp 自身不动，a.next 先改指 c，再改指 d，因此保留 1 和 4",
+          "line": 6,
+          "vars": {
+            "step": "2/2",
+            "line": 7
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-03",
@@ -126,7 +205,50 @@
     "knowledgeIds": [
       "ds.linear.dlist"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "p->prev->next=p->next;",
+        "p->next->prev=p->prev;",
+        "p->prev=q->prev; p->next=q;",
+        "q->prev->next=p; q->prev=p;"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "前两句把 B 从链中摘下，使 A 和 C 相邻",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "随后 p 的前驱取 q 的旧前驱 C，后继取 D",
+          "line": 1,
+          "vars": {
+            "step": "2/3",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最后补回 C 的后继和 D 的前驱，所以 B 位于 C、D 之间",
+          "line": 3,
+          "vars": {
+            "step": "3/3",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-04",
@@ -169,7 +291,52 @@
     "knowledgeIds": [
       "ds.queue.deque"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "deque<int> q{1,2,3,4,5};",
+        "for(int i=0;i<3;i++){",
+        "  q.push_back(q.front());",
+        "  q.pop_front(); q.pop_front();",
+        "}",
+        "cout<<q.front()<<\" \"<<q.back();"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每轮把队首移到队尾，再删去新的队首",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "三轮结束后的队列分别是 [3,4,5,1]、[5,1,3]、[3,5]",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此两端为 3 和 5",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-05",
@@ -212,7 +379,52 @@
     "knowledgeIds": [
       "ds.stack.shared"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "int a[]={4,1,3,3,5};",
+        "vector<int> s;",
+        "for(int i=0;i<5;i++){",
+        "  while(!s.empty() && a[s.back()]>=a[i]) s.pop_back();",
+        "  s.push_back(i);",
+        "}"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "读到下标 1 时弹出 0",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "下标 2 的值与下标 3 相等，也会因大于等于的条件被弹出",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最后 4 对应的值 5 入栈，剩下 1、3、4",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-06",
@@ -255,7 +467,50 @@
     "knowledgeIds": [
       "ds.tree.traversal"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "void f(int i){",
+        "  if(i>6) return;",
+        "  f(2*i+1); f(2*i); printf(\"%d\",i);",
+        "}"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "先递归右子树，3 的右孩子不存在，左孩子是 6，故输出 63",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "左子树 2 先访问 5 再访问 4，输出 542",
+          "line": 1,
+          "vars": {
+            "step": "2/3",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最后输出根 1，合并为 635421",
+          "line": 3,
+          "vars": {
+            "step": "3/3",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-07",
@@ -297,7 +552,22 @@
     "knowledgeIds": [
       "ds.tree.bst"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "右子树最左结点是 55，其右孩子 57 接到 60 的左侧"
+        },
+        {
+          "title": "核心推演",
+          "detail": "新根为 55，查找 57 先右行到 80，再左行两次到 60、57"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-08",
@@ -339,7 +609,22 @@
     "knowledgeIds": [
       "ds.tree.avl-delete"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "tree",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "删除后 8 左高 2、右高 0，左孩子 4 两侧等高，单右旋即可"
+        },
+        {
+          "title": "核心推演",
+          "detail": "6 成为 8 的左孩子，新根 4 左高 1、右高 2，故平衡因子为 −1"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-09",
@@ -382,7 +667,73 @@
     "knowledgeIds": [
       "ds.graph.storage"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "bool seen[5]={}; queue<int> q; q.push(0);",
+        "while(!q.empty()){",
+        "  int u=q.front(); q.pop();",
+        "  if(seen[u]) continue;",
+        "  seen[u]=true;",
+        "  for(int v:g[u]) if(!seen[v]) q.push(v);",
+        "}"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "初始 0 入队一次",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "处理 0 加入 1、2",
+          "line": 1,
+          "vars": {
+            "step": "2/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "处理 1 和 2 各加入 3、4",
+          "line": 3,
+          "vars": {
+            "step": "3/5",
+            "line": 4
+          },
+          "badge": "行 4"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "第一次处理 3 时 4 尚未出队，又加入一次",
+          "line": 4,
+          "vars": {
+            "step": "4/5",
+            "line": 5
+          },
+          "badge": "行 5"
+        },
+        {
+          "title": "得出结论",
+          "detail": "合计 1+2+2+2+1=8，重复项也会执行 pop",
+          "line": 6,
+          "vars": {
+            "step": "5/5",
+            "line": 7
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-10",
@@ -424,7 +775,26 @@
     "knowledgeIds": [
       "ds.graph.toposort"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "E 必在最后"
+        },
+        {
+          "title": "核心推演",
+          "detail": "A 开头时第二位只能是 B，其后 C、D 可交换，得 2 种"
+        },
+        {
+          "title": "关键计算",
+          "detail": "B 开头时剩余 A、C、D 只需 A 先于 C，得 3 种，共 5 种"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-11",
@@ -467,7 +837,50 @@
     "knowledgeIds": [
       "ds.graph.floyd"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "for(int i=0;i<4;++i)",
+        "  for(int j=0;j<4;++j)",
+        "    for(int k=0;k<4;++k)",
+        "      d[i][j]=min(d[i][j],d[i][k]+d[k][j]);"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "处理 i=0、j=1 时，d[0][2] 和 d[3][1] 都还是 99，找不到可拼接的两段路径",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "随后虽更新了 d[0][2]，却不会再回访 j=1",
+          "line": 1,
+          "vars": {
+            "step": "2/3",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "正确 Floyd 应将 k 放在最外层",
+          "line": 3,
+          "vars": {
+            "step": "3/3",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-12",
@@ -510,7 +923,40 @@
     "knowledgeIds": [
       "ds.sort.compare"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "int a[]={2,7,1,8,3,5},i=0;",
+        "for(int j=0;j<5;++j)",
+        "  if(a[j]<a[5]) swap(a[i++],a[j]);",
+        "swap(a[i],a[5]);"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "小于 5 的键依次为 2、1、3，对应三次交换，第一次是自交换",
+          "line": 0,
+          "vars": {
+            "step": "1/2",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "循环结束 i=3，再把末尾的 5 与下标 3 交换，总计四次",
+          "line": 3,
+          "vars": {
+            "step": "2/2",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-13",
@@ -553,7 +999,84 @@
     "knowledgeIds": [
       "ds.sort.compare"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "array-code",
+      "params": {
+        "array": [
+          5,
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      "codeLines": [
+        "for(int i=1;i<5;i++){",
+        "  int x=a[i],j=i-1;",
+        "  while(j>=0 && a[j]>x){a[j+1]=a[j]; --j;}",
+        "  a[j+1]=x;",
+        "}"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "插入 2 时比较 1 次",
+          "line": 0,
+          "vars": {
+            "L": 0,
+            "R": 2,
+            "len": 3
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "插入 4 时比较 5、2，共 2 次",
+          "line": 1,
+          "vars": {
+            "L": 1,
+            "R": 3,
+            "len": 3
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "插入 1 时比较 3 次",
+          "line": 2,
+          "vars": {
+            "L": 2,
+            "R": 4,
+            "len": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "插入 3 时比较 5、4、2，共 3 次",
+          "line": 3,
+          "vars": {
+            "L": 3,
+            "R": 4,
+            "len": 2
+          },
+          "badge": "行 4"
+        },
+        {
+          "title": "得出结论",
+          "detail": "下标越界时短路不计，共 9 次",
+          "line": 4,
+          "vars": {
+            "L": 4,
+            "R": 4,
+            "len": 1
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-14",
@@ -595,7 +1118,26 @@
     "knowledgeIds": [
       "ds.sort.heap"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-tree-heap",
+      "variant": "heap",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "45 先在 75、80 中选择 80，移到下标 3"
+        },
+        {
+          "title": "核心推演",
+          "detail": "再在 65、55 中选择 65，移到下标 6"
+        },
+        {
+          "title": "关键计算",
+          "detail": "此处没有孩子，下沉结束"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-15",
@@ -637,7 +1179,26 @@
     "knowledgeIds": [
       "ds.search.hash"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-sort-search",
+      "variant": "sort",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "四个键原本依次占据 9、10、0、1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "墓碑不能证明后方无同义词"
+        },
+        {
+          "title": "关键计算",
+          "detail": "53 从 9 开始，经过 10、0、1，在空槽 2 才停止，共访问 5 个槽"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-16",
@@ -680,7 +1241,52 @@
     "knowledgeIds": [
       "ds.complexity.order"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 倍增步长与内层累计",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "步长依次为 1、2、4 直到 n，内层次数是 n、n/2、…、1",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "等比数列求和得 2n−1",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "外层有对数轮，但内层长度并非常量 n",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-17",
@@ -723,7 +1329,41 @@
     "knowledgeIds": [
       "ds.complexity.space"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "void f(int n){",
+        "  if(n<=1) return;",
+        "  f(n/2);",
+        "  f(n/2);",
+        "}"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每次分成两个一半规模的调用，共有 n 个叶子，满二叉递归树共 2n−1 个结点",
+          "line": 0,
+          "vars": {
+            "step": "1/2",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "两次递归顺序执行，只同时保留一条根到叶路径，共 k+1 帧",
+          "line": 4,
+          "vars": {
+            "step": "2/2",
+            "line": 5
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-18",
@@ -766,7 +1406,49 @@
     "knowledgeIds": [
       "ds.linear.two-pointers"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "int a[]={1,1,2,2,1,3,3},w=0;",
+        "for(int x:a)",
+        "  if(!w || a[w-1]!=x) a[w++]=x;"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "w 指向下一个写入位置",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每次只和最后保留的值比较，连续段各保留一个",
+          "line": 1,
+          "vars": {
+            "step": "2/3",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "被 2 隔开的第二段 1 仍会保留，因此结果为 1、2、1、3",
+          "line": 2,
+          "vars": {
+            "step": "3/3",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-19",
@@ -793,7 +1475,34 @@
     "knowledgeIds": [
       "ds.linear.two-pointers"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-linear-stack",
+      "variant": "linear",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "前段长 μ=3，环长 λ=5"
+        },
+        {
+          "title": "核心推演",
+          "detail": "首次相遇要求慢指针已进环且两者路程差为环长的正倍数"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 5 轮慢指针距 D 两步，故相遇于 F"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "此时把一个指针移回 A，另一个留在 F，同时每次走一步，3 步后都到 D"
+        },
+        {
+          "title": "得出结论",
+          "detail": "一般地，相遇时慢指针走了 t 步，t 是 λ 的倍数"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-20",
@@ -820,7 +1529,34 @@
     "knowledgeIds": [
       "ds.graph.toposort"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "ds-graph",
+      "variant": "graph",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按 S,A,B,C,D,T 排列，最早时间为 0,3,4,8,7,13"
+        },
+        {
+          "title": "核心推演",
+          "detail": "令 T 的最迟时间为 13，逆推时对各后继取最小值，得 0,3,6,9,7,13"
+        },
+        {
+          "title": "关键计算",
+          "detail": "用终点最迟时间减活动长度再减起点最早时间，零时差活动为 S→A、A→D、D→T"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "缩短 S→A 后三条路径工期从 12、11、13 变为 10、11、11，总工期 11"
+        },
+        {
+          "title": "得出结论",
+          "detail": "原最长路至多缩短 2，因此已经最优"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-21",
@@ -862,7 +1598,28 @@
     "knowledgeIds": [
       "co.data.float-add"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "13.25 的二进制为 1101.01，规格化为 1.10101×2³"
+        },
+        {
+          "title": "核心推演",
+          "detail": "符号位 1，阶码 130，尾数字段高五位 10101"
+        },
+        {
+          "title": "关键计算",
+          "detail": "拼接后得到 C1540000"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-22",
@@ -904,7 +1661,30 @@
     "knowledgeIds": [
       "co.data.float-add"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在 [1,2) 内，相邻数间隔为 2⁻²³"
+        },
+        {
+          "title": "核心推演",
+          "detail": "精确和位于第 1 与第 2 个间隔端点的中间，下端尾数末位为 1，上端为 0"
+        },
+        {
+          "title": "关键计算",
+          "detail": "取上端，即 1+2×2⁻²³"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-23",
@@ -946,7 +1726,26 @@
     "knowledgeIds": [
       "co.data.float-add"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "两者实际指数都是 −126，前者有效数为 1，后者为 1−2⁻²³"
+        },
+        {
+          "title": "核心推演",
+          "detail": "相减后只剩 2⁻²³×2⁻¹²⁶，即最小正非规格化数"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-24",
@@ -988,7 +1787,24 @@
     "knowledgeIds": [
       "co.alu.flags"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无符号相加为 140+154=294，即 126H，截断得 26H 且进位为 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "补码解释是 −116 与 −102 相加，超出下界 −128，截断后变正，OF 也为 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-25",
@@ -1030,7 +1846,32 @@
     "knowledgeIds": [
       "co.data.shift"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "E5H 表示 −27"
+        },
+        {
+          "title": "核心推演",
+          "detail": "算术右移时高位补 1，得到 F9H，即 −7"
+        },
+        {
+          "title": "关键计算",
+          "detail": "−27/4 为 −6.75，向零截断为 −6"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "两者对不能整除的负数相差 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-26",
@@ -1072,7 +1913,28 @@
     "knowledgeIds": [
       "co.data.codes"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FECH 在 12 位补码中为 4076−4096=−20"
+        },
+        {
+          "title": "核心推演",
+          "detail": "符号扩展得到 FFFFFFECH，与 24 相加后只保留低 32 位，得到 4"
+        },
+        {
+          "title": "关键计算",
+          "detail": "零扩展才会误得 1004H"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-27",
@@ -1114,7 +1976,24 @@
     "knowledgeIds": [
       "co.alu.mul-div"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "精确积为 −133，16 位编码 FF7BH"
+        },
+        {
+          "title": "核心推演",
+          "detail": "低字节 7BH 是 +123，其符号位为 0，高字节却全为 1，并非低字节符号扩展，故发生溢出"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-28",
@@ -1156,7 +2035,26 @@
     "knowledgeIds": [
       "co.memory.cache-mapping"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "共有 32768÷(4×64)=128 组"
+        },
+        {
+          "title": "核心推演",
+          "detail": "低 6 位是偏移，CDH 的低 6 位为 13"
+        },
+        {
+          "title": "关键计算",
+          "detail": "地址右移 6 位后取低 7 位，即 (ABCDH÷64 向下取整) 模 128，得 47"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-29",
@@ -1198,7 +2096,30 @@
     "knowledgeIds": [
       "co.memory.cache-locality"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "全部映射到组 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第 3 次命中 0，随后 8 淘汰 4，4 淘汰 0，0 淘汰 8"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第 7 次命中 4，最后访问 8 时淘汰 0"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "仅第 3、7 次命中"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-30",
@@ -1240,7 +2161,26 @@
     "knowledgeIds": [
       "co.memory.cache-locality"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "5 次均不命中，每次调入 32 B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "W2、R0、R3 分别淘汰脏块 0、2、1，另写回 3 块"
+        },
+        {
+          "title": "关键计算",
+          "detail": "双向流量为 (5+3)×32=256 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-31",
@@ -1282,7 +2222,22 @@
     "knowledgeIds": [
       "co.memory.cache-tlb"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "只有 8% 的请求访问 L2，访问主存的比例是 8%×25%=2%"
+        },
+        {
+          "title": "核心推演",
+          "detail": "平均时间为 1+0.08×6+0.02×80=3.08 ns，不能把局部缺失率直接当全局比例"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-32",
@@ -1325,7 +2280,50 @@
     "knowledgeIds": [
       "co.cpu.pipeline"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "LW R1,0(R2)",
+        "ADD R3,R1,R4",
+        "LW R5,0(R3)",
+        "ADD R6,R5,R1"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "理想需要 4+4=8 拍",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第一、三条都是 load，各自紧跟直接使用结果的加法，分别停 1 拍",
+          "line": 1,
+          "vars": {
+            "step": "2/3",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "第二条算出的地址可前递给第三条 EX，无需再停",
+          "line": 3,
+          "vars": {
+            "step": "3/3",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-33",
@@ -1367,7 +2365,22 @@
     "knowledgeIds": [
       "co.cpu.pipeline"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "填充和排空计入后理想周期数为 200+5"
+        },
+        {
+          "title": "核心推演",
+          "detail": "误预测 40×15%=6 次，损失 18 拍，再加 12 拍停顿，合计 235"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-34",
@@ -1409,7 +2422,26 @@
     "knowledgeIds": [
       "co.perf.amdahl"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "执行时间与 CPI 成正比、与频率成反比"
+        },
+        {
+          "title": "核心推演",
+          "detail": "旧时间除以新时间为 (1.5×3.2)/(2.4×1.8)=10/9"
+        },
+        {
+          "title": "关键计算",
+          "detail": "直接用频率比会忽略 CPI 变化"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-35",
@@ -1451,7 +2483,30 @@
     "knowledgeIds": [
       "co.memory.cache-tlb"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "页内偏移占 13 位，ABCDH 与 1FFFH 按位与得到 0BCDH"
+        },
+        {
+          "title": "核心推演",
+          "detail": "页框基址为 35H 左移 13 位，即 6A000H"
+        },
+        {
+          "title": "关键计算",
+          "detail": "拼接后得到 6ABCDH"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-36",
@@ -1493,7 +2548,22 @@
     "knowledgeIds": [
       "co.memory.cache-tlb"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每次都要查 TLB 并读取数据，基础代价 82 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "未命中额外查两次主存，平均增加 0.05×160=8 ns，合计 90 ns"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-37",
@@ -1535,7 +2605,24 @@
     "knowledgeIds": [
       "co.isa.addressing"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FFF9H 代表 −7，按字为单位的偏移换成字节是 −28，即 −1CH"
+        },
+        {
+          "title": "核心推演",
+          "detail": "基准是 1004H，减去 1CH 得 0FE8H"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-38",
@@ -1577,7 +2664,28 @@
     "knowledgeIds": [
       "co.data.alignment"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "原四个字节按地址递增为 78、56、34、12"
+        },
+        {
+          "title": "核心推演",
+          "detail": "写入后中间两个字节依次为 CD、AB，首尾不变"
+        },
+        {
+          "title": "关键计算",
+          "detail": "逆序拼接高位到低位得到 12ABCD78H"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-39",
@@ -1604,7 +2712,34 @@
     "knowledgeIds": [
       "co.memory.cache-mapping"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "相邻行相距 256 B，即 8 块"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Cache 有 32 行，固定列时组号每次加 8 取模，只轮转 4 组"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每组轮流容纳 16 个不同块，下一列再用同一块前早已被替换，列优先的 4096 次访问全部缺失"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "行优先时每块连续读 8 次，只有首次缺失，共 512 次缺失，命中率 87.5%"
+        },
+        {
+          "title": "得出结论",
+          "detail": "块号为 8i+⌊j/8⌋"
+        }
+      ]
+    }
   },
   {
     "id": "408-cdx-40",
@@ -1631,6 +2766,33 @@
     "knowledgeIds": [
       "co.cpu.pipeline"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "原周期由最慢级决定，为 220 ps"
+        },
+        {
+          "title": "核心推演",
+          "detail": "新瓶颈是 150 ps 的级，周期 170 ps"
+        },
+        {
+          "title": "关键计算",
+          "detail": "旧耗时 (100+3+8)×220=24420 ps，新耗时 (100+4+16)×170=20400 ps，加速比约 1.197"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "令新总停顿为 s，则 (104+s)×170<24420，最大整数 s 为 39"
+        },
+        {
+          "title": "得出结论",
+          "detail": "四级需 111 拍，五级需 120 拍"
+        }
+      ]
+    }
   }
 ]

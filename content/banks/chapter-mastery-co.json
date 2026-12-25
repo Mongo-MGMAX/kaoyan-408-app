@@ -39,7 +39,18 @@
     "knowledgeIds": [
       "co.intro.von-neumann"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "主存里的指令与数据在形态上没有任何区别，CPU 靠时间（取指周期 vs 执行周期）和路径（送入 IR 指令寄存器 vs 送入通用寄存器/ALU）加以区分"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-02",
@@ -82,7 +93,24 @@
     "knowledgeIds": [
       "co.perf.amdahl"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由 Amdahl 定律 S = 1 / ((1 - f) + f / k) = 1 / (0.4 + 0.6/4) = 1 / 0.55 ≈ 1.82"
+        },
+        {
+          "title": "核心推演",
+          "detail": "即便把浮点部分加速到无限快，整体加速比也绝不可能超过 1 / 0.4 = 2.5 倍！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-03",
@@ -124,7 +152,24 @@
     "knowledgeIds": [
       "co.data.codes"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "原码和反码均有 +0 与 -0 两种编码，范围 [-127, +127]"
+        },
+        {
+          "title": "核心推演",
+          "detail": "补码与移码的 0 唯一，把多出来的编码（补码 10000000、移码 00000000）用来表示 -128，范围 [-128, +127]"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-04",
@@ -166,7 +211,20 @@
     "knowledgeIds": [
       "co.data.shift"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "补码算术右移高位补符号位 1，1111 1011 右移 1 位得 1111 1101，求真值为 -3！即补码算术右移是「向下（朝负无穷）取整」floor(-5/2) = -3，而 C 语言整数除法 (-5)/2 是向零截断得 -2！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-05",
@@ -209,7 +267,26 @@
     "knowledgeIds": [
       "co.alu.flags"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无符号减法不够减必产生借位（CF = 1）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "有符号减法若未溢出(OF=0)则 SF=1 表示负，若溢出(OF=1)则符号位恰好反转，故统一用 SF ⊕ OF = 1 判定有符号 A < B！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-06",
@@ -252,7 +329,22 @@
     "knowledgeIds": [
       "co.alu.adder"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "先行进位电路将 C1, C2, C3, C4 全部直接表示为输入 A、B 和 C0 的两级与或组合逻辑，无需逐级苦等低位进位信号，极大压低关键路径门延迟"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-07",
@@ -294,7 +386,28 @@
     "knowledgeIds": [
       "co.alu.mul-div"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Booth 规则看 (y_{i+1} - y_i)：(0,0)/(1,1) 加 0"
+        },
+        {
+          "title": "核心推演",
+          "detail": "(0,1) 即 1-0=+1 加 [+X]_补"
+        },
+        {
+          "title": "关键计算",
+          "detail": "(1,0) 即 0-1=-1 加 [-X]_补！且每步均为算术右移，最后一步不移位"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-08",
@@ -336,7 +449,24 @@
     "knowledgeIds": [
       "co.data.float-add"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "大阶变小阶需要尾数左移，会把最高有效位挤出寄存器导致数值彻底失真"
+        },
+        {
+          "title": "核心推演",
+          "detail": "小阶向大阶看齐尾数右移，仅牺牲末尾极小精度（可配合保护位/舍入位就近偶数舍入）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-09",
@@ -379,7 +509,26 @@
     "knowledgeIds": [
       "co.data.hamming"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "代入不等式 2^k ≥ n + k + 1：k=4 时 16 < 16+4+1=21（不够）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "k=5 时 32 ≥ 22（满足）！若还要同时「发现 2 位错（SEC-DED）」，则需再额外加 1 位全局偶校验位（共 6 位）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-10",
@@ -422,7 +571,26 @@
     "knowledgeIds": [
       "co.memory.expansion"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "位扩展（4位→8位）需 2 片并联构成一组"
+        },
+        {
+          "title": "核心推演",
+          "detail": "字扩展（16K→64K）需 4 组，共 4×2 = 8 片"
+        },
+        {
+          "title": "关键计算",
+          "detail": "4 组之间用高 2 位地址线经 2-4 译码器产生 4 路片选信号 CS"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-11",
@@ -464,7 +632,22 @@
     "knowledgeIds": [
       "co.memory.cache-locality"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每 16 个连续 int 落在同一个 64B Cache 块中：按行访问步长为 1，命中率高达 15/16 = 93.75%"
+        },
+        {
+          "title": "核心推演",
+          "detail": "按列访问跨步 4096 B，几乎每次访问都跨块甚至撞进同一 Cache 组导致 0% 命中率！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-12",
@@ -506,7 +689,18 @@
     "knowledgeIds": [
       "co.memory.cache-tlb"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "牢记包含关系：TLB 是内存中有效页表项的子集，Cache 是内存中有效数据的子集！因此只要发生缺页（Page 未命中），该页绝不可能存在于 TLB 或 Cache 中！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-13",
@@ -548,7 +742,32 @@
     "knowledgeIds": [
       "co.data.alignment"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逐成员排布：a 占 [0]（补 3B 填充至 4 的倍数）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "b 占 [4..7]"
+        },
+        {
+          "title": "关键计算",
+          "detail": "c 占 [8..9]"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "整体大小必须是最大成员对齐值（4B）的整数倍，故末尾再补 2B 至 12 字节！若把 short c 挪到 char a 后面则可省为 8 字节"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-14",
@@ -590,7 +809,26 @@
     "knowledgeIds": [
       "co.isa.addressing"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "两者有效地址形式都是 EA = (R) + A，但分工截然不同：基址寻址以固定基址 + 可变偏移服务程序重定位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "变址寻址以数组首址 A + 递增变址寄存器 (IX) 服务数组遍历"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-15",
@@ -632,7 +870,22 @@
     "knowledgeIds": [
       "co.cpu.datapath"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单总线每个节拍只能放一个数据，所以第一拍先把操作数 1 经总线锁存进 Y"
+        },
+        {
+          "title": "核心推演",
+          "detail": "第二拍总线送操作数 2 给 ALU 另一端同时把运算结果锁存进 Z（避免结果直接回到总线造成总线争用短路）！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-16",
@@ -674,7 +927,22 @@
     "knowledgeIds": [
       "co.cpu.pipeline"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "L1 采用指令 Cache（I-Cache）与数据 Cache（D-Cache）分离解决访存结构冒险"
+        },
+        {
+          "title": "核心推演",
+          "detail": "寄存器堆设定前半周期写（WB）、后半周期读（ID）同时顺手消除了隔两条指令的数据冒险！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-17",
@@ -716,7 +984,18 @@
     "knowledgeIds": [
       "co.cpu.pipeline"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当 beq 处于 EX（第 3 拍）末尾算出需要跳转时，它后面的两条顺次指令已分别进入了 ID 和 IF 阶段，因此预测失败需要冲刷这 2 条指令（损失 2 个时钟周期）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-18",
@@ -758,7 +1037,26 @@
     "knowledgeIds": [
       "co.cpu.microprogram"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "水平型微指令一条就能同时发出多个互不冲突的微命令，字宽大但微程序短、速度快"
+        },
+        {
+          "title": "核心推演",
+          "detail": "垂直型类似机器指令，字短易写但串行步数多、效率较低"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-19",
@@ -800,7 +1098,22 @@
     "knowledgeIds": [
       "co.bus.arbitration"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "链式查询（菊花链）只用 3 根控制线，但 BG 信号串联传递，中间一个接口故障后面全断且近端优先易饥饿"
+        },
+        {
+          "title": "核心推演",
+          "detail": "独立请求每设备独立拉 BR/BG 线（2n 根），速度最快"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-20",
@@ -842,7 +1155,22 @@
     "knowledgeIds": [
       "co.io.interrupt"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "规则：某中断源的处理屏蔽字中，屏蔽「自己以及所有处理优先级低于自己的源（置 1）」，仅放行「处理优先级高于自己的源（置 0）」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "比 L4 高的只有 L2，故仅 L2 为 0，其余置 1 → 1 0 1 1！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-21",
@@ -884,7 +1212,26 @@
     "knowledgeIds": [
       "co.io.exception"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Fault（缺页、保护违例）修复后必须回到「当前指令」重试完成访存"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Trap（syscall、断点调试）是有意主动陷入，处理完继续执行「下一条指令」"
+        },
+        {
+          "title": "关键计算",
+          "detail": "Abort（硬件奇偶错）无法恢复直接终止"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-22",
@@ -926,7 +1273,22 @@
     "knowledgeIds": [
       "co.io.addressing"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "统一编址划出一段物理地址给 I/O 端口，用普通 load/store 即可访问、寻址灵活，代价是占用一部分主存地址空间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "x86 同时支持独立编址（专门 IN/OUT 指令）与统一编址"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-23",
@@ -968,7 +1330,18 @@
     "knowledgeIds": [
       "co.multicore.mesi"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MESI 四态速记：M（Modified，独占且脏）、E（Exclusive，独占且干净）、S（Shared，多核共享且干净）、I（Invalid，无效）"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-24",
@@ -1010,7 +1383,26 @@
     "knowledgeIds": [
       "co.multicore.simd-smt"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SIMD 属于数据级并行（如 AVX/NEON）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "SMT（超线程）是在单个物理核心内复制 PC 和架构寄存器组以共享同一套执行部件（ALU/Cache），减少流水线空泡，并未翻倍物理核心"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-25",
@@ -1053,7 +1445,22 @@
     "knowledgeIds": [
       "co.memory.cache-mapping"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "直接按位切最快！32B = 2^5（低 5 位块内偏移），64 行 = 2^6（中间 6 位为行号）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "0x12A4 低 12 位为 0010 1010 0100，去掉低 5 位 00100，取接下来 6 位 010101_2 = 16 + 4 + 1 = 21！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-26",
@@ -1095,7 +1502,24 @@
     "knowledgeIds": [
       "co.alu.mul-div"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "加减交替法把「恢复加 |Y| 再左移减 |Y|」合并成一步 2(R+|Y|)-|Y| = 2R+|Y|：因此余数负时上商 0，左移 1 位加 |Y|"
+        },
+        {
+          "title": "核心推演",
+          "detail": "余数非负时上商 1，左移 1 位减 |Y|！"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-27",
@@ -1138,7 +1562,30 @@
     "knowledgeIds": [
       "co.io.disk"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "旋转一圈耗时 60000 / 7200 ≈ 8.33 ms，平均旋转延迟取半圈 ≈ 4.17 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "读 1 个扇区传输时间 8.33 / 200 ≈ 0.04 ms"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总平均存取时间 = 5 + 4.17 + 0.04 ≈ 9.21 ms"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-28",
@@ -1180,7 +1627,26 @@
     "knowledgeIds": [
       "co.isa.linking"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "静态链接把库代码打包进可执行文件（体积大、升级库需重编译）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "动态链接仅记录引用，在装入或首次调用时动态绑定（借助 PIC 位置无关代码与 PLT/GOT），节省磁盘与内存"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-29",
@@ -1208,7 +1674,42 @@
     "knowledgeIds": [
       "co.memory.cache-mapping"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// Cache + 虚拟存储地址划分与循环访问缺失率综合计算",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "计组大题两大高频防坑点：① 看清物理地址是 28 位还是 32 位再算 Tag",
+          "line": 0,
+          "vars": {
+            "step": "1/2",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "② 看清循环体 A[i]++ 是「1 读 + 1 写 = 2 次访存」，写命中不算缺失，所以每块 32 次访存只缺失 1 次！",
+          "line": 5,
+          "vars": {
+            "step": "2/2",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-mco-30",
@@ -1235,6 +1736,21 @@
     "knowledgeIds": [
       "co.cpu.pipeline"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "记住黄金计算式：无冒险 5 级流水线跑 N 条指令耗 5 + (N - 1) = N + 4 周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每遇到 1 处紧邻 Load-Use 冒险，总周期数直接 +1，此处 N=4 加 1 拍气泡 = 9 周期！"
+        }
+      ]
+    }
   }
 ]

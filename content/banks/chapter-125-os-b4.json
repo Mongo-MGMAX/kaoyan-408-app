@@ -44,7 +44,26 @@
     "errorTags": [
       "逻辑结构与物理结构混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无结构流式文件仅是一维字节序列，OS 不维护内部记录格式，由应用程序自行解析（如文本行、数据库页）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "它支持 lseek() 随机定位，物理上可采用连续、链接或索引分配"
+        },
+        {
+          "title": "关键计算",
+          "detail": "记录式文件既可有定长记录也可有变长记录"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m002",
@@ -91,7 +110,26 @@
     "errorTags": [
       "定长与变长记录定位混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "变长记录即使物理连续，也不知道前 i-1 条记录的总长度，无法直接算偏移"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只有定长记录才能算出逻辑偏移 L_i = i × L，再配合连续分配（或索引直接映射）才能 O(1) 定位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "隐式链接必须顺序遍历盘块，无法 O(1) 定位"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m003",
@@ -139,7 +177,26 @@
     "errorTags": [
       "索引顺序文件最优分组遗忘"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "设分为 m 组，每组 s = N/m 条记录"
+        },
+        {
+          "title": "核心推演",
+          "detail": "顺序查索引表平均 (m+1)/2 次，组内顺序查平均 (N/m + 1)/2 次"
+        },
+        {
+          "title": "关键计算",
+          "detail": "由均值不等式，当 m = N/m = √N = √10000 = 100 时取最小值：(100+1)/2 + (100+1)/2 = 101 次"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m004",
@@ -187,7 +244,22 @@
     "errorTags": [
       "二级索引顺序查找层数误算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "二级索引顺序文件将 10^6 条记录分成三层（一级索引、二级索引、数据组），每层规模取 N^(1/3) = 100"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每层顺序查找平均需 (100+1)/2 = 50.5 次，三层合计 3 × 50.5 = 151.5 次（近似 1.5 × N^(1/3)）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m005",
@@ -234,7 +306,18 @@
     "errorTags": [
       "哈希文件范围查询误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "哈希函数打乱了关键字的逻辑顺序，因此直接文件非常擅长等值查询，但不支持高效的范围查询与顺序遍历"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m006",
@@ -283,7 +366,22 @@
     "errorTags": [
       "平均读盘次数漏加1除2"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FCB 直接入目录：每块 4096/256 = 16 项，512 项占 512/16 = 32 块，顺序查找到目标块的平均读盘次数 = (1+32)/2 = 16.5 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "采用 inode 后目录项仅 32 B：每块 4096/32 = 128 项，512 项仅占 4 块，平均读盘次数 = (1+4)/2 = 2.5 次！注意平均读盘公式是 (B+1)/2 而非 B/2"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m007",
@@ -331,7 +429,22 @@
     "errorTags": [
       "inode与目录项职责混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "将文件名与文件元信息（inode）解耦后，既大幅缩小了目录项体积以加速目录检索，又允许不同目录或不同文件名映射到同一 inode 号，原生实现硬链接文件共享"
+        },
+        {
+          "title": "核心推演",
+          "detail": "打开文件后仍需读取 inode"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m008",
@@ -379,7 +492,34 @@
     "errorTags": [
       "路径解析读盘次数多算或漏算根目录"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "根目录内容已在内存，直接查到 usr 的 inode 号（0 次读盘）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "随后依次读盘：①读 usr 的 inode"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②读 usr 目录内容查到 local 的 inode 号"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③读 local 的 inode"
+        },
+        {
+          "title": "得出结论",
+          "detail": "④读 local 目录内容查到 bin 的 inode 号"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m009",
@@ -427,7 +567,34 @@
     "errorTags": [
       "相对路径误从根目录计数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "相对路径直接从当前工作目录 project 开始，无需从根目录逐级解析"
+        },
+        {
+          "title": "核心推演",
+          "detail": "project 的目录内容已在内存，直接查得 src 的 inode 号（0 次读盘）：①读 src 的 inode（第 1 次）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②读 src 目录内容查得 main.c 的 inode 号（第 2 次）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③读 main.c 的 inode（第 3 次）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "④读 main.c 的第 1 个数据块（第 4 次）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m010",
@@ -474,7 +641,26 @@
     "errorTags": [
       "树形目录与DAG目录特性混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "纯树形目录中每个文件只能有一个父目录，不便于共享"
+        },
+        {
+          "title": "核心推演",
+          "detail": "无环图目录允许多个目录指向同一文件（实现共享），为防止某一用户删除文件导致另一用户出现悬空指针，需为共享节点设置共享计数器（引用计数）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若允许指向祖先目录则会成环而非 DAG"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m011",
@@ -521,7 +707,22 @@
     "errorTags": [
       "目录检索数据结构特性误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "线性列表查找为 O(n)，哈希目录表可将精确查找降至 O(1)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但哈希表通常需要固定大小或动态扩容，且存在冲突处理开销，也不保持文件名有序性"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m012",
@@ -569,7 +770,18 @@
     "errorTags": [
       "同分区mv误认为数据拷贝"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同分区内的 rename()/mv 只是目录项的增删操作：在目标目录写入 (new.txt, ino)，删除源目录的 (old.txt, ino)，文件的数据块完全不搬移，inode 号和内容不变，甚至已打开该文件的进程仍可继续正常读写！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m013",
@@ -617,7 +829,26 @@
     "errorTags": [
       "硬链接计数与打开计数混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "UNIX/Linux 中每个 inode 有两个计数：磁盘硬链接计数 i_nlink 与内存打开计数 i_count"
+        },
+        {
+          "title": "核心推演",
+          "detail": "unlink() 立即移除目录项并使 i_nlink 减 1（变为 0），此后新进程无法按路径打开它"
+        },
+        {
+          "title": "关键计算",
+          "detail": "但只要 i_count > 0，P1 仍可正常读写，直到最后一个打开它的进程 close() 使 i_count=0 时，内核才真正回收 inode 和数据块"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m014",
@@ -665,7 +896,18 @@
     "errorTags": [
       "空文件创建与写数据分配混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "创建空文件时只需分配并初始化 FCB/inode 及在父目录添加目录项，文件长度为 0，无需立即分配数据块（待后续 write() 写入数据时再按需分配）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m015",
@@ -712,7 +954,22 @@
     "errorTags": [
       "连续分配碎片类型混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "连续分配在 FCB 中只需记录起始块号与长度，逻辑块 i 对应物理块 start+i，随机与顺序访问极快（磁头移动最少）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "缺点是反复增删会产生外部碎片，文件动态增长可能因后方被占而需整体搬迁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m016",
@@ -760,7 +1017,26 @@
     "errorTags": [
       "隐式链接忘记扣除块内指针字节"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每块有效数据区 = 1024 - 4 = 1020 B！第 0 块存 0..1019，第 1 块存 1020..2039，第 2 块存 2040..3059，第 3 块存 3060..4079，第 4 块存 4080..5099"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此第 5000 字节在逻辑块 4 中"
+        },
+        {
+          "title": "关键计算",
+          "detail": "隐式链接必须从块 0 顺链读到块 4，共读 0, 1, 2, 3, 4 计 5 次磁盘！注意扣除指针占用的 4 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m017",
@@ -807,7 +1083,26 @@
     "errorTags": [
       "链表插入漏算前驱块写回"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "需先顺链读出逻辑块 0、1、2、3（共 4 次读盘），从块 3 中获知块 4 的物理地址"
+        },
+        {
+          "title": "核心推演",
+          "detail": "然后将新块的 next 指针设为块 4 并写回磁盘（第 1 次写盘），再修改块 3 的 next 指针指向新块并写回磁盘（第 2 次写盘）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总计读 4 次 + 写 2 次 = 6 次磁盘 I/O"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m018",
@@ -856,7 +1151,22 @@
     "errorTags": [
       "FAT常驻内存仍误算顺链读盘"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "簇数 = 16 GB / 4 KB = 2^34 / 2^12 = 2^22 个，每项 4 B，故 FAT 大小 = 2^22 × 4 B = 16 MB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "由于 FAT 常驻内存，在内存中沿 FAT 链查找第 1000 个逻辑块的物理块号不需要读盘，定位后只需 1 次读盘即可读取目标数据块！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m019",
@@ -904,7 +1214,18 @@
     "errorTags": [
       "2的幂次容量换算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "16 位表项最多索引 2^16 = 65536 个簇，每簇 32 KB = 2^15 B，总容量 = 2^16 × 2^15 B = 2^31 B = 2 GB"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m020",
@@ -952,7 +1273,18 @@
     "errorTags": [
       "单级索引块指针数误算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "1 个 4 KB 索引块可容纳 4096 / 4 = 1024 个物理块指针，每个指针指向 1 个 4 KB 数据块，故单文件最大长度 = 1024 × 4 KB = 4 MB"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m021",
@@ -1000,7 +1332,26 @@
     "errorTags": [
       "多级间接块数幂次算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每块可存指针数 = 4 KB / 4 B = 1024 = 2^10 个"
+        },
+        {
+          "title": "核心推演",
+          "detail": "直接块 10 块，一级间接 2^10 块，二级间接 2^20 块，三级间接 2^30 块"
+        },
+        {
+          "title": "关键计算",
+          "detail": "总块数 = 10 + 2^10 + 2^20 + 2^30 ≈ 2^30 块，乘以每块 4 KB = 2^12 B，最大文件大小约为 2^42 B = 4 TB"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m022",
@@ -1048,7 +1399,34 @@
     "errorTags": [
       "间接索引边界块号算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每索引块存 1024 / 4 = 256 个块号"
+        },
+        {
+          "title": "核心推演",
+          "detail": "直接块号 0~11（共 12 块）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "一级间接块号 12~267（共 256 块）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "二级间接从块号 268 开始"
+        },
+        {
+          "title": "得出结论",
+          "detail": "偏移 300 KB 对应逻辑块号 300 > 267，落入二级间接索引！inode 已在内存，访问二级间接块需读：①二级主索引块、②二级子索引块、③目标数据块，共 3 次读盘"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m023",
@@ -1096,7 +1474,22 @@
     "errorTags": [
       "分区最大容量与单文件最大长度混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "注意审题！题目问的是「单个分区最大磁盘容量」而非「单文件最大长度」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "32 位物理块号最多寻址 2^32 个磁盘块，每块 4 KB = 2^12 B，故分区最大容量 = 2^32 × 2^12 B = 2^44 B = 16 TB（4 TB 是单文件上限）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m024",
@@ -1143,7 +1536,22 @@
     "errorTags": [
       "盘块大小权衡方向记反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "块越大，每个文件最后一个块平均浪费半个块（内部碎片变大，小文件场景空间利用率骤降）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但单次 I/O 传输数据更多、寻道次数减少，且同样大小的文件所需索引项更少，单级/多级索引上限大幅增加"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m025",
@@ -1191,7 +1599,22 @@
     "errorTags": [
       "追加写漏算新建多级索引块"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "原文件刚好用完 8 个直接块和全部一级间接块，二级间接指针仍为空"
+        },
+        {
+          "title": "核心推演",
+          "detail": "追加 100 B 需要写入二级间接索引的第一个数据块，为此必须新申请：1 个二级主索引块 + 1 个二级子索引块 + 1 个数据块，共 3 个磁盘块！这是 408 极易漏算的经典坑点"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m026",
@@ -1239,7 +1662,22 @@
     "errorTags": [
       "块号变长误以为单文件上限变大"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "块号从 4 B 增至 8 B 后，单个 4 KB 索引块能存放的指针数减半（从 1024 变为 512）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "二级间接为主导项，其指向的块数从 1024^2 降为 512^2，即变为原来的 (1/2)^2 = 1/4！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m027",
@@ -1287,7 +1725,18 @@
     "errorTags": [
       "盘区Extent机制理解偏差"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "盘区（Extent）融合了连续分配与索引分配的优点：一段连续的物理块只需 1 个盘区描述符即可表示，大幅压缩了大文件的索引元数据体积，并显著减少磁盘寻道"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m028",
@@ -1334,7 +1783,22 @@
     "errorTags": [
       "隐式链接断链风险遗忘"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "隐式链接分配的链指针嵌在数据块内部，任一数据块损坏就会断链，导致后续全部数据块丢失"
+        },
+        {
+          "title": "核心推演",
+          "detail": "连续分配靠起始块+偏移计算，索引分配与 FAT 靠独立索引块/FAT 表定位，单个数据块损坏不影响其余数据块的寻址"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m029",
@@ -1381,7 +1845,22 @@
     "errorTags": [
       "硬链接与软链接inode归属混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "硬链接直接让新目录项指向同一 inode 号，使 inode 的链接计数 +1，删除原目录项 f1 后 h1 仍有效"
+        },
+        {
+          "title": "核心推演",
+          "detail": "软链接是一个独立的小文件（有独立 inode），内容是目标路径名字符串，不增加原 inode 计数，删除 f1 后 s1 变成悬空指针（dangling link）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m030",
@@ -1428,7 +1907,22 @@
     "errorTags": [
       "软链接误计入硬链接引用计数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "追踪计数：初值 1 → ①建硬链 F2 变 2 → ②建软链 S1 不变仍为 2 → ③建硬链 F3 变 3 → ④删 F1 变 2 → ⑤删 S1 不变仍为 2 → ⑥删 F2 变 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "此时 F3 仍指向该 inode，计数为 1，数据块未被释放！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m031",
@@ -1476,7 +1970,26 @@
     "errorTags": [
       "硬链接跨分区限制原因不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "inode 号仅在所属文件系统分区内唯一，目录项中只记录本分区内的 inode 号"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若允许跨分区硬链接，不仅编号会冲突，且卸载其中一个分区时引用计数无法维护"
+        },
+        {
+          "title": "关键计算",
+          "detail": "而软链接存的是逻辑路径字符串，因此可以跨文件系统，也可以指向目录"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m032",
@@ -1524,7 +2037,18 @@
     "errorTags": [
       "目录硬链接成环风险遗忘"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若允许对目录建硬链接，用户可将子目录链接回祖先目录形成环路，破坏 DAG/树形无环特性，导致 find/备份死循环，且环内目录互相引用导致计数永不为 0 而泄漏空间"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m033",
@@ -1572,7 +2096,26 @@
     "errorTags": [
       "软链接路径重解析开销遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "打开硬链接 /d/h 查到目录项即可直接拿到 target 的 inode 号"
+        },
+        {
+          "title": "核心推演",
+          "detail": "打开软链接 /d/s 则需先读 s 的 inode 识别为符号链接，读取其存放的目标路径字符串，再从根目录重新逐级解析 /x/target，增加额外磁盘 I/O"
+        },
+        {
+          "title": "关键计算",
+          "detail": "软链接同样可读写原文件"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m034",
@@ -1619,7 +2162,26 @@
     "errorTags": [
       "软链接动态路径解析特性误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "删除原 A 只是减少原 inode 的链接计数（H 仍指向原 inode，故读 H 仍为 \"old\"）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "新建同名文件 A 会分配一个全新 inode 存 \"new\""
+        },
+        {
+          "title": "关键计算",
+          "detail": "而软链接 S 按路径名动态解析，因此读 S 会找到新建的同名文件 A，返回 \"new\"！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m035",
@@ -1666,7 +2228,22 @@
     "errorTags": [
       "文件偏移量存放表项记错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "不同进程独立打开同一个文件时，应各自拥有独立的读写偏移量，因此 offset 不能放在全系统唯一的活动 inode 表中"
+        },
+        {
+          "title": "核心推演",
+          "detail": "同时父子进程 fork() 后需要共享同一偏移量，因此 offset 放在「系统级打开文件表（struct file）」中，进程 fd 表项指向系统级表项！这是 408 最高频考点之一"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m036",
@@ -1714,7 +2291,22 @@
     "errorTags": [
       "独立open与fork继承文件偏移混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "情形①：两次独立 open() 在系统级打开文件表中创建了两个不同的表项，各自维护独立的 offset，故 P1 读 \"AB\" 后 P2 仍从 0 开始读 \"AB\""
+        },
+        {
+          "title": "核心推演",
+          "detail": "情形②：fork() 复制进程 fd 表，父子进程的 fd 指向同一个系统级打开文件表项，共享同一个 offset，故父进程读完 \"AB\"（offset=2）后，子进程接着读出 \"CD\"！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m037",
@@ -1761,7 +2353,26 @@
     "errorTags": [
       "误认为open会读入全部文件数据"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "open() 完成路径解析、权限检查并将文件元信息（inode）装入内存，在打开文件表中建立表项并返回短整数句柄 fd"
+        },
+        {
+          "title": "核心推演",
+          "detail": "后续大量 read/write 只需按 fd 直接 O(1) 定位，彻底省去反复读目录的磁盘 I/O"
+        },
+        {
+          "title": "关键计算",
+          "detail": "open() 不会预读整个文件数据"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m038",
@@ -1808,7 +2419,18 @@
     "errorTags": [
       "dup复制层次混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "dup() 仅在当前进程 fd 表中分配一个新描述符，令其指向与原 fd 相同的系统级打开文件表项（并使该表项引用计数 +1），因此二者共享同一文件偏移量和打开标志，不会新增系统级表项"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m039",
@@ -1855,7 +2477,22 @@
     "errorTags": [
       "误认为lseek触发磁盘寻道"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "lseek() 只是纯粹更新内存中系统级打开文件表项的当前偏移量 offset，不访问磁盘数据块，也不直接移动磁盘磁头"
+        },
+        {
+          "title": "核心推演",
+          "detail": "实际磁盘 I/O 发生在后续的 read()/write() 调用中"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m040",
@@ -1903,7 +2540,22 @@
     "errorTags": [
       "磁盘inode与内存inode字段混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "A、C、D 均为磁盘 inode 原本就保存的持久化元数据"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而活动 inode 在内存中需额外维护打开计数 i_count、是否被修改（脏标志）、并发访问锁以及设备号/inode号，用于内核同步与回收管理"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m041",
@@ -1950,7 +2602,18 @@
     "errorTags": [
       "VFS对象内存属性理解错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "VFS 的目录项对象（dentry）恰恰是「纯内存对象」（由 VFS 在路径解析时动态创建并缓存在 dcache 中以加速查找），并不直接对应磁盘上的单一物理块格式！A、B、D 均正确"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m042",
@@ -1997,7 +2660,22 @@
     "errorTags": [
       "挂载点遮蔽行为误以为合并或删除"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在类 UNIX 系统中，挂载点可以是空目录也可以是非空目录"
+        },
+        {
+          "title": "核心推演",
+          "detail": "挂载后，挂载点原内容不会被删除，只是被新挂载文件系统的根目录「暂时遮蔽/隐藏」，卸载（umount）后原 a.txt 立即恢复可见"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m043",
@@ -2044,7 +2722,18 @@
     "errorTags": [
       "VFS多态分派机制不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "VFS 采用面向对象多态思想（C 语言结构体函数指针表，如 super_operations、inode_operations、file_operations），挂载具体文件系统时注册各自的实现函数，运行时通过函数指针动态分派"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m044",
@@ -2092,7 +2781,22 @@
     "errorTags": [
       "位示图从0或从1编号换算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "总块数 = 16 GB / 4 KB = 2^22 块，每块占 1 bit，位示图总字节数 = 2^22 / 8 = 2^19 B = 512 KB，占磁盘块数 = 512 KB / 4 KB = 128 块"
+        },
+        {
+          "title": "核心推演",
+          "detail": "均从 0 编号时：字号 = floor(1000 / 32) = 31，位号 = 1000 mod 32 = 8（31×32+8=1000）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m045",
@@ -2140,7 +2844,22 @@
     "errorTags": [
       "位示图1-indexed公式误用0-indexed"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "三者均从 1 开始编号时，公式为 b = (字号 - 1) × 字长 + 位号 = (25 - 1) × 16 + 10 = 384 + 10 = 394"
+        },
+        {
+          "title": "核心推演",
+          "detail": "务必看清题目是从 0 还是从 1 编号！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m046",
@@ -2187,7 +2906,22 @@
     "errorTags": [
       "空闲链与空闲表优缺点混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "空闲表法天然适合连续分配（支持首次/最佳适应）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "空闲盘块链法将所有空闲块连成单链，每次从链头取出一块都要读该块获取下一块指针，批量分配 n 块需频繁读盘，效率低下"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m047",
@@ -2234,7 +2968,22 @@
     "errorTags": [
       "成组链接法出栈临界步骤记反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "UNIX 成组链接法中，每组栈底的那个特殊盘块既是本组最后一块可分配的空闲块，又存放着下一组全部空闲块的块号和计数"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当栈中仅剩 1 个块号（非 0）时，必须先把该块内容读入内存超级块栈完成「换栈」，然后再将该块本身分配给用户！故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m048",
@@ -2281,7 +3030,22 @@
     "errorTags": [
       "成组链接法满栈回收顺序记错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当超级块空闲栈满（100 项）又回收块 B 时，把原栈全部内容（计数 100 与 100 个块号）写入块 B，令块 B 成为新的组链节点，然后超级块栈重置为计数 = 1、栈底 = B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "这样就与分配时的出栈逻辑严格对称"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m049",
@@ -2328,7 +3092,34 @@
     "errorTags": [
       "四种IO控制方式演进混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "程序查询方式 CPU 忙等轮询（完全串行）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "中断驱动按字/字节中断"
+        },
+        {
+          "title": "关键计算",
+          "detail": "DMA 按连续数据块中断"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "通道可执行通道程序连续完成多块非连续数据传送后才发一次中断"
+        },
+        {
+          "title": "得出结论",
+          "detail": "CPU 干预频率递减、并行度递增"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m050",
@@ -2377,7 +3168,26 @@
     "errorTags": [
       "DMA中断次数误按字节算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断驱动需中断 4096 / 4 = 1024 次，CPU 耗时 1024 × 500 = 512000 周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "DMA 方式仅在启停时消耗 2000 周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "两者比值 = 512000 / 2000 = 256 倍！高速块设备必须用 DMA"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m051",
@@ -2424,7 +3234,22 @@
     "errorTags": [
       "DMA寄存器与CPU/MMU寄存器混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 控制器通常包含命令/状态寄存器、内存地址寄存器、数据计数器和数据缓冲寄存器"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而页表基址寄存器（PTBR，如 x86 CR3）是 CPU/MMU 内部寄存器，DMA 直接使用物理地址访问主存"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m052",
@@ -2471,7 +3296,22 @@
     "errorTags": [
       "周期窃取误认为触发中断保存现场"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 请求优先级高于 CPU（防止外设高速数据缓冲溢出丢失）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "周期窃取只挪用一个总线存取周期，不是中断，CPU 无需保护现场，若此时 CPU 仅访问 Cache 或执行内部运算则完全不受阻塞"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m053",
@@ -2518,7 +3358,22 @@
     "errorTags": [
       "通道与DMA能力边界不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 每次只能传送主存中「一片连续区域」的一个数据块"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 I/O 通道有自己的指令集，执行驻留在主存中的通道程序（Channel Program），可一次实现分散/聚集（Scatter/Gather）多块及多设备的 I/O 操作后才向 CPU 报告一次中断"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m054",
@@ -2565,7 +3420,18 @@
     "errorTags": [
       "统一编址与独立编址指令混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "内存映射 I/O（MMIO）将外设控制/数据寄存器映射到物理地址空间的一部分，CPU 使用常规 Load/Store 指令即可访问，无需专用 IN/OUT 指令，且可通过页表权限直接控制对设备寄存器的保护"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m055",
@@ -2612,7 +3478,22 @@
     "errorTags": [
       "设备速率与IO方式错配"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "键盘、鼠标等低速字符设备数据产生稀疏，适合中断驱动方式"
+        },
+        {
+          "title": "核心推演",
+          "detail": "硬盘、网卡等高速块/帧设备吞吐量大，必须用 DMA（或通道）避免 CPU 被高频中断淹没"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m056",
@@ -2659,7 +3540,22 @@
     "errorTags": [
       "DMA与Cache一致性问题忽略"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 绕过 CPU 直接修改主存物理地址"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若该地址旧数据仍在 Cache 中，CPU 读该地址会命中陈旧 Cache 行！解决办法是硬件总线监听（Snooping）或软件在 DMA 前后执行 Cache 无效化/刷回（flush/invalidate）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m057",
@@ -2706,7 +3602,18 @@
     "errorTags": [
       "设备独立层与驱动层职责混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "设备驱动程序是唯一直接了解具体硬件控制器寄存器布局与命令细节的软件层，负责把上层设备无关的统一命令翻译成具体设备指令并启动设备"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m058",
@@ -2753,7 +3660,22 @@
     "errorTags": [
       "LUT表项内容记忆错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逻辑设备表（LUT）每项包含：逻辑设备名、物理设备名、设备驱动程序入口地址"
+        },
+        {
+          "title": "核心推演",
+          "detail": "应用程序只需面向逻辑设备编程，运行时由 OS 查 LUT 映射到实际物理设备，从而实现设备独立性与 I/O 重定向"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m059",
@@ -2800,7 +3722,30 @@
     "errorTags": [
       "四层IO软件功能归属混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "A 属于设备驱动程序"
+        },
+        {
+          "title": "核心推演",
+          "detail": "B 属于用户层 I/O 软件（库函数）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "D 属于中断处理程序"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "C（统一命名、保护、缓冲、块尺寸无关性、设备分配与回收）全部是设备独立性软件层的经典职责"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m060",
@@ -2848,7 +3793,18 @@
     "errorTags": [
       "中断唤醒误认为直接进入运行态"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "阻塞型 I/O 完成后，中断处理程序向驱动/等待队列发出完成信号（如 V 操作），将阻塞在该设备上的进程唤醒转为「就绪态」（注意不是直接变运行态！），待后续调度程序决定何时投入运行"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m061",
@@ -2895,7 +3851,22 @@
     "errorTags": [
       "块设备与字符设备特征颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "磁盘/SSD 等块设备按块（如 512B/4KB）读写、速率高、可寻址、通常用 DMA"
+        },
+        {
+          "title": "核心推演",
+          "detail": "键盘/串口/打印机等字符设备按字符流传输、速率较低、不可寻址、常用中断驱动"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m062",
@@ -2942,7 +3913,30 @@
     "errorTags": [
       "设备分配四表顺序颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "设备分配由外向内逐级分配通路：先查全系统唯一的系统设备表 SDT 找到目标设备对应的设备控制表 DCT"
+        },
+        {
+          "title": "核心推演",
+          "detail": "分配设备后沿 DCT 指针查控制器控制表 COCT"
+        },
+        {
+          "title": "关键计算",
+          "detail": "分配控制器后再沿 COCT 指针查通道控制表 CHCT"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "全部分配成功才算建立起 I/O 通路！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m063",
@@ -2989,7 +3983,18 @@
     "errorTags": [
       "安全分配方式防死锁机理不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "安全分配方式中，进程发出 I/O 请求就阻塞，I/O 期间无法继续运行也无法再申请其他资源，从而破坏了「请求与保持」条件（无死锁），缺点是进程自身计算与 I/O 串行执行，效率低于不安全分配方式"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m064",
@@ -3036,7 +4041,26 @@
     "errorTags": [
       "三类设备归类混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "磁盘支持多进程微观交替访问，是典型的共享设备"
+        },
+        {
+          "title": "核心推演",
+          "detail": "磁带机/物理打印机同一时间只能服务一个作业，是独占设备"
+        },
+        {
+          "title": "关键计算",
+          "detail": "通过 SPOOLing 将物理打印机虚拟化为多个逻辑打印机，使其成为虚拟设备"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m065",
@@ -3083,7 +4107,34 @@
     "errorTags": [
       "缓冲区作用范围误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "缓冲区的四大标准目的（408 教材原文）：①缓和 CPU 与 I/O 速度不匹配"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②减少 CPU 中断频率"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③解决数据粒度不匹配"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④提高 CPU 与 I/O 并行性"
+        },
+        {
+          "title": "得出结论",
+          "detail": "它不能减少文件占用的磁盘空间容量"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m066",
@@ -3131,7 +4182,26 @@
     "errorTags": [
       "单缓冲N块总耗时与稳态每块耗时混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "精确画时间轴！单缓冲中，缓冲区在 T 和 M 阶段被独占，只有 M 结束后才能并发启动下一块的 T 与本块的 C"
+        },
+        {
+          "title": "核心推演",
+          "detail": "块 1：[0,10) T1 → [10,12) M1 → [12,18) C1 且 [12,22) T2 并行"
+        },
+        {
+          "title": "关键计算",
+          "detail": "可见块 2 的 M2 从 22 开始！每块起始间隔（节拍）= max(C, T) + M = max(6, 10) + 2 = 12 ms！块 1 在 t=12 开始 C1，块 10 在 t = 9×12 + 12 = 120 开始 C10，于 t = 120 + 6 = 126 ms 全部处理完毕！注意：单缓冲平均每块耗时是 max(C,T)+M=12ms，但连续处理 N 块的精确总耗时 = N×M + T + (N-1)×max(C,T) + C = 10×2 + 10 + 9×10 + 6 = 126 ms！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m067",
@@ -3179,7 +4249,18 @@
     "errorTags": [
       "双缓冲公式误写为max(C,T)+M"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "双缓冲下，当外设向缓冲区 B 写入（耗时 T）的同时，CPU 可以从缓冲区 A 拷贝并处理（耗时 M + C），两者完全并行！因此稳态下每块平均耗时 = max(T, C + M) = max(15, 10 + 3) = 15 ms（单缓冲则需 max(C, T) + M = 18 ms）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m068",
@@ -3227,7 +4308,34 @@
     "errorTags": [
       "双缓冲流水总耗时漏加首块T"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "因为 M + C = 14 ms > T = 8 ms，CPU 侧是瓶颈！块 1：[0,8) T1 进 bufA"
+        },
+        {
+          "title": "核心推演",
+          "detail": "t=8 时开始 M1+C1 [8,22)，同时 T2 进 bufB [8,16) 提前完成等待"
+        },
+        {
+          "title": "关键计算",
+          "detail": "t=22 开始 M2+C2 [22,36)，同时 T3 进 bufA [22,30)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "t=36 开始 M3+C3 [36,50)，同时 T4 进 bufB [36,44)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "t=50 开始 M4+C4 [50,64) 完成！总耗时 = T + 4×(M+C) = 8 + 56 = 64 ms"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m069",
@@ -3274,7 +4382,22 @@
     "errorTags": [
       "单双缓冲与半双工全双工关系不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单缓冲区同一时刻只能用作发送缓冲或接收缓冲，因此双机单缓冲只能半双工"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每台主机配备两个缓冲区（一收一发），即可实现双向同时传输（全双工）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m070",
@@ -3321,7 +4444,26 @@
     "errorTags": [
       "Nexti与Nextg指针含义记反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "循环缓冲三指针标准定义：Nexti（Input）指向输入进程下一个可用的空缓冲区"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Nextg（Get）指向计算进程下一个可用的满缓冲区"
+        },
+        {
+          "title": "关键计算",
+          "detail": "Current 指向计算进程当前正在使用的缓冲区"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m071",
@@ -3368,7 +4510,18 @@
     "errorTags": [
       "缓冲池静态与动态复用混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "缓冲池由多个系统公用缓冲区构成，按状态动态挂入三个队列（空缓冲队列 emq、输入队列 inq、输出队列 outq），按用途分为四种工作缓冲（hin 收容输入、sin 提取输入、hout 收容输出、sout 提取输出），可按需双向动态复用，内存利用率最高"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m072",
@@ -3415,7 +4568,22 @@
     "errorTags": [
       "磁盘高速缓存物理位置误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "磁盘高速缓存（OS 层面）在物理上占用主存 RAM，逻辑上缓存热点磁盘盘块（数据和元数据），读命中时直接内存返回，写操作可合并延迟刷盘，大幅降低物理磁盘 I/O 次数"
+        },
+        {
+          "title": "核心推演",
+          "detail": "注意它易失（掉电丢失）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m073",
@@ -3462,7 +4630,26 @@
     "errorTags": [
       "SPOOLing井的物理位置记错为内存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SPOOLing 由三部分组成：①磁盘上的输入井和输出井（大容量的共享外存空间）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②内存中的输入缓冲区和输出缓冲区"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③驻留运行的输入进程（SPi）和输出进程（SPo），另加井管理程序"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m074",
@@ -3509,7 +4696,22 @@
     "errorTags": [
       "SPOOLing打印误认为进程同步阻塞至打印完成"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SPOOLing 共享打印机的核心是「以空间换时间、以高速磁盘缓冲慢速打印机」：用户进程将数据高速写入磁盘输出井并登记打印请求表后即可返回继续计算"
+        },
+        {
+          "title": "核心推演",
+          "detail": "后台输出进程依次从打印队列取表、按作业整份送往物理打印机打印，绝不会交错混印"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m075",
@@ -3556,7 +4758,26 @@
     "errorTags": [
       "SPOOLing实现前提遗漏多道程序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SPOOLing 用软件模拟脱机外围机，前提是：①多道程序环境（输入/输出进程能与用户进程并发运行）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②高速大容量随机存取外存（磁盘作为输入井/输出井）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "单道批处理或无磁盘系统无法实现 SPOOLing"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m076",
@@ -3604,7 +4825,22 @@
     "errorTags": [
       "SPOOLing内存缓冲与磁盘井职责混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "外设与磁盘之间无法直接传输数据，必须经由主存中转"
+        },
+        {
+          "title": "核心推演",
+          "detail": "内存中的输入/输出缓冲区一方面暂存来自输入设备的数据再成块写入输入井，另一方面从输出井成块读出数据再逐字符送往慢速输出设备"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m077",
@@ -3651,7 +4887,18 @@
     "errorTags": [
       "误认为SPOOLing提升物理设备硬件速率"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SPOOLing 只能提高系统吞吐量、缩短用户作业等待时间并实现虚拟共享，但无法改变物理打印机本身的机械打印速率！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m078",
@@ -3699,7 +4946,30 @@
     "errorTags": [
       "平均旋转延迟误算整圈"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "转速 7200 RPM → 旋转 1 圈时间 = 60000 / 7200 = 8.333 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "平均旋转延迟为半圈 = 4.167 ms"
+        },
+        {
+          "title": "关键计算",
+          "detail": "传输 1 个扇区时间 = 8.333 / 200 ≈ 0.042 ms"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "平均存取时间 = 8 + 4.167 + 0.042 ≈ 12.21 ms！注意旋转延迟取半圈而非整圈"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m079",
@@ -3747,7 +5017,26 @@
     "errorTags": [
       "磁道顺序读漏算错过扇区等整圈"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "顺序编号时：读扇区 0 耗时 2 ms，再处理 3 ms（此时磁头已转过扇区 1 和半个扇区 2！），为读扇区 1 必须苦等盘片转完剩余时间直到下一圈扇区 1 再次到来，即每读 1 个扇区（除最后一个）都恰好占用整整 1 圈（16 ms）！前 7 个扇区占 7 × 16 = 112 ms，第 8 个扇区（扇区 7）只需读出 2 ms 即可（或若计末尾处理则 +3 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "408 标准按最后一块读完即止算 112 + 2 = 114 ms）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若采用 2:1 或 3:1 交替编号则可大幅缩短！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m080",
@@ -3795,7 +5084,22 @@
     "errorTags": [
       "交替编号间隔扇区数未向上取整"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "处理时间 3.5 ms 内，盘片转过 3.5 / 2 = 1.75 个扇区"
+        },
+        {
+          "title": "核心推演",
+          "detail": "为确保处理完时下一个逻辑扇区尚未转过磁头，至少需向上取整间隔 ceil(1.75) = 2 个物理扇区（即逻辑扇区 i 与 i+1 物理位置相差 3，中间隔 2 个扇区）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m081",
@@ -3842,7 +5146,26 @@
     "errorTags": [
       "交替编号与柱面错位目的混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "连续读取大文件跨柱面时，磁头从柱面 k 移到柱面 k+1 需要一定寻道时间，期间盘片持续旋转"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若 0 号扇区严格对齐，移过去时 0 号扇区刚转走就要白等一圈"
+        },
+        {
+          "title": "关键计算",
+          "detail": "错位编号使磁头落位到新柱面时恰好对准新柱面的 0 号扇区"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m082",
@@ -3889,7 +5212,18 @@
     "errorTags": [
       "柱面号放最外层的性能原因不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同一柱面包含各盘面上半径相同的磁道，磁臂无需机械移动，仅需电信号瞬间切换激活的磁头（盘面号）即可继续读写！因此先写满同一柱面的全部盘面，可最大限度减少机械寻道次数"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m083",
@@ -3936,7 +5270,22 @@
     "errorTags": [
       "低级格式化与高级格式化内容颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "低级格式化（通常出厂前由厂商完成）将空白磁道划分为物理扇区并写入扇区头/尾 ECC 校验区"
+        },
+        {
+          "title": "核心推演",
+          "detail": "分区之后的高级格式化（如 mkfs.ext4）则在逻辑分区上写入文件系统元数据（引导块、超级块、空闲管理结构、根目录）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m084",
@@ -3984,7 +5333,22 @@
     "errorTags": [
       "SSTF局部最近点选错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "逐步选最近柱面：53 → 65(+12) → 67(+2) → 37(+30) → 14(+23) → 98(+84) → 122(+24) → 124(+2) → 183(+59)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总寻道距离 = 12+2+30+23+84+24+2+59 = 236（可用折返段速算：(67-53)+(67-14)+(183-14) = 14+53+169 = 236）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m085",
@@ -4032,7 +5396,26 @@
     "errorTags": [
       "SCAN是否撞端点0与LOOK混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "向减小方向扫描：①标准 SCAN：50 → 40 → 20 → 0（必须触底端点 0）→ 80 → 120 → 150，距离 = (50 - 0) + (150 - 0) = 200"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②LOOK：50 → 40 → 20（前方无请求立即掉头）→ 80 → 120 → 150，距离 = (50 - 20) + (150 - 20) = 160"
+        },
+        {
+          "title": "关键计算",
+          "detail": "两者相差 2 × 20 = 40！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m086",
@@ -4080,7 +5463,22 @@
     "errorTags": [
       "C-LOOK回跳距离漏算或误算至0与199"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "C-LOOK 服务序列：100 → 110 → 145 → 180（正向走 180-100 = 80），回跳至最小请求 30（回跳距离 180-30 = 150），再正向服务 30 → 55（走 55-30 = 25）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总移动柱面数 = 80 + 150 + 25 = 255！（若是 C-SCAN 撞两端 199 和 0，则为 (199-100)+(199-0)+(55-0) = 99+199+55 = 353）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m087",
@@ -4127,7 +5525,26 @@
     "errorTags": [
       "SCAN与C-SCAN公平性差异混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SSTF 总是贪心服务距当前磁头最近的请求，若附近源源不断到达新请求，远端柱面的请求会被无限期推迟（饥饿）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "SCAN 虽不饥饿，但刚扫过的端点区域需等一个完整往返周期，中间柱面比两端响应更频繁"
+        },
+        {
+          "title": "关键计算",
+          "detail": "C-SCAN 改为单向循环扫描，使所有柱面获得最均匀的等待时间"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m088",
@@ -4175,7 +5592,22 @@
     "errorTags": [
       "磁盘调度优化对象误包含旋转延迟"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "传统磁盘调度算法（FCFS/SSTF/SCAN/LOOK 等）仅根据柱面号排序，因此只优化机械臂移动的「寻道时间」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "减少旋转延迟靠扇区交替编号/柱面错位/提高转速，减少传输时间靠提高转速与面密度"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m089",
@@ -4222,7 +5654,22 @@
     "errorTags": [
       "FSCAN冻结分批原理不熟"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FSCAN 使用双队列（当前扫描队列 + 新请求等待队列），N-Step-SCAN 将请求按长度 N 分段处理"
+        },
+        {
+          "title": "核心推演",
+          "detail": "正在扫描的批次内容冻结，新来的同柱面请求不会插队到本批，从而根治磁臂黏着"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m090",
@@ -4269,7 +5716,26 @@
     "errorTags": [
       "SSD页读写与块擦除粒度记反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "NAND Flash 闪存的核心物理特性：无机械部件（无寻道与旋转延迟，随机读极快）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "读/写以「页」为单位，擦除以「块」为单位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "已写页不能原地覆盖，必须异地写入空白页并在 FTL（闪存转换层）更新逻辑到物理页映射，旧页标为无效待垃圾回收（GC）整块擦除"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m091",
@@ -4316,7 +5782,22 @@
     "errorTags": [
       "动静态磨损均衡区别混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若某些块长期存放只读冷数据（如 OS 系统文件），动态磨损均衡永远不会动它们，导致热写集中在剩余少数块上提前报废"
+        },
+        {
+          "title": "核心推演",
+          "detail": "静态磨损均衡主动迁移冷数据，使全盘所有块均匀磨损，延长整体寿命（代价是略微增加写放大）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m092",
@@ -4363,7 +5844,22 @@
     "errorTags": [
       "TRIM与垃圾回收GC关系不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "文件系统删除文件通常只改目录项和位示图，不清除数据块内容，SSD 的 FTL 若不知情，在垃圾回收擦除块时就会把已删除文件的死页当作有效数据反复搬运，加剧写放大"
+        },
+        {
+          "title": "核心推演",
+          "detail": "TRIM 显式通知 SSD 标记这些页无效，大幅减少无效搬运"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m093",
@@ -4410,7 +5906,22 @@
     "errorTags": [
       "FTL固件层与OS文件系统层职责混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FTL 位于 SSD 控制器内部，负责 LBA→PBA 异地更新映射、GC、磨损均衡和坏块映射，向上屏蔽闪存物理细节"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而目录路径解析与打开文件表是操作系统文件系统层的职责，FTL 根本不知道文件与目录概念"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m094",
@@ -4458,7 +5969,26 @@
     "errorTags": [
       "RAID5有效容量公式记错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "4 块 2 TB 盘：RAID 0 纯条带化无冗余，容量 8 TB，容错 0 块（坏任一块全阵瘫痪）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "RAID 1 镜像利用率 50%，容量 4 TB，每镜像对可坏 1 块"
+        },
+        {
+          "title": "关键计算",
+          "detail": "RAID 5 采用分布式异或校验，利用率 (N-1)/N = 3/4，容量 6 TB，容许任意 1 块盘损坏"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m095",
@@ -4505,7 +6035,26 @@
     "errorTags": [
       "RAID4与RAID5架构差异混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "RAID 4 将所有条带的校验块集中放在同一块专用校验盘上，每次写任何数据盘都必须更新该校验盘，导致校验盘成为严重串行瓶颈"
+        },
+        {
+          "title": "核心推演",
+          "detail": "RAID 5 将校验块循环分散到所有 N 块盘上，实现校验写的负载均衡"
+        },
+        {
+          "title": "关键计算",
+          "detail": "注意 RAID 5 随机小写仍有「读旧数据+读旧校验→算新校验→写新数据+写新校验」的写惩罚（2 读 2 写）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m096",
@@ -4553,7 +6102,30 @@
     "errorTags": [
       "RAID5异或恢复运算算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按位异或计算：0x5A (0101 1010) ⊕ 0x3C (0011 1100) = 0x66 (0110 0110)"
+        },
+        {
+          "title": "核心推演",
+          "detail": "0x66 (0110 0110) ⊕ 0xF1 (1111 0001) = 0x97 (1001 0111)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "由异或自反性，任意缺失块等于其余全部存活块与校验块的异或：D1 = D0 ⊕ D2 ⊕ P"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "验算：0x5A ⊕ 0xF1 ⊕ 0x97 = 0xAB ⊕ 0x97 = 0x3C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m097",
@@ -4601,7 +6173,22 @@
     "errorTags": [
       "COW误以为只设子进程只读"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "COW 核心机制：fork() 为子进程创建新页表并复制父进程页表项（指向相同物理页框），同时将双方原本可写的私有数据页在页表项中均标记为只读（R/W=0）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "待任意一方尝试写该页时，硬件触发写保护异常（Page Fault），内核再真正分配新物理页框、拷贝页内容并恢复可写！注意双方的页表项都要设只读，否则父进程先写会破坏子进程数据"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m098",
@@ -4649,7 +6236,22 @@
     "errorTags": [
       "COW与exec联动收益不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若无 COW，fork() 会把父进程全部内存页深拷贝一遍，紧接着 exec() 又把这些刚拷贝的页全部销毁替换，造成极大浪费"
+        },
+        {
+          "title": "核心推演",
+          "detail": "COW 推迟了物理页复制，子进程直接 exec() 时几乎零页拷贝开销"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m099",
@@ -4697,7 +6299,22 @@
     "errorTags": [
       "先open后fork与先fork后open结果混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "先 open() 后 fork()，父子进程的 fd 指向同一个系统级打开文件表项，共享同一个当前偏移量 offset！先执行的 write 写 3 字节并将 offset 推至 3，后执行的 write 从 offset=3 继续写 3 字节，故文件必长 6 字节，内容为 \"AAABBB\" 或 \"BBBAAA\"（不会覆盖）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若先 fork() 再各自 open() 则会因独立 offset=0 而互相覆盖！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m100",
@@ -4745,7 +6362,26 @@
     "errorTags": [
       "用户态库缓冲与内核缓冲层次混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "C 标准库 stdio 缓冲区位于进程用户态虚拟地址空间中！输出重定向到文件默认全缓冲，\"Hello\" 尚未触发 write() 系统调用就被 fork() 继承（触发 COW 后各自独立）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "exit(0) 刷新各自用户态缓冲区，导致两次 write()，在共享 offset 下拼出 \"HelloHello\""
+        },
+        {
+          "title": "关键计算",
+          "detail": "这是 408 与 Linux 系统编程经典综合题"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m101",
@@ -4793,7 +6429,18 @@
     "errorTags": [
       "exec误认为新建PID或关闭所有fd"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "exec() 用新程序映像彻底替换原进程的用户虚拟地址空间（代码段、数据段、堆、栈全部重建），但进程本身仍是同一个内核进程实体，因此 PID、父进程号 PPID、当前工作目录及未设 close-on-exec 的打开文件描述符（这也是 Shell 实现重定向与管道的基石！）均保留"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m102",
@@ -4841,7 +6488,30 @@
     "errorTags": [
       "管道EOF条件与阻塞条件混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "匿名管道是内存中的循环缓冲区（半双工、字节流、不支持 lseek、读走即删）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当管道空但仍有写端打开时，读端阻塞"
+        },
+        {
+          "title": "关键计算",
+          "detail": "只有所有写端都关闭且管道为空时，read() 才返回 0（EOF）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "若所有读端都关闭还强行写，则触发 SIGPIPE 信号"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m103",
@@ -4889,7 +6559,26 @@
     "errorTags": [
       "僵尸进程残留资源范围误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "进程 exit() 时内核会立刻释放其用户态内存页、关闭所有打开的文件描述符，仅保留极小的 PCB 结构体（记录 PID、退出码、资源统计）供父进程 wait() 查询"
+        },
+        {
+          "title": "核心推演",
+          "detail": "大量僵尸进程会耗尽 PID/进程表槽位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若父进程先亡，子进程成为孤儿进程由 init/PID 1 领养并负责回收"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m104",
@@ -4937,7 +6626,22 @@
     "errorTags": [
       "相同虚拟地址误以为指向同一物理内存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "fork() 复制了父进程的虚拟地址空间布局，故 &g 在父子进程中的「虚拟地址」完全一致"
+        },
+        {
+          "title": "核心推演",
+          "detail": "子进程写 g = 20 时触发 COW 缺页异常，内核为其分配新物理页框并修改子进程页表映射，因此两者「物理地址」不同，数据互不干扰，父进程仍为 10、子进程为 20！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m105",
@@ -4986,7 +6690,30 @@
     "errorTags": [
       "缺页返回误以为执行下一条指令或跳过就绪态"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "缺页中断属于内中断（异常/Fault）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "需要磁盘 I/O 时，内核发起读盘请求并将 P 置为「阻塞态」切换调度其他进程"
+        },
+        {
+          "title": "关键计算",
+          "detail": "磁盘 DMA 完成产生外中断，中断处理程序更新页表后将 P 唤醒入「就绪态」"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "待 P 再次被调度进入「运行态」时，CPU 重新执行刚才未完成的那条访存指令（此时命中）！故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m106",
@@ -5035,7 +6762,26 @@
     "errorTags": [
       "脏页置换漏算写回磁盘时间"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "缺页时：60% 淘汰干净页，只需读入新页 1 次磁盘 I/O（10 ms）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "40% 淘汰脏页（修改位 M=1），须先写回磁盘再读入新页，共 2 次磁盘 I/O（20 ms）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故平均单次缺页磁盘处理时间 = 0.6×10 + 0.4×20 = 14 ms"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m107",
@@ -5084,7 +6830,22 @@
     "errorTags": [
       "忽视磁盘调度顺序对进程唤醒次序的影响"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "磁头当前在 50 号柱面，SSTF 每次挑距离当前磁头最近的柱面：50 到 45 距 5（最近，先服务 P2）→ 45 到 88 距 43（次近，服务 P3）→ 88 到 120 距 32（最后服务 P1）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此磁盘完成中断及唤醒进入就绪队列的顺序为 P2 → P3 → P1"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m108",
@@ -5132,7 +6893,26 @@
     "errorTags": [
       "颠簸时误用增加并发度解决CPU低利用率"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "颠簸（Thrashing）的典型画像就是「CPU 利用率极低 + 磁盘换页 I/O 满载」：每个进程分到的页框小于其工作集，刚换入又被换出，几乎全部进程都阻塞在磁盘等待队列"
+        },
+        {
+          "title": "核心推演",
+          "detail": "解法是挂起部分进程降低多道程序度（中级调度），或采用局部置换策略/工作集模型"
+        },
+        {
+          "title": "关键计算",
+          "detail": "绝不能再增加进程数！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m109",
@@ -5180,7 +6960,22 @@
     "errorTags": [
       "故障Fault与外中断断点PC混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "缺页属于同步内中断（故障 Fault），由 MMU 在当前访存指令执行中途检测到，不可被关中断屏蔽，断点为「当前指令地址」，调页完成后必须重新执行该条指令"
+        },
+        {
+          "title": "核心推演",
+          "detail": "磁盘完成中断属于异步可屏蔽外中断，在每条指令执行周期末尾检测，断点为「下一条指令地址」"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m110",
@@ -5228,7 +7023,22 @@
     "errorTags": [
       "DMA物理地址与页面置换冲突忽视"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 使用的是发起时写入 MAR 的物理地址且不经过 MMU 页表转换"
+        },
+        {
+          "title": "核心推演",
+          "detail": "如果该物理页框在 DMA 传送中途被页面置换算法淘汰并重新分配给了进程 B，DMA 仍会往原物理地址写数据，直接破坏进程 B 的内存！因此必须 Pin 住目标页框（或使用不可换出的内核 DMA 缓冲区）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m111",
@@ -5277,7 +7087,22 @@
     "errorTags": [
       "二维数组行优先与列优先缺页数误算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每行 1024 个 int = 4096 B，恰好占满 1 个完整页面（共 1024 页）！①行优先遍历：逐行访问，每页仅第 1 个元素缺页，后 1023 个全命中，共缺页 1024 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②列优先遍历：访问 A[0][0], A[1][0], ..., A[1023][0] 时连续跨越 1024 个不同页，而只有 4 个页框，导致每次访存几乎 100% 缺页，共缺页 1024 × 1024 = 1048576 次！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m112",
@@ -5325,7 +7150,26 @@
     "errorTags": [
       "改进型CLOCK区分M位的目的不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "淘汰干净页（M=0）只需直接覆盖该物理页框（1 次读盘换入新页）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "淘汰脏页（M=1）必须先写回磁盘再读入新页（2 次磁盘 I/O）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "改进型 CLOCK 优先选 (0, 0) 正是为了尽量避免写盘 I/O！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m113",
@@ -5373,7 +7217,26 @@
     "errorTags": [
       "mmap懒加载与零拷贝特性误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "传统 read() 需把数据从磁盘 DMA 到内核 Page Cache，再由 CPU 拷贝到用户缓冲区"
+        },
+        {
+          "title": "核心推演",
+          "detail": "mmap() 直接让进程页表项指向内核 Page Cache 物理页，省去一次内存拷贝，且按需通过缺页异常懒加载文件页（不会瞬间全读入）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "多进程并发写共享 mmap 仍需信号量/互斥锁同步"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m114",
@@ -5421,7 +7284,22 @@
     "errorTags": [
       "线程共享与私有资源边界混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同一进程内的所有线程共享进程虚拟地址空间（代码段、数据段、堆）、打开文件描述符表和信号处理方式，切换时无需更换页表基址寄存器也不必刷 TLB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每个线程独占的是线程 ID、程序计数器 PC、寄存器组、栈指针及线程栈"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m115",
@@ -5469,7 +7347,22 @@
     "errorTags": [
       "用户级线程与内核级线程阻塞范围混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "纯用户级线程由用户态线程库管理，内核只看到一个单线程进程（1 个内核调度实体）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此任一用户线程调用阻塞型系统调用时，内核只能阻塞整个进程，同进程内其余用户线程全部受牵连！这也是多对一模型无法利用多核且怕阻塞 I/O 的根本缺陷"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m116",
@@ -5517,7 +7410,22 @@
     "errorTags": [
       "自旋锁适用场景与阻塞临界区混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "自旋锁仅适合「多核 + 临界区极短（纳秒~微秒级）且绝不睡眠」的场景"
+        },
+        {
+          "title": "核心推演",
+          "detail": "临界区包含毫秒级磁盘 I/O 时，等待时间远超进程切换开销（微秒级），必须用让权等待的阻塞互斥锁/信号量，否则等待线程白白空转耗尽 CPU，单核下更是直接活锁/死锁！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m117",
@@ -5565,7 +7473,22 @@
     "errorTags": [
       "嵌套P操作顺序死锁分析错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "同步 P 操作（P(empty)/P(full)）必须在互斥 P 操作（P(mutex)）之前！若先 P(mutex) 再 P(empty)，一旦缓冲满，生产者抱着 mutex 锁睡眠，消费者想取数据来 V(empty) 却卡在 P(mutex)，形成典型的循环等待死锁"
+        },
+        {
+          "title": "核心推演",
+          "detail": "两个 V 操作的顺序则可以互换"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m118",
@@ -5613,7 +7536,26 @@
     "errorTags": [
       "write返回误认为已持久化落盘"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "缓冲 I/O 中，write() 只需将数据从用户态复制到内核 Page Cache（标为脏页）便立刻返回以获得极高吞吐"
+        },
+        {
+          "title": "核心推演",
+          "detail": "内核线程（如 pdflush/writeback）稍后批量合并刷盘"
+        },
+        {
+          "title": "关键计算",
+          "detail": "数据库等强持久性应用必须显式调用 fsync()/fdatasync() 确保脏页与元数据真正写入持久存储介质"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m119",
@@ -5661,7 +7603,26 @@
     "errorTags": [
       "零拷贝DMA次数与CPU拷贝次数混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "sendfile() + SG-DMA（分散/聚集 DMA）：①磁盘经 DMA 读入内核 Page Cache"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②内核仅把页缓存的物理地址和长度描述符传给 Socket 缓冲区"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③网卡 SG-DMA 直接从 Page Cache 把数据拉走发送！全程 0 次 CPU 内存拷贝，且仅 2 次用户态/内核态上下文切换"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m120",
@@ -5709,7 +7670,22 @@
     "errorTags": [
       "读者优先导致写者饥饿遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "读者优先策略下，只要有至少 1 个读者在读，后续新读者可直接进入无需等待，导致在读人数始终不降为 0，排队的写者可能无限期饥饿"
+        },
+        {
+          "title": "核心推演",
+          "detail": "加入读写公平排队信号量（写者到来时阻塞后续新读者）即可消除写者饥饿"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m121",
@@ -5758,7 +7734,30 @@
     "errorTags": [
       "系统调用阻塞与中断唤醒时序颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "完整 408 系统调用全链路：①用户态执行 trap/syscall 陷入内核进 VFS"
+        },
+        {
+          "title": "核心推演",
+          "detail": "③具体文件系统算物理块号，驱动配置 DMA 并阻塞当前进程让出 CPU"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②DMA 完成发硬中断，中断服务程序将进程置就绪态"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④进程重获 CPU 后在内核态把数据拷至用户 buf，恢复现场返回用户态！顺序为 ①→③→②→④"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m122",
@@ -5806,7 +7805,18 @@
     "errorTags": [
       "误将陷入指令TRAP当作特权指令"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 经典必考陷阱：「访管/陷入指令（TRAP / INT n / SYSCALL）不是特权指令」！它恰恰是提供给用户态程序主动请求操作系统服务、安全切换至内核态的唯一合法入口！而关中断、改页表基址、直接 I/O、停机、改 PSW 特权位均为特权指令，只能在内核态执行"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m123",
@@ -5854,7 +7864,22 @@
     "errorTags": [
       "模式切换与进程切换混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "进程切换必然先进入内核态，且要保存/恢复完整上下文、切换内核调度队列、更换页表基址寄存器（导致 TLB/Cache 失效），开销很大"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而单纯的模式切换（如快速系统调用）仍在同一进程地址空间内执行，不换页表、不刷 TLB，开销小得多"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m124",
@@ -5902,7 +7927,18 @@
     "errorTags": [
       "系统引导各阶段顺序颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "标准引导链：上电 CPU 从 ROM 固定地址执行 BIOS/UEFI 硬件自检（POST）→ 读启动盘 MBR/ESP 分区 → 加载 Bootloader（GRUB）→ Bootloader 将 OS 内核映像读入内存并移交控制权 → 内核初始化硬件驱动与数据结构 → 挂载根文件系统 → 创建用户态首个进程（PID 1 init/systemd）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m125",
@@ -5950,7 +7986,30 @@
     "errorTags": [
       "中断隐指令硬件动作与OS软件动作混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断响应由硬件自动完成（称中断隐指令）：①关中断"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②保存断点 PC 和状态字 PSW（并切换至内核态/内核栈）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③识别中断源、查中断向量表将入口地址装入 PC"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "而唤醒进程、调度算法、页面置换全部由操作系统软件代码完成！故选 A"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m126",
@@ -5998,7 +8057,22 @@
     "errorTags": [
       "微内核性能开销根源不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "微内核将文件服务、驱动移到用户态，带来了高可靠性、高扩展性和故障隔离优势"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但一次文件读写需在「用户进程 ↔ 微内核 ↔ 文件服务进程 ↔ 驱动服务进程」间反复发送 IPC 消息并频繁切换态与地址空间，因此运行性能开销大于宏内核的函数直接调用"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m127",
@@ -6045,7 +8119,22 @@
     "errorTags": [
       "误认为所有库函数每次必触发系统调用"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-sched-sync",
+      "variant": "sched",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "库函数运行在用户态，是对用户程序的便捷封装：纯计算类（strlen/sin）永不陷入内核"
+        },
+        {
+          "title": "核心推演",
+          "detail": "带缓冲/内存池管理的库函数（printf/malloc）先在用户态缓冲或内存池中处理，仅当缓冲满/刷新或内存池耗尽时才调用 write()/brk()/mmap() 陷入内核，从而大幅减少态切换次数"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-m128",
@@ -6093,7 +8182,22 @@
     "errorTags": [
       "内核态校验用户指针安全原理不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "内核态拥有最高特权级，可以读写整个虚拟地址空间（包括内核空间）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若不校验用户传入的指针 buf，恶意程序把内核关键数据结构地址传给 read()，就会诱骗内核帮它覆盖内核内存（经典的提权漏洞）！因此内核必须用 copy_to_user/access_ok 严格校验指针落在合法用户空间内"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c01",
@@ -6150,7 +8254,34 @@
       "间接索引边界算错",
       "追加写漏算新建多级索引块"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）每索引块可存 4096/4 = 1024 = 2^10 个块号"
+        },
+        {
+          "title": "核心推演",
+          "detail": "单文件最大块数 = 10 + 2^10 + 2^20 + 2^30 块，乘以 4 KB（2^12 B）≈ 2^42 B = 4 TB（精确为 (10 + 1024 + 1048576 + 1073741824)×4 KB）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "32 位块号可寻址 2^32 块，故分区最大容量 = 2^32 × 4 KB = 2^44 B = 16 TB"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）逻辑块号 = floor(5000000 / 4096) = 1220（1220×4096 = 4997120，块内偏移 2880）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "直接块为 0~9（10 块），一级间接块为 10~1033（1024 块），二级间接块从 1034 开始"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c02",
@@ -6208,7 +8339,34 @@
       "平均读盘次数漏加1",
       "路径解析漏算根目录内容块"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）完整 FCB：每块存 4096/128 = 32 项，1024 项占 1024/32 = 32 块，顺序查找到目标目录项的平均读盘次数 = (1+32)/2 = 16.5 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "inode 瘦身：每块存 4096/16 = 256 项，1024 项占 1024/256 = 4 块，平均读盘次数 = (1+4)/2 = 2.5 次"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）根目录 inode 已在内存，逐步读盘：①读根目录 `/` 的目录内容（查得 var 的 inode 号）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "②读 var 的 inode"
+        },
+        {
+          "title": "得出结论",
+          "detail": "③读 var 的目录内容（查得 log 的 inode 号）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c03",
@@ -6266,7 +8424,34 @@
       "软链接误增引用计数",
       "unlink忽略内存打开计数i_count"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）创建 f1 时 i_nlink=1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "建硬链接 h1 使 i_nlink 增至 2"
+        },
+        {
+          "title": "关键计算",
+          "detail": "建软链接 s1 会分配一个全新独立 inode（如 501），内容为目标路径字符串 \"/data/f1\"，不改变 inode 500 的 i_nlink（仍为 2）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）步骤 4 删除 /data/f1 后，inode 500 的 i_nlink 降为 1，h1 依然直接指向 inode 500，故读 h1 正常返回 \"V1\""
+        },
+        {
+          "title": "得出结论",
+          "detail": "而 s1 按路径 \"/data/f1\" 解析，该目录项已不存在，故 s1 成为悬空链接，打开报错（ENOENT）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c04",
@@ -6323,7 +8508,34 @@
       "dup与独立open系统级表项混淆",
       "lseek SEEK_CUR偏移算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）三次获取描述符：①open 建 fd1→系统级表项 S1→活动 inode"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②dup(fd1) 建 fd2 指向同一个 S1（S1 引用计数=2）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③独立 open 建 fd3→新建系统级表项 S2→同一个活动 inode（inode i_count=2）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "因此 fd 表新增 3 项，系统级表新增 2 项，活动 inode 表仅新增 1 项"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）④read(fd1, 3) 从 S1.offset=0 读出 \"012\"，S1.offset 变为 3"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c05",
@@ -6380,7 +8592,34 @@
       "1起始位示图整除边界差1",
       "位示图大小忘除8变字节"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）总块数 = 64 GB / 4 KB = 2^36 / 2^12 = 2^24 = 16,777,216 块"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每块占 1 bit，位示图大小 = 2^24 / 8 B = 2^21 B = 2 MB = 2048 KB，占磁盘块数 = 2048 KB / 4 KB = 512 块"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）全从 0 编号：5000 / 32 = 156 余 8 → 字号 156、位号 8（156×32+8=5000）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "(120, 15) → 盘块号 = 120×32 + 15 = 3855"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）全从 1 编号：公式 b = (i-1)×32 + j，逆公式 i = floor((b-1)/32)+1，j = ((b-1) mod 32)+1"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c06",
@@ -6436,7 +8675,34 @@
       "成组链接法出栈顺序误用FIFO",
       "满栈回收写盘目标块弄错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）连续分配 3 块（按栈后进先出）："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 第 1 块：S.nfree=2 > 1，直接出栈顶块 201，无需读盘，此时 S.nfree=1, S.free=[200]"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 第 2 块：S.nfree=1 且栈底 200≠0，先触发 1 次读盘，把块 200 的内容（nfree=3, [300, 301, 302]）读入内存超级块，再把块 200 本身分配出去！此时超级块 S.nfree=3, S.free=[300, 301, 302]"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 第 3 块：S.nfree=3 > 1，直接出栈顶块 302，无需读盘！"
+        },
+        {
+          "title": "得出结论",
+          "detail": "结果：依次分得 201、200、302"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c07",
@@ -6494,7 +8760,34 @@
       "隐式链接插入漏算写回前驱块",
       "FAT32有效位数28位误算32位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）隐式链接：随机读逻辑块 3 必须从首块顺链读块 0、1、2、3，共 4 次读盘"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在块 1 与块 2 间插入新块：需先读块 0、块 1（2 次读盘）获知块 2 的地址"
+        },
+        {
+          "title": "关键计算",
+          "detail": "写新块（指针指块 2，第 1 次写盘），改块 1 指针指新块并写回（第 2 次写盘），共读 2 写 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）FAT 常驻内存：在内存沿 FAT 表查 3 步直接得到块 3 的物理号，仅需 1 次读盘！插入新块时在内存直接改 FAT[新块]=块2、FAT[块1]=新块，只需把新块数据写入磁盘（0 次读数据块、1 次写数据块"
+        },
+        {
+          "title": "得出结论",
+          "detail": "若立即持久化 FAT 最多再写 1 块 FAT）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c08",
@@ -6551,7 +8844,34 @@
       "VFS对象名称不全",
       "挂载非空目录误认为覆盖删除"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）VFS 四大核心对象：超级块对象（superblock）、索引节点对象（inode）、目录项对象（dentry）、文件对象（file）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "其中 dentry（目录项对象）是纯内存对象，由 VFS 解析路径时动态创建并缓存在 dcache 中加速查找（file 对象也是进程打开时动态创建的内存对象）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）挂载到非空目录不会删除原文件，只是将原目录内容 old.doc 暂时遮蔽隐藏，访问 /mnt/usb 只能看到 U 盘的 new.pdf"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "umount 后 old.doc 原样恢复"
+        },
+        {
+          "title": "得出结论",
+          "detail": "VFS 在每个对象中内嵌操作函数指针表（如 file_operations），挂载具体文件系统时注册各自驱动函数，read() 通过函数指针动态多态调用对应实现"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c09",
@@ -6609,7 +8929,34 @@
       "DMA每秒中断次数误按字节算",
       "双向Cache一致性处理混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）按 8 MB/s = 8 × 1024 × 1024 B/s ≈ 8.3886 × 10^6 B/s（若按十进制 8×10^6 B/s 算：中断频率 = 2×10^6 次/s，耗周期 = 2×10^6 × 400 = 8×10^8，占 2×10^9 的 40%"
+        },
+        {
+          "title": "核心推演",
+          "detail": "按二进制 8×2^20 / 4 = 2^21 = 2097152 次/s，耗 8.3886×10^8 周期，占比 41.94%，408 两种口径皆可接受）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）按二进制：每秒块数 = 8 MB / 4 KB = 2048 块/s，DMA 每秒耗 CPU 周期 = 2048 × 2000 = 4.096 × 10^6 周期，CPU 占比 = 4.096×10^6 / 2×10^9 = 0.2048%（若按十进制约 0.2%）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "两者开销之比 = (1024 × 400) / 2000 = 204.8 倍！"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）DMA 直接访问物理主存，绕过 CPU Cache：①磁盘读（DMA 写主存）：主存已更新但 Cache 仍存旧值，须在 DMA 后将对应 Cache 行无效化（Invalidate）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c10",
@@ -6666,7 +9013,34 @@
       "单缓冲N块总耗时直接乘N",
       "C大于T时双缓冲耗时算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）单缓冲（T=12, M=3, C=8）：稳态节拍 = max(C, T) + M = 12 + 3 = 15 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "画时间轴：块 1 在 [0,12) T1 → [12,15) M1 → [15,23) C1 与 [15,27) T2 并行"
+        },
+        {
+          "title": "关键计算",
+          "detail": "可见块 k 的 Mk 始于 12 + (k-1)×15，块 6 的 M6 在 [87,90)，C6 在 [90,98) 结束！精确公式 = T + N×M + (N-1)×max(C,T) + C = 12 + 18 + 60 + 8 = 98 ms"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）双缓冲（T=12 > C+M=11，磁盘为瓶颈）：稳态节拍 = max(T, C+M) = 12 ms"
+        },
+        {
+          "title": "得出结论",
+          "detail": "T1..T6 连续无缝读盘占用 [0, 72)，块 6 读完后紧接 M6 [72,75) 和 C6 [75,83) 结束！精确总耗时 = 6×12 + 3 + 8 = 83 ms"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c11",
@@ -6722,7 +9096,34 @@
     "errorTags": [
       "漏掉内存输出缓冲区与打印请求表"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）完整数据流：①用户进程请求打印时，由 SPOOLing 井管理程序在磁盘「输出井」分配独立空间，将数据经内存输出缓冲区高速写入输出井"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②系统为该任务创建一张「打印请求表」（记录文件名/起始盘块、长度、所属进程等）挂入全局打印队列，随即返回唤醒用户进程"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③后台常驻的「输出进程（SPo）」按顺序从打印队列取出请求表，逐块将输出井数据读入内存输出缓冲区，再驱动物理打印机逐行打印"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）用户仅需等待数据写入高速磁盘输出井的时间：2 MB / 20 MB/s = 0.1 s"
+        },
+        {
+          "title": "得出结论",
+          "detail": "物理打印机实际打印耗时：2048 KB / 10 KB/s = 204.8 s（十进制 200 s）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c12",
@@ -6779,7 +9180,34 @@
       "四层IO归属错配",
       "COCT等待队列误写成SDT"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）I/O 软件自顶向下四层：①用户层 I/O 软件（库函数，如 printf 格式化）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②设备独立性软件（设备无关层，维护 LUT 完成逻辑到物理设备映射、保护与缓冲）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③设备驱动程序（直接读写硬件控制器端口寄存器）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④中断处理程序（响应硬件中断、检查状态并唤醒阻塞进程至就绪态）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）分配顺序：先查系统设备表 SDT 找到设备项 → 查设备控制表 DCT 分配设备 → 沿指针查控制器控制表 COCT 分配控制器 → 沿指针查通道控制表 CHCT 分配通道"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c13",
@@ -6836,7 +9264,34 @@
       "三维坐标除数算错",
       "交替编号忘向上取整"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）总扇区数 = 8 × 1000 × 20 = 160,000，总容量 = 160,000 × 512 B = 81,920,000 B ≈ 78.125 MiB（80,000 KB）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每个柱面含 8 × 20 = 160 个扇区"
+        },
+        {
+          "title": "关键计算",
+          "detail": "对逻辑扇区 2055：柱面号 = floor(2055 / 160) = 12（余 2055 - 1920 = 135）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "盘面号 = floor(135 / 20) = 6（余 15）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "扇区号 = 15"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c14",
@@ -6893,7 +9348,34 @@
       "C-LOOK回跳后方向弄反",
       "SCAN漏算端点199"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）FCFS 按到达序：60→90(30)→35(55)→140(105)→15(125)→70(55)→180(110)→50(130)，总计 = 610"
+        },
+        {
+          "title": "核心推演",
+          "detail": "SSTF 每次挑最近：60→70(10)（距 50 和 70 均为 10！注意：按同距顺原移动方向增大优先选 70"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若选 50 则 60→50(10)→35(15)→15(20)→70(55)→90(20)→140(50)→180(40) = 210！验算两个分支：分支 A 先去 70：10+20+15+20+75+50+40=230"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "分支 B 先去 50：10+15+20+55+20+50+40=210"
+        },
+        {
+          "title": "得出结论",
+          "detail": "两者在 408 中因 50 与 70 均距 10，均应注明！标准惯例同距沿当前移动方向选 70 得 230，若选 50 得 210，我们在参考解中双双列出！）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c15",
@@ -6950,7 +9432,34 @@
       "写放大公式分子漏加主机写入页",
       "动静态磨损均衡混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）NAND 闪存只能按页编程（将 1 变 0），恢复为 1 必须按整个擦除块（256 KB）高电压擦除，因此无法原地覆盖单个已写页"
+        },
+        {
+          "title": "核心推演",
+          "detail": "FTL 采取「异地更新」：①另寻一个干净空白物理页写入 LBA=100 的新数据"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②更新 FTL 映射表使 LBA 100 指向新物理页"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③将旧物理页标记为无效（陈旧页），待后续 GC 整块擦除回收"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）主机仅请求写入 24 页，但因 GC 搬运了 40 个有效页，闪存实际发生了 40 + 24 = 64 页编程写入，故写放大因子 WA = 64 / 24 = 8/3 ≈ 2.67"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c16",
@@ -7007,7 +9516,34 @@
       "十六进制异或运算出错",
       "RAID5写惩罚次数误算为2次"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）5 块 4 TB 盘：RAID 0 有效容量 20 TB，利用率 100%，容错 0 块"
+        },
+        {
+          "title": "核心推演",
+          "detail": "RAID 5 有效容量 (5-1)×4 = 16 TB，利用率 4/5 = 80%，允许任意 1 块磁盘损坏"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）逐项按位异或："
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 0x12 (0001 0010) ⊕ 0x34 (0011 0100) = 0x26 (0010 0110)"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 0x26 (0010 0110) ⊕ 0x56 (0101 0110) = 0x70 (0111 0000)"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c17",
@@ -7066,7 +9602,69 @@
       "忽略wait导致的确定顺序",
       "忘记stdout重定向全缓冲被fork复制"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) fork 后双方页表指向同一物理页且置只读；子写 g=200 触发 COW 缺页异常，分配新页框拷贝并恢复可写。",
+        "(2) data.txt 为 \"CHILDPARENT\"（先 open 后 fork 共享 offset，且 wait 保证子先父后）。",
+        "(3) out.txt 为两行：INIT-C(200) 和 INIT-P(100)；因用户态全缓冲被 fork 复制；加 fflush(stdout) 后 INIT- 只输出一次。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）COW 机制：fork() 为子进程复制页表，父子页表项指向同一物理页框，且把原可写数据页的 R/W 位在双方页表中都改为只读（0）",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "子进程执行 g = 200 时，MMU 检测到写只读页，触发写保护页错误异常陷入内核",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "内核识别该页为 COW 页，分配新物理页框、复制原页内容、修改子进程页表指向新页框并置可写，恢复返回重新执行赋值指令（父进程物理页 g 仍为 100）",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）先 open() 后 fork()，父子进程 fd 指向同一系统级打开文件表项，共享 offset",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "又因父进程执行了 wait(NULL) 阻塞等待子进程先结束，故必然是子进程先 write \"CHILD\"（offset 0→5），父进程随后 write \"PARENT\"（offset 5→11），文件 data.txt 必为 \"CHILDPARENT\"，绝不覆盖",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c18",
@@ -7126,7 +9724,34 @@
       "改进型CLOCK第1轮误清零A位",
       "LOOK误撞端点0"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）改进型 CLOCK 第 1 轮从指针 A 出发寻找第一个 (A=0, M=0) 的页（本轮不修改任何访问位 A）：检查 A(1,0) 不符 → B(0,1) 不符 → C(1,1) 不符 → D(0,0) 命中！淘汰页号 5（页框 D）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因页 5 未被修改（M=0），无需写回磁盘，只需 1 次磁盘读 I/O 将页 9 读入"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）P1 状态转换：运行态（触发缺页异常）→ 阻塞态（等待磁盘 I/O）→ 就绪态（磁盘完成中断唤醒）→ 运行态（重新执行引发缺页的指令）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "若淘汰脏页（M=1），必须先将脏页写回磁盘交换区（第 1 次 I/O），再将目标新页读入内存（第 2 次 I/O），磁盘耗时近似翻倍"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）磁头在 80 向减小方向移动，LOOK 服务顺序：80 → 40（P2，最小请求立即折返）→ 95（P3）→ 130（P1）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c19",
@@ -7185,7 +9810,34 @@
       "二级页表8MB所需二级表数算错",
       "TLB未命中二级页表漏算2次访存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）页长 4 KB = 2^12 B → 页内偏移 12 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每页存 4096/4 = 1024 = 2^10 个页表项 → 二级页号 10 位，一级页号 = 32-12-10 = 10 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "单级页表需常驻 2^20 × 4 B = 4 MB"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "二级页表下 1 个二级页表映射 1024 × 4 KB = 4 MB 空间，8 MB 只需 2 个二级页表（8 KB）+ 1 个一级页表（4 KB）= 12 KB！"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）数组每行 1024 个 int = 4096 B，恰好占 1 个完整页面，共 512 页"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c20",
@@ -7242,7 +9894,34 @@
     "errorTags": [
       "读写公平锁V(wqueue)放在读文件之后导致读者串行"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）缓冲池生产者-消费者："
+        },
+        {
+          "title": "核心推演",
+          "detail": "信号量：empty = N（空槽数），full = 0（满槽数），mutex = 1（互斥访问缓冲池）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "读盘线程（生产者）：读磁盘块 → P(empty) → P(mutex) → 放入缓冲池 → V(mutex) → V(full)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "解析线程（消费者）：P(full) → P(mutex) → 从缓冲池取块 → V(mutex) → V(empty) → 解析数据"
+        },
+        {
+          "title": "得出结论",
+          "detail": "若先 P(mutex) 再 P(empty)，当缓冲满时生产者抱着 mutex 阻塞在 P(empty)，消费者无法进入 P(mutex) 释放空槽，必然死锁"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c21",
@@ -7301,7 +9980,34 @@
       "零拷贝误认为0次DMA",
       "态切换次数算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）传统 read() + write()："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- read() 陷入内核(1) → 磁盘 DMA 到内核 Page Cache(DMA1) → CPU 拷贝至用户 buf(CPU1) → 返回用户态(2)"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- write() 陷入内核(3) → CPU 拷贝至内核 Socket 缓冲(CPU2) → 返回用户态(4) → Socket 缓冲 DMA 到网卡(DMA2)"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "合计：2 次 DMA 拷贝 + 2 次 CPU 拷贝 = 4 次拷贝，4 次用户态/内核态切换"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）mmap() + write()：进程虚拟地址直接映射内核 Page Cache，省去了「Page Cache → 用户态」的 1 次 CPU 拷贝（剩 2 次 DMA + 1 次 CPU：Page Cache → Socket 缓冲，4 次态切换）"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c22",
@@ -7359,7 +10065,34 @@
       "ULT误认为能在多核并行",
       "同进程KLT切换误认为需刷新TLB"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-fs-disk",
+      "variant": "fs",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）纯用户级线程（多对一）：内核只为该进程分配 1 个内核调度实体，既无法把 T2~T4 派发到其他核心，又在 T1 发起阻塞系统调用时直接阻塞整个进程！因此 T1 等待磁盘的 20 ms 内 T2~T4 全部被迫挂起，之后 T2~T4 只能在单个核心上串行跑完 3×10 = 30 ms，总耗时至少 20 + 30 = 50 ms"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）内核级线程（一对一）：内核独立调度每个线程"
+        },
+        {
+          "title": "关键计算",
+          "detail": "T1 阻塞在磁盘 I/O（20 ms）时，内核同时把 T2、T3、T4 调度到另外 3 个空闲 CPU 核心上并行执行（仅 10 ms 全部算完，完全被 T1 的 20 ms I/O 掩盖），故最短总耗时 = max(20, 10) = 20 ms！"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（3）ULT 线程切换完全由用户态线程库保存少量寄存器完成，不陷入内核，切换最快"
+        },
+        {
+          "title": "得出结论",
+          "detail": "KLT 切换需陷入内核态，但同一进程内 KLT 共享同一页表与虚拟地址空间，切换时不改 CR3（页表基址寄存器）、不刷新 TLB，开销仍远低于跨进程上下文切换"
+        }
+      ]
+    }
   },
   {
     "id": "408-os-b4-c23",
@@ -7426,6 +10159,33 @@
       "误认为exec一次性读完整个ELF",
       "误将TRAP当特权指令"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "os-vm-page",
+      "variant": "vm",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）系统启动链：上电执行 ROM 中 BIOS/UEFI 硬件自检 → 读取引导盘 MBR/引导扇区 → 加载并运行 Bootloader（如 GRUB）→ Bootloader 将内核映像载入内存 → 内核初始化内存管理、驱动与中断表并挂载根文件系统 → 启动 1 号进程 init/systemd，进而创建终端与用户 Shell"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）按需分页加载：execve() 销毁子进程原地址空间，读取 ELF 文件头，建立新代码段/数据段的虚拟内存映射（页表项存在位/有效位均置 0），将 PC 指向程序入口地址"
+        },
+        {
+          "title": "关键计算",
+          "detail": "CPU 取第一条指令时 MMU 发现有效位为 0，立即触发缺页异常陷入内核"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "内核分配物理页框、发起磁盘读入对应代码页、更新页表有效位为 1 后返回重新取指执行"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）缓冲写与持久性：write() 陷入内核经 VFS 与具体文件系统定位后，在默认缓冲 I/O 模式下只需把 4 KB 数据从用户 buf 拷贝到内核 Page Cache 并标记为脏页即可立刻返回用户态（后台异步刷盘）"
+        }
+      ]
+    }
   }
 ]

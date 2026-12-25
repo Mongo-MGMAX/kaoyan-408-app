@@ -44,7 +44,26 @@
     "errorTags": [
       "总线方向特性混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "地址总线用于指明主存单元或 I/O 端口地址，每次事务中由当前总线主设备单向发往从设备"
+        },
+        {
+          "title": "核心推演",
+          "detail": "数据总线在读/写操作时分别向两个方向传输数据，是双向总线"
+        },
+        {
+          "title": "关键计算",
+          "detail": "控制总线包含 CPU 发出的读/写命令线以及外设发出的中断请求、总线请求、READY 等信号线，单根线通常单向，但整体来看控制总线是双向的"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m002",
@@ -91,7 +110,22 @@
     "errorTags": [
       "字长与总线宽度混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "机器字长（32 位）指 CPU 内部一次能处理的整数宽度，而数据总线宽度（16 位 = 2 字节）决定了每次总线传输可搬运的数据量"
+        },
+        {
+          "title": "核心推演",
+          "detail": "读取 32 位（4 字节）数据，至少需要 32 / 16 = 2 次总线数据传输"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m003",
@@ -138,7 +172,22 @@
     "errorTags": [
       "总线复用优缺点误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "地址/数据分时复用通过同一组物理信号线在不同时钟周期分别传地址和传数据，显著减少了芯片引脚数与主板布线成本"
+        },
+        {
+          "title": "核心推演",
+          "detail": "代价是外设端需增设地址锁存器（ALE 控制），且地址与数据不能同周期并行传输，降低了有效带宽"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m004",
@@ -186,7 +235,22 @@
     "errorTags": [
       "双沿触发带宽漏乘2"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "时钟频率为 100 MHz，双沿触发使等效数据传输频率（工作频率）达到 200 MT/s"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每次传输 64 bit = 8 B，故理论峰值带宽 = 200 × 10^6 × 8 B/s = 1600 MB/s（1.6 GB/s）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m005",
@@ -233,7 +297,22 @@
     "errorTags": [
       "总线拓扑瓶颈理解偏差"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单总线结构连接设备过多，一方面同一时刻仅允许一对设备通信，CPU 访存与高速 I/O 争用严重"
+        },
+        {
+          "title": "核心推演",
+          "detail": "另一方面总线物理长度长、挂接负载电容大，信号传播延迟增加，严重限制总线工作频率"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m006",
@@ -280,7 +359,26 @@
     "errorTags": [
       "主从角色与数据流向混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "主设备是发起并控制总线事务的一方，但在「读」事务中，数据由从设备（如主存）流向主设备（如 CPU 或 DMA）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "仅在「写」事务中数据才由主设备流向从设备"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此 B 项错误"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m007",
@@ -327,7 +425,26 @@
     "errorTags": [
       "链式查询线数与特性混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "链式查询无论挂接多少设备，都只需 3 根控制线：总线请求 BR、总线同意 BG（串行穿过各设备）、总线忙 BS"
+        },
+        {
+          "title": "核心推演",
+          "detail": "其优点是连线极少、易扩充"
+        },
+        {
+          "title": "关键计算",
+          "detail": "缺点是 BG 串行传递导致任一中间节点故障都会阻断后续设备，且靠近仲裁器的设备优先级固定最高，远端设备易饥饿"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m008",
@@ -375,7 +492,22 @@
     "errorTags": [
       "计数器查询误算BG线"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "计数器定时查询无需 BG 线，而是用 log2(N) 根设备地址线广播计数值"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对 N = 32 个设备，需 ceil(log2 32) = 5 根设备地址线，加上 BR 和 BS 共 5 + 2 = 7 根控制线"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m009",
@@ -422,7 +554,22 @@
     "errorTags": [
       "计数器初值策略混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若计数器每次从 0 开始计数，则形成 0 → 1 → … → N-1 的固定优先级"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若每次从上次中止点继续计数，则形成循环轮转（Round-Robin）优先级，各设备公平共享总线，避免饥饿"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m010",
@@ -469,7 +616,22 @@
     "errorTags": [
       "独立请求线数记忆错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "独立请求方式为每个设备单独分配一对 BRi 和 BGi 信号线，共 2N 根（若加公共 BS 线则为 2N+1 根）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "仲裁器内部用硬件排队电路并行判优，响应速度最快且优先级策略最灵活，缺点是控制线多、硬件成本高"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m011",
@@ -516,7 +678,34 @@
     "errorTags": [
       "三种仲裁特性交叉混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "独立请求由内部并行排队电路直接判优，响应最快"
+        },
+        {
+          "title": "核心推演",
+          "detail": "链式查询逐级传递 BG、计数器查询逐号计数，响应均慢于独立请求"
+        },
+        {
+          "title": "关键计算",
+          "detail": "扩充最容易的是链式查询（不增线）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "对故障最敏感的也是链式查询"
+        },
+        {
+          "title": "得出结论",
+          "detail": "BS 线在三者中均可使用"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m012",
@@ -563,7 +752,22 @@
     "errorTags": [
       "分布式仲裁概念混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分布式仲裁取消了集中的中央仲裁器，将仲裁逻辑分散到每个潜在主设备中"
+        },
+        {
+          "title": "核心推演",
+          "detail": "申请总线的设备将各自唯一仲裁号送到共享仲裁总线并逐位比较（如线与/线或逻辑），优先级最高者保留控制权，其余设备自动退出"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m013",
@@ -610,7 +814,18 @@
     "errorTags": [
       "同步定时周期约束误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "纯同步总线没有应答信号，主设备在固定时钟沿采样数据，因此必须按挂接的最慢设备的最坏延迟来设定总线时钟周期或传输周期，使高速设备也被迫等待，适用于总线较短、各部件存取时间相近的场合"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m014",
@@ -657,7 +872,22 @@
     "errorTags": [
       "半同步WAIT机制理解偏差"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "半同步总线结合了同步时钟与异步应答思想：若从设备来不及就绪，拉低（激活）WAIT 信号"
+        },
+        {
+          "title": "核心推演",
+          "detail": "主设备在采样时刻检测到 WAIT 有效，则插入整数个时钟周期的等待周期 Tw，维持地址与控制信号不变，直到从设备撤销 WAIT 才继续完成传输"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m015",
@@ -704,7 +934,26 @@
     "errorTags": [
       "半互锁与全互锁条件颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "异步通信三种方式：不互锁——主从均延时自动撤销，速度最快、可靠性最低"
+        },
+        {
+          "title": "核心推演",
+          "detail": "半互锁——主设备收到 Ack 才撤 Req，从设备延时自动撤 Ack（存在若无 Ack 则 Req 长期挂死风险）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "全互锁——主设备见 Ack 撤 Req，从设备见 Req 撤才撤 Ack，形成完整闭环，可靠性最高但速度最慢"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m016",
@@ -751,7 +1000,26 @@
     "errorTags": [
       "半互锁风险定位错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "半互锁中，主设备发出 Req 后必须等到从设备返回 Ack 才能撤销 Req"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而从设备发出 Ack 后延时一段时间即自动撤销"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此一旦 Ack 丢失或从设备故障未应答，Req 将一直保持高电平（死等）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m017",
@@ -798,7 +1066,26 @@
     "errorTags": [
       "分离式通信机制误解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "传统同步/异步读操作在从设备内部取数（如 DRAM 行/列选通）期间一直霸占总线，造成大量空闲浪费"
+        },
+        {
+          "title": "核心推演",
+          "detail": "分离式通信将「请求阶段」和「响应阶段」拆成两次独立总线事务：第一子周期主设备发地址/编号后释放总线"
+        },
+        {
+          "title": "关键计算",
+          "detail": "从设备准备好数据后反过来申请总线，在第二子周期将数据送回原主设备，从而彻底消除了总线等待空闲"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m018",
@@ -845,7 +1132,26 @@
     "errorTags": [
       "分离式通信误绑异步"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分离式通信的各子周期完全可以（而且在现代高速总线中普遍）采用同步传输方式"
+        },
+        {
+          "title": "核心推演",
+          "detail": "它要求从设备具备申请总线成为主设备的能力、携带主设备/事务标识以及具备一定缓冲能力"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此 B 项说法错误"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m019",
@@ -892,7 +1198,18 @@
     "errorTags": [
       "突发传输概念混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "突发传输只需在事务起始阶段发送一次首地址，后续多个数据周期连续传送地址相邻的一批数据（如填满一个 Cache 行），省去了重复发送地址的周期开销，极大提高有效总线带宽"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m020",
@@ -941,7 +1258,26 @@
     "errorTags": [
       "突发传输总周期数漏算首字开销"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "普通读每次耗时 1 + 1 + 1 = 3 周期传 4 B，平均每周期 4/3 B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "突发读耗时 1 + 1 + 8 = 10 周期传 8 × 4 = 32 B，平均每周期 32/10 = 3.2 B"
+        },
+        {
+          "title": "关键计算",
+          "detail": "两者之比 = 3.2 / (4/3) = 2.4 : 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m021",
@@ -990,7 +1326,30 @@
     "errorTags": [
       "漏算总线空闲周期"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "64 位 = 8 B，传送 64 B 需 64 / 8 = 8 个数据周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "加上 1 个地址周期、2 个延迟周期和 1 个事务间空闲周期，单次突发事务总占用 1 + 2 + 8 + 1 = 12 个周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "1 个时钟周期 = 5 ns，12 周期 = 60 ns"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "有效带宽 = 64 B / 60 ns = (64 × 200 / 12) MB/s ≈ 1066.7 MB/s"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m022",
@@ -1038,7 +1397,22 @@
     "errorTags": [
       "带宽单位换算失误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "该总线的最大数据传送速率为 4 B / (80 × 10^-9 s) = 5 × 10^7 B/s = 50 MB/s（按 1 MB = 10^6 B 计，通信/总线带宽标准）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "外设速率 40 MB/s，占用总线比例 = 40 / 50 = 80%"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m023",
@@ -1085,7 +1459,30 @@
     "errorTags": [
       "总线周期阶段顺序颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "标准总线周期四阶段：①申请分配阶段（主模块申请并经仲裁获总线控制权）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②寻址阶段（主模块发从模块地址和读/写命令）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③传数阶段（主从模块双向传送数据）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "④结束阶段（撤除信息、释放总线控制权）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m024",
@@ -1132,7 +1529,22 @@
     "errorTags": [
       "串行取代并行原因误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "在极高频率下，数十根并行数据线与共享时钟线之间极易产生信号到达时间不一致（时钟偏移 Skew）和相邻走线电磁串扰，导致采样窗口崩溃"
+        },
+        {
+          "title": "核心推演",
+          "detail": "PCIe 改为高速差分串行点对点通道（自带嵌入式时钟恢复），彻底摆脱了并行偏移与共享负载瓶颈"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m025",
@@ -1179,7 +1591,22 @@
     "errorTags": [
       "PCIe拓扑与双工模式混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "PCIe 是基于点对点交换网络（Root Complex + Switch + Endpoint）的高速串行互连，每条 Lane 由 2 对（共 4 根）差分信号线构成全双工链路，支持 x1/x4/x8/x16 通道聚合以及热插拔与分层报文（TLP/DLLP）传输"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m026",
@@ -1228,7 +1655,26 @@
     "errorTags": [
       "PCIe单向双向与编码效率混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单通道 8 GT/s = 8 Gbit/s（原始），乘以编码效率 128/130 得单通道有效比特率 8 × 128 / 130 ≈ 7.877 Gbit/s，除以 8 得约 0.9846 GB/s"
+        },
+        {
+          "title": "核心推演",
+          "detail": "x16 共 16 条通道，单向有效带宽 = 16 × 0.9846 ≈ 15.75 GB/s（双向合计约 31.5 GB/s）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m027",
@@ -1275,7 +1721,26 @@
     "errorTags": [
       "编码损耗分母取错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "8b/10b 编码每传输 10 bit 仅含 8 bit 有效数据，损耗 = (10-8)/10 = 20%"
+        },
+        {
+          "title": "核心推演",
+          "detail": "128b/130b 编码每传输 130 bit 含 128 bit 有效数据，损耗 = 2/130 ≈ 1.538% ≈ 1.54%"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m028",
@@ -1323,7 +1788,22 @@
     "errorTags": [
       "突发长度与Cache行匹配失误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "64 位总线每次传 8 B，填满 64 B 的 Cache 行恰好需要 64 / 8 = 8 次连续传输，即突发长度 BL = 8"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若配合「关键字优先」，先送回 CPU 急需的字再回绕填充其余 7 字，可进一步降低缺失惩罚"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m029",
@@ -1370,7 +1850,18 @@
     "errorTags": [
       "多级总线优势理解偏差"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "多级层次总线通过桥接器（如 Root Complex、DMI/PCH 桥）将高速局部/内存总线与中低速 I/O 总线解耦，既减轻高速总线的电气负载以支持更高频率，又允许不同层次总线上的数据流并行进行"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m030",
@@ -1417,7 +1908,22 @@
     "errorTags": [
       "ALE信号功能混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "复用总线在第一个时钟周期放地址，后续周期必须改为放数据"
+        },
+        {
+          "title": "核心推演",
+          "detail": "ALE 信号控制外部地址锁存器在地址有效时刻把地址锁存保存下来，供主存或外设在后续数据周期持续译码使用"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m031",
@@ -1464,7 +1970,22 @@
     "errorTags": [
       "三态门高阻态作用混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若两个普通推挽输出门同时连接同一总线且分别输出 1 和 0，会造成电源到地的短路电流并损坏器件"
+        },
+        {
+          "title": "核心推演",
+          "detail": "三态门除 0、1 外提供高阻态（等效断路），保证任意时刻仅有一个获权设备驱动总线，其余均呈高阻态"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m032",
@@ -1511,7 +2032,18 @@
     "errorTags": [
       "总线四特性归类混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "总线标准四特性：机械特性（尺寸、形状、引脚排列）、电气特性（电平范围、负载能力、传输方向）、功能特性（每根信号线的名称与功能定义）、时间特性（各信号的时序先后与有效持续时间）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m033",
@@ -1559,7 +2091,22 @@
     "errorTags": [
       "时钟频率与工作频率漏除周期数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "32 位 = 4 B，每 2 个时钟周期传 4 B，相当于每时钟周期传 2 B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "要达到 400 MB/s，所需时钟频率 f = 400 MB/s ÷ 2 B = 200 MHz"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m034",
@@ -1606,7 +2153,18 @@
     "errorTags": [
       "BS信号功能误解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "设备收到授权后立即置 BS 有效，一方面向仲裁器宣告已有设备接管总线（仲裁器据此撤除 BG 或停止计数），另一方面阻止其他设备干扰当前总线事务，直到传输完毕才撤销 BS 释放总线"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m035",
@@ -1655,7 +2213,22 @@
     "errorTags": [
       "等待周期漏计入总事务时间"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "插入 2 个 Tw 后，单次读事务共耗 3 + 2 = 5 个时钟周期，即 5 × 10 ns = 50 ns，传输 32 位 = 4 B"
+        },
+        {
+          "title": "核心推演",
+          "detail": "有效吞吐率 = 4 B / 50 ns = 80 MB/s"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m036",
@@ -1703,7 +2276,22 @@
     "errorTags": [
       "4KB突发边界原因不理解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "现代计算机典型页大小为 4 KB，外设映射地址空间也常以 4 KB 对齐"
+        },
+        {
+          "title": "核心推演",
+          "detail": "禁止单次突发跨越 4 KB 边界，既保证了虚拟页连续映射到物理页时不会在一次突发中途跳转到另一不相邻物理页，也简化了互联开关（Switch/Interconnect）的地址译码与路由"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m037",
@@ -1750,7 +2338,22 @@
     "errorTags": [
       "状态端口与控制端口方向混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "CPU 通过「读」状态端口获知外设就绪/忙/出错状态，通过「写」控制端口向接口发送启动/复位/中断允许等命令"
+        },
+        {
+          "title": "核心推演",
+          "detail": "由于读操作与写操作在控制总线（IOR/IOW 或 R/W）上互斥，状态端口和控制端口常可复用同一个端口地址"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m038",
@@ -1797,7 +2400,22 @@
     "errorTags": [
       "统一编址与独立编址特性混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "统一编址（MMIO）把 I/O 端口映射到主存地址空间的一部分，虽然占用了少量主存地址空间，但 CPU 可直接使用丰富的访存指令访问端口，指令集更规整"
+        },
+        {
+          "title": "核心推演",
+          "detail": "注意 MMIO 区域通常标记为不可缓存（Uncacheable），避免读写设备状态寄存器时命中陈旧 Cache"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m039",
@@ -1844,7 +2462,22 @@
     "errorTags": [
       "独立编址译码信号混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "独立编址中 I/O 地址空间与主存地址空间相互独立，地址数值可重叠"
+        },
+        {
+          "title": "核心推演",
+          "detail": "CPU 执行普通访存指令时发出访存控制信号（MEMR/MEMW），执行专用 IN/OUT 指令时发出访 I/O 控制信号（IOR/IOW 或 M/IO#=0），硬件译码器据此区分"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m040",
@@ -1891,7 +2524,22 @@
     "errorTags": [
       "I/O接口职责越界"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "虚实地址转换由 CPU 内的 MMU/TLB 配合操作系统页表完成，进程调度由操作系统内核完成，均不属于 I/O 接口的功能"
+        },
+        {
+          "title": "核心推演",
+          "detail": "I/O 接口负责地址译码、命令/状态传递、数据缓冲、电平与串/并格式转换、差错检测等"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m041",
@@ -1938,7 +2586,18 @@
     "errorTags": [
       "查询方式与中断方式混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "独占式程序查询方式硬件最简单，但 CPU 不断循环查询外设状态位（Ready），在外设未就绪期间什么也干不了（踏步等待），CPU 与外设完全串行工作，导致高速 CPU 资源严重浪费"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m042",
@@ -1986,7 +2645,30 @@
     "errorTags": [
       "百分比小数点移位错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每秒用于查询鼠标的时钟周期数 = 30 × 500 = 15,000 个周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "CPU 每秒总时钟周期数 = 500 × 10^6"
+        },
+        {
+          "title": "关键计算",
+          "detail": "占比 = 15,000 / (500 × 10^6) = 3 × 10^-5 = 0.003%"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "对于极低速外设，定时查询开销其实微乎其微"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m043",
@@ -2034,7 +2716,30 @@
     "errorTags": [
       "缓冲宽度与字节数换算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "按 1 MB = 10^6 B 计，磁盘每秒产生 4×10^6 B，每次缓冲 2 B，故每秒需查询 4×10^6 / 2 = 2×10^6 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每秒消耗周期数 = 2×10^6 × 400 = 8×10^8 周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "CPU 主频 1 GHz = 10^9 周期/秒，故占比 = 8×10^8 / 10^9 = 80%"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "这也说明高速块设备不适合程序查询方式"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m044",
@@ -2081,7 +2786,30 @@
     "errorTags": [
       "中断响应时机与DMA混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "外设可屏蔽中断响应条件：①中断源有请求且未被屏蔽"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②CPU 允许中断（开中断，IF=1）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③当前正在执行的指令结束（保证指令原子性，仅在指令周期末尾查询 INTR）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "注意若同时有更高级中断或 NMI/异常，则按优先级先响应高优先级"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m045",
@@ -2128,7 +2856,30 @@
     "errorTags": [
       "中断隐指令与ISR软件职责混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断隐指令不是指令集中的显式机器指令，而是硬件微操作序列，严格负责三件事：①关中断（防止保护断点与现场前被再次打断）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②保存断点（将 PC 压栈或存专用寄存器，部分 CPU 如 x86 同时压入 EFLAGS/PSW）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③识别中断源并引出中断服务程序入口地址装入 PC"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "通用寄存器（现场）的保存由 ISR 开头软件指令完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m046",
@@ -2175,7 +2926,26 @@
     "errorTags": [
       "中断向量与向量地址概念颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "408 高频易混概念：中断向量（Interrupt Vector）= 中断服务程序的入口地址"
+        },
+        {
+          "title": "核心推演",
+          "detail": "中断向量地址（Vector Address）= 中断向量表中存放该中断向量的表项地址，即「入口地址的地址」"
+        },
+        {
+          "title": "关键计算",
+          "detail": "CPU 根据中断类型号算出中断向量地址，读出其中的中断向量送入 PC"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m047",
@@ -2222,7 +2992,30 @@
     "errorTags": [
       "保护/恢复现场时未关中断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "进入 ISR 时中断隐指令已关中断"
+        },
+        {
+          "title": "核心推演",
+          "detail": "ISR 首先在关中断状态下「保护现场」（压栈通用寄存器与旧屏蔽字、设新屏蔽字），然后「开中断」以允许更高级中断嵌套"
+        },
+        {
+          "title": "关键计算",
+          "detail": "执行「设备服务」"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "完成后必须先「关中断」再「恢复现场」（防止恢复一半被打断造成栈/寄存器错乱），最后「开中断」并执行「中断返回（IRET）」（注：x86 的 IRET 从栈恢复 EFLAGS 时可自动同步开中断）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m048",
@@ -2269,7 +3062,22 @@
     "errorTags": [
       "单重与多重中断开中断时机混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "单重中断禁止嵌套，因此从中断隐指令关中断开始，整个 ISR 执行完毕、恢复现场之后才开中断返回"
+        },
+        {
+          "title": "核心推演",
+          "detail": "多重中断则在保护现场（和设置新屏蔽字）之后提前开中断，从而允许更高优先级的中断打断当前 ISR"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m049",
@@ -2316,7 +3124,26 @@
     "errorTags": [
       "屏蔽字1和0含义弄反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "处理优先级为 L2 > L4 > L1 > L3"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当处理 L1 时，必须屏蔽自身（L1）及比自己低的 L3，而允许比自己高的 L2 和 L4 嵌套打断"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故对应 L1、L2、L3、L4 的屏蔽位分别为：L1=1，L2=0，L3=1，L4=0，即 1010"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m050",
@@ -2363,7 +3190,26 @@
     "errorTags": [
       "混淆响应优先级与处理优先级"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "开中断瞬间，硬件排队器只看硬件响应优先级（A > B > C > D），故 CPU 最先响应 A！进入 A 的 ISR 并装入 A 的屏蔽字（屏蔽 A、D、B，允许 C）且开中断后，处于挂起状态的 C 立即打断 A 并执行到底，因此 C 最先执行完毕"
+        },
+        {
+          "title": "核心推演",
+          "detail": "之后回到 A 完成 A"
+        },
+        {
+          "title": "关键计算",
+          "detail": "最后在剩下的 B、D 中，硬件先响应 B，B 开中断后被 D 打断，故完成顺序为 C → A → D → B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m051",
@@ -2410,7 +3256,26 @@
     "errorTags": [
       "屏蔽字1的数量与优先级关系弄反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "屏蔽字中「1」的个数越多，说明该中断执行时屏蔽的同伴越多、允许打断它的越少，处理优先级越高"
+        },
+        {
+          "title": "核心推演",
+          "detail": "统计 1 的个数：中断源 4 有 4 个 1（屏蔽全部，最高），中断源 1 有 3 个 1，中断源 2 有 2 个 1，中断源 3 有 1 个 1（最低）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故处理优先级为 4 > 1 > 2 > 3"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m052",
@@ -2458,7 +3323,22 @@
     "errorTags": [
       "误以为中断不经过CPU搬运数据"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "程序查询和中断驱动都属于「CPU 介入数据搬运」的方式，外设数据必须以 CPU 为中介（外设 → CPU 寄存器 → 主存），对高速块设备每次传送都进中断会造成极高的上下文切换开销"
+        },
+        {
+          "title": "核心推演",
+          "detail": "只有 DMA 才真正实现了外设与主存之间的直接数据通路"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m053",
@@ -2506,7 +3386,30 @@
     "errorTags": [
       "毫秒换算频率出错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断频率 = 1 / 0.5 ms = 2000 次/秒"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每秒中断消耗时钟周期 = 2000 × 1000 = 2 × 10^6 周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "CPU 每秒周期数 = 200 × 10^6"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "占比 = (2 × 10^6) / (200 × 10^6) = 1%"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m054",
@@ -2553,7 +3456,22 @@
     "errorTags": [
       "IRET与RET区别混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "普通函数调用是程序显式发起的同步跳转，不改变 CPU 运行模式与标志位（通常由调用约定维护），RET 只需弹出返回地址送 PC"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而中断随机发生并常伴随用户态→核心态切换及关中断，因此 IRET 必须原子地恢复 PC 和 PSW（含标志位、IF 及特权级）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m055",
@@ -2600,7 +3518,22 @@
     "errorTags": [
       "DMA控制器与通道/CPU功能混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 控制器不是通用处理器，不含通用指令译码器与完整程序执行引擎"
+        },
+        {
+          "title": "核心推演",
+          "detail": "其四大核心部件为：主存地址计数器 AR、传送长度计数器 WC、数据缓冲寄存器 BR 以及控制/状态逻辑（含设备地址寄存器、DMA 请求/应答和中断逻辑）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m056",
@@ -2647,7 +3580,30 @@
     "errorTags": [
       "DMA三种方式特点混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "周期窃取（周期挪用）仅在 DMA 缓冲区满/空时申请总线窃取一个或少量主存周期，传输完立即归还总线"
+        },
+        {
+          "title": "核心推演",
+          "detail": "尤其在现代带 Cache 的 CPU 中，若 CPU 正在访问片内 Cache 而无需访存，周期窃取几乎不造成 CPU 停顿"
+        },
+        {
+          "title": "关键计算",
+          "detail": "交替访存要求主存周期远快于 CPU 周期，硬件苛刻"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "停止 CPU 访存则会导致 CPU 长时间彻底停摆"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m057",
@@ -2694,7 +3650,26 @@
     "errorTags": [
       "DMA与CPU总线优先级弄反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "高速 I/O 设备（如磁盘、网卡）的数据流具有实时性，若 DMA 未能及时把缓冲寄存器数据写回主存，后续到达的数据将直接覆盖导致不可逆的数据丢失"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 CPU 稍等 1 个存取周期仅略微降低速度不会出错"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此 DMA 访存优先级高于 CPU"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m058",
@@ -2742,7 +3717,22 @@
     "errorTags": [
       "DMA响应时机误认为指令末尾"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断需要切换程序执行流，必须保护断点和现场，因此只能在指令周期末尾响应"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 DMA 仅借用总线和主存，不改变 CPU 内部寄存器与 PC，无需保护现场，故只要当前总线/存取周期结束即可立即响应，甚至在一条多周期指令的执行中途也可窃取周期"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m059",
@@ -2789,7 +3779,26 @@
     "errorTags": [
       "忽略DMA后处理由CPU执行"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 预处理由 CPU 完成（测试设备状态，向 DMA 写入主存首地址、传送字数、传送方向并启动）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "数据传送阶段完全由 DMA 硬件控制，CPU 可继续运行其他任务"
+        },
+        {
+          "title": "关键计算",
+          "detail": "当 WC 减至 0 时，DMA 向 CPU 发中断请求，CPU 在后处理中断服务程序中进行数据校验、状态更新或唤醒等待进程"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m060",
@@ -2837,7 +3846,34 @@
     "errorTags": [
       "DMA每块CPU开销漏加后处理"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每秒传送块数 = (20 × 10^6 B/s) / 4000 B = 5000 块/秒"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每块仅在预处理和后处理消耗 CPU：1000 + 500 = 1500 个时钟周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每秒 CPU 消耗 = 5000 × 1500 = 7.5 × 10^6 周期"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "占 1 GHz（10^9 周期/秒）的比例 = 7.5 × 10^6 / 10^9 = 0.75%"
+        },
+        {
+          "title": "得出结论",
+          "detail": "相比程序查询或逐字中断开销下降了两个数量级！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m061",
@@ -2885,7 +3921,22 @@
     "errorTags": [
       "周期窃取降速比例计算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每 1 μs = 1000 ns 中，DMA 窃取 1 个主存周期即 100 ns，留给 CPU 访存的时间为 900 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "对于无 Cache 且持续访存的 CPU，其访存吞吐与有效速度下降比例等于主存周期被窃取的比例：100 ns / 1000 ns = 10%"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m062",
@@ -2933,7 +3984,26 @@
     "errorTags": [
       "DMA物理地址与虚页不连续问题忽略"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "虚拟地址连续的缓冲区对应的物理页框往往不连续，且可能被页面置换算法换出"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此 OS 启动 DMA 前必须「钉住（Pin）」相关物理页框"
+        },
+        {
+          "title": "关键计算",
+          "detail": "对于跨多个不连续物理页的缓冲区，要么按页边界拆分多次 DMA，要么由支持分散/聚集（Scatter-Gather）链表的 DMA 控制器（或 IOMMU）自动按物理段表依次搬运"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m063",
@@ -2981,7 +4051,26 @@
     "errorTags": [
       "DMA输入与输出Cache维护方向混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 绕过 CPU 直接修改主存，若无硬件 I/O Cache 一致性监听机制，CPU 的 Cache 中仍保留该地址的旧副本，后续 CPU 读将命中旧值（陈旧数据）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "反之，若 DMA 从主存读数据发往外设，而 CPU 刚修改的新数据还在回写 Cache 脏行中未写回主存，则 DMA 会读到旧值（需提前 Flush 写回）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "OS 通过 Cache 失效/刷回或配置 Non-Cacheable 内存解决"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m064",
@@ -3028,7 +4117,22 @@
     "errorTags": [
       "同步异常与异步外中断混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "异常（内中断）与当前指令流严格同步（只要输入和状态相同，每次执行到该指令必触发），属于 CPU 内部检测，不受中断允许标志 IF 屏蔽"
+        },
+        {
+          "title": "核心推演",
+          "detail": "外部中断（外中断）来自 I/O 设备、定时器等外部信号，与当前执行的指令无关（异步），可屏蔽中断 INTR 受 IF 控制"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m065",
@@ -3075,7 +4179,26 @@
     "errorTags": [
       "故障与自陷断点PC指向混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "①故障（Fault）：可修复的指令执行错误（如缺页、保护违例、部分架构下的除零），断点为当前指令 PC，处理完后返回重新执行该指令"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②自陷（Trap）：预先安排的有意异常（如系统调用 syscall/int 0x80、调试断点 int 3），断点为下一条指令 PC，处理完继续执行下条指令"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③终止（Abort）：致命硬件错误（如内存 ECC 双比特错、总线校验错），不可恢复，直接终止进程或宕机"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m066",
@@ -3122,7 +4245,26 @@
     "errorTags": [
       "缺页/系统调用/时钟中断分类混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "键盘按键和系统时钟信号均为异步外部中断"
+        },
+        {
+          "title": "核心推演",
+          "detail": "syscall / int 0x80 为有意触发的自陷（Trap）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "缺页（Page Fault）在访存指令执行期间发现页表有效位为 0，属典型的可恢复故障（Fault），OS 调入页面后重新执行该访存指令"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m067",
@@ -3170,7 +4312,22 @@
     "errorTags": [
       "NMI误归类为内中断或受IF屏蔽"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "NMI（Non-Maskable Interrupt）是通过 CPU 专用 NMI 引脚输入的外部硬件中断，用于极其紧急的事件（如电源故障掉电前紧急存盘、不可纠正硬件错误）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "它不受 IF 标志位屏蔽，优先级高于所有可屏蔽外中断 INTR"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m068",
@@ -3218,7 +4375,22 @@
     "errorTags": [
       "精确异常语义理解偏差"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "精确异常保证无论底层流水线有多深或如何乱序执行，在异常被报告给软件的一瞬间，所有逻辑上位于异常指令之前的指令均已按序提交，而异常指令及其后续指令的效果都被彻底冲刷撤销，使 OS 能精确恢复重执（特别是对缺页故障至关重要）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "通常依靠重排序缓冲区（ROB）按序提交实现"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m069",
@@ -3265,7 +4437,22 @@
     "errorTags": [
       "中断控制器职责混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断控制器接收来自多个外设的 IRQ 请求线，内部维护中断请求寄存器（IRR）、中断屏蔽寄存器（IMR）和优先级判优电路，向 CPU 的 INTR 引脚发出汇总请求"
+        },
+        {
+          "title": "核心推演",
+          "detail": "收到 CPU 的中断响应信号（INTA）后，将最高优先级未屏蔽中断的类型号送上数据总线"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m070",
@@ -3312,7 +4499,18 @@
     "errorTags": [
       "软件查询判优与程序查询I/O混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "非向量中断下通过公共中断程序按序检测各外设接口状态位来定位中断源的方式称为软件查询法（Software Polling）：先查询的设备优先级高，修改程序即可改变优先级且省去硬件判优电路，但外设多时识别延迟较长"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m071",
@@ -3359,7 +4557,22 @@
     "errorTags": [
       "中断嵌套保存机制理解偏差"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断嵌套严格遵循「后进入的高级中断先返回，先进入的低级中断后返回」的 LIFO 规律，必须用堆栈（通常是操作系统内核栈或独立中断栈）逐层保存各级的断点（PC/PSW）和现场寄存器"
+        },
+        {
+          "title": "核心推演",
+          "detail": "若仅用单个固定内存单元，嵌套发生时旧断点会被直接覆盖而无法返回"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m072",
@@ -3407,7 +4620,22 @@
     "errorTags": [
       "DMA与I/O通道区别混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "普通 DMA 控制器一次只能完成单个连续数据块的传送，每传完一块就要中断 CPU 重新编程"
+        },
+        {
+          "title": "核心推演",
+          "detail": "I/O 通道是一种专用小型处理器（IOP），能独立从主存读取并执行通道程序（Channel Program），自动完成多块、多设备、分散地址的复杂 I/O 序列，极大减少 CPU 干预"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m073",
@@ -3454,7 +4682,22 @@
     "errorTags": [
       "I/O控制方式演进顺序颠倒"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "I/O 控制方式演进路线：程序查询（CPU 全程死等并逐字搬运）→ 中断驱动（CPU 无需死等，但仍逐字中断搬运）→ DMA（按连续块中断，硬件搬运整块）→ I/O 通道（按整组通道程序中断，管理多块多设备）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "CPU 干预频率严格递减"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m074",
@@ -3502,7 +4745,22 @@
     "errorTags": [
       "DMA缓冲溢出时间间隔计算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "磁盘每产生 4 B 填满 BR 的时间 = 4 B / (16 × 10^6 B/s) = 0.25 × 10^-6 s = 250 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此 DMA 控制器必须至少每 250 ns 内完成一次总线窃取并把 BR 中 4 B 写入主存，否则新数据将覆盖旧数据"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m075",
@@ -3549,7 +4807,22 @@
     "errorTags": [
       "外设速率与I/O方式错配"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "键盘、鼠标数据率极低（每秒几字节到几十字节）且随机产生，用中断驱动几乎不占 CPU"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而磁盘、网卡数据率高达数十 MB/s 乃至数十 GB/s，逐字节中断会瞬间淹没 CPU，必须使用 DMA（及更高级的分散/聚集 DMA、RDMA）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m076",
@@ -3596,7 +4869,30 @@
     "errorTags": [
       "中断响应时间与处理总时间混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "中断响应时间取决于：①关中断持续时间"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②当前指令剩余执行时间"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③高优先级中断抢占与硬件判优/隐指令耗时"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "ISR 末尾的返回指令（IRET）发生在 ISR 执行结束之后，不影响中断响应启动延迟"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m077",
@@ -3643,7 +4939,26 @@
     "errorTags": [
       "IF全局开关与IMR局部屏蔽混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "IMR 位于中断控制器端，对每个外设 IRQ 线逐位过滤"
+        },
+        {
+          "title": "核心推演",
+          "detail": "经过 IMR 允许并通过判优的请求送达 CPU 的 INTR 引脚后，还必须经过 CPU 内部全局总闸 IF=1 的检查才能被响应"
+        },
+        {
+          "title": "关键计算",
+          "detail": "两者均不能屏蔽 NMI 与内部异常"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m078",
@@ -3691,7 +5006,30 @@
     "errorTags": [
       "用户态I/O特权保护机制遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "I/O 控制权是操作系统保护的核心资源"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在独立编址下 IN/OUT 是特权指令"
+        },
+        {
+          "title": "关键计算",
+          "detail": "在统一编址下 MMIO 所在页表项被标记为仅核心态可访问"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "用户态直接访问均会触发保护异常（Fault）陷入内核，用户程序必须通过系统调用（自陷）经由 OS 驱动程序安全访问外设"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m079",
@@ -3738,7 +5076,18 @@
     "errorTags": [
       "DMA数据传送期主设备角色误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 接管系统总线后，CPU 放弃总线控制权（其总线接口呈高阻态），此时 DMA 控制器成为总线主设备，由 DMA 直接向地址总线输出主存地址（来自 AR），并在控制总线上同时发出存储器读与外设写（或反向）控制信号完成单周期直传"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m080",
@@ -3786,7 +5135,26 @@
     "errorTags": [
       "流水线多异常误按发生时间而非程序顺序"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "精确异常要求严格按程序逻辑顺序（Program Order）报告异常"
+        },
+        {
+          "title": "核心推演",
+          "detail": "I1 在程序顺序上早于 I4，若先处理 I4 会违背顺序执行语义（甚至 I1 之前的异常或分支可能使 I4 根本不该被执行）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "硬件通常在流水线寄存器中随指令携带异常标志，到提交点（如 MEM/WB 或 ROB 队头）按程序顺序统一响应最老的异常指令"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m081",
@@ -3835,7 +5203,26 @@
     "errorTags": [
       "中断次数与DMA块数比例算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "方案一（中断）：中断次数 = 10^6 / 4 = 250,000 次，总周期 = 250,000 × 500 = 1.25 × 10^8 周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "方案二（DMA）：块数 = 10^6 / 4000 = 250 块，总周期 = 250 × 2000 = 5 × 10^5 周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "两者之比 = (1.25 × 10^8) / (5 × 10^5) = 250 : 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m082",
@@ -3883,7 +5270,30 @@
     "errorTags": [
       "串口帧开销位漏算"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每传输 1 字节（8 位有效数据）共需发送 1(起始) + 8(数据) + 1(校验) + 2(停止) = 12 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "故每秒有效字节数 = 115200 / 12 = 9600 B/s"
+        },
+        {
+          "title": "关键计算",
+          "detail": "常见误区是直接用 115200 / 8 或漏算校验位/2位停止位"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m083",
@@ -3930,7 +5340,22 @@
     "errorTags": [
       "共享中断线电平触发原理误解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若多设备共享同一根边沿触发 IRQ 线，当设备 A 发出脉冲后尚未被处理时设备 B 又发脉冲，两次边沿可能被合并丢失"
+        },
+        {
+          "title": "核心推演",
+          "detail": "采用开漏/线与的低电平触发时，只要还有任何一个设备的中断未清零，IRQ 线就持续为低，确保绝不漏丢中断（但要求 ISR 必须清除对应设备的中断状态位）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m084",
@@ -3978,7 +5403,18 @@
     "errorTags": [
       "MSI带内写序优势不理解"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MSI/MSI-X 让外设通过向 APIC 对应的特定内存地址执行一次内存写（Memory Write TLP）来触发中断：一方面无需额外物理 IRQ 走线且支持海量独立中断向量（便于多核绑定），另一方面由于与 DMA 数据写走同一条 PCIe 强序写通道，保证了中断到达 CPU 时此前的 DMA 数据必定已落入主存（消除传统带外 IRQ 抢跑问题）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m085",
@@ -4025,7 +5461,26 @@
     "errorTags": [
       "SIMD与MIMD归类混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "多核处理器中各物理核有各自独立的指令流与数据流，属于多指令流多数据流（MIMD）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "AVX/SSE/NEON 等向量扩展用一条指令同时对多个打包数据元素执行相同运算，属于单指令流多数据流（SIMD）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m086",
@@ -4072,7 +5527,30 @@
     "errorTags": [
       "SMP与非对称多处理混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "「对称（Symmetric）」的含义正是各处理器核地位对等，均能平等访问主存与 I/O、均可运行操作系统内核代码及任意线程"
+        },
+        {
+          "title": "核心推演",
+          "detail": "把内核固定在单个主核上的属于非对称多处理（AMP/ASMP）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因此 B 项错误"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m087",
@@ -4119,7 +5597,26 @@
     "errorTags": [
       "NUMA误认为分布式无共享内存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "UMA 所有核通过共享总线访问集中主存，核数增多时总线成为严重瓶颈"
+        },
+        {
+          "title": "核心推演",
+          "detail": "NUMA 将主存分布到各个处理器节点，逻辑上仍统一编址共享（并通常通过目录协议维持 cc-NUMA 缓存一致性），但访问本地内存快于远端内存，大幅提升多路系统可扩展性"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m088",
@@ -4167,7 +5664,26 @@
     "errorTags": [
       "Amdahl公式分子分母弄反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由 Amdahl 定律，S = 1 / [(1 - f) + f / n] = 1 / (0.2 + 0.8 / 4) = 1 / 0.4 = 2.5"
+        },
+        {
+          "title": "核心推演",
+          "detail": "即便核数趋于无穷大，加速比上限也被 20% 串行部分锁死在 1 / 0.2 = 5"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m089",
@@ -4214,7 +5730,34 @@
     "errorTags": [
       "FGMT/CGMT/SMT切换粒度混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "FGMT 每周期轮流从不同线程取指发射，能掩盖长短停顿但拖慢单线程速度"
+        },
+        {
+          "title": "核心推演",
+          "detail": "CGMT 仅在遭遇高开销停顿（如 LLC 缺失）时切换，无法掩盖短气泡"
+        },
+        {
+          "title": "关键计算",
+          "detail": "SMT 基于超标量架构，在同一时钟周期内把多个线程的指令混发到不同空闲发射槽，同时挖掘 TLP 与 ILP"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "三者都必须为每个硬件线程独立保存 PC 和架构寄存器状态"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m090",
@@ -4261,7 +5804,22 @@
     "errorTags": [
       "SMT复制资源与共享资源混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "SMT 的核心是用极小的芯片面积代价（仅复制每线程的架构状态：PC、架构寄存器堆/重命名表、状态寄存器与本地 APIC 逻辑）虚拟出多个逻辑核，而让它们动态共享昂贵的执行单元（ALU/FPU）、发射队列以及 L1/L2 Cache"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m091",
@@ -4308,7 +5866,22 @@
     "errorTags": [
       "MESI中E状态与M/S状态混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "MESI 四状态：M（Modified，独占且脏，与主存不一致）、E（Exclusive，独占且干净，与主存一致）、S（Shared，多核可能共享且干净）、I（Invalid，无效）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "引入 E 状态的最大好处是：单线程先读后写一个私有变量时，读入即置 E，随后写命中直接 E → M，无需像 MSI 那样再发一次总线无效化广播（BusUpgr）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m092",
@@ -4355,7 +5928,18 @@
     "errorTags": [
       "S态写命中误认为静默转M"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "写失效 MESI 协议下，处于 S 状态的行在本地写命中时不能静默修改，必须向总线广播升级/失效信号（BusUpgr），使其他核中所有共享副本均转入 I（Invalid）状态，同时本核副本升级为 M（Modified）状态"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m093",
@@ -4402,7 +5986,22 @@
     "errorTags": [
       "M态被他核读时误以为转I"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "主存中的数据已过时，核 0 持有唯一最新脏副本（M 态）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "当核 1 广播 BusRd 时，核 0 监听命中 M 态，必须介入提供最新数据并同步写回主存，之后两核均持有与主存一致的干净副本，故双双进入 S（Shared）状态"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m094",
@@ -4450,7 +6049,22 @@
     "errorTags": [
       "假共享现象识别失败"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "缓存一致性协议以整个 Cache 行（64 B）为单位维护状态"
+        },
+        {
+          "title": "核心推演",
+          "detail": "虽然 T0 只写 `s.a`、T1 只写 `s.b`，但因二者同处一个 64 B Cache 行，核 0 写导致核 1 的行失效，核 1 写又迫使核 0 刷出并失效，形成剧烈的「缓存行乒乓效应」，即假共享（False Sharing）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m095",
@@ -4497,7 +6111,22 @@
     "errorTags": [
       "误以为缩小变量或加锁能消除假共享"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "消除假共享的关键是让不同核高频修改的变量不再共享同一个 Cache 行：方法一是用 `alignas(64)` 或填充数组把高频写变量隔离到独立 Cache 行"
+        },
+        {
+          "title": "核心推演",
+          "detail": "方法二是让每个线程在各自私有栈局部变量（或寄存器）中完成循环累加，循环结束后再一次性写回共享结构体"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m096",
@@ -4544,7 +6173,22 @@
     "errorTags": [
       "监听与目录协议扩展性差异混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "总线监听协议每次缺失或写升级都必须向所有核广播，带宽开销随核数呈平方级增长，难以扩展到大规模众核或 NUMA 系统"
+        },
+        {
+          "title": "核心推演",
+          "detail": "目录协议在内存/末级缓存侧维护每个块的共享位向量，只需向真正持有副本的少数核点对点发送失效/干预报文，可扩展性极佳"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m097",
@@ -4593,7 +6237,18 @@
     "errorTags": [
       "TLB/页表/Cache包含关系记错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TLB 是主存页表中「有效（在主存中）」页表项的快表子集：凡是 TLB 命中的页面，必然已经在主存中（页面置换换出页面时会同步失效对应 TLB 表项），因此「TLB 命中而 Page 缺失（缺页）」绝不可能发生！同理，若发生缺页（Page 缺失），则 Cache 中也不可能命中该页数据（即 Page 缺失必然导致 TLB 缺失且 Cache 缺失）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m098",
@@ -4643,7 +6298,26 @@
     "errorTags": [
       "混淆页内偏移与Cache索引位数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分页存储中，虚拟页号（VPN）经 TLB/页表映射为物理页框号（PFN），而页内偏移（Page Offset）原封不动"
+        },
+        {
+          "title": "核心推演",
+          "detail": "页面大小 4 KB = 2^12 B，因此低 12 位（bit 11..0）在虚实地址中完全相同"
+        },
+        {
+          "title": "关键计算",
+          "detail": "注意该 Cache 需 Index 8 位 + Offset 6 位 = 14 位 > 12 位，故直接映射 16 KB Cache 存在 2 位跨页别名风险（需用 4 路组相联使每路 4 KB 才能无缝实现 VIPT 并行查 Cache）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m099",
@@ -4692,7 +6366,22 @@
     "errorTags": [
       "VIPT每路容量约束忘记乘以路数"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "VIPT 无别名条件为：Index 位数 + Offset 位数 ≤ 页内偏移位数，即「每路容量（Cache 容量 / 路数）≤ 页面大小」"
+        },
+        {
+          "title": "核心推演",
+          "detail": "已知页大小 4 KB、8 路组相联，故最大容量 = 8 × 4 KB = 32 KB（这正是大量现代 x86/ARM 处理器 L1D Cache 恰为 32 KB 8 路或 48 KB 12 路的根本硬件原因）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m100",
@@ -4741,7 +6430,26 @@
     "errorTags": [
       "漏算查页表的一次主存访问"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "TLB 缺失 → 访问主存一级页表获取物理页框号（主存访问第 1 次）并填入 TLB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "拼接出物理地址后查 Cache 缺失 → 访问主存读取对应数据块调入 Cache 并返回 CPU（主存访问第 2 次）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故共访问主存 2 次"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m101",
@@ -4790,7 +6498,26 @@
     "errorTags": [
       "缺页处理误认为由硬件直接完成或跳过重执"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "这是 408 跨 CO+OS 的标志性全链路：缺页是可恢复故障（Fault），陷入内核后 OS 分配空闲页框（或置换旧页），编程启动磁盘 DMA 将目标页读入该物理页框（期间进程阻塞让出 CPU）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "磁盘 DMA 传输完毕发完成中断，OS 在后处理中更新页表有效位并唤醒进程"
+        },
+        {
+          "title": "关键计算",
+          "detail": "再次调度该进程时，从故障保存的当前指令 PC 重新执行 `lw` 指令并成功取数"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m102",
@@ -4838,7 +6565,22 @@
     "errorTags": [
       "误以为进程切换必须清空物理Cache"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "不同进程拥有各自独立的虚拟地址空间，相同虚拟页号映射到不同物理页框，因此无 ASID 时切换进程（改写页表基址寄存器）必须刷新 TLB 以防命中旧进程映射"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 PIPT Cache 存放和比对的都是全局唯一的物理地址，不同进程的物理页天然隔离，因此无需清空 PIPT Cache"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m103",
@@ -4887,7 +6629,26 @@
     "errorTags": [
       "列优先跨步冲突缺失未算清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "行优先访问：相邻访问地址连续，每个 64 B 块包含 16 个连续 `int`，仅首个缺失，其余 15 个全命中，缺失率 = 1/16 = 6.25%"
+        },
+        {
+          "title": "核心推演",
+          "detail": "列优先访问：每步跨 1 行 = 128×4 = 512 B = 8 个 Cache 块"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每列 128 个元素横跨 128×512 = 64 KB，远超 4 KB Cache 容量（仅能存 64 块），等回到第 0 行访问 `A[0][1]` 时，包含它的块早已被第 8 行的访问冲掉（实际每 8 行就映射回同一 Cache 行），导致每一次访问全部缺失，缺失率 = 100%！故选 C"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m104",
@@ -4936,7 +6697,52 @@
     "errorTags": [
       "忽略2的幂次间距引发直接映射抖动"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 直接映射 Cache 中 2 的幂次步长引发的冲突抖动（Thrashing）",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "`A[i]` 与 `B[i]` 的物理地址恰好相差 8 KB = 直接映射 Cache 的总容量，这意味着对任意 `i`，`A[i]` 和 `B[i]` 的 Index 完全相同但 Tag 不同！每次迭代先读 `A[i]` 缺失并装入行 k，紧接着读 `B[i]` 映射同一行 k 立即驱逐 `A[i]`",
+          "line": 0,
+          "vars": {
+            "step": "1/3",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "下次迭代读 `A[i+1]`（与 `A[i]` 同块）时已被驱逐再次缺失！所有 4096 次访存全部缺失，缺失率高达 100%",
+          "line": 2,
+          "vars": {
+            "step": "2/3",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "关键计算",
+          "detail": "若改为 2 路组相联或在两数组间填充 32 B，缺失率立刻骤降至 1/8 = 12.5%",
+          "line": 5,
+          "vars": {
+            "step": "3/3",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m105",
@@ -4984,7 +6790,22 @@
     "errorTags": [
       "误以为转发能零停顿消除Load-Use"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "`lw` 指令直到 MEM 阶段结束才能从数据 Cache 读出 `r2` 的值，而紧随其后的 `add` 指令在 EX 阶段开始时就需要 `r2`"
+        },
+        {
+          "title": "核心推演",
+          "detail": "即使有 MEM/WB → EX 转发通路，时间上仍晚了 1 个周期，因此 Load-Use 冒险必须硬件阻塞插入 1 个气泡（Stall），然后由 MEM/WB 转发给延迟 1 拍后的 `add` 的 EX 阶段"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m106",
@@ -5032,7 +6853,22 @@
     "errorTags": [
       "指令调度间距分析错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "重排后顺序为：`I1 (lw r2)` → `I3 (lw r5)` → `I2 (add r3, r2, r4)` → `I4 (sub r6, r5, r7)`"
+        },
+        {
+          "title": "核心推演",
+          "detail": "`I1` 与 `I2` 之间隔了无关指令 `I3`，`I3` 与 `I4` 之间隔了无关指令 `I2`，两组 Load-Use 冒险均拉开 1 条指令间距，配合转发通路，总停顿周期从 2 个彻底降为 0 个！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m107",
@@ -5081,7 +6917,26 @@
     "errorTags": [
       "分支惩罚误乘准确率而非失败率"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "分支失败率 = 1 - 85% = 15% = 0.15"
+        },
+        {
+          "title": "核心推演",
+          "detail": "平均每条指令因分支预测失败增加的停顿周期 = 分支指令占比 × 失败率 × 惩罚周期 = 0.20 × 0.15 × 3 = 0.09"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故实际 CPI = 1 + 0.09 = 1.09"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m108",
@@ -5129,7 +6984,42 @@
     "errorTags": [
       "1位与2位饱和计数器循环预测次数混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// C 循环数组求和：分支预测准确率与 2 位饱和计数器",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "1 位预测器在嵌套循环退出时会失败 2 次（退出时失败变为 N，下次重进第 1 次又失败变回 T）",
+          "line": 0,
+          "vars": {
+            "step": "1/2",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而 2 位饱和计数器在连续 99 次 Taken 后处于「强跳转（ST）」，第 100 次退出 Not Taken 时预测失败 1 次，状态仅退回「弱跳转（WT）」，下一次重进循环的第 1 次依然预测 Taken（命中）并立刻回到 ST！故稳态每轮 100 次循环仅失败 1 次（准确率 99%）",
+          "line": 5,
+          "vars": {
+            "step": "2/2",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m109",
@@ -5179,7 +7069,30 @@
     "errorTags": [
       "数据Cache缺失开销漏乘访存指令占比"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "每条指令均需访问一次 I-Cache，故取指缺失开销 = 1 × 2% × 40 = 0.8 周期/指令"
+        },
+        {
+          "title": "核心推演",
+          "detail": "仅 30% 的指令访问 D-Cache，故数据缺失开销 = 0.30 × 5% × 40 = 0.6 周期/指令"
+        },
+        {
+          "title": "关键计算",
+          "detail": "综合 CPI = 1.2 + 0.8 + 0.6 = 2.6"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "常见错误是把 D-Cache 缺失率忘乘 30% 得到 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m110",
@@ -5227,7 +7140,24 @@
     "errorTags": [
       "float与double对int的精确表示范围混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "`double` 尾数有 52 位（含隐含位共 53 位有效精度），完全覆盖 32 位 `int` 的 31 位数值精度，故 `int → double → int` 绝对无损，`x == (int)(double)x` 恒真！而 `float` 仅 24 位有效精度，当 `int x` 超过 2^24（16777216）时会发生舍入丢精度（如 2^24+1 转 float 舍入为 2^24），故 A、C 均错"
+        },
+        {
+          "title": "核心推演",
+          "detail": "`float` 转 `int` 会截断小数且大数溢出，故 D 错"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m111",
@@ -5276,7 +7206,24 @@
     "errorTags": [
       "向偶数舍入与ULP边界误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 16777
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "2^24 的 24 位有效数字最低位（第 23 位尾数）权值为 2^1 = 2"
+        },
+        {
+          "title": "核心推演",
+          "detail": "加上 1.0（恰好处于 2^24 与 2^24+2 的正中间，即 0.5 ULP），根据 IEEE 754 默认向偶数舍入规则，原最低位为 0（偶数），故舍去 1.0，结果仍为 16777216.0！这就是经典的浮点「大数吃小数」现象（若用 `for` 循环把 `1.0f` 累加到 `float` 上，到 16777216 后将永远不再增长）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m112",
@@ -5324,7 +7271,18 @@
     "errorTags": [
       "除零产生无穷大与NaN混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "非零有限数除以 0 产生带符号无穷大（`-1.0 / 0.0 = -∞`，并置位 Divide-by-Zero 标志），而不是 NaN 或上溢！只有 `0.0 / 0.0`、`∞ / ∞`、`∞ - ∞`、`0 × ∞`、负数开平方等无定义运算才产生 NaN 并置位无效运算（Invalid）标志"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m113",
@@ -5372,7 +7330,24 @@
     "errorTags": [
       "非规格化数作用与范围混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若没有非规格化数，最小正规格化数 2^-126 到 0 之间存在巨大间隙，两个非常接近但不相等的小数相减会突然下溢为 0，破坏 `x != y ⟺ x - y != 0` 的代数直觉"
+        },
+        {
+          "title": "核心推演",
+          "detail": "非规格化数以牺牲部分尾数精度为代价实现平滑渐进下溢，最小正非规格化数可达 2^-149"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m114",
@@ -5421,7 +7396,42 @@
     "errorTags": [
       "算术强度与带宽上限计算错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// 总线带宽瓶颈（Memory-Bound）与计算瓶颈（Compute-Bound）判定",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "由 Roofline 模型：该循环算术强度 I = 2 FLOP / 16 B = 0.125 FLOP/B",
+          "line": 0,
+          "vars": {
+            "step": "1/2",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "主存总线每秒最多提供 16 GB 数据，仅够支撑 16 × 0.125 = 2 GFLOP/s 的浮点运算，远低于 32 GFLOP/s 的硬件算力峰值，属于典型的访存带宽受限（Memory-Bound）负载",
+          "line": 5,
+          "vars": {
+            "step": "2/2",
+            "line": 6
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m115",
@@ -5470,7 +7480,18 @@
     "errorTags": [
       "误以为分块减少了总运算量"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "循环分块并未减少总浮点运算次数（仍是 O(N^3)），但它让大小为 B×B 的子块常驻 Cache 并在块内完成 O(B^3) 次复用，将主存总访存量降低约 B 倍，从而极大提高算术强度，打破主存总线带宽瓶颈"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m116",
@@ -5518,7 +7539,22 @@
     "errorTags": [
       "AoS与SoA空间局部性差异未量化"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "AoS 布局下，每个结构体占 64 B，相邻元素的 `x` 字段相距 64 B，导致每次访问 `arr[i].x` 都占用一整个 64 B Cache 行（其余 60 B 全是无用字段），缺失率 100%"
+        },
+        {
+          "title": "核心推演",
+          "detail": "改为 SoA 后，所有 `x[i]` 紧密连续存放，每加载 1 个 64 B Cache 行就带回 16 个有用的 `x`，缺失次数与总线流量骤降为原来的 1/16！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m117",
@@ -5567,7 +7603,22 @@
     "errorTags": [
       "写分配RFO额外读流量忽略"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "标准写分配遇到整块覆盖写（如 `memset`/`memcpy` 大块数据）会产生无用的 Read-For-Ownership（RFO）主存读，使总线流量翻倍且污染 Cache"
+        },
+        {
+          "title": "核心推演",
+          "detail": "非临时流式写（如 x86 `MOVNT`）在写合并缓冲区凑满 64 B 后直接突发写主存，既省去 RFO 读又保护了 Cache 中的热点工作集"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m118",
@@ -5615,7 +7666,26 @@
     "errorTags": [
       "指针追逐与预取失效原因不明"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-isa-branch",
+      "variant": "branch",
+      "params": {
+        "n": 10,
+        "immBits": 15,
+        "shift": 2
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "连续数组具备极强的空间局部性与规律地址步长，硬件流式预取器可在 CPU 用到前就提前把后续 Cache 行读入，几乎隐藏全部内存延迟"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而随机链表是典型的指针追逐（Pointer Chasing），存在串行真数据依赖（必须读出当前 `p->next` 才知道下一个地址），预取器无从预测且难以利用内存级并行（MLP）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m119",
@@ -5663,7 +7733,22 @@
     "errorTags": [
       "自旋锁TAS与TTAS总线流量区别混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "直接循环 `Test-and-Set` 每次都是写操作，即使锁已被占，各核也在疯狂发 BusRdX/失效广播争夺该 Cache 行的 M 权，彻底打爆互连总线"
+        },
+        {
+          "title": "核心推演",
+          "detail": "改为 TTAS 后，各等待核在锁忙期间只做普通 `while (lock == 1)` 读，全部稳定停留在本地 S 状态零总线流量，直到持锁核写入 `lock = 0` 使各核失效后才发起新一轮竞争"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m120",
@@ -5711,7 +7796,22 @@
     "errorTags": [
       "混淆缓存一致性与内存一致性模型"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "即使有 MESI 缓存一致性，私有 Store Buffer 的延迟刷出仍会造成 Store-Load 内存重排（两核的写还在各自 Store Buffer 未进 Cache，各自后续读却先读到了 Cache/主存中的旧值 0）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "插入内存屏障（Memory Fence）可强制把 Store Buffer 中的挂起写全部刷入一致性域，恢复严格顺序可见性"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m121",
@@ -5761,7 +7861,26 @@
     "errorTags": [
       "多核与DMA共享总线剩余带宽算错"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "DMA 享有最高总线访存优先级以防外设丢数，稳定占用 6 GB/s"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总主存带宽 20 GB/s 剩余 20 - 6 = 14 GB/s 供给两核共享"
+        },
+        {
+          "title": "关键计算",
+          "detail": "两核满速共需 2 × 10 = 20 GB/s，现仅得 14 GB/s，吞吐率为满速的 14/20 = 70%，故降速 30%"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m122",
@@ -5809,7 +7928,22 @@
     "errorTags": [
       "ILP超标量与TLP多核概念混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "超标量单核通过多发射、乱序执行、寄存器重命名挖掘单线程内的 ILP，对难以并行化的串行单线程加速明显，但硬件复杂度随发射宽度超线性增长"
+        },
+        {
+          "title": "核心推演",
+          "detail": "多核通过复制简单核挖掘线程级并行（TLP），能效比与扩展性更高，但对单线程程序无直接加速效果"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m123",
@@ -5858,7 +7992,32 @@
     "errorTags": [
       "无符号数下溢回绕与循环条件恒真忽略"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "// C 语言有符号/无符号隐式转换引发的死循环或越界（跨章综合）",
+        "init_state();        // 1. 初始化指针/辅助结构",
+        "while (has_next()) { // 2. 按题干条件遍历或迭代",
+        "  process_current(); // 3. 更新状态与最值/计数",
+        "}",
+        "return result;       // 4. 返回最终结果"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "无符号数 `i >= 0` 恒成立！当 `i = 0` 执行 `i--` 时，二进制减 1 模 2^32 回绕为 `0xFFFFFFFF`（无符号真值 4294967295），条件判断 `i >= 0` 依然为真，接着计算 `a[0xFFFFFFFF]` 越界访问未映射虚拟页，触发页保护/段错误故障异常（SIGSEGV）",
+          "line": 0,
+          "vars": {
+            "step": "1/1",
+            "line": 1
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m124",
@@ -5907,7 +8066,24 @@
     "errorTags": [
       "PC相对寻址忘记左移2位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "endian",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "16 位补码表示范围为 [-2^15, 2^15 - 1] = [-32768, +32767] 条指令"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因指令 4 B 对齐，硬件将 `imm16` 符号扩展并左移 2 位（×4 B），得到字节偏移范围 [-131072 B, +131068 B] = [-128 KB, +128 KB - 4 B]"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m125",
@@ -5957,7 +8133,34 @@
     "errorTags": [
       "PIPT Cache误用32位虚地址算Tag"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "①TLB：页大小 4 KB = 2^12 B → 虚拟页号 VPN = 32 - 12 = 20 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "TLB 共 64 项、4 路组相联 → 组数 = 64 / 4 = 16 = 2^4 → TLB Index = 4 位，故 TLB Tag = 20 - 4 = 16 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②PIPT Cache：用 28 位物理地址划位"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "块大小 64 B → Offset = 6 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "总行数 = 32 KB / 64 B = 512 行，2 路组相联 → 组数 = 256 = 2^8 → Cache Index = 8 位，故 Cache Tag = 28 - 8 - 6 = 14 位"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m126",
@@ -6005,7 +8208,22 @@
     "errorTags": [
       "回写策略脏块替换总线开销遗漏"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "回写策略平时写命中只改 Cache 并置 Dirty=1，不访问主存"
+        },
+        {
+          "title": "核心推演",
+          "detail": "但当发生缺失且被选中的替换受害行（Victim Line）恰好是脏行时，必须先将整个受害行写回主存再读入新行（现代 CPU 常配 Victim/Write-Back Buffer 先读新块、后台写回旧块以缩短 CPU 等待）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m127",
@@ -6053,7 +8271,22 @@
     "errorTags": [
       "CMOV消除控制冒险原理不清"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "当分支条件高度随机（约 50% 跳转）时，分支预测失败率高达 50%，深流水线每次冲刷损失 10~20 个时钟周期"
+        },
+        {
+          "title": "核心推演",
+          "detail": "使用 `cmov` 后，CPU 同时算出两种可能值再按标志位选通，虽然多算了一条简单指令，但完全消除了控制冒险与流水线冲刷！故选 B"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m128",
@@ -6101,7 +8334,26 @@
     "errorTags": [
       "核亲和性与私有Cache热度关系忽略"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "各物理核拥有私有 L1/L2 Cache 和私有 TLB"
+        },
+        {
+          "title": "核心推演",
+          "detail": "线程频繁在核间迁移会导致新核上所有私有缓存全冷、旧核缓存白白失效（若含脏行还需经总线/互连迁移过来），造成显著的 Cache 缺失率飙升"
+        },
+        {
+          "title": "关键计算",
+          "detail": "保持核亲和性可最大化复用热 Cache"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m129",
@@ -6150,7 +8402,24 @@
     "errorTags": [
       "误以为浮点加法满足结合律"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "浮点运算每次对阶、规格化和舍入都会引入舍入误差，导致浮点加法严格不满足结合律（例如 `(1e20f + (-1e20f)) + 1.0f = 1.0f`，而 `1e20f + ((-1e20f) + 1.0f) = 0.0f`）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "改变求和顺序（如多核分段归约）会改变中间舍入路径，反而分段归约（成对/树形求和）通常比顺序大数吃小数更精确"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m130",
@@ -6200,7 +8469,26 @@
     "errorTags": [
       "Cache/TLB/缺页软硬件处理主体混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "Cache 缺失惩罚仅数十至数百周期，必须纯硬件透明完成"
+        },
+        {
+          "title": "核心推演",
+          "detail": "缺页涉及磁盘 I/O（毫秒级）和进程阻塞调度，必须陷入操作系统内核由软件处理"
+        },
+        {
+          "title": "关键计算",
+          "detail": "TLB 缺失居中，x86/ARM/RISC-V 等主流架构采用硬件 Page Table Walker 自动查页表填 TLB，而早期 MIPS 等采用软件 TLB Refill 异常"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m131",
@@ -6248,7 +8536,32 @@
     "errorTags": [
       "RAW/WAR/WAW三种数据相关混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "`I1` 写 `f2`、`I2` 读 `f2` 是先写后读（RAW）真数据相关，不可消除"
+        },
+        {
+          "title": "核心推演",
+          "detail": "`I2` 读 `f2`、`I3` 写 `f2` 是先读后写（WAR）反相关"
+        },
+        {
+          "title": "关键计算",
+          "detail": "`I1` 写 `f2`、`I3` 写 `f2` 是写后写（WAW）输出相关"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "WAR 和 WAW 仅因复用同一架构寄存器名产生，通过 Tomasulo / 物理寄存器堆重命名（把 `I3` 的目的寄存器映射到新物理寄存器）即可彻底消除"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m132",
@@ -6297,7 +8610,18 @@
     "errorTags": [
       "动态功耗公式漏平方电压V"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "新功耗比 = 2 × (0.8)^2 × 0.8 = 2 × 0.512 = 1.024 倍，而双核合计理论峰值吞吐率为 2 × 0.8 = 1.6 倍！这从物理公式层面解释了为什么 2005 年前后 CPU 撞上「功耗墙」后，业界全面转向降频降压的多核路线，而非盲目拉高单核主频"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m133",
@@ -6346,7 +8670,24 @@
     "errorTags": [
       "物理核/逻辑核与向量宽度换算混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-bits-float",
+      "variant": "ieee754",
+      "params": {
+        "val": 65531
+      },
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "8 个物理核 × 每核 2 路 SMT = 16 个逻辑核（同时活跃的硬件线程，操作系统可见 16 核）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "256 位 AVX2 向量寄存器可打包存放 256 / 32 = 8 个单精度 `float`，单条 SIMD 指令同时计算 8 个 `float`"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m134",
@@ -6394,7 +8735,22 @@
     "errorTags": [
       "混淆I-Cache缺失与异常冲刷"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "I-Cache 缺失是纯硬件访存延迟，不是异常，绝不冲刷已正确取指的先前指令 `I1~I3`"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在前端解耦设计中 `I1~I3` 照常排空完成提交，在最简冻结式流水线中全体暂停 20 周期后再继续，而 `I4` 及后续指令必须等待 `I4` 取指完成才能进入 ID"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m135",
@@ -6441,7 +8797,22 @@
     "errorTags": [
       "写失效与写更新总线带宽特性混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "若某核在循环中连续对同一变量写 1000 次，写更新协议每次写都要在总线上广播新数据值（1000 次总线事务），带宽灾难"
+        },
+        {
+          "title": "核心推演",
+          "detail": "而写失效协议仅第 1 次写广播失效取得 M 态，后 999 次全在本地私有 Cache 静默完成（1 次总线事务）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m136",
@@ -6489,7 +8860,22 @@
     "errorTags": [
       "Cache脏位与页表修改位层级混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "两层存储边界各自维护自己的脏状态：Cache 脏位管「Cache ↔ 主存」一致性，PTE 修改位管「主存 ↔ 磁盘」一致性"
+        },
+        {
+          "title": "核心推演",
+          "detail": "特别注意：当 CPU 执行写指令时，即使数据暂留在回写 Cache 未写回主存，只要该页首次被写，MMU/OS 也必须将 PTE 修改位置 1，否则将来页面换出时 OS 会误以为该页干净而直接丢弃修改！故选 D"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m137",
@@ -6537,7 +8923,18 @@
     "errorTags": [
       "存储层级延迟数量级混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "典型延迟量级：CPU 时钟周期 ~0.3 ns，L1 Cache ~1 ns（3~4 周期），L2 ~4 ns，L3 ~10~20 ns，主存 DRAM ~60~100 ns，PCIe NVMe SSD 数十微秒（~10^4~10^5 ns），机械硬盘因寻道与旋转延迟达 5~10 ms（~10^7 ns，比主存慢 5 个数量级）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m138",
@@ -6586,7 +8983,26 @@
     "errorTags": [
       "低精度量化仅看到计算未看到带宽收益"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "数据位宽从 64 位降到 16 位（缩小 4 倍）：在存储侧，总线传输字节数降为 1/4 且 Cache/TLB 覆盖的元素数量翻 4 倍"
+        },
+        {
+          "title": "核心推演",
+          "detail": "在计算侧，相同宽度（如 256 位）的 SIMD 向量单元单条指令并行计算元素数从 4 个暴增至 16 个（4 倍）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "代价是动态范围与尾数精度下降"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m139",
@@ -6635,7 +9051,22 @@
     "errorTags": [
       "顺序流式访问与随机访存性能差距归因错误"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "操作甲虽然数组超 L3 容量、存在冷缺失，但每 64 B 块内 16 个 `int` 仅首元素缺失且硬件流式预取提前把后续块搬入 L1/L2，几乎跑满内存顺序带宽"
+        },
+        {
+          "title": "核心推演",
+          "detail": "操作乙在大数组上随机跳跃，每次都跨越不同 Cache 行甚至不同 4 KB 虚页，导致 Cache 缺失率近 100%、TLB 缺失激增且预取失效，流水线长期停顿等待 DRAM 延迟"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-m140",
@@ -6684,7 +9115,30 @@
     "errorTags": [
       "高负载下中断与轮询混合优化机制不熟"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "高吞吐网络下，逐包中断上下文切换开销压垮 CPU"
+        },
+        {
+          "title": "核心推演",
+          "detail": "三大硬件/OS 协同优化：①中断合并（攒够 N 个包或超时 T 微秒发一次中断）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "②Linux NAPI（高负载时首次中断触发后屏蔽网卡中断，改由软中断批量轮询环形 DMA 缓冲区，空闲时再开中断）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "③RSS + MSI-X 将多条网络流哈希分摊到不同物理核并行处理"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c01",
@@ -6750,7 +9204,34 @@
       "突发数据周期算错",
       "漏算恢复空闲周期"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）时钟周期 T = 1 / 100 MHz = 10 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "普通单字读需 3 周期 = 30 ns，传 4 B，故带宽 = 4 B / 30 ns = 400/3 ≈ 133.33 MB/s"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）32 位 = 4 B，64 B 需 64 / 4 = 16 个数据周期"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "总周期 = 1(地址) + 2(等待) + 16(数据) + 1(恢复) = 20 周期，耗时 20 × 10 ns = 200 ns"
+        },
+        {
+          "title": "得出结论",
+          "detail": "有效带宽 = 64 B / 200 ns = 320 MB/s（约为普通读的 2.4 倍）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c02",
@@ -6814,7 +9295,34 @@
       "设备地址线对数取整错误",
       "链式故障范围误判"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）①链式查询固定 3 根（BR、BG、BS）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "②计数器定时查询需 ceil(log2 24) = 5 根设备地址线，加上 BR 和 BS 共 7 根"
+        },
+        {
+          "title": "关键计算",
+          "detail": "③独立请求需 24 根 BRi + 24 根 BGi + 1 根公共 BS = 49 根"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）计数器从 0 开始依次比对 0, 1, …, 20，共经历 21 个时钟周期（若 0 时刻即输出 0 则到 20 为 20 拍延迟 + 1 拍采样 = 21 拍 = 210 ns）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "为防饥饿，可将计数器改为「从上次获得总线的设备编号加 1 处开始循环计数」，从而把固定优先级转为公平的循环轮转优先级"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c03",
@@ -6879,7 +9387,34 @@
       "半同步Tw个数向上取整错误",
       "同步周期未按最慢设备取"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）纯同步总线必须迁就最慢设备 65 ns，单次读 2 周期共 130 ns，传 4 B，带宽 = 4 / 130 ns ≈ 30.77 MB/s，高速主存性能被严重拖累"
+        },
+        {
+          "title": "核心推演",
+          "detail": "（2）半同步时钟周期 15 ns，标准 T2 留给从设备 15 ns 准备时间"
+        },
+        {
+          "title": "关键计算",
+          "detail": "访问高速主存（25 ns）：15 ns 不够，插 1 个 Tw 得 30 ns ≥ 25 ns，总周期 = T1 + T2 + 1×Tw + T3 = 4 周期 = 60 ns，带宽 = 4 / 60 ns ≈ 66.67 MB/s"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "访问慢速接口（65 ns）：需 ceil((65 - 15) / 15) = ceil(50/15) = 4 个 Tw（共 75 ns ≥ 65 ns），总周期 = 3 + 4 = 7 周期 = 105 ns，带宽 = 4 / 105 ns ≈ 38.10 MB/s"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）异步全互锁无需凑整数时钟周期：高速总耗时 10 + 25 + 15 = 50 ns（80 MB/s）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c04",
@@ -6937,7 +9472,34 @@
       "分离式误扣除了发地址周期",
       "漏答主存需具备主设备能力"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）非分离式总线在主存内部存取的 8 周期内死占总线，总占用 1 + 8 + 8 = 17 周期 = 170 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "有效传输周期（1 地址 + 8 数据）为 9 周期，占比 9/17 ≈ 52.94%"
+        },
+        {
+          "title": "关键计算",
+          "detail": "有效数据带宽 = 64 B / 170 ns ≈ 376.47 MB/s"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）分离式总线将 8 个主存等待周期释放给其他核或主存响应事务，单次 64 B 读实际占用总线仅 1 + 8 = 9 周期 = 90 ns"
+        },
+        {
+          "title": "得出结论",
+          "detail": "持续满载最大带宽 = 64 B / 90 ns ≈ 711.11 MB/s，带宽提升倍数 = 17 / 9 ≈ 1.89 倍"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c05",
@@ -6995,7 +9557,34 @@
       "PCIe比特与字节忘记除8",
       "忘记乘128/130编码效率"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）PCIe 3.0 单通道有效带宽 = 8 Gbit/s × (128/130) ÷ 8 = 0.9846 GB/s"
+        },
+        {
+          "title": "核心推演",
+          "detail": "x4 单向 = 4 × 0.9846 ≈ 3.94 GB/s"
+        },
+        {
+          "title": "关键计算",
+          "detail": "因 PCIe 每 Lane 为独立发送/接收差分对全双工，双向合计 ≈ 7.88 GB/s"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）PCIe 4.0 单通道速率翻倍为 16 GT/s，单通道有效带宽 ≈ 1.9692 GB/s"
+        },
+        {
+          "title": "得出结论",
+          "detail": "x16 单向 = 16 × 1.9692 ≈ 31.51 GB/s"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c06",
@@ -7054,7 +9643,34 @@
       "混淆字节率与4B请求频率",
       "DMA漏加预处理与后处理之和"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）每秒产生 2×10^6 B，缓冲宽 4 B，故每秒至少查询 2×10^6 / 4 = 500,000 次"
+        },
+        {
+          "title": "核心推演",
+          "detail": "每秒耗周期 = 5×10^5 × 250 = 1.25×10^8 周期"
+        },
+        {
+          "title": "关键计算",
+          "detail": "占比 = 1.25×10^8 / (5×10^8) = 25%"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）中断频率同样为 5×10^5 次/秒，每秒耗周期 = 5×10^5 × 400 = 2×10^8 周期，占比 = 2×10^8 / (5×10^8) = 40%"
+        },
+        {
+          "title": "得出结论",
+          "detail": "对于极高频到达的数据，精准定频轮询几乎次次命中无空转，而每次进中断都要关中断、压栈保护/恢复现场、切换特权级，单次开销更高，因此逐字中断反而更慢"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c07",
@@ -7119,7 +9735,34 @@
       "忽略t=5先响应L2再被L4抢占的细节",
       "嵌套返回顺序错乱"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）按处理优先级 L3 > L1 > L4 > L2（位序 L1 L2 L3 L4，1 屏蔽，0 允许）："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- L3 最高，屏蔽全部：1111"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- L1 次高，屏蔽 L1、L4、L2，允许 L3：1101"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- L4 第三，屏蔽 L4、L2，允许 L1、L3：0101"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- L2 最低，仅屏蔽自身 L2：0100"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c08",
@@ -7184,7 +9827,34 @@
       "小端拼字节颠倒",
       "忽略恢复现场前须关中断"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）中断类型号 0x2E = 46，每项 4 B，偏移 = 46 × 4 = 184 = 0xB8"
+        },
+        {
+          "title": "核心推演",
+          "detail": "中断向量地址 = 0x00001000 + 0xB8 = 0x000010B8"
+        },
+        {
+          "title": "关键计算",
+          "detail": "小端序低字节在低地址，从高字节到低字节组合得中断向量 = 0x00048040"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）两处严重漏洞：①第 (1) 步在 `PUSH` 保护现场前就 `STI` 开中断，此时尚未压栈保存通用寄存器与旧屏蔽字，一旦高优先级中断嵌套进来就会覆盖被中断程序的寄存器导致返回后数据错误"
+        },
+        {
+          "title": "得出结论",
+          "detail": "②第 (4) 步在 `POP` 恢复现场前未先 `CLI` 关中断，若弹出到一半被嵌套中断打断，内核栈与寄存器状态可能错乱（且可能引发无限重入栈溢出）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c09",
@@ -7241,7 +9911,34 @@
       "AR按字节递增误算成加1",
       "漏答结束时发中断信号"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）按字节编址、每次传 4 B，共需传送 16384 / 4 = 4096 字"
+        },
+        {
+          "title": "核心推演",
+          "detail": "预处理时 CPU 写入：AR = 0x00200000"
+        },
+        {
+          "title": "关键计算",
+          "detail": "WC = 4096（0x1000，若采用补码递增计数则写 -4096）"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "控制寄存器设置传送方向为「外设读、主存写」、选择网卡通道并置启动与完成中断允许位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）每传送 1 个 32 位字，AR 加 4、WC 减 1"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c10",
@@ -7299,7 +9996,69 @@
       "混淆C语言volatile与硬件Uncacheable",
       "误以为MMIO需要IN/OUT指令"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 无需 IN/OUT，直接用 lw/MOV 访问；通过高位地址译码（0xFFxxxxxx）区分主存与 I/O。",
+        "(2) 状态寄存器被 Cache 缓存旧值导致轮询死循环；须将 MMIO 区域页表属性设为不可缓存（Uncacheable）。",
+        "(3) OS 通过页表权限位（仅内核态可访）隔离 MMIO 地址，用户态直接访问将触发页保护故障异常被内核拦截。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）统一编址不需要专门的 `IN`/`OUT` 指令，所有普通访存指令（如 `lw r1, 0(r2)`，其中 `r2 = 0xFF001004`）均可直接读写端口",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "总线控制线上无需专门的 `M/IO#` 信号，地址译码器直接检测地址高位落在 `0xFF000000~0xFFFFFFFF` 区间即片选外设桥而非 DRAM 控制器",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）外设硬件状态位由外部电路异步改变，不会通知 CPU Cache",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "若将 MMIO 设为 Cacheable，轮询第 1 次读回 0 进入 Cache 后，后续循环全命中 Cache 旧值 0，哪怕串口早已就绪也永远跳不出 `while` 死循环！硬件/OS 必须将 MMIO 页的页表缓存属性设为「不可缓存（Uncacheable / Device Memory）」，同时 C 语言代码加 `volatile` 防止编译器把读操作优化到寄存器中",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）虚拟存储页表项（PTE）中设有用户/内核权限位（U/S 位）",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c11",
@@ -7357,7 +10116,34 @@
       "按检测周期先后而非程序顺序判优",
       "故障与自陷断点混淆"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）各异常检测阶段严格对应其硬件操作阶段：取指缺页在 IF"
+        },
+        {
+          "title": "核心推演",
+          "detail": "非法操作码译码在 ID"
+        },
+        {
+          "title": "关键计算",
+          "detail": "算术溢出在 ALU 计算即 EX"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "数据访存缺页在 MEM"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（2）精确异常按程序逻辑顺序（从最老指令到最新指令）报告"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c12",
@@ -7416,7 +10202,34 @@
       "把8B缓冲误算成4B周期窃取",
       "忽略片内Cache对总线冲突的屏蔽"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）磁盘每产生 8 B 数据的时间 = 8 B / (12.5 × 10^6 B/s) = 6.4 × 10^-7 s = 640 ns"
+        },
+        {
+          "title": "核心推演",
+          "detail": "因此 DMA 控制器最多每隔 640 ns 就必须把 8 B 搬走一次，否则缓冲溢出丢数"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）每次搬运 8 B 需窃取 2 个主存周期，耗时 2 × 80 ns = 160 ns"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "故主存总线占用率 = 160 ns / 640 ns = 25%"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（验算：主存峰值带宽 = 4 B / 80 ns = 50 MB/s，12.5 / 50 = 25%，完全一致！）"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c13",
@@ -7475,7 +10288,34 @@
       "收包与发包Invalidate和Flush方向弄反",
       "不理解带外IRQ抢跑原因"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）DMA 直接写主存而不更新无监听的 CPU Cache，导致 Cache 中保留旧副本（陈旧数据）"
+        },
+        {
+          "title": "核心推演",
+          "detail": "驱动在接收完 DMA、CPU 读取 `rx_buf` 前，必须执行 Cache 失效（Invalidate）指令，强制 CPU 下次读取时缺失并从主存载入 DMA 刚写入的新包"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）回写 Cache 下，CPU 写 `tx_buf` 仅修改了 Cache 并置脏位，主存中仍是旧数据"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "若立即启动 DMA，DMA 直接从主存读到的将是过时残缺数据！驱动必须在启动 DMA 发包前执行 Cache 刷回（Clean/Write-Back/Flush），把所有脏行强制写回主存，再用内存屏障确保写回完成后才触发网卡"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）传统物理 IRQ 引脚是独立于数据通路的带外信号（Out-of-Band），网卡刚把最后一块 DMA 数据推入 PCIe 交换芯片/桥的写缓冲，就立刻拉低 IRQ 线，IRQ 瞬间直达 CPU，而数据还在桥接队列中未落地主存，引发竞态！MSI-X 将中断本身编码为一条标准的 PCIe 内存写报文（Memory Write TLP），与 DMA 数据写走同一条有序通道（PCIe 规定后发写不得超越先发写），从而在硬件协议层天然保证「中断到达时，先前所有 DMA 写入必已完成」"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c14",
@@ -7546,7 +10386,34 @@
       "操作4误以为P1转I而非转S",
       "漏写操作4将脏值写回主存"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-cache-mem",
+      "variant": "cache",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）逐拍 MESI 追踪："
+        },
+        {
+          "title": "核心推演",
+          "detail": "- 操作 1（P0 读 X）：P0 缺失发 BusRd，其他核无副本，主存供数 10 → P0=E, P1=I, P2=I"
+        },
+        {
+          "title": "关键计算",
+          "detail": "- 操作 2（P1 读 X）：P1 缺失发 BusRd，P0 监听命中 E 态（拉高共享信号 Shared），数据可由主存/P0 提供 → P0=S, P1=S, P2=I"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "- 操作 3（P1 写 X=25）：P1 命中 S 态，发 BusUpgr（失效广播），P0 监听置 I，P1 改写 25 置 M → P0=I, P1=M, P2=I"
+        },
+        {
+          "title": "得出结论",
+          "detail": "- 操作 4（P2 读 X）：P2 缺失发 BusRd，P1 监听命中 M 态，拦截主存、将最新值 25 写回主存并送给 P2，两核转 S → P0=I, P1=S, P2=S"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c15",
@@ -7603,7 +10470,69 @@
     "errorTags": [
       "填充字节数误算成64而非56"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) counter[0] 在 0x00402000..07，counter[1] 在 0x00402008..0F，块号相同（高 26 位一致），同属一 64B 行。",
+        "(2) 理想并行 20 ms；假共享下约 210~220 ms（慢约 10.5~11 倍）。",
+        "(3) 方案一：用 alignas(64) 或填充 56B 分隔到不同 Cache 行；方案二：先用线程局部变量累加，循环结束再写回共享数组。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）`counter[0]` 地址 `0x00402000..0x00402007`，`counter[1]` 地址 `0x00402008..0x0040200F`",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "Cache 行大小 64 B = 2^6 B，两地址高 26 位块号完全相同（均为 `0x00010080`，仅低 6 位块内偏移分别为 0 和 8），故必映射到同一个 Cache 行",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）理想无假共享并行：两核各自命中本地 L1，耗时 = 10^7 × 2 ns = 20 ms",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "存在假共享时：每 10^7 次自增包含约 5 × 10^6 次跨核迁移（每次 40 ns，总迁移开销 200 ms），加上本地计算开销（若 5×10^6 次命中 × 2 ns = 10 ms，总计 210 ms",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "若 10^7×2 + 5×10^6×40 = 220 ms），比理想并行慢了 10 倍以上！",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c16",
@@ -7662,7 +10591,34 @@
       "Amdahl反求核数不等式算错",
       "动态功耗未立三次方方程"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）8 核加速比 S = 1 / (0.1 + 0.9/8) = 1 / 0.2125 ≈ 4.71"
+        },
+        {
+          "title": "核心推演",
+          "detail": "令 1 / (0.1 + 0.9/n) ≥ 8，得 0.1 + 0.9/n ≤ 0.125 → 0.9/n ≤ 0.025 → n ≥ 36 个物理核（可见 10% 串行瓶颈极大制约了多核扩展）"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）SMT 总吞吐率（IPC）从 1.4 提升到 2.4，增幅 = (2.4 - 1.4)/1.4 ≈ 71.43%"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "但因资源争用，线程 A 自身 IPC 从 1.4 降至 1.2，执行时间变为 1.4 / 1.2 ≈ 1.167 倍（延长约 16.7%）"
+        },
+        {
+          "title": "得出结论",
+          "detail": "SMT 复制极小面积的 PC 与架构寄存器以同时维持两套线程上下文，共享昂贵的超标量功能单元与发射槽以掩盖单线程停顿"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c17",
@@ -7737,7 +10693,34 @@
       "PIPT Cache用32位虚地址而非26位实地址划Tag",
       "物理地址拼位错把12位偏移写成8位"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）页大小 4 KB = 2^12 B → Page Offset = 12 位，VPN = 32 - 12 = 20 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "TLB 共 32 项、4 路组相联 → 组数 = 32/4 = 8 = 2^3 → TLB Index = 3 位，TLB Tag = 20 - 3 = 17 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "数据 Cache 16 KB、块长 64 B（Offset = 6 位）→ 共 256 行"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "2 路组相联 → 128 组 = 2^7 → Cache Index = 7 位"
+        },
+        {
+          "title": "得出结论",
+          "detail": "因采用 PIPT 且物理地址 26 位，故 Cache Tag = 26 - 7 - 6 = 13 位"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c18",
@@ -7804,7 +10787,70 @@
       "分支失败次数误算为1024",
       "忘记乘缺失惩罚20周期"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) I1→I2 Load-Use 停顿 1 周期/轮；I4→I5 转发 0 停顿。",
+        "(2) 失败 1023 次，惩罚 1023×2 = 2046 周期。",
+        "(3) 缺失 64 次，缺失率 6.25%，惩罚 64×20 = 1280 周期。",
+        "(4) 总周期 = 5120+1024+2046+1280 = 9470，CPI ≈ 1.85；调换 I3 至 I1 与 I2 间省 1024 周期。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）数据冒险：① `I1(lw r2)` → `I2(add r3, r3, r2)` 是典型的 Load-Use 冒险，虽有 MEM/WB→EX 转发，仍须插入 1 个气泡",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "② `I4(addi r4)` → `I5(bne r4, r0)` 是 ALU→ALU（EX/MEM→EX）转发，0 停顿",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "故每轮迭代数据冒险停顿 1 周期",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）1024 次迭代中，前 1023 次循环末尾 `bne` 跳回 `Loop`（Taken），与「预测不跳转」相反，全部失败",
+          "line": 2,
+          "vars": {
+            "step": "4/5",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "得出结论",
+          "detail": "第 1024 次退出循环（Not Taken），预测成功",
+          "line": 3,
+          "vars": {
+            "step": "5/5",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c19",
@@ -7862,7 +10908,69 @@
       "三数组冲突误以为2路组相联就能解决",
       "漏算脏块8倍额外写回流量"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) A[i]/B[i]/C[i] 地址相差 8KB 映射到同一 Cache 行，6144 次访存全缺失，缺失率 100%。",
+        "(2) 几乎每次写 C[i] 均被下轮 A[i+1] 驱逐写回，共约 2047~2048 次写回，比理想 256 次多 8 倍流量。",
+        "(3) 硬件：改为 4 路组相联；软件：数组间填充 32B 错开组号；优化后缺失率降至 1/8 = 12.5%。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）Cache 总容量 8 KB = 0x2000 B，共 256 行",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "`A[i]`、`B[i]`、`C[i]` 的地址差正好是 0x2000 B 的整数倍，因此三者具有完全相同的 8 位 Index！每轮迭代 `A[i]` 装入 → `B[i]` 驱逐 A → `C[i]` 驱逐 B → 下一轮 `A[i+1]` 虽与 `A[i]` 同块却已被驱逐只能再缺失！共 2048 × 3 = 6144 次访存，全部缺失，缺失率 100%",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）每次写 `C[i]` 都把所在行置脏，下轮 `A[i+1]` 读同组立刻把刚改了 1 个 int 的脏块整行（32 B）写回主存！2048 次迭代共引发 2047 次循环内脏块写回（若算最终刷回共 2048 次），相比理想无冲突的 2048 / 8 = 256 块写回，主存写流量暴增了 8 倍！",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（3）硬件方案：必须升级为 ≥ 3 路（标准为 4 路）组相联（注意：2 路组相联在三数组同时冲突下仍会抖动！）",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "软件方案：在 A、B、C 之间各插入 1 个 Cache 块（32 B = 8 个 `int`）的填充，错开它们的 Index 映射",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c20",
@@ -7921,7 +11029,69 @@
       "阶码偏置误用128而非127",
       "未看出4核分段汇总能精确得到20000000"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 2^24 = 0x4B800000；-0.75 = 0xBF400000。",
+        "(2) 输出 16777216.0；因到达 2^24 后 ULP=2，加 1.0 处于 0.5 ULP 且原末位为 0，向偶数舍入被吞没。",
+        "(3) 4 核各精确算出 5000000.0，汇总精确得 20000000.0；表明浮点加法不满足结合律，分段树形归约可缓解精度丢失。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）$2^{24} = (-1)^0 \\times 1.0 \\times 2^{24}$，阶码 = 127 + 24 = 151 = `1001 0111B`，拼接 `0 10010111 000...0` = `0x4B800000`",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "$-0.75 = -1.5 \\times 2^{-1} = (-1)^1 \\times (1.1)_2 \\times 2^{-1}$，阶码 = 127 - 1 = 126 = `0111 1110B`，尾数最高位为 1 其余为 0，拼接 `1 01111110 1000...0` = `0xBF400000`",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）输出为 `16777216.0`（而非 `20000000.0`）",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "在 `sum` 达到 $2^{24} = 16777216$ 之前，相邻可表示 `float` 间距 ≤ 1，每次加 1.0 精确无损",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "到达 $2^{24}$ 时，最低有效位（第 23 位尾数）权值变为 $2^1 = 2$",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c21",
@@ -7987,7 +11157,70 @@
       "DAXPY漏算写回y[i]的8B流量",
       "脊点公式分子分母弄反"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) FP64 脊点 2 FLOP/B；FP32 脊点 4 FLOP/B。",
+        "(2) DAXPY I=1/12 FLOP/B，带宽受限，上限 ≈ 2.67 GFLOP/s。",
+        "(3) SAXPY I=1/6 FLOP/B，仍为带宽受限，上限 ≈ 5.33 GFLOP/s。",
+        "(4) 分块矩阵乘 I = 64/12 ≈ 5.33 FLOP/B > 2，进入计算受限区。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）脊点算术强度 = 峰值算力 / 主存有效带宽：FP64 为 64 / 32 = 2 FLOP/B",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "FP32 为 128 / 32 = 4 FLOP/B",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "（2）DAXPY 每次迭代读 x(8B) + 读 y(8B) + 写 y(8B) = 24 B，完成 2 FLOP，算术强度 I = 2/24 = 1/12 ≈ 0.0833 FLOP/B ≪ 2，严重受限于主存总线带宽",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "上限性能 = 32 GB/s × (1/12) = 8/3 ≈ 2.67 GFLOP/s（连硬件峰值算力的 5% 都没用到）",
+          "line": 2,
+          "vars": {
+            "step": "4/5",
+            "line": 3
+          },
+          "badge": "行 3"
+        },
+        {
+          "title": "得出结论",
+          "detail": "（3）改为 FP32 后，搬运量减半为 12 B，算术强度翻倍至 2/12 = 1/6 ≈ 0.167 FLOP/B，仍远小于 FP32 脊点 4，依然是带宽受限，但性能因带宽利用翻倍而提升至 32 × (1/6) ≈ 5.33 GFLOP/s",
+          "line": 3,
+          "vars": {
+            "step": "5/5",
+            "line": 4
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c22",
@@ -8045,7 +11278,69 @@
     "errorTags": [
       "漏算AoS修改x导致整32MB全部变脏写回"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "code-flow",
+      "variant": "general-code",
+      "params": {},
+      "codeLines": [
+        "(1) 每 64B 行 2 个粒子；加载 32 MB；有用占比 8/32 = 25%。",
+        "(2) SoA 总流量 = 4(读x)+4(读vx)+4(写x) = 12 MB；AoS 总流量 = 32(读)+32(脏行写回) = 64 MB，流量减少 5.33 倍（读流量减少 4 倍）。",
+        "(3) SoA 使连续 8 个 x/vx 紧密相邻，可直接用 256 位 AVX2 单条指令并行加载计算，避免 AoS 跨步 Gather 瓶颈。"
+      ],
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）每个结构体 32 B，每个 64 B Cache 行装 2 个结构体",
+          "line": 0,
+          "vars": {
+            "step": "1/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "核心推演",
+          "detail": "遍历 $2^{20}$ 个粒子需从主存读入 $2^{20} \\times 32\\text{ B} = 32\\text{ MB}$",
+          "line": 0,
+          "vars": {
+            "step": "2/5",
+            "line": 1
+          },
+          "badge": "行 1"
+        },
+        {
+          "title": "关键计算",
+          "detail": "每个结构体 32 B 中仅 `x`(4B) 和 `vx`(4B) 共 8 B 参与运算，其余 24 B 全是无用搭车数据，有效占比 8/32 = 25%",
+          "line": 1,
+          "vars": {
+            "step": "3/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "（2）注意写回流量！AoS 中修改 `p[i].x` 会使全部 32 MB 的每一个 64 B Cache 行全部变脏，替换时必须把 32 MB 整行写回主存，总流量 = 32 MB(读) + 32 MB(写回) = 64 MB",
+          "line": 1,
+          "vars": {
+            "step": "4/5",
+            "line": 2
+          },
+          "badge": "行 2"
+        },
+        {
+          "title": "得出结论",
+          "detail": "改为 SoA 后，`x` 数组占 4 MB、`vx` 数组占 4 MB，且只有 `x` 变脏需要写回，`vx` 保持干净无需写回！故 SoA 总流量 = 4(读 x) + 4(读 vx) + 4(写回 x) = 12 MB",
+          "line": 2,
+          "vars": {
+            "step": "5/5",
+            "line": 3
+          },
+          "badge": "执行完成"
+        }
+      ]
+    }
   },
   {
     "id": "408-co-b4-c23",
@@ -8115,6 +11410,33 @@
       "分支失败误算4096次",
       "未验算arr[2048]恰好64B对齐误判为假共享"
     ],
-    "sources": []
+    "sources": [],
+    "demoSpec": {
+      "engine": "co-pipeline-cpu",
+      "variant": "pipeline",
+      "params": {},
+      "steps": [
+        {
+          "title": "审题定位",
+          "detail": "（1）Cache 划位：64 B → Offset 6 位"
+        },
+        {
+          "title": "核心推演",
+          "detail": "512 行 / 4 路 = 128 组 → Index 7 位"
+        },
+        {
+          "title": "关键计算",
+          "detail": "32 - 7 - 6 = 19 位 Tag"
+        },
+        {
+          "title": "避坑核对",
+          "detail": "首次访问未映射页触发「缺页故障（Fault）」异常"
+        },
+        {
+          "title": "得出结论",
+          "detail": "OS 启动磁盘 DMA 调入 4 KB 页面，传输结束时 DMA 控制器发出 1 次外部完成中断通知 CPU"
+        }
+      ]
+    }
   }
 ]

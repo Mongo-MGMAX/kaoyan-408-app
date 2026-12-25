@@ -1,4 +1,4 @@
-import { Bookmark, BookmarkCheck, History, PlayCircle, Trash2, Code2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck, History, PlayCircle, Shuffle, Trash2, Code2 } from 'lucide-react';
 import { relTime, scopeLabel, type ManualMark, type PositionedRecord } from '../data/progressMemory';
 
 export interface CompositeEntry {
@@ -21,6 +21,7 @@ interface MemoryPanelProps {
   onClearManual: () => void;
   composites?: CompositeEntry[];
   onJumpComposite?: (year: number, slot: number) => void;
+  onShuffleRestart?: () => void;
 }
 
 export function MemoryPanel({
@@ -36,6 +37,7 @@ export function MemoryPanel({
   onClearManual,
   composites = [],
   onJumpComposite,
+  onShuffleRestart,
 }: MemoryPanelProps) {
   const last = positions[0];
   const pct = currentTotal > 0 ? Math.round((currentAnswered / currentTotal) * 100) : 0;
@@ -76,6 +78,25 @@ export function MemoryPanel({
         <PlayCircle size={15} />
         {canResume ? `继续上次 · ${scopeLabel(last)} #${last.slot}` : '当前即上次位置'}
       </button>
+
+      {/* Random shuffle & restart from #1 */}
+      {onShuffleRestart && (
+        <button
+          type="button"
+          className="mem-resume"
+          style={{
+            marginTop: 6,
+            borderColor: 'var(--subj-ds-border)',
+            background: 'var(--subj-ds-soft)',
+            color: 'var(--subj-ds)',
+          }}
+          onClick={onShuffleRestart}
+          title="重新随机打乱四科题目顺序，并从第 1 题开始"
+        >
+          <Shuffle size={15} />
+          随机重来（打乱题序）
+        </button>
+      )}
 
       {/* Explicit manual save point */}
       {manualMark && (
