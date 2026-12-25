@@ -176,7 +176,7 @@ export function App() {
     code: '选一道练习，先猜结果，再运行代码验证',
     papers: `历年真题模考 · ${yearSpanLabel} 全卷（真题 ${realExamCount} 题 / 总库 ${allQuestions.length} 题）`,
     subjects: `四科专项题库 · DS / CO / OS / CN（专项精题 ${specialtyCount} 题 / 含真题共 ${allQuestions.length} 题）`,
-    ultimate: '计算机学科专业基础 408 综合冲刺与预测（160 题双变体复测）',
+    ultimate: '计算机学科专业基础 408 综合冲刺与预测（168 题双变体复测 · 含代码大题）',
     'memory-exam': '记忆抽测 · 考试模式（根据已答记忆随机组卷 + 附加终极题库）',
     review: '知识图谱与离线签名题库包管理',
   };
@@ -335,7 +335,7 @@ export function App() {
               {!railCollapsed && (
                 <>
                   <span>408 综合冲刺与预测</span>
-                  <span className="nav-item-meta">160题</span>
+                  <span className="nav-item-meta">168题</span>
                 </>
               )}
             </button>

@@ -5,11 +5,12 @@
 # 408 理科图鉴 · 计算机学科专业基础交互实验台
 
 > **为了方便大家更快地理解原理、正面硬刚“出题老头”，作者决定干脆跟着 AI 们的脚步一起重学 408！**  
-> ——把 2,185 道考研 408 真题与精题，变成「看得懂、调得动、记不掉」的桌面交互实验台 🚀
+> ——把 2,185 道考研 408 真题与精题，变成「看得懂、调得动、记不掉」的桌面交互实验台 🚀  
+> 🎬 **官方 1080p 中文配音宣传视频**：[点击观看 `docs/assets/kaoyan-408-promo.mp4`](docs/assets/kaoyan-408-promo.mp4)（含三 AI 联合打造缘起、题库难度与创新点、及 408 冲刺分数预测分析）
 
 [![Questions](https://img.shields.io/badge/题库总量-2%2C185%20题-1b5fd6?style=flat-square)](#核心特性)
 [![Interactive Engines](https://img.shields.io/badge/交互动画引擎-16%20套全覆盖-0d7a58?style=flat-square)](#16-套交互式动态推演引擎)
-[![Ultimate Sprint](https://img.shields.io/badge/408%20综合冲刺与预测-160%20题%20%2F%20320%20变体-b55b09?style=flat-square)](#408-综合冲刺与预测与记忆抽测)
+[![Ultimate Sprint](https://img.shields.io/badge/408%20综合冲刺与预测-168%20题%20%2F%20336%20变体-b55b09?style=flat-square)](#408-综合冲刺与预测与记忆抽测)
 [![Stack](https://img.shields.io/badge/Electron%20%2B%20React%2018%20%2B%20TypeScript-5f3dc4?style=flat-square)](#快速开始)
 
 </div>

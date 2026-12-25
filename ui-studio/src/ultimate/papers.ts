@@ -3,13 +3,14 @@ import { paperOS } from "./paperOS";
 import { paperDS } from "./paperDS";
 import { paperCN } from "./paperCN";
 import { trendCO, trendOS, trendDS, trendCN } from "./paperTrend2027";
+import { codeCO, codeOS, codeDS, codeCN } from "./paperCode2027";
 import type { Question, Discipline } from "./format";
 export const order: Discipline[] = ["CO", "OS", "DS", "CN"];
 const build = {
-  CO: (v: boolean) => [...paperCO(v), ...trendCO(v)],
-  OS: (v: boolean) => [...paperOS(v), ...trendOS(v)],
-  DS: (v: boolean) => [...paperDS(v), ...trendDS(v)],
-  CN: (v: boolean) => [...paperCN(v), ...trendCN(v)],
+  CO: (v: boolean) => [...paperCO(v), ...trendCO(v), ...codeCO(v)],
+  OS: (v: boolean) => [...paperOS(v), ...trendOS(v), ...codeOS(v)],
+  DS: (v: boolean) => [...paperDS(v), ...trendDS(v), ...codeDS(v)],
+  CN: (v: boolean) => [...paperCN(v), ...trendCN(v), ...codeCN(v)],
 };
 export const letters = "ABCD";
 function arrange(seed: number, totalSingle: number) {
