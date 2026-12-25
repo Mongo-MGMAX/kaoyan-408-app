@@ -1,4 +1,6 @@
 import { CodeReplay, traceLine } from "./CodeReplay";
+import { annotateCppCode } from "../utils/codeAnnotator";
+import { annotate408Terms } from "../utils/termGlossary";
 import type { TraceResult } from "../types/uiBridge";
 import { ExamRoom } from "./ExamRoom";
 import { dijkstraC } from "../data/dijkstraC";
@@ -190,7 +192,8 @@ export function CodeStudioView({
   const [demo, setDemo] = useState<TraceResult | string | null>(null);
   const generation = useRef(0);
   const [tracing, setTracing] = useState(false);
-  const [editorTheme, setEditorTheme] = useState<"dark" | "light">(appTheme);
+  const [editorTheme, setEditorTheme] = useState<"dark" | "light">("dark");
+  const [showExplainPopup, setShowExplainPopup] = useState(false);
   const [fontSize, setFontSize] = useState<number>(15);
   const [bottomTab, setBottomTab] = useState<
     "terminal" | "problems" | "judge" | "stdin"
@@ -232,6 +235,7 @@ export function CodeStudioView({
     );
     setStdinText(inputs[target.id] ?? target.defaultStdin);
     setLastResult(null);
+    setShowExplainPopup(false);
     setJudgeResults([]);
   }, [initialFileId]);
 
@@ -324,6 +328,7 @@ int main(void) {
     if (activeFile.id === "ds-dijkstra-cpp")
       graphDrafts.current[activeFile.language] = activeFile.code;
     setLastResult(null);
+    setShowExplainPopup(false);
     setBottomTab("terminal");
     setJudgeResults([]);
     applyDiagnosticsToEditor([]);
@@ -359,6 +364,7 @@ int main(void) {
     setInputs((p) => ({ ...p, [orig.id]: orig.defaultStdin }));
     setDirtyIds((prev) => ({ ...prev, [activeFile.id]: false }));
     setLastResult(null);
+    setShowExplainPopup(false);
     setJudgeResults([]);
   };
 
@@ -435,6 +441,7 @@ int main(void) {
       });
       if (viewRef.current !== runView) return;
       setLastResult(res);
+      setShowExplainPopup(true);
       applyDiagnosticsToEditor(res.diagnostics ?? []);
       if (!res.ok && res.diagnostics && res.diagnostics.length > 0) {
         setBottomTab("problems");
@@ -723,6 +730,7 @@ int main(void) {
     setAnswer("");
     setBottomTab("terminal");
     setLastResult(null);
+    setShowExplainPopup(false);
     setJudgeResults([]);
     setStdinText(inputs[activeFile.id] ?? activeFile.defaultStdin);
   }, [activeFile.id]);
@@ -991,6 +999,14 @@ int main(void) {
             >
               {codingMode === "scratch" ? "✓ 从零手写中（切回演示）" : "从零手写"}
             </button>
+            <button
+              type="button"
+              className="chrome-btn"
+              onClick={() => setShowExplainPopup((v) => !v)}
+              title="查看本题逐行中文注释与运行原理解析"
+            >
+              {showExplainPopup ? "收起注释解析" : "代码注释与解析"}
+            </button>
             {lesson && next && (
               <button
                 className="unit-next"
@@ -1053,7 +1069,10 @@ int main(void) {
                           <button
                             key={choice}
                             aria-pressed={answer === choice}
-                            onClick={() => setAnswer(choice)}
+                            onClick={() => {
+                        setAnswer(choice);
+                        setShowExplainPopup(true);
+                      }}
                           >
                             {choice}
                           </button>
@@ -1135,6 +1154,134 @@ int main(void) {
           </div>
 
           {/* Bottom Integrated Terminal / Problems / Judge / Stdin */}
+          {showExplainPopup && (
+            <div
+              role="dialog"
+              aria-label="代码逐行注释与原理解析"
+              style={{
+                margin: "6px 12px 8px",
+                borderRadius: 10,
+                border: "1px solid #2d4263",
+                background: "#0b1324",
+                color: "#e2e8f0",
+                boxShadow: "0 10px 28px rgba(0,0,0,0.35)",
+                overflow: "hidden",
+                maxHeight: "42vh",
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 8,
+                  padding: "8px 14px",
+                  background: "#111e36",
+                  borderBottom: "1px solid #1e3150",
+                  fontSize: 13,
+                  fontWeight: 700,
+                }}
+              >
+                <span>代码逐行注释与原理解析 · {lesson?.[0] || activeFile.filename}</span>
+                <button
+                  type="button"
+                  onClick={() => setShowExplainPopup(false)}
+                  style={{
+                    border: "1px solid #334e75",
+                    background: "#162542",
+                    color: "#cbd5e1",
+                    borderRadius: 6,
+                    padding: "2px 10px",
+                    fontSize: 12,
+                    cursor: "pointer",
+                  }}
+                >
+                  关闭
+                </button>
+              </div>
+              <div
+                style={{
+                  padding: "10px 14px",
+                  overflowY: "auto",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 10,
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 12.5,
+                    lineHeight: 1.7,
+                    color: "#cbd5e1",
+                    background: "#111c32",
+                    padding: "8px 12px",
+                    borderRadius: 8,
+                    border: "1px solid #1e3150",
+                  }}
+                >
+                  <strong style={{ color: "#60a5fa" }}>原理解析：</strong>
+                  {annotate408Terms(
+                    [
+                      lesson?.[5] || activeFile.description,
+                      lesson?.[2] ? `默认输入预期结果：${lesson[2]}。` : "",
+                      lastResult?.stdout
+                        ? `本次实际输出：${lastResult.stdout.trim()}。`
+                        : "",
+                      activeFile.complexityTarget
+                        ? `复杂度目标：${activeFile.complexityTarget}。`
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" "),
+                  )}
+                </div>
+                <div className="mono" style={{ fontSize: 12, lineHeight: 1.65 }}>
+                  {annotateCppCode(displayedCode).map((row) => (
+                    <div
+                      key={row.no}
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns:
+                          "30px minmax(0, 1.3fr) minmax(180px, 1fr)",
+                        gap: 10,
+                        padding: "2px 8px",
+                        borderRadius: 4,
+                        background: row.highlight
+                          ? "rgba(59,130,246,0.16)"
+                          : "transparent",
+                        borderLeft: row.highlight
+                          ? "3px solid #60a5fa"
+                          : "3px solid transparent",
+                      }}
+                    >
+                      <span style={{ color: "#64748b", textAlign: "right" }}>
+                        {row.no}
+                      </span>
+                      <span
+                        style={{
+                          color: "#e2e8f0",
+                          whiteSpace: "pre-wrap",
+                          wordBreak: "break-all",
+                        }}
+                      >
+                        {row.code || " "}
+                      </span>
+                      <span
+                        style={{
+                          color: row.highlight ? "#93c5fd" : "#94a3b8",
+                          fontFamily: "var(--font-sans)",
+                        }}
+                      >
+                        {row.comment ? `// ${row.comment}` : ""}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
           <section
             className="ide-bottom-panel"
             aria-label="编译器终端与自动评测"
