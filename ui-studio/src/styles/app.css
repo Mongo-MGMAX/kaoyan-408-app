@@ -1418,8 +1418,11 @@ input:focus-visible {
 .choices button{background:var(--bg-surface);border:1px solid var(--border-strong);min-width:60px;border-radius:8px;padding:6px 14px;font-size:14px}
 .choices button:hover,.choices button[aria-pressed=true]{color:var(--subj-ds);border-color:currentColor}
 .learn-note{font-size:14px;margin-top:6px;color:var(--ink-secondary)}
-.ide-editor-host{min-height:175px;background:var(--bg-surface)}
-.ide-editor-host .cm-editor:not(.cm-dark){background:#fff;color:#17293f}
+.ide-editor-host{min-height:175px;background:#0f172a}
+.ide-editor-host .cm-editor{background:#0f172a !important;color:#e2e8f0}
+.ide-editor-host .cm-gutters{background:#0b1120 !important;color:#64748b;border-right:1px solid #1e293b}
+.ide-editor-host .cm-activeLine{background:rgba(59,130,246,0.12) !important}
+.ide-editor-host .cm-activeLineGutter{background:rgba(59,130,246,0.18) !important;color:#93c5fd}
 .ide-bottom-panel{height:clamp(125px,20vh,220px);flex:none}
 .ide-bottom-tabs{overflow-x:auto;white-space:nowrap}
 .ide-bottom-tab{flex-shrink:0;font-size:13px}
