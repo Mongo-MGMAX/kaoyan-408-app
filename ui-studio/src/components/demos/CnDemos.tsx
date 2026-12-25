@@ -15,6 +15,88 @@ export function CnProtocolSeqDemo({
   const steps = spec.steps;
   const { step, playing, setPlaying, go, prev, next } = useAutoStep(steps.length, question.id, 2300);
   const cur = steps[step] ?? { title: '传输阶段', detail: question.title };
+  const text = `${question.title} ${question.stemText}`;
+
+  // A. TCP/IP 与 OSI 协议分层封装动画
+  if (/应用层|传输层|网络层|数据链路层|物理层|OSI|体系结构|下一层/.test(text) && !/seq|ack|窗口|重传/.test(text)) {
+    const layers = [
+      { name: '5. 应用层', pdu: '报文 (HTTP/DNS/SMTP)', desc: '面向用户应用进程间通信' },
+      { name: '4. 传输层', pdu: '报文段 (TCP/UDP)', desc: '端到端进程复用、可靠传输/拥塞控制' },
+      { name: '3. 网络层', pdu: 'IP 分组 / 数据报', desc: '路由选择与跨网段逻辑寻址' },
+      { name: '2. 数据链路层', pdu: '帧 (MAC/CRC)', desc: '相邻节点成帧、差错检测与介质访问' },
+      { name: '1. 物理层', pdu: '比特流 (Bit)', desc: '透明传输原始 0/1 物理信号' },
+    ];
+    const activeLayer = step % layers.length;
+    return (
+      <div className="idemo-root">
+        <div className="idemo-topbar">
+          <span className="idemo-ctrl"><strong>TCP/IP 五层协议栈（点击逐层查看封装与服务）</strong></span>
+          <button type="button" className="idemo-play-btn" onClick={() => setPlaying((p) => !p)}>
+            {playing ? '⏸ 暂停' : '▶ 逐层封装'}
+          </button>
+        </div>
+        <div className="idemo-strip" style={{ gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' }}>
+          {layers.map((ly, i) => (
+            <button
+              key={ly.name}
+              type="button"
+              className="idemo-cell"
+              style={{ cursor: 'pointer', textAlign: 'left', padding: 8 }}
+              data-state={i === activeLayer ? 'pc' : i < activeLayer ? 'target' : undefined}
+              onClick={() => go(i)}
+            >
+              <div style={{ fontWeight: 700, fontSize: 11.5 }}>{ly.name}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 3 }}>{ly.pdu}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 2 }}>{ly.desc}</div>
+            </button>
+          ))}
+        </div>
+        <div className="idemo-footer">
+          <div className="idemo-explain"><strong>{cur.title}：</strong>{cur.detail}</div>
+          <div className="idemo-nav">
+            <button type="button" className="idemo-btn" disabled={step === 0} onClick={prev}>上一层</button>
+            <button type="button" className="idemo-btn idemo-btn-primary" onClick={next}>下一层</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // B. DHCP 四步租约交互流程
+  if (/DHCP/.test(text)) {
+    const dhcpSteps = [
+      { title: '1. Discover (发现)', dir: '客户端 → 广播', ip: '0.0.0.0 → 255.255.255.255' },
+      { title: '2. Offer (提供)', dir: '服务器 → 客户端', ip: '分配候选 IP 与租期' },
+      { title: '3. Request (请求)', dir: '客户端 → 广播', ip: '0.0.0.0 确认选用该服务器' },
+      { title: '4. ACK (确认)', dir: '服务器 → 客户端', ip: '正式生效；T1 时刻单播续租' },
+    ];
+    return (
+      <div className="idemo-root">
+        <div className="idemo-topbar">
+          <span className="idemo-ctrl"><strong>DHCP 动态地址获取四步握手（基于 UDP 67/68）</strong></span>
+          <button type="button" className="idemo-play-btn" onClick={() => setPlaying((p) => !p)}>
+            {playing ? '⏸ 暂停' : '▶ 播放租约'}
+          </button>
+        </div>
+        <div className="idemo-strip" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+          {dhcpSteps.map((ds, i) => (
+            <div key={ds.title} className="idemo-cell" data-state={i === step % 4 ? 'pc' : i < step % 4 ? 'target' : undefined} style={{ textAlign: 'left', padding: 8 }}>
+              <div style={{ fontWeight: 700, fontSize: 11.5 }}>{ds.title}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 2 }}>{ds.dir}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 2 }}>{ds.ip}</div>
+            </div>
+          ))}
+        </div>
+        <div className="idemo-footer">
+          <div className="idemo-explain"><strong>{cur.title}：</strong>{cur.detail}</div>
+          <div className="idemo-nav">
+            <button type="button" className="idemo-btn" disabled={step === 0} onClick={prev}>上一步</button>
+            <button type="button" className="idemo-btn idemo-btn-primary" onClick={next}>下一步</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const variant = spec.variant || 'tcp';
   const leftLabel = String(spec.params?.leftNode || '发送方 / 主机甲');
@@ -292,6 +374,42 @@ export function CnFrameMacDemo({
   const steps = spec.steps;
   const { step, playing, setPlaying, go, prev, next } = useAutoStep(steps.length, question.id, 2400);
   const cur = steps[step] ?? { title: '链路帧转发', detail: question.title };
+  const text = `${question.title} ${question.stemText}`;
+
+  if (/ARP/.test(text) && !/802\.11/.test(text)) {
+    const arpSteps = [
+      { title: '1. 查本地 ARP 缓存', note: '已知目标 IP，缺失对应 MAC' },
+      { title: '2. 广播 ARP 请求帧', note: '目的 MAC = FF-FF-FF-FF-FF-FF（限本局域网）' },
+      { title: '3. 目标主机单播应答', note: '返回自身 MAC，沿交换机单播回源端口' },
+      { title: '4. 写入 ARP 缓存表', note: '后续帧直接封装单播 MAC 发送' },
+    ];
+    return (
+      <div className="idemo-root">
+        <div className="idemo-topbar">
+          <span className="idemo-ctrl"><strong>ARP 地址解析（IP → MAC：广播请求 + 单播应答）</strong></span>
+          <button type="button" className="idemo-play-btn" onClick={() => setPlaying((p) => !p)}>
+            {playing ? '⏸ 暂停' : '▶ 播放解析'}
+          </button>
+        </div>
+        <div className="idemo-strip" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+          {arpSteps.map((a, i) => (
+            <div key={a.title} className="idemo-cell" data-state={i === step % 4 ? 'pc' : i < step % 4 ? 'target' : undefined} style={{ textAlign: 'left', padding: 8 }}>
+              <div style={{ fontWeight: 700, fontSize: 11.5 }}>{a.title}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 3 }}>{a.note}</div>
+            </div>
+          ))}
+        </div>
+        <div className="idemo-footer">
+          <div className="idemo-explain"><strong>{cur.title}：</strong>{cur.detail}</div>
+          <div className="idemo-nav">
+            <button type="button" className="idemo-btn" disabled={step === 0} onClick={prev}>上一步</button>
+            <button type="button" className="idemo-btn idemo-btn-primary" onClick={next}>下一步</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const ports = ['主机 A (端口1)', '交换机 / AP', '主机 B (端口2)', '主机 C (端口3)'];
 
   return (

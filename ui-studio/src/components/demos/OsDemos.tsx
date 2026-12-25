@@ -19,8 +19,11 @@ export function OsSchedSyncDemo({
 
   const isInterrupt = /中断|异常|断点|隐指令|系统调用|访管/.test(text);
   const isCowOrMicro = /写时复制|COW|fork|微内核|分时操作系统/.test(text);
-  const isSync = /信号量|PV|互斥|同步|死锁|银行家|临界区/.test(text);
+  const isDeadlock = /死锁|银行家|安全序列|必要条件/.test(text);
+  const isStateTrans = /就绪态|阻塞态|运行态|状态转换|状态变化/.test(text);
+  const isSync = /信号量|PV|互斥|同步|临界区/.test(text);
   const [mutex, setMutex] = useState(1);
+  const [brokenCond, setBrokenCond] = useState<number>(-1);
 
   // 1. 中断 / 异常 / 系统调用：硬件隐指令 vs 软件服务程序 双泳道分工动画
   if (isInterrupt) {
@@ -121,6 +124,88 @@ export function OsSchedSyncDemo({
             <div key={c.title} className="idemo-cell" data-state={i === step % 4 ? 'pc' : i < step % 4 ? 'target' : undefined}>
               <div><strong>{c.title}</strong></div>
               <div className="idemo-cell-sub">{c.sub}</div>
+            </div>
+          ))}
+        </div>
+        <div className="idemo-footer">
+          <div className="idemo-explain"><strong>{cur.title}：</strong>{cur.detail}</div>
+          <div className="idemo-nav">
+            <button type="button" className="idemo-btn" disabled={step === 0} onClick={prev}>上一步</button>
+            <button type="button" className="idemo-btn idemo-btn-primary" onClick={next}>下一步</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 2.5 死锁四大必要条件 + 预防交互开关
+  if (isDeadlock) {
+    const conds = [
+      { name: '1. 互斥条件', breakWay: '改用 SPOOLing 共享化' },
+      { name: '2. 占有并等待', breakWay: '静态一次性全部分配' },
+      { name: '3. 不可剥夺', breakWay: '申请失败时主动释放已占资源' },
+      { name: '4. 循环等待', breakWay: '资源按编号递增顺序申请' },
+    ];
+    return (
+      <div className="idemo-root">
+        <div className="idemo-topbar">
+          <span className="idemo-ctrl"><strong>点击任意一个必要条件，验证“破坏其一即可防死锁”</strong></span>
+          <span className="idemo-badge" data-tone={brokenCond >= 0 ? 'success' : 'danger'}>
+            {brokenCond >= 0 ? '✓ 已破坏条件，死锁消除' : '⚠ 四条件全满足：存在死锁风险'}
+          </span>
+        </div>
+        <div className="idemo-strip" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+          {conds.map((c, i) => {
+            const broken = brokenCond === i;
+            return (
+              <button
+                key={c.name}
+                type="button"
+                className="idemo-cell"
+                style={{ cursor: 'pointer', textAlign: 'left', padding: 8 }}
+                data-state={broken ? 'target' : 'danger'}
+                onClick={() => setBrokenCond(broken ? -1 : i)}
+              >
+                <div style={{ fontWeight: 700, fontSize: 11.5 }}>{c.name}</div>
+                <div className="idemo-cell-sub" style={{ marginTop: 3 }}>
+                  {broken ? `已破坏：${c.breakWay}` : '点击尝试破坏'}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+        <div className="idemo-footer">
+          <div className="idemo-explain"><strong>{cur.title}：</strong>{cur.detail}</div>
+          <div className="idemo-nav">
+            <button type="button" className="idemo-btn" disabled={step === 0} onClick={prev}>上一步</button>
+            <button type="button" className="idemo-btn idemo-btn-primary" onClick={next}>下一步</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 2.6 进程三态转换图（明确标注合法路径与两大红线）
+  if (isStateTrans) {
+    const trans = [
+      { label: '就绪态 → 运行态', cause: '被调度程序选中分得 CPU', ok: true },
+      { label: '运行态 → 就绪态', cause: '时间片用完 / 被高优先级抢占', ok: true },
+      { label: '运行态 → 阻塞态', cause: '主动等待 I/O 或 P(S) 阻塞', ok: true },
+      { label: '阻塞态 → 就绪态', cause: 'I/O 完成或 V(S) 唤醒（不可直转运行!）', ok: true },
+    ];
+    return (
+      <div className="idemo-root">
+        <div className="idemo-topbar">
+          <span className="idemo-ctrl"><strong>进程三态合法转换（红线：就绪✕→阻塞、阻塞✕→运行）</strong></span>
+          <button type="button" className="idemo-play-btn" onClick={() => setPlaying((p) => !p)}>
+            {playing ? '⏸ 暂停' : '▶ 播放转换'}
+          </button>
+        </div>
+        <div className="idemo-strip" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+          {trans.map((t, i) => (
+            <div key={t.label} className="idemo-cell" data-state={i === step % 4 ? 'pc' : i < step % 4 ? 'target' : undefined} style={{ textAlign: 'left', padding: 8 }}>
+              <div style={{ fontWeight: 700, fontSize: 11.5 }}>{t.label}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 3 }}>{t.cause}</div>
             </div>
           ))}
         </div>

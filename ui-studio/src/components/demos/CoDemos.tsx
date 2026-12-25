@@ -16,6 +16,7 @@ export function CoIsaBranchDemo({
   const defaultN = Number(spec.params?.n || 10);
   const immBits = Number(spec.params?.immBits || 15);
   const shift = Number(spec.params?.shift || 2);
+  const text = `${question.title} ${question.stemText}`;
 
   const [step, setStep] = useState(1);
   const [n, setN] = useState(defaultN);
@@ -26,6 +27,93 @@ export function CoIsaBranchDemo({
     setN(defaultN);
     setBitMode('twos');
   }, [question.id, defaultN]);
+
+  // A. 编译/汇编/链接与 ISA 相关性流程
+  if (/源程序|预处理|编译|汇编|链接|可执行目标/.test(text)) {
+    const stages = [
+      { name: '1. 预处理 (.c → .i)', isa: '与 ISA 无关', desc: '宏展开、去注释、头文件包含（纯文本）', tone: 'pc' as const },
+      { name: '2. 编译 (.i → .s)', isa: '强依赖 ISA ✓', desc: '翻译为目标机汇编指令，绑定寄存器与指令集', tone: 'warn' as const },
+      { name: '3. 汇编 (.s → .o)', isa: '强依赖 ISA ✓', desc: '将汇编编码为目标机二进制机器码', tone: 'warn' as const },
+      { name: '4. 链接 (.o → ELF)', isa: '依赖 ABI/ISA ✓', desc: '符号解析与重定位，生成可执行目标文件', tone: 'target' as const },
+    ];
+    const curS = spec.steps[Math.min(step - 1, spec.steps.length - 1)];
+    return (
+      <div className="idemo-root">
+        <div className="idemo-topbar">
+          <div className="idemo-tabs">
+            {['1. 预处理', '2. 编译', '3. 汇编', '4. 链接'].map((l, i) => (
+              <button key={l} type="button" className="idemo-tab" data-active={step === i + 1} onClick={() => setStep(i + 1)}>
+                {l}
+              </button>
+            ))}
+          </div>
+          <span className="idemo-badge" data-tone={step === 1 ? 'primary' : 'warn'}>
+            {stages[Math.min(step - 1, 3)].isa}
+          </span>
+        </div>
+        <div className="idemo-strip" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+          {stages.map((st, i) => (
+            <div key={st.name} className="idemo-cell" data-state={i === step - 1 ? st.tone : i < step - 1 ? 'target' : undefined} style={{ textAlign: 'left', padding: 8 }}>
+              <div style={{ fontWeight: 700, fontSize: 11.5 }}>{st.name}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 3 }}>{st.isa}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 2 }}>{st.desc}</div>
+            </div>
+          ))}
+        </div>
+        <div className="idemo-footer">
+          <div className="idemo-explain"><strong>{curS?.title || '构建流程'}：</strong>{curS?.detail || question.title}</div>
+          <div className="idemo-nav">
+            <button type="button" className="idemo-btn" disabled={step === 1} onClick={() => setStep(step - 1)}>上一步</button>
+            <button type="button" className="idemo-btn idemo-btn-primary" onClick={() => setStep(step < 4 ? step + 1 : 1)}>下一步</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // B. 标志位 CF / OF / ZF / SF 比较判定
+  if (/标志位|CF|OF|ZF|SF/.test(text) && !/imm|SEXT/.test(text)) {
+    const flags = [
+      { code: 'ZF (零标志)', use: '判相等 (A == B)', signed: true, unsigned: true },
+      { code: 'CF (进位/借位)', use: '无符号比较 (A < B 看 CF=1)', signed: false, unsigned: true },
+      { code: 'SF (符号标志)', use: '有符号比较配合 OF', signed: true, unsigned: false },
+      { code: 'OF (溢出标志)', use: '有符号比较 (A < B 看 SF⊕OF=1)', signed: true, unsigned: false },
+    ];
+    const modeSigned = step % 2 === 1;
+    const curS = spec.steps[Math.min(step - 1, spec.steps.length - 1)];
+    return (
+      <div className="idemo-root">
+        <div className="idemo-topbar">
+          <div className="idemo-tabs">
+            <button type="button" className="idemo-tab" data-active={modeSigned} onClick={() => setStep(1)}>
+              有符号数比较（用 ZF / SF / OF）
+            </button>
+            <button type="button" className="idemo-tab" data-active={!modeSigned} onClick={() => setStep(2)}>
+              无符号数比较（用 ZF / CF）
+            </button>
+          </div>
+          <span className="idemo-badge" data-tone="primary">
+            {modeSigned ? '有符号不用 CF' : '无符号不用 SF / OF'}
+          </span>
+        </div>
+        <div className="idemo-strip" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+          {flags.map((f) => {
+            const used = modeSigned ? f.signed : f.unsigned;
+            return (
+              <div key={f.code} className="idemo-cell" data-state={used ? 'target' : 'danger'} style={{ textAlign: 'left', padding: 8 }}>
+                <div style={{ fontWeight: 700, fontSize: 12 }}>{f.code}</div>
+                <div className="idemo-cell-sub" style={{ marginTop: 3 }}>{used ? '✓ 参与判定' : '✕ 不使用'}</div>
+                <div className="idemo-cell-sub" style={{ marginTop: 2 }}>{f.use}</div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="idemo-footer">
+          <div className="idemo-explain"><strong>{curS?.title || '标志位判定'}：</strong>{curS?.detail || question.title}</div>
+        </div>
+      </div>
+    );
+  }
 
   // CALL/RET 压栈子视图
   if (variant === 'call-stack') {
@@ -420,12 +508,53 @@ export function CoCacheMemDemo({
   question: QuestionItem;
   spec: QuestionDemoSpec;
 }) {
-  const isInterleaved = spec.variant === 'interleaved' || /交叉编址/.test(question.title + question.stemText);
+  const text = `${question.title} ${question.stemText}`;
+  const isInterleaved = spec.variant === 'interleaved' || /交叉编址/.test(text);
+  const isDmaIo = /DMA|程序查询|中断 I\/O|中断方式|总线仲裁/.test(text) && !/Cache|组相联/.test(text);
   const [offset, setOffset] = useState(4);
   const [ways, setWays] = useState(4);
   const steps = spec.steps;
   const { step, go, prev, next } = useAutoStep(steps.length, question.id, 2400);
-  const cur = steps[step] ?? { title: '存储层次推演', detail: question.title };
+  const cur = steps[step] ?? { title: '存储与 I/O 推演', detail: question.title };
+
+  if (isDmaIo) {
+    const phases = [
+      { title: '1. CPU 预处理', who: 'CPU 执行', desc: '向 DMA 控制器写入主存首址、传送字数、方向' },
+      { title: '2. 总线请求/授权', who: 'DMA 接管总线', desc: 'DMA 成为总线主设备，采用周期窃取方式访存' },
+      { title: '3. 整块直接传输', who: '外设 ↔ 主存', desc: '无需 CPU 逐字搬运，CPU 可并行执行其他指令' },
+      { title: '4. 传输结束中断', who: 'DMA → CPU', desc: '整块传完后发一次中断，CPU 执行后处理校验' },
+    ];
+    return (
+      <div className="idemo-root">
+        <div className="idemo-topbar">
+          <div className="idemo-tabs">
+            {phases.map((p, i) => (
+              <button key={p.title} type="button" className="idemo-tab" data-active={step % 4 === i} onClick={() => go(i)}>
+                {p.title}
+              </button>
+            ))}
+          </div>
+          <span className="idemo-badge" data-tone="success">按块传输 · 解放 CPU</span>
+        </div>
+        <div className="idemo-strip" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+          {phases.map((p, i) => (
+            <div key={p.title} className="idemo-cell" data-state={i === step % 4 ? 'pc' : i < step % 4 ? 'target' : undefined} style={{ textAlign: 'left', padding: 8 }}>
+              <div style={{ fontWeight: 700, fontSize: 11.5 }}>{p.title}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 2 }}>{p.who}</div>
+              <div className="idemo-cell-sub" style={{ marginTop: 2 }}>{p.desc}</div>
+            </div>
+          ))}
+        </div>
+        <div className="idemo-footer">
+          <div className="idemo-explain"><strong>{cur.title}：</strong>{cur.detail}</div>
+          <div className="idemo-nav">
+            <button type="button" className="idemo-btn" disabled={step === 0} onClick={prev}>上一步</button>
+            <button type="button" className="idemo-btn idemo-btn-primary" onClick={next}>下一步</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (isInterleaved) {
     const reads = Math.ceil((offset + 8) / 8);
