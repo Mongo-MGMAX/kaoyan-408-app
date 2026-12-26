@@ -35,7 +35,9 @@ app
     ipcMain.handle("408:detectToolchains", () => []);
     ipcMain.handle("408:loadContentBanks", () => loadContentBanks());
     ipcMain.handle("408:runCode", (_, req) => runCode(req));
-    const js = (x) => wc.executeJavaScript(x);
+    const js = (x) => wc.executeJavaScript(x).catch((e) => {
+      throw new Error("Failed in exam renderer: " + x.slice(0, 200), { cause: e });
+    });
     const wait = (ms = 100) => new Promise((r) => setTimeout(r, ms));
     const click = async (s, i = 0) => {
       await js(
@@ -163,13 +165,15 @@ app
       47,
     );
     await click(".ex-room header button");
-    await click(".ex-list button", 1);
+    await js("Array.from(document.querySelectorAll('.ex-list button')).find(b=>b.textContent.includes('单链表')).click()");
+    await wait();
     assert.match(await text(), /单链表/);
     await click(".ex-room header button");
     await js(
       "var k='408.exam.v1.x-list',a=JSON.parse(localStorage.getItem(k));a.end=Date.now()-1;localStorage.setItem(k,JSON.stringify(a))",
     );
-    await click(".ex-list button", 1);
+    await js("Array.from(document.querySelectorAll('.ex-list button')).find(b=>b.textContent.includes('单链表')).click()");
+    await wait();
     assert.match(await text(), /已交卷/);
     await click(".ex-results .ex-main");
     assert.equal(
@@ -182,7 +186,7 @@ app
       "x-list",
     );
     console.log(
-      "PASS exam entry, full 47, sample grading, draft recovery, 6 compiled cases, scores 15/150 and 81/150, 120+ threshold, variation, timeout, review link",
+      "PASS exam entry, full 47, sample grading, draft recovery, 6 compiled cases, scores 15/150 and 81/150, 125+ threshold, variation, timeout, review link",
     );
     app.exit();
   })

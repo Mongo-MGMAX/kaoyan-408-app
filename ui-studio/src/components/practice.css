@@ -208,3 +208,89 @@
     margin: 0;
   }
 }
+
+.ide-topbar .hand-picker {
+  width: 104px;
+  height: 33px;
+  padding: 0 8px;
+  background: var(--subj-ds-soft);
+  color: var(--subj-ds);
+  border: 1px solid var(--subj-ds-border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hand-picker option, .hand-picker optgroup {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+.hand-actions, .hand-meta, .hand-example {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+}
+.hand-actions {
+  margin-left: auto;
+  gap: 6px;
+}
+.hand-actions .unit-next {
+  color: var(--subj-ds);
+  font-weight: 600;
+}
+.hand-prompt { font-size: 13px; line-height: 1.55; }
+.hand-meta, .hand-format, .hand-example { color: var(--ink-secondary); }
+.hand-meta strong { color: var(--subj-ds); }
+.hand-meta .hand-assist { color: var(--ink-primary); }
+.hand-prompt p {
+  margin: 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.hand-example code {
+  margin-left: 4px;
+  font: 14px var(--font-mono);
+  color: var(--ink-primary);
+  white-space: pre-wrap;
+}
+.hand-format { margin-top: 3px; font-size: 12px; }
+.hand-example button, .hand-note summary, .hand-retry {
+  background: transparent;
+  color: var(--subj-ds);
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  padding: 3px 0;
+}
+.hand-example button:hover, .hand-note summary:hover, .hand-retry:hover { text-decoration: underline; }
+.hand-note { margin-left: auto; position: relative; }
+.hand-note textarea {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  padding: 10px;
+  width: min(380px, 78cqw);
+  resize: vertical;
+  font: inherit;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 5px 16px #111a3526;
+}
+.hand-verdict { padding: 6px 0; color: var(--success); font-weight: 600; }
+.hand-retry { max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+.ide-actions button:disabled { cursor: default; opacity: .55; }
+@container (max-width: 1020px) {
+  .ide-topbar .practice-picker { max-width: min(200px, 43cqw); }
+  .ide-topbar { gap: 6px; padding: 7px 10px; }
+  .ide-topbar .ide-actions { gap: 5px; }
+  .ide-topbar .ide-actions button, .ide-topbar .ide-actions select,
+  .ide-topbar > .chrome-btn { padding: 0 8px; }
+  .hand-actions { gap: 4px; }
+  .hand-actions button { padding: 4px 7px; }
+}

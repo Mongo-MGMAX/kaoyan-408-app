@@ -37,7 +37,7 @@ app
     async function open(legacy = true) {
       await w.loadFile(path.resolve("dist/index.html"));
       await wait(300);
-      await click('[title="终极 GPT 计划"]');
+      await click('[title="408 综合冲刺与预测"]');
       for (
         let i = 0;
         i < 40 && !(await js('!!document.querySelector(".ug article")'));
@@ -89,14 +89,17 @@ app
     )();
     assert.equal(
       await js('document.querySelectorAll(".ug-catalog button").length'),
-      120,
+      papers.length,
     );
+    const target = papers.find((p) => p.id === "CO-01");
+    assert(target && !target.big);
+    await click(".ug-catalog button", papers.indexOf(target));
     assert.equal(
       await js('document.querySelector(".submit-paper").disabled'),
       true,
     );
     await shot("main408");
-    await click(".paper-opt", (papers[0].forms[0].correct + 1) % 4);
+    await click(".paper-opt", (target.forms[0].correct + 1) % 4);
     await open(false);
     assert.equal(
       await js('document.querySelectorAll(".paper-opt input:checked").length'),
@@ -106,7 +109,7 @@ app
     assert.match(await txt(), /需要订正/);
     await type(".ug-result textarea", "符号扩展位数漏掉了");
     await click(".redo-paper");
-    await click(".paper-opt", papers[0].forms[0].correct);
+    await click(".paper-opt", target.forms[0].correct);
     await click(".submit-paper");
     assert.match(await txt(), /首轮通过/);
     await js(
@@ -118,15 +121,18 @@ app
       await js('document.querySelectorAll(".paper-opt input:checked").length'),
       0,
     );
-    await click(".paper-opt", papers[0].forms[1].correct);
+    await click(".paper-opt", target.forms[1].correct);
     await click(".submit-paper");
     assert.match(await txt(), /已掌握/);
     await type(".ug-filter select", "OS");
     await type(".ug-filter select", "big", 1);
     assert.equal(
       await js('document.querySelectorAll(".ug-catalog button").length'),
-      5,
+      papers.filter((p) => p.subject === "OS" && p.big).length,
     );
+    const index = await js(`Array.from(document.querySelectorAll(".ug-catalog button")).findIndex(b=>b.textContent.includes("缓冲区的同步与互斥"))`);
+    assert(index >= 0);
+    await click(".ug-catalog button", index);
     assert.match(await txt(), /印刷车间/);
     await shot("os408");
     for (let i = 0; i < 3; i++)

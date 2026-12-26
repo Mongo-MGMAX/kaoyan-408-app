@@ -15,6 +15,8 @@ import { subjects } from "./model";
 import { annotate408Terms } from "../utils/termGlossary";
 import "./exam.css";
 
+const bigCount = papers.filter((p) => p.big).length;
+
 type Book = {
   cursor: string;
   records: Record<string, Answer>;
@@ -152,7 +154,7 @@ export default function Exam({ legacy }: { legacy: () => void }) {
         </div>
         <div>
           <h1>408 综合冲刺与预测</h1>
-          <small>408 仿真训练 · 102 道单选 · 18 道综合</small>
+          <small>408 仿真训练 · {papers.length - bigCount} 道单选 · {bigCount} 道综合</small>
         </div>
         <div className="ug-score">
           <button onClick={() => filter("", "due")} disabled={!due.length}>

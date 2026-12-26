@@ -173,7 +173,7 @@ export function App() {
 
   const routeLabel: Record<ActiveRoute, string> = {
     lab: '动态交互实验台 · 7 岁故事 ↔ 408 严谨双轨',
-    code: '选一道练习，先猜结果，再运行代码验证',
+    code: '常考手写只需补全函数，点「评测」检查边界用例',
     papers: `历年真题模考 · ${yearSpanLabel} 全卷（真题 ${realExamCount} 题 / 总库 ${allQuestions.length} 题）`,
     subjects: `四科专项题库 · DS / CO / OS / CN（专项精题 ${specialtyCount} 题 / 含真题共 ${allQuestions.length} 题）`,
     ultimate: '计算机学科专业基础 408 综合冲刺与预测（168 题双变体复测 · 含代码大题）',

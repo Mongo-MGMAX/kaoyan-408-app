@@ -1,5 +1,7 @@
 # 408 理科图鉴 · 从零到 125 分持续升级进度台账
 
+> [查看 12 月 26 日实测进度及常考手写验收](13_codex_progress_20261226.md)。下文保留交接时的历史基线。
+
 > 接手执行方：Antigravity  
 > 工单来源：`docs/11_antigravity_125_handoff.md`  
 > 工程目录：`D:\kaoyan-408-app`  

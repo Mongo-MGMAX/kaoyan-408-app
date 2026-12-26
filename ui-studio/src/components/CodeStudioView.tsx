@@ -1,3 +1,4 @@
+import { HandPicker, HandPrompt, useHandwriting } from "./HandPractice";
 import { CodeReplay, traceLine } from "./CodeReplay";
 import { annotateCppCode } from "../utils/codeAnnotator";
 import { annotate408Terms } from "../utils/termGlossary";
@@ -15,7 +16,7 @@ import {
 } from "../data/curriculum";
 import { teaching } from "../data/teachingCompletion";
 import { closeBrackets } from "@codemirror/autocomplete";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { EditorState, Compartment } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { basicSetup } from "codemirror";
@@ -108,6 +109,7 @@ interface JudgeCaseResult {
   actual: string;
   durationMs: number;
   error?: string;
+  input?: string;
 }
 
 const LANG_LABEL = { c: "C", cpp: "C++" };
@@ -127,7 +129,6 @@ export function CodeStudioView({
   onOpenLesson,
 }: CodeStudioViewProps) {
   const [exam, setExam] = useState(false);
-  const [codingMode, setCodingMode] = useState<"guided" | "scratch">("guided");
   const [doneScratch, setDoneScratch] = useState<string[]>(() => {
     try {
       const data = JSON.parse(localStorage.getItem("408.done.scratch") || "[]");
@@ -202,6 +203,7 @@ export function CodeStudioView({
   const [running, setRunning] = useState(false);
   const [judging, setJudging] = useState(false);
   const [lastResult, setLastResult] = useState<CodeRunResult | null>(null);
+  const [judgedWithHelp, setJudgedWithHelp] = useState(false);
   const [judgeResults, setJudgeResults] = useState<JudgeCaseResult[]>([]);
   const [showProblemCard, setShowProblemCard] = useState(true);
 
@@ -217,12 +219,19 @@ export function CodeStudioView({
     [files, activeFileId],
   );
 
+  const hand = useHandwriting(activeFile.id, activeFile.language);
+  const { task, mode: codingMode, language } = hand;
+  const testCases = task?.cases ?? activeFile.testCases;
+  const inputKey = task ? "hand:" + task.id : activeFile.id;
+  const defaultInput = task ? task.cases[0].stdin : activeFile.defaultStdin;
   const displayedCode = useMemo(() => {
+    if (task) return hand.code;
     if (codingMode === "scratch") {
       return scratchDrafts[activeFile.id] ?? buildScratchStub(activeFile);
     }
     return activeFile.code;
-  }, [codingMode, scratchDrafts, activeFile]);
+  }, [codingMode, scratchDrafts, activeFile, task, hand.code]);
+  const runSource = task ? hand.source : displayedCode;
 
   // Sync external deep link (e.g. clicking "在代码编译器中手写运行" from a 408 question)
   useEffect(() => {
@@ -233,7 +242,6 @@ export function CodeStudioView({
     setOpenTabIds((prev) =>
       prev.includes(target.id) ? prev : [...prev, target.id],
     );
-    setStdinText(inputs[target.id] ?? target.defaultStdin);
     setLastResult(null);
     setShowExplainPopup(false);
     setJudgeResults([]);
@@ -263,9 +271,16 @@ export function CodeStudioView({
         ? [...prev, target.id]
         : prev.map((id, i) => (i === index ? target.id : id));
     });
-    setStdinText(inputs[target.id] ?? target.defaultStdin);
     setJudgeResults([]);
   };
+
+  function openHand(id: string) {
+    closeDemo();
+    setShowProblemCard(true);
+    setShowExplainPopup(false);
+    hand.selectMode(id, "hand");
+    openFile(id);
+  }
 
   const closeTab = (fileId: string) => {
     if (openTabIds.length <= 1) return;
@@ -308,6 +323,12 @@ int main(void) {
   const syncing = useRef(false);
   const updateActiveCode = useCallback(
     (nextCode: string) => {
+      if (task) {
+        hand.edit({ code: nextCode });
+        setJudgeResults([]);
+        setLastResult(null);
+        return;
+      }
       if (codingMode === "scratch") {
         setScratchDrafts((prev) => ({ ...prev, [activeFile.id]: nextCode }));
         setDirtyIds((prev) => ({ ...prev, [activeFile.id]: true }));
@@ -320,7 +341,7 @@ int main(void) {
       );
       setDirtyIds((prev) => ({ ...prev, [activeFile.id]: true }));
     },
-    [activeFile.id, codingMode],
+    [activeFile.id, codingMode, language],
   );
 
   const graphDrafts = useRef<Partial<Record<CodeLanguage, string>>>({});
@@ -352,6 +373,22 @@ int main(void) {
       }),
     );
   };
+
+  function loadInput(v: string) {
+    setStdinText(v);
+    setInputs((p) => ({ ...p, [inputKey]: v }));
+    setBottomTab("stdin");
+  }
+
+  function restartHand() {
+    if (!hand.restart()) return;
+    setInputs((p) => ({ ...p, [inputKey]: defaultInput }));
+    setStdinText(defaultInput);
+    setBottomTab("terminal");
+    setLastResult(null);
+    setShowExplainPopup(false);
+    setJudgeResults([]);
+  }
 
   const resetActiveTemplate = () => {
     const orig = exercises.find((t) => t.id === activeFile.id);
@@ -409,7 +446,7 @@ int main(void) {
   };
 
   const handleRun = useCallback(async () => {
-    if (running || judging) return;
+    if (running || judging || hand.empty) return;
     closeDemo();
     const runView = viewRef.current;
     setRunning(true);
@@ -434,19 +471,20 @@ int main(void) {
 
     try {
       const res = await window.study408.runCode({
-        language: activeFile.language,
-        code: displayedCode,
+        language,
+        code: runSource,
         stdin: stdinText,
         timeoutMs: 5000,
       });
-      if (viewRef.current !== runView) return;
+      if (viewRef.current !== runView || runView?.state.doc.toString() !== displayedCode) return;
       setLastResult(res);
-      setShowExplainPopup(true);
+      if (codingMode === "guided") setShowExplainPopup(true);
       applyDiagnosticsToEditor(res.diagnostics ?? []);
       if (!res.ok && res.diagnostics && res.diagnostics.length > 0) {
         setBottomTab("problems");
       }
     } catch (err) {
+      if (viewRef.current !== runView) return;
       setLastResult({
         ok: false,
         phase: "error",
@@ -454,7 +492,7 @@ int main(void) {
         stderr: err instanceof Error ? err.message : String(err),
         exitCode: -1,
         durationMs: 0,
-        compilerUsed: activeFile.language,
+        compilerUsed: language,
         diagnostics: [],
       });
     } finally {
@@ -463,7 +501,10 @@ int main(void) {
   }, [
     running,
     judging,
-    activeFile.language,
+    language,
+    codingMode,
+    hand.empty,
+    runSource,
     displayedCode,
     stdinText,
     applyDiagnosticsToEditor,
@@ -472,9 +513,10 @@ int main(void) {
   runHandlerRef.current = handleRun;
 
   const handleRunJudge = async () => {
-    if (judging || running || activeFile.testCases.length === 0) return;
+    if (judging || running || hand.empty || testCases.length === 0) return;
     closeDemo();
     setJudging(true);
+    setJudgedWithHelp(!!hand.attempt?.consulted);
     setBottomTab("judge");
     setJudgeResults([]);
     applyDiagnosticsToEditor([]);
@@ -494,32 +536,37 @@ int main(void) {
     }
 
     const judgeView = viewRef.current;
+    const isCurrentSubmission = () =>
+      viewRef.current === judgeView && judgeView?.state.doc.toString() === displayedCode;
     const results: JudgeCaseResult[] = [];
-    for (const tc of activeFile.testCases) {
+    for (const tc of testCases) {
+      if (!isCurrentSubmission()) break;
       try {
         const res = await window.study408.runCode({
-          language: activeFile.language,
-          code: displayedCode,
+          language,
+          code: runSource,
           stdin: tc.stdin,
           timeoutMs: 5000,
         });
         if (!res.ok) {
-          if (viewRef.current === judgeView)
+          if (isCurrentSubmission())
             applyDiagnosticsToEditor(res.diagnostics ?? []);
           results.push({
             name: tc.name,
+            input: tc.stdin,
             passed: false,
             expected: normalizeOut(tc.expectedStdout),
             actual: normalizeOut(res.stdout),
             durationMs: res.durationMs,
             error: res.stderr || `退出码 ${res.exitCode}`,
           });
-          if (res.phase === "compile") break;
+          if (res.phase === "compile" || res.phase === "timeout") break;
         } else {
           const act = normalizeOut(res.stdout);
           const exp = normalizeOut(tc.expectedStdout);
           results.push({
             name: tc.name,
+            input: tc.stdin,
             passed: act === exp,
             expected: exp,
             actual: act,
@@ -529,6 +576,7 @@ int main(void) {
       } catch (err) {
         results.push({
           name: tc.name,
+          input: tc.stdin,
           passed: false,
           expected: normalizeOut(tc.expectedStdout),
           actual: "",
@@ -538,20 +586,23 @@ int main(void) {
       }
     }
 
+    const current = isCurrentSubmission();
     if (
-      results.length === activeFile.testCases.length &&
+      current &&
+      results.length === testCases.length &&
       results.every((r) => r.passed)
     ) {
       setDone((prev) =>
         prev.includes(activeFile.id) ? prev : [...prev, activeFile.id],
       );
-      if (codingMode === "scratch") {
+      if (task) hand.complete();
+      if (codingMode === "scratch" || (task && !hand.attempt?.consulted)) {
         setDoneScratch((prev) =>
           prev.includes(activeFile.id) ? prev : [...prev, activeFile.id],
         );
       }
     }
-    if (viewRef.current === judgeView) setJudgeResults(results);
+    if (current) setJudgeResults(results);
     setJudging(false);
   };
 
@@ -578,8 +629,10 @@ int main(void) {
 
     const state = EditorState.create({
       doc: displayedCode,
+      selection: task && displayedCode === task.starter
+        ? { anchor: displayedCode.lastIndexOf("\n}") } : undefined,
       extensions: [
-        completion.current.of(teaching(help, activeFile.language === "cpp")),
+        completion.current.of(teaching(help, language === "cpp")),
         traceLine.of([]),
         basicSetup,
         closeBrackets(),
@@ -616,7 +669,7 @@ int main(void) {
     };
     // Re-create cleanly on activeFile.id or codingMode switch so undo history stays isolated
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeFile.id, codingMode]);
+  }, [activeFile.id, codingMode, hand.session, task ? language : null]);
 
   // Keep editor synced if template reset button replaced displayedCode externally
   useEffect(() => {
@@ -663,7 +716,7 @@ int main(void) {
   }, [appTheme]);
 
   const activeToolchain = toolchains.find(
-    (t) => t.language === activeFile.language,
+    (t) => t.language === language,
   );
   const groupedFolders = groups;
   const number = lessonNumber(activeFile.id);
@@ -680,7 +733,7 @@ int main(void) {
   };
   useEffect(() => {
     closeDemo();
-  }, [activeFile.id, activeFile.code, activeFile.language, stdinText, exam]);
+  }, [activeFile.id, activeFile.code, language, codingMode, stdinText, exam]);
   async function simulate() {
     if (demo !== null) {
       closeDemo();
@@ -695,7 +748,7 @@ int main(void) {
     setDemo("正在编译并记录执行步骤…");
     try {
       const result = await window.study408.traceCode({
-        language: activeFile.language,
+        language,
         code: activeFile.code,
         stdin: stdinText,
       });
@@ -717,23 +770,24 @@ int main(void) {
   useEffect(() => {
     viewRef.current?.dispatch({
       effects: completion.current.reconfigure(
-        teaching(help, activeFile.language === "cpp"),
+        teaching(help, language === "cpp"),
       ),
     });
-  }, [activeFile.language, help]);
+  }, [language, help]);
 
   const [step, setStep] = useState(0);
   const [answer, setAnswer] = useState("");
   const lesson = guide[activeFile.id];
-  useEffect(() => {
+  // Close the previous lesson before the next prompt can paint its solution.
+  useLayoutEffect(() => {
     setStep(0);
     setAnswer("");
     setBottomTab("terminal");
     setLastResult(null);
     setShowExplainPopup(false);
     setJudgeResults([]);
-    setStdinText(inputs[activeFile.id] ?? activeFile.defaultStdin);
-  }, [activeFile.id]);
+    setStdinText(inputs[inputKey] ?? defaultInput);
+  }, [activeFile.id, codingMode, language]);
   function go(i: number) {
     setStep(i);
     if (i === 2) setBottomTab(activeFile.defaultStdin ? "stdin" : "terminal");
@@ -797,6 +851,7 @@ int main(void) {
                 </optgroup>
               ))}
             </select>
+            <HandPicker records={hand.records} open={openHand} disabled={judging || running} />
             <button className="ex-entry" onClick={() => setExam(true)}>
               考试 · 125+
             </button>
@@ -810,19 +865,20 @@ int main(void) {
             <div className="ide-actions">
               <select
                 className="chrome-btn"
-                value={activeFile.language}
+                value={language}
                 onChange={(e) =>
-                  updateActiveLanguage(e.target.value as CodeLanguage)
+                  task ? hand.selectLanguage(e.target.value as CodeLanguage)
+                    : updateActiveLanguage(e.target.value as CodeLanguage)
                 }
                 disabled={
                   running ||
                   judging ||
-                  (orig?.language === "cpp" &&
+                  (!task && orig?.language === "cpp" &&
                     activeFile.id !== "ds-dijkstra-cpp")
                 }
                 aria-label="编程语言"
                 title={
-                  orig?.language === "cpp" &&
+                  !task && orig?.language === "cpp" &&
                   activeFile.id !== "ds-dijkstra-cpp"
                     ? "本课使用 C++ 标准库"
                     : activeToolchain?.version
@@ -866,7 +922,13 @@ int main(void) {
                   >
                     {editorTheme === "dark" ? "浅色" : "深色"}编辑器
                   </button>
-                  {lesson && (
+                  {hand.topic && scratchDrafts[activeFile.id] != null && codingMode !== "scratch" && (
+                    <button disabled={judging || running} onClick={() => {
+                      closeDemo();
+                      hand.selectMode(activeFile.id, "scratch");
+                    }}>打开旧手写稿</button>
+                  )}
+                  {lesson && codingMode === "guided" && (
                     <button
                       onClick={() => {
                         if (
@@ -881,10 +943,11 @@ int main(void) {
                   )}
                 </div>
               </details>
-              {activeFile.testCases.length > 0 && (
+              {testCases.length > 0 && (
                 <button
                   className="btn-secondary"
-                  disabled={judging || running}
+                  disabled={judging || running || hand.empty}
+                  title={hand.empty ? "先在函数内写下你的解答" : "评测全部用例"}
                   onClick={handleRunJudge}
                 >
                   {judging ? "评测中…" : "评测"}
@@ -892,9 +955,9 @@ int main(void) {
               )}
               <button
                 className="btn-primary"
-                disabled={running || judging}
+                disabled={running || judging || hand.empty}
                 onClick={handleRun}
-                title="Ctrl + Enter 或 F5"
+                title={hand.empty ? "先在函数内写下你的解答" : "Ctrl + Enter 或 F5"}
               >
                 <Play size={14} />
                 {running ? "运行中…" : "运行"}
@@ -972,54 +1035,76 @@ int main(void) {
                     </button>
                   ))}
                 </div>
-                <strong>{lesson[0]}</strong>
+                <strong>{task?.title ?? lesson[0]}</strong>
                 <small>本单元 {completed(number)}/5</small>
               </>
             )}
-            <button
-              className="unit-demo"
-              aria-pressed={demo !== null}
-              title="使用本地调试器运行当前代码，请只演示可信代码"
-              disabled={judging || running || (tracing && !demo) || codingMode === "scratch"}
-              onClick={simulate}
-            >
-              <Play size={14} />
-              {demo !== null ? "退出演示" : "演示模拟"}
-            </button>
-            <button
-              type="button"
-              className="chrome-btn"
-              data-active={codingMode === "scratch"}
-              aria-pressed={codingMode === "scratch"}
-              title="从零手写独立训练：只给题面与函数骨架，评测通过前隐藏参考实现，与「代码能跑」分开记录"
-              onClick={() => {
-                closeDemo();
-                setCodingMode((m) => (m === "guided" ? "scratch" : "guided"));
-              }}
-            >
-              {codingMode === "scratch" ? "✓ 从零手写中（切回演示）" : "从零手写"}
-            </button>
-            <button
-              type="button"
-              className="chrome-btn"
-              onClick={() => setShowExplainPopup((v) => !v)}
-              title="查看本题逐行中文注释与运行原理解析"
-            >
-              {showExplainPopup ? "收起注释解析" : "代码注释与解析"}
-            </button>
-            {lesson && next && (
-              <button
-                className="unit-next"
-                disabled={judging || running}
-                onClick={() => openFile(next.id)}
-              >
-                {pos === 4 ? "下一单元" : "下一题"} →
-              </button>
+            {task ? (
+              <div className="hand-actions">
+                <button disabled={running || judging} onClick={restartHand}>重新手写</button>
+                <button disabled={running || judging} onClick={() => {
+                  hand.consult();
+                  hand.selectMode(activeFile.id, "guided");
+                }} title="查看原来的讲解、示例和演示，本轮将计为参考练习">看原课</button>
+                <button className="hand-answer" aria-expanded={showExplainPopup}
+                  title="打开后本轮计为参考练习，保留手写稿"
+                  disabled={judging || running}
+                  onClick={() => {
+                    if (!showExplainPopup) hand.consult();
+                    setShowExplainPopup((v) => !v);
+                  }}>
+                  {showExplainPopup ? "收起参考解" : "看参考解"}
+                </button>
+                <button className="unit-next" disabled={judging || running}
+                  title={hand.next.title} onClick={() => openHand(hand.next.id)}>下一道手写 →</button>
+              </div>
+            ) : (
+              <>
+                <button
+                  className="unit-demo"
+                  aria-pressed={demo !== null}
+                  title="使用本地调试器运行当前代码，请只演示可信代码"
+                  disabled={judging || running || (tracing && !demo) || codingMode === "scratch"}
+                  onClick={simulate}
+                >
+                  <Play size={14} />
+                  {demo !== null ? "退出演示" : "演示模拟"}
+                </button>
+                <button
+                  type="button"
+                  className="chrome-btn"
+                  aria-pressed={codingMode === "scratch"}
+                  disabled={judging || running}
+                  onClick={() => {
+                    if (hand.topic) return openHand(activeFile.id);
+                    closeDemo();
+                    hand.selectMode(activeFile.id, codingMode === "guided" ? "scratch" : "guided");
+                  }}
+                >
+                  {hand.topic ? "返回常考手写" : codingMode === "scratch" ? "切回演示" : "从零手写"}
+                </button>
+                <button
+                  type="button"
+                  className="chrome-btn"
+                  onClick={() => setShowExplainPopup((v) => !v)}
+                  title="查看本题逐行中文注释与运行原理解析"
+                >
+                  {showExplainPopup ? "收起注释解析" : "代码注释与解析"}
+                </button>
+                {lesson && next && (
+                  <button className="unit-next" disabled={judging || running} onClick={() => openFile(next.id)}>
+                    {pos === 4 ? "下一单元" : "下一题"} →
+                  </button>
+                )}
+              </>
             )}
           </div>
+          {hand.saveError && <div role="alert">本地空间不足，手写稿未保存，请先复制代码。</div>}
           {showProblemCard && demo === null && (
             <section className="learn-strip">
-              {lesson ? (
+              {task ? (
+                <HandPrompt key={task.id} task={task} hand={hand} onSample={loadInput} />
+              ) : lesson ? (
                 <>
                   <div className="learn-steps">
                     <span
@@ -1157,7 +1242,7 @@ int main(void) {
           {showExplainPopup && (
             <div
               role="dialog"
-              aria-label="代码逐行注释与原理解析"
+              aria-label={task ? "手写参考解" : "代码逐行注释与原理解析"}
               style={{
                 margin: "6px 12px 8px",
                 borderRadius: 10,
@@ -1184,7 +1269,7 @@ int main(void) {
                   fontWeight: 700,
                 }}
               >
-                <span>代码逐行注释与原理解析 · {lesson?.[0] || activeFile.filename}</span>
+                <span>{task ? "手写参考解 · " + task.title : "代码逐行注释与原理解析 · " + (lesson?.[0] || activeFile.filename)}</span>
                 <button
                   type="button"
                   onClick={() => setShowExplainPopup(false)}
@@ -1223,7 +1308,7 @@ int main(void) {
                 >
                   <strong style={{ color: "#60a5fa" }}>原理解析：</strong>
                   {annotate408Terms(
-                    [
+                    task ? task.explain : [
                       lesson?.[5] || activeFile.description,
                       lesson?.[2] ? `默认输入预期结果：${lesson[2]}。` : "",
                       lastResult?.stdout
@@ -1238,7 +1323,7 @@ int main(void) {
                   )}
                 </div>
                 <div className="mono" style={{ fontSize: 12, lineHeight: 1.65 }}>
-                  {annotateCppCode(displayedCode).map((row) => (
+                  {annotateCppCode(task?.solution ?? displayedCode).map((row) => (
                     <div
                       key={row.no}
                       style={{
@@ -1305,7 +1390,7 @@ int main(void) {
                   <AlertCircle size={13} /> 诊断 ({diagCount})
                 </button>
               )}
-              {activeFile.testCases.length > 0 && (
+              {testCases.length > 0 && (
                 <button
                   type="button"
                   className="ide-bottom-tab"
@@ -1314,7 +1399,7 @@ int main(void) {
                 >
                   <TestTube2 size={13} /> 评测 (
                   {judgeResults.filter((r) => r.passed).length}/
-                  {activeFile.testCases.length})
+                  {testCases.length})
                 </button>
               )}
               <button
@@ -1413,7 +1498,12 @@ int main(void) {
 
               {bottomTab === "judge" && (
                 <div className="ide-judge-list">
-                  {activeFile.testCases.length === 0 ? (
+                  {task && judgeResults.length === testCases.length && judgeResults.every((r) => r.passed) && (
+                    <div className="hand-verdict" role="status">
+                      {judgedWithHelp ? "参考练习通过" : "独立手写通过"} · {testCases.length} 组用例全部通过。请自行核对时间和空间复杂度。
+                    </div>
+                  )}
+                  {testCases.length === 0 ? (
                     <div style={{ color: "var(--ink-muted)", fontSize: 13 }}>
                       本题没有预设用例，请修改输入后运行。
                     </div>
@@ -1452,6 +1542,11 @@ int main(void) {
                               {r.durationMs}ms
                             </span>
                           </div>
+                          {task && !r.passed && r.input && (
+                            <button type="button" className="hand-retry" onClick={() => loadInput(r.input!)}>
+                              载入失败用例　{r.input.trim()}
+                            </button>
+                          )}
                           {!r.passed && (
                             <div
                               className="mono"
@@ -1489,7 +1584,7 @@ int main(void) {
                   onChange={(e) => {
                     const v = e.target.value;
                     setStdinText(v);
-                    setInputs((p) => ({ ...p, [activeFile.id]: v }));
+                    setInputs((p) => ({ ...p, [inputKey]: v }));
                   }}
                   placeholder="输入给程序标准输入（scanf / cin）的测试数据..."
                 />
