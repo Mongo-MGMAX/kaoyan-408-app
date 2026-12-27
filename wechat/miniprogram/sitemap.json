@@ -1,0 +1,9 @@
+{
+  "desc": "仅允许发现首页、题库和学习目录。答题详情、考卷、个人进度和草稿页不参与搜索。",
+  "rules": [
+    { "action": "allow", "page": "pages/home/index" },
+    { "action": "allow", "page": "pages/bank/index" },
+    { "action": "allow", "page": "pages/learn/index" },
+    { "action": "disallow", "page": "*" }
+  ]
+}

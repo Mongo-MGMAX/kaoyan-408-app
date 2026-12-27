@@ -12,7 +12,6 @@ import {
   Sun,
   ClipboardCheck,
   Swords,
-  Wind,
 } from 'lucide-react';
 import { ALL_INTERACTIVE_LESSONS } from './data/labs';
 import {
@@ -71,9 +70,13 @@ export function App() {
   });
   const [bootMark] = useState(() => getManual());
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [motion, setMotion] = useState<MotionMode>('normal');
-  const [railCollapsed, setRailCollapsed] = useState(false);
-  const [zoomScale, setZoomScale] = useState<100 | 125 | 150>(100);
+  const [motion] = useState<MotionMode>('normal');
+  const [mainCompact, setMainCompact] = useState(false);
+  const [studioCompact, setStudioCompact] = useState(true);
+  const [railCollapsed, setRailCollapsed] = route === 'code'
+    ? [studioCompact, setStudioCompact] as const
+    : [mainCompact, setMainCompact] as const;
+  const [zoomScale] = useState<100 | 125 | 150>(100);
   const [track, setTrack] = useState<LearningTrack>('kid');
   const [activeLessonId, setActiveLessonId] = useState<string>(ALL_INTERACTIVE_LESSONS[0].id);
   const [activeCodeFileId, setActiveCodeFileId] = useState<string | null>(null);
@@ -173,7 +176,7 @@ export function App() {
 
   const routeLabel: Record<ActiveRoute, string> = {
     lab: '动态交互实验台 · 7 岁故事 ↔ 408 严谨双轨',
-    code: '常考手写只需补全函数，点「评测」检查边界用例',
+    code: '代码练习',
     papers: `历年真题模考 · ${yearSpanLabel} 全卷（真题 ${realExamCount} 题 / 总库 ${allQuestions.length} 题）`,
     subjects: `四科专项题库 · DS / CO / OS / CN（专项精题 ${specialtyCount} 题 / 含真题共 ${allQuestions.length} 题）`,
     ultimate: '计算机学科专业基础 408 综合冲刺与预测（168 题双变体复测 · 含代码大题）',
@@ -184,6 +187,7 @@ export function App() {
   return (
     <div
       className="app-shell"
+      data-route={route}
       style={
         zoomScale === 100
           ? undefined
@@ -206,42 +210,24 @@ export function App() {
           </button>
           <div className="app-brand">
             <span className="brand-mark">408</span>
-            <span>理科图鉴 · 交互实验台</span>
+            <span>{route === 'code' ? '理科图鉴' : '理科图鉴 · 交互实验台'}</span>
           </div>
           <span className="titlebar-sep" />
           <span className="titlebar-crumb">{routeLabel[route]}</span>
         </div>
 
         <div className="titlebar-controls">
-          <button
-            type="button"
-            className="pack-pill"
-            onClick={() => setDrawerOpen(true)}
-            title="查看 2027 卷修订三列对照重评"
-          >
-            <GitCompare size={13} />
-            2027 回忆包待复核 ({pendingRegrades})
-          </button>
-
-          <button
-            type="button"
-            className="chrome-btn mono"
-            onClick={() => setZoomScale((s) => (s === 100 ? 125 : s === 125 ? 150 : 100))}
-            title="模拟 Windows 100% / 125% / 150% DPI 缩放走查"
-          >
-            DPI {zoomScale}%
-          </button>
-
-          <button
-            type="button"
-            className="chrome-btn"
-            data-active={motion === 'reduced'}
-            onClick={() => setMotion((m) => (m === 'normal' ? 'reduced' : 'normal'))}
-            title="切换减少动效静态帧模式"
-          >
-            <Wind size={13} />
-            {motion === 'reduced' ? '静态帧' : '动效开'}
-          </button>
+          {pendingRegrades > 0 && (
+            <button
+              type="button"
+              className="chrome-btn"
+              onClick={() => setDrawerOpen(true)}
+              title="查看 2027 卷修订三列对照重评"
+            >
+              <GitCompare size={13} />
+              待复核 ({pendingRegrades})
+            </button>
+          )}
 
           <button
             type="button"
@@ -268,6 +254,7 @@ export function App() {
               title="动态交互实验台"
             >
               <FlaskConical size={17} />
+              {route === 'code' && railCollapsed && <span className="rail-short">实验</span>}
               {!railCollapsed && (
                 <>
                   <span>动态交互实验台</span>
@@ -284,6 +271,7 @@ export function App() {
               title="C 和 C++ 代码练习"
             >
               <Code2 size={17} />
+              {route === 'code' && railCollapsed && <span className="rail-short">代码</span>}
               {!railCollapsed && (
                 <>
                   <span>代码练习</span>
@@ -300,6 +288,7 @@ export function App() {
               title={`${yearSpanLabel} 历年真题`}
             >
               <FileSpreadsheet size={17} />
+              {route === 'code' && railCollapsed && <span className="rail-short">真题</span>}
               {!railCollapsed && (
                 <>
                   <span>历年 408 真题卷</span>
@@ -316,6 +305,7 @@ export function App() {
               title="四科专项题库"
             >
               <BookMarked size={17} />
+              {route === 'code' && railCollapsed && <span className="rail-short">专项</span>}
               {!railCollapsed && (
                 <>
                   <span>四科专项题库</span>
@@ -332,6 +322,7 @@ export function App() {
               title="408 综合冲刺与预测"
             >
               <Swords size={17} />
+              {route === 'code' && railCollapsed && <span className="rail-short">冲刺</span>}
               {!railCollapsed && (
                 <>
                   <span>408 综合冲刺与预测</span>
@@ -348,6 +339,7 @@ export function App() {
               title="记忆抽测 · 考试模式"
             >
               <ClipboardCheck size={17} />
+              {route === 'code' && railCollapsed && <span className="rail-short">抽测</span>}
               {!railCollapsed && (
                 <>
                   <span>记忆抽测 · 考试模式</span>
@@ -364,6 +356,7 @@ export function App() {
               title="知识图谱与题库包"
             >
               <Package size={17} />
+              {route === 'code' && railCollapsed && <span className="rail-short">图谱</span>}
               {!railCollapsed && (
                 <>
                   <span>知识图谱与题库包</span>
@@ -373,7 +366,7 @@ export function App() {
             </button>
           </div>
 
-          {!railCollapsed && (
+          {!railCollapsed && route !== 'code' && (
             <div className="rail-footer">
               <div style={{ fontWeight: 600, color: 'var(--ink-secondary)' }}>408 桌面学习版 v0.5</div>
               <div className="mono" style={{ fontSize: 11, marginTop: 2 }}>

@@ -1,0 +1,35 @@
+<view class="body root">
+  <view class="row"><view><view class="caption">{{date}}</view><view class="title">今日学习</view></view><image class="logo" src="/logo.png"/></view>
+  <view class="hero">
+   <view class="art"><view class="ghost">408</view><view class="stem"></view><view class="branch"></view><view class="node one"></view><view class="node two"></view><view class="node three"></view></view>
+   <view class="eyebrow">今日练习</view>
+   <view class="number">{{n}}<text> / 10 题</text></view>
+   <view class="line2">{{n===10?'今天的任务已完成':'四科混合 · 优先巩固错题'}}</view>
+   <button class="light" bindtap="daily">{{n===10?'再练一遍':n?'继续练习':'开始练习'}}　→</button>
+  </view>
+  <view wx:if="{{active}}" class="list row" hover-class="pressed" bindtap="exam"><text>继续模拟考试</text><text class="green">第 {{examPosition}} / 47 题　›</text></view>
+  <view wx:elif="{{recent}}" class="list row resume" hover-class="pressed" bindtap="resume">
+   <view class="grow"><view class="caption">{{recent.label}}</view><view class="bold truncate">{{recent.title}}</view></view>
+   <text class="green">接着学　›</text>
+  </view>
+  <view class="grid">
+   <view class="box row" data-tab="1" data-mode="3" bindtap="change"><text>错题本</text><text class="bold">{{wrong}}</text></view>
+   <view class="box row" data-tab="1" data-mode="4" bindtap="change"><text>收藏夹</text><text class="bold">{{star}}</text></view>
+  </view>
+  <view class="heading row">四科专项<view class="link" data-tab="1" bindtap="change">全部题库　›</view></view>
+  <view class="grid">
+   <view class="box subject" wx:for="{{subjects}}" wx:key="id" data-sub="{{item.i}}" data-tab="1" bindtap="change">
+    <view class="row"><text class="badge {{item.id}}">{{item.id}}</text><text class="caption">›</text></view>
+    <view class="bold">{{item.name}}</view><view class="caption">{{item.n}} / {{item.count}} 题</view>
+    <view class="track"><view style="width:{{item.percent}}%"></view></view>
+   </view>
+  </view>
+  <view class="heading">动手学</view>
+  <view class="list">
+   <view class="entry row" data-tab="2" data-kind="0" bindtap="change">交互实验<text class="caption">101 例　›</text></view>
+   <view class="entry row" data-tab="2" data-kind="1" bindtap="change">C / C++ 读代码<text class="caption">520 题　›</text></view>
+   <view class="entry row" data-tab="2" data-kind="2" bindtap="change">常考手写<text class="caption">24 题　›</text></view>
+  </view>
+  <view class="hint center" bindtap="about">自编练习含 AI 生成内容 · 使用与隐私说明　›</view>
+  <view wx:if="{{info.filingNumber}}" class="caption center"><text user-select>{{info.filingNumber}}</text><view><text user-select>{{info.filingWebsite}}</text></view></view>
+</view>

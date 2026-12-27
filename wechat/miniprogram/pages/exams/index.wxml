@@ -1,0 +1,14 @@
+<view class="body root">
+  <view class="title">模拟考试</view>
+  <view class="hero compact"><view class="eyebrow">自测目标 · 180 分钟</view><view class="number">125<text> / 150 分</text></view><view class="line2">最近 3 次已评完的考试，达标 {{hit}} 次</view></view>
+  <button class="primary" wx:if="{{active}}" bindtap="exam">继续考试</button>
+  <block wx:else><view class="heading">选择试卷</view><view class="list">
+    <view class="entry row" wx:for="{{papers}}" wx:key="id" data-i="{{index}}" bindtap="exam"><view class="grow">{{item.title}}</view><text class="caption">47 题　›</text></view>
+  </view></block>
+  <view class="heading">考试记录</view>
+  <view class="list"><view wx:if="{{!history.length}}" class="hint">交卷后查看解析，按评分点自评综合题。</view>
+   <view class="entry row" wx:for="{{history}}" wx:key="id" data-review="{{item.id}}" bindtap="exam">
+    <view class="grow">{{item.title}}<view class="caption">{{item.date}} · {{item.pending?'待评 '+item.pending+' 题':'含综合题自评'}}</view></view><text class="green">{{item.pending?item.points+'/80':item.score+'/150'}}　›</text>
+   </view>
+  </view>
+</view>

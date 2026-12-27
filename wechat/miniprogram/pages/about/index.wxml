@@ -1,0 +1,20 @@
+<view class="body root">
+ <view class="brand row">
+  <image class="logo" src="/logo.png" aria-label="408 理科图鉴图标"/>
+  <view class="grow"><view class="qtitle">{{info.name}}</view><view class="caption">微信小程序 · {{info.version}}</view></view>
+ </view>
+ <view class="heading">题目和解析</view>
+ <view class="explain">本项目由个人制作，Codex、Antigravity 和豆包参与开发及内容生成。题目、讲解与示例含 AI 生成内容，可能有误，仅供个人非商业学习使用。</view>
+ <view class="hint">练习题和模拟卷均为自编训练材料。项目与招生考试机构无隶属关系。成绩用于自测，综合题需要自己核分。</view>
+ <view class="heading">记录保存在这台设备上</view>
+ <view class="explain">小程序使用微信本地缓存保存作答、错题、收藏、每日进度、代码草稿、实验步骤和最近 20 次模拟考试。推荐练习在本机计算，不会将这些记录发送到开发者服务器，也不会在设备之间同步。</view>
+ <view class="hint">不同设备或不同小程序账号的记录互相独立。更换设备或清理缓存可能导致进度丢失。可到「我的」清空本机学习记录。</view>
+ <view class="heading">权限和反馈</view>
+ <view class="explain">开始学习无需另行注册。学习功能不读取手机号、通讯录、位置、相册或微信聊天记录。首次使用时，微信会加载相应内容包。</view>
+ <view class="hint">分享学习入口时，只附上固定标题、图标和页面路径。点击「反馈问题」后，可自行向微信反馈渠道提交说明。请勿填写身份证号、密码或其他敏感信息。</view>
+ <button open-type="feedback" class="primary">反馈问题</button>
+ <view class="hint center" wx:if="{{info.filingNumber}}">
+   <text user-select>{{info.filingNumber}}</text>
+   <view><text user-select>{{info.filingWebsite}}</text></view>
+ </view>
+</view>

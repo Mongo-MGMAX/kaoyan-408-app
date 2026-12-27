@@ -1,0 +1,32 @@
+<view class="body">
+ <view class="caption">{{subject}}</view><view class="qtitle">{{name}}</view>
+ <view class="seg"><view wx:for="{{types}}" wx:key="*this" data-i="{{index}}" class="{{formal===index?'on':''}}" bindtap="mode">{{item}}</view></view>
+ <view class="list" wx:if="{{controls.length}}">
+  <view class="link" bindtap="params">{{params?'收起参数':'调整实验参数'}} · {{controls.length}} 项</view>
+  <block wx:if="{{params}}">
+   <view class="divider" wx:for="{{controls}}" wx:key="id">
+    <view class="row"><text class="grow">{{item.label}}</text><text wx:if="{{item.kind==='range'}}" class="green">{{item.value}}</text></view>
+    <slider wx:if="{{item.kind==='range'}}" min="{{item.min}}" max="{{item.max}}" step="{{item.step || 1}}" value="{{item.value}}" activeColor="#007565" block-size="22" data-i="{{index}}" bindchange="adjust"/>
+    <picker wx:else mode="selector" range="{{item.options}}" range-key="label" value="{{item.pos}}" data-i="{{index}}" bindchange="adjust"><view class="link">{{item.options[item.pos].label}}　›</view></picker>
+   </view>
+   <view class="link" bindtap="reset">恢复默认</view>
+  </block>
+ </view>
+ <view class="panel">
+  <view class="row"><text class="green">第 {{i+1}} / {{max}} 步</text><view class="link" bindtap="play">{{playing?'暂停':i+1===max?'重播':'自动播放'}}</view></view>
+  <view class="track"><view style="width:{{progress}}%"></view></view>
+  <text class="stemtext">{{formal?step.formalAction:step.kidAction}}</text>
+  <view class="bold">{{s.headline}}</view>
+  <view class="cluster" wx:if="{{s.cells}}"><view wx:for="{{s.cells}}" wx:key="index" class="tile {{item.tone}}"><view class="caption">{{item.label}}</view><view class="bold">{{item.value}}</view></view></view>
+  <view class="cluster" wx:if="{{s.row2}}"><view wx:for="{{s.row2}}" wx:key="index" class="tile {{item.tone}}"><view class="caption">{{item.label}}</view><view class="bold">{{item.value}}</view></view></view>
+  <view wx:for="{{s.flow}}" wx:key="index" class="tile {{item.tone}}">{{item.label}}　{{item.sub}}</view>
+  <view wx:for="{{bars}}" wx:key="index" class="divider"><text class="caption">{{item.label}}　{{item.start}} 到 {{item.end}}</text><view class="track"><view style="margin-left:{{item.offset}}%;width:{{item.length}}%"></view></view></view>
+  <text wx:if="{{nodes || anchor || s.timerText}}" class="code">{{nodes || anchor || s.timerText}}</text>
+  <text class="code" wx:if="{{s.formula}}" user-select>{{s.formula}}</text>
+  <view class="row divider" wx:for="{{s.metrics}}" wx:key="index"><text class="caption">{{item.k}}</text><text class="bold grow">{{item.v}}</text></view>
+  <text class="explain">{{formal?step.formalWhy:step.kidWhy}}</text>
+  <view class="warn" wx:if="{{step.analogyBoundary}}">{{step.analogyBoundary.whereItBreaks}} {{step.analogyBoundary.examTruth}}</view>
+  <view class="hint" wx:if="{{formal && s.invariant}}">{{s.invariant}}</view>
+ </view>
+ <view class="dock"><button disabled="{{i===0}}" data-by="-1" bindtap="move">上一步</button><button class="primary" wx:if="{{i+1 < max}}" data-by="1" bindtap="move">下一步</button><button class="primary" wx:else bindtap="done">{{done?'✓ 已完成':'标记完成'}}</button></view>
+</view>

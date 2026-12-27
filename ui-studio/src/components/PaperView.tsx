@@ -11,6 +11,8 @@ import {
   Eye,
   FileWarning,
   GitCompare,
+  Maximize2,
+  Minimize2,
   PlayCircle,
   RefreshCw,
   Search,
@@ -281,6 +283,7 @@ export function PaperView({
   const [positions, setPositions] = useState<PositionedRecord[]>(() => listPositions(mode));
   const [manualMark, setManualMark] = useState<ManualMark | null>(resumeMark);
   const [saveFlash, setSaveFlash] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const [openSheetYears, setOpenSheetYears] = useState<Record<string, boolean>>({});
   const [openSheetSubjs, setOpenSheetSubjs] = useState<Record<string, boolean>>({});
   const bootRef = useRef(true);
@@ -530,7 +533,7 @@ export function PaperView({
     : undefined;
 
   return (
-    <div className="paper-layout">
+    <div className="paper-layout" data-focus={focusMode || undefined}>
       <MemoryPanel
         positions={positions}
         currentKey={scopeKey}
@@ -687,6 +690,16 @@ export function PaperView({
               {reloadingBanks ? '刷新中' : `刷新 (${questions.length}题)`}
             </button>
 
+            <button
+              type="button"
+              className="chrome-btn"
+              data-active={focusMode}
+              onClick={() => setFocusMode((v) => !v)}
+              title={focusMode ? '退出专注模式，恢复两侧栏' : '进入专注模式，隐藏左右辅助栏沉浸刷题'}
+            >
+              {focusMode ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+              {focusMode ? '退出专注' : '专注模式'}
+            </button>
             {mode === 'subjects' && (
               <button
                 type="button"
@@ -744,7 +757,7 @@ export function PaperView({
                   </button>
                 </div>
 
-                <div className="mono" style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                <div className="mono q-pack-rev" style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
                   {activePaper.packVersion} · rev.{currentQuestion.revision}
                 </div>
               </header>

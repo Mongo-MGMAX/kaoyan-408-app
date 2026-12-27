@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/bank/index",
+    "pages/learn/index",
+    "pages/exams/index",
+    "pages/profile/index",
+    "pages/about/index"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "tabBar": {
+    "color": "#506763",
+    "selectedColor": "#006c60",
+    "backgroundColor": "#fcfefd",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "今日" },
+      { "pagePath": "pages/bank/index", "text": "题库" },
+      { "pagePath": "pages/learn/index", "text": "学习" },
+      { "pagePath": "pages/exams/index", "text": "考试" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "subPackages": [
+    {
+      "root": "DS",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "CO",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "OS",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "CN",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "exam",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "code",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "lab",
+      "pages": [
+        "index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "408 理科图鉴",
+    "navigationBarBackgroundColor": "#f4f7f6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f7f6"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

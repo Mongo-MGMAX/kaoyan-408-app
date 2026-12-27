@@ -1,3 +1,4 @@
+import { ArrowDownToLine, ArrowRight, ChevronDown, Gauge, NotebookPen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { handById, handTasks, handGroups, isBlankAnswer, withDriver } from "../data/handwrite";
 import type { CodeLanguage } from "../types/uiBridge";
@@ -98,6 +99,7 @@ export function useHandwriting(id: string, defaultLanguage: CodeLanguage) {
     selectMode: (key: string, m: Mode) => setModes((p) => ({ ...p, [key]: m })),
     selectLanguage: (lang: CodeLanguage) =>
       update((p) => ({ ...p, [id]: { ...p[id], language: lang } })),
+    total: handTasks.length,
     count: handTasks.filter((t) => records[t.id]?.independent).length,
   };
 }
@@ -131,28 +133,44 @@ export function HandPrompt({ task, hand, onSample }: {
   onSample: (input: string) => void;
 }) {
   const sample = task.cases[0];
+  const values = sample.stdin.trim().split(/\s+/);
   return (
     <div className="hand-prompt">
-      <div className="hand-meta">
-        <strong>独立通过 {hand.count}/{handTasks.length}</strong>
-        <span>{task.target}</span>
-        <span>只写函数，系统负责读写</span>
-        {hand.attempt?.consulted && <span className="hand-assist">已看讲解，再次评测计入参考练习</span>}
+      <p className="study-text">{task.prompt}</p>
+      <div className="study-constraint"><Gauge size={15} /> {task.target}</div>
+      <h3>输入格式</h3>
+      <p className="study-text">{task.format}</p>
+      <div className="solution-caption">
+        <h3>样例</h3>
+        <button className="load-sample" type="button" onClick={() => onSample(sample.stdin)}>
+          <ArrowDownToLine size={14} /> 载入样例
+        </button>
       </div>
-      <p>{task.prompt}</p>
-      <div className="hand-example">
-        <span>样例输入 <code>{sample.stdin.trim()}</code></span>
-        <span>输出 <code>{sample.expectedStdout}</code></span>
-        <button type="button" onClick={() => onSample(sample.stdin)}>载入样例</button>
-        <details className="hand-note">
-          <summary>写思路与复杂度</summary>
-          <textarea aria-label="解题思路与复杂度" rows={3} maxLength={1500}
-            value={hand.attempt?.note ?? ""}
-            placeholder="先写算法思想，再估算时间和辅助空间。这里供自己复盘，不参与判分。"
-            onChange={(e) => hand.edit({ note: e.target.value })} />
-        </details>
+      <div className="sample-io">
+        <div><span>输入</span><code>{sample.stdin.trim()}</code></div>
+        <div><span>输出</span><code>{sample.expectedStdout}</code></div>
       </div>
-      <div className="hand-format">输入格式　{task.format}</div>
+      {task.id === "ds-reverse" && (
+        <div className="list-example" aria-label="逆置前后的结点顺序">
+          {[values.slice(1), sample.expectedStdout.split(" ")].map((seq, row) =>
+            <div key={row}>
+              <span>{row ? "逆置后" : "原链表"}</span>
+              {seq.map((v, i) => <span key={i}><b>{v}</b><ArrowRight size={14} /></span>)}
+              <span>∅</span>
+            </div>
+          )}
+        </div>
+      )}
+      <details className="hand-note">
+        <summary><NotebookPen size={16} /> 思路与复杂度
+          {hand.attempt?.note && !hand.saveError && <small>已保存</small>}
+          <ChevronDown size={15} />
+        </summary>
+        <textarea aria-label="解题思路与复杂度" rows={4} maxLength={1500}
+          value={hand.attempt?.note ?? ""}
+          placeholder="记录解题思路，估算时间和空间复杂度…"
+          onChange={(e) => hand.edit({ note: e.target.value })} />
+      </details>
     </div>
   );
 }

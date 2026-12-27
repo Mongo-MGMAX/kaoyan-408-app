@@ -1,0 +1,25 @@
+<view class="body">
+ <view class="caption">{{item.group}} · {{writing?'手写自查':item.language==='cpp'?'C++':'C'}}</view>
+ <block wx:if="{{writing}}">
+  <view class="qtitle">{{item.title}}</view>
+  <text class="stemtext">{{item.prompt}}</text><view class="caption">{{item.target}} · {{item.format}}</view>
+  <textarea class="draft code" maxlength="16000" value="{{code}}" bindinput="edit" cursor-spacing="92"/>
+  <view class="caption">草稿保存到本机。手机端可对照样例，真实编译请用桌面版。</view>
+  <view class="heading">测试样例</view>
+  <view wx:for="{{item.cases}}" wx:key="index" wx:for-item="c" class="panel"><view class="bold">{{c[0]}}</view><text class="code" user-select>输入　{{c[1]}}</text><text class="code" user-select>输出　{{c[2]}}</text></view>
+  <view wx:if="{{reveal}}"><view class="heading">参考解</view><text>{{item.explain}}</text><text class="code" user-select>{{item.solution}}</text></view>
+ </block>
+ <block wx:else>
+  <view class="chips"><view wx:for="{{numbers}}" wx:key="*this" class="{{index===j?'on':''}}" data-j="{{index}}" bindtap="switchTo">{{item}}</view></view>
+  <view class="qtitle">{{title}}</view>
+  <text class="code" user-select>{{code}}</text>
+  <view wx:if="{{item.stdin}}" class="caption">样例输入　{{item.stdin}}</view>
+  <view class="bold">{{guess[0]}}</view>
+  <view wx:for="{{options}}" wx:key="index" class="option {{pick===-1?'':correct===index?'right':pick===index?'incorrect':''}}" data-n="{{index}}" bindtap="guess"><text class="letter">{{letters[index]}}</text><text class="grow">{{item}}</text></view>
+  <view class="panel" wx:if="{{pick!==-1}}">
+   <view class="green">{{pick===correct?'猜对了':'再看关键行'}} · {{guess[3]}}</view>
+   <view class="explain">{{guess[4]}}</view><view class="heading">示例输出</view><text class="code" user-select>{{item.stdout}}</text><view>{{guess[5]}}</view>
+  </view>
+ </block>
+ <view class="dock"><button bindtap="done">{{done?'✓ 已完成':'标记完成'}}</button><button class="primary" wx:if="{{writing}}" bindtap="reveal">{{reveal?'收起参考解':'对照参考解'}}</button><button class="primary" wx:else bindtap="next">{{j===4?'返回课程':'下一题'}}</button></view>
+</view>

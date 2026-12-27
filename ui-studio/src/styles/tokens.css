@@ -6,27 +6,27 @@
 
 :root,
 [data-theme='light'] {
-  /* Core Surfaces */
-  --bg-app: #f4f7fb;
-  --bg-chrome: #eaf0f7;
-  --bg-rail: #eef3f9;
+  /* Core Surfaces — Apple / Notion Crisp Paper */
+  --bg-app: #f7f8fa;
+  --bg-chrome: #ffffff;
+  --bg-rail: #f3f4f7;
   --bg-surface: #ffffff;
-  --bg-surface-subtle: #f8fafd;
-  --bg-stage: #fbfdff;
-  --bg-stage-grid: rgba(27, 95, 214, 0.055);
-  --bg-code: #f1f5fa;
-  --bg-hover: rgba(20, 34, 56, 0.05);
-  --bg-active: rgba(27, 95, 214, 0.1);
+  --bg-surface-subtle: #fafbfc;
+  --bg-stage: #fbfcfd;
+  --bg-stage-grid: rgba(15, 23, 42, 0.035);
+  --bg-code: #f4f6f9;
+  --bg-hover: rgba(15, 23, 42, 0.045);
+  --bg-active: rgba(37, 99, 235, 0.08);
 
   /* Borders & Hairlines */
-  --border-subtle: #dde5f0;
-  --border-strong: #bcc9dc;
-  --border-focus: #1b5fd6;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-focus: #2563eb;
 
   /* Ink & Typography */
-  --ink-primary: #132238;
-  --ink-secondary: #435670;
-  --ink-muted: #647892;
+  --ink-primary: #111827;
+  --ink-secondary: #4b5563;
+  --ink-muted: #6b7280;
   --ink-inverse: #ffffff;
 
   /* Four-Subject Semantic Palette (Always paired with geometric icons) */
@@ -99,25 +99,26 @@
 }
 
 [data-theme='dark'] {
-  --bg-app: #0d1522;
-  --bg-chrome: #111c2d;
-  --bg-rail: #121e30;
-  --bg-surface: #162235;
-  --bg-surface-subtle: #1b2940;
-  --bg-stage: #111b2b;
-  --bg-stage-grid: rgba(120, 170, 255, 0.06);
-  --bg-code: #0e1726;
-  --bg-hover: rgba(226, 237, 252, 0.06);
-  --bg-active: rgba(96, 165, 250, 0.16);
+  /* Core Surfaces — Linear / shadcn Zinc Deep Charcoal */
+  --bg-app: #090a0f;
+  --bg-chrome: #0d0f16;
+  --bg-rail: #0b0d13;
+  --bg-surface: #12151f;
+  --bg-surface-subtle: #171b27;
+  --bg-stage: #0e1119;
+  --bg-stage-grid: rgba(148, 163, 184, 0.04);
+  --bg-code: #0b0e16;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-active: rgba(59, 130, 246, 0.14);
 
-  --border-subtle: #25354f;
-  --border-strong: #374e72;
-  --border-focus: #60a5fa;
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-focus: #3b82f6;
 
-  --ink-primary: #edf3fb;
-  --ink-secondary: #b5c6dc;
-  --ink-muted: #849bb8;
-  --ink-inverse: #0d1522;
+  --ink-primary: #f4f5f8;
+  --ink-secondary: #a1a8b8;
+  --ink-muted: #71788a;
+  --ink-inverse: #090a0f;
 
   --subj-ds: #6ba5ff;
   --subj-ds-soft: rgba(59, 130, 246, 0.16);

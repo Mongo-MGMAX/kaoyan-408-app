@@ -1,0 +1,55 @@
+<view class="body">
+ <view class="row">
+  <view class="bold">{{running?clock:title}}</view>
+  <view wx:if="{{exam}}" class="link" bindtap="toggleCard">{{card?'返回作答':'答题卡'}}</view>
+  <view wx:else class="link" bindtap="star">{{saved?'★ 已收藏':'☆ 收藏'}}</view>
+ </view>
+ <block wx:if="{{card}}">
+  <view class="panel">
+   <view class="qtitle" wx:if="{{running}}">已填 {{count}} / 47 题</view>
+   <view class="qtitle" wx:else>{{pending?'单选 '+points+' / 80 分':'总分 '+total+' / 150 分'}}</view>
+   <view class="hint">{{running?'退出后计时继续。请在交卷前核对标记。':pending?'请按评分点自评剩余 '+pending+' 道综合题。':'成绩含综合题自评。点击题号可查看解析。'}}</view>
+   <button wx:if="{{!running && pending}}" bindtap="nextMark">继续自评</button>
+  </view>
+  <view class="cluster"><view wx:for="{{cells}}" wx:key="index" class="cell {{item}} {{index===i?'active':''}}" data-to="{{index}}" bindtap="jump">{{index+1}}</view></view>
+  <button class="primary" wx:if="{{running}}" bindtap="handIn">交卷</button>
+  <button class="primary" wx:else bindtap="home">返回考试记录</button>
+ </block>
+ <block wx:else>
+  <view class="track"><view style="width:{{progress}}%"></view></view>
+  <view class="heading row"><view class="caption">{{subject}} · {{q.o?'单选':'综合'}} · {{q.p}} 分</view><view class="caption">{{i+1}} / {{length}}</view></view>
+  <view class="qtitle" wx:if="{{!running && q.t && q.t!==q.b}}">{{q.t}}</view>
+  <text class="stemtext" user-select>{{q.b}}</text>
+  <text class="code" wx:if="{{q.code}}" user-select>{{q.code}}</text>
+  <text class="code" wx:if="{{q.diagram}}" user-select>{{q.diagram}}</text>
+  <block wx:if="{{q.o}}">
+   <view class="option {{known?(index===q.a?'right':index===pick?'incorrect':''):index===pick?'selected':''}}" wx:for="{{q.o}}" wx:key="index" bindtap="choose" data-n="{{index}}">
+    <text class="letter">{{letters[index]}}</text><text class="grow">{{item}}</text><text wx:if="{{known && q.a===index}}">✓</text>
+   </view>
+  </block>
+  <block wx:else>
+   <textarea wx:if="{{!known}}" class="draft" placeholder="写下思路，也可以在纸上完成" value="{{note}}" maxlength="4500" bindinput="note" cursor-spacing="88" />
+   <view class="panel" wx:elif="{{note}}"><view class="caption">我的思路</view><text class="explain">{{note}}</text></view>
+   <button wx:if="{{!running && !known}}" bindtap="reveal" class="primary">查看解析与评分点</button>
+  </block>
+  <view class="panel" wx:if="{{known}}">
+   <view class="green">{{q.o?(pick===q.a?'回答正确':pick===-1?'本题未答':'再想一想')+' · 参考答案 '+letters[q.a]:'解题思路'}}</view>
+   <text user-select class="explain">{{q.why}}</text>
+   <text wx:if="{{q.answerDiagram}}" class="code" user-select>{{q.answerDiagram}}</text>
+   <view class="formula" wx:if="{{q.formula}}"><text user-select>{{q.formula}}</text></view>
+   <view wx:for="{{q.steps}}" wx:key="index" class="divider"><text class="green">{{item[0]}} 分　</text>{{item[1]}}</view>
+   <text wx:if="{{q.sol && q.sol!==q.why}}" class="code" user-select>{{q.sol}}</text>
+  </view>
+  <block wx:if="{{known && !q.o}}">
+   <view class="heading">按要点给自己评分</view>
+   <view class="caption">分值仅供自测，满分 {{q.p}} 分。</view>
+   <view class="cluster"><view wx:for="{{grades}}" wx:key="*this" bindtap="grade" data-n="{{item}}" class="cell {{item===pick?'selected':''}}">{{item}}</view></view>
+  </block>
+  <view class="hint" wx:if="{{known}}">自编练习 · 内容由 AI 辅助生成</view>
+  <view class="dock">
+   <button bindtap="move" data-step="-1" disabled="{{i===0}}">上一题</button>
+   <view class="link" wx:if="{{running}}" bindtap="handIn">交卷</view>
+   <button bindtap="move" data-step="1" class="primary">{{i+1===length?(exam?'答题卡':'完成练习'):'下一题'}}</button>
+  </view>
+ </block>
+</view>

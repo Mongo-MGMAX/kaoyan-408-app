@@ -1,0 +1,18 @@
+<view class="body root">
+  <view class="title">我的学习</view>
+  <view class="box row metrics"><view>{{total}}<view class="caption">练习题数</view></view><view>{{rate}}<view class="caption">最近答对率</view></view><view>{{history.length}}<view class="caption">模拟交卷</view></view></view>
+  <view class="heading">回顾</view>
+  <view class="list">
+   <view wx:if="{{recent}}" class="entry row" hover-class="pressed" bindtap="resume"><view class="grow"><view class="bold truncate">{{recent.title}}</view><view class="caption">{{recent.label}}</view></view><text class="green">接着学　›</text></view>
+   <view class="entry row" data-tab="1" data-mode="3" bindtap="change">错题本<text class="caption">{{wrong}} 道　›</text></view>
+   <view class="entry row" data-tab="1" data-mode="4" bindtap="change">收藏夹<text class="caption">{{star}} 道　›</text></view>
+   <view class="entry row" data-tab="3" bindtap="change">模拟卷与考后复盘<text>›</text></view>
+  </view>
+  <view class="heading">使用与隐私</view>
+  <view class="list">
+   <view class="entry row" hover-class="pressed" bindtap="about">关于 408 理科图鉴<text class="caption">隐私说明与反馈　›</text></view>
+   <view class="entry row" hover-class="pressed" bindtap="resetProgress">清空本机学习记录<text class="caption">›</text></view>
+  </view>
+  <view class="hint">学习记录仅保存在本机。手写题支持样例自查，编译评测请用桌面版。部分学习内容由 AI 生成，欢迎反馈勘误。</view>
+  <view wx:if="{{info.filingNumber}}" class="caption center"><text user-select>{{info.filingNumber}}</text><view><text user-select>{{info.filingWebsite}}</text></view></view>
+</view>

@@ -1,0 +1,14 @@
+<view class="body root">
+  <view class="row"><view class="title">{{tab===1?'题库':'学习'}}</view><text class="caption">{{len}} {{tab===1?'题':kind===1?'单元':'项'}}</text></view>
+  <view class="seg" wx:if="{{tab===1}}"><view wx:for="{{categories}}" wx:key="*this" class="{{mode===index?'on':''}}" data-mode="{{index}}" bindtap="change">{{item}}</view></view>
+  <view class="seg" wx:else><view wx:for="{{learn}}" wx:key="*this" class="{{kind===index?'on':''}}" data-kind="{{index}}" bindtap="change">{{item}}</view></view>
+  <input class="search" value="{{query}}" bindinput="query" placeholder="搜索题名或考点" confirm-type="search"/>
+  <view wx:if="{{tab===1 || kind===0}}" class="chips"><view wx:for="{{opts}}" wx:key="*this" class="{{sub===index?'on':''}}" data-sub="{{index}}" bindtap="change">{{item}}</view></view>
+  <view class="list">
+   <view class="entry row" wx:for="{{rows}}" wx:key="index" data-i="{{index}}" bindtap="open">
+    <view class="grow"><view class="bold">{{item.title}}</view><view class="caption">{{item.sub}}</view></view><text class="caption">{{item.status}}　›</text>
+   </view>
+   <view wx:if="{{!len}}" class="hint">{{mode===3?'暂无错题，答对后自动移出。':mode===4?'做题时点收藏，回来就能找到。':'没有找到相关内容。'}}</view>
+   <view wx:if="{{rows.length < len}}" class="link center" bindtap="onReachBottom">继续加载</view>
+  </view>
+</view>

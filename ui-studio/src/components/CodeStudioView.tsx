@@ -1,7 +1,6 @@
 import { HandPicker, HandPrompt, useHandwriting } from "./HandPractice";
 import { CodeReplay, traceLine } from "./CodeReplay";
-import { annotateCppCode } from "../utils/codeAnnotator";
-import { annotate408Terms } from "../utils/termGlossary";
+import { PaneDivider, SolutionReader } from "./SolutionReader";
 import type { TraceResult } from "../types/uiBridge";
 import { ExamRoom } from "./ExamRoom";
 import { dijkstraC } from "../data/dijkstraC";
@@ -21,9 +20,14 @@ import { EditorState, Compartment } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { basicSetup } from "codemirror";
 import { cpp } from "@codemirror/lang-cpp";
+import { syntaxHighlighting } from "@codemirror/language";
+import { classHighlighter } from "@lezer/highlight";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { setDiagnostics, type Diagnostic } from "@codemirror/lint";
 import {
+  ArrowRight, BookOpen, CheckCheck, ChevronDown, Ellipsis, FileText,
+  GraduationCap, LibraryBig, Lightbulb, Maximize2, Minimize2, PanelsTopLeft,
+  PencilLine, RotateCcw, SquarePlay,
   AlertCircle,
   CheckCircle2,
   Code2,
@@ -41,6 +45,8 @@ import type {
   CompilerDiagnostic,
   ToolchainInfo,
 } from "../types/uiBridge";
+
+import "./studio.css";
 
 interface CodeStudioViewProps {
   appTheme: "light" | "dark";
@@ -193,12 +199,17 @@ export function CodeStudioView({
   const [demo, setDemo] = useState<TraceResult | string | null>(null);
   const generation = useRef(0);
   const [tracing, setTracing] = useState(false);
-  const [editorTheme, setEditorTheme] = useState<"dark" | "light">("dark");
-  const [showExplainPopup, setShowExplainPopup] = useState(false);
+  const [editorTheme, setEditorTheme] = useState<"dark" | "light">(appTheme);
+  const [showSolution, setShowSolution] = useState(false);
   const [fontSize, setFontSize] = useState<number>(15);
-  const [bottomTab, setBottomTab] = useState<
+  const [folded, setFolded] = useState(false);
+  const [bottomTab, selectTab] = useState<
     "terminal" | "problems" | "judge" | "stdin"
   >("terminal");
+  const setBottomTab = useCallback((tab: typeof bottomTab) => {
+    selectTab(tab);
+    setFolded(false);
+  }, []);
   const [toolchains, setToolchains] = useState<ToolchainInfo[]>([]);
   const [running, setRunning] = useState(false);
   const [judging, setJudging] = useState(false);
@@ -206,6 +217,8 @@ export function CodeStudioView({
   const [judgedWithHelp, setJudgedWithHelp] = useState(false);
   const [judgeResults, setJudgeResults] = useState<JudgeCaseResult[]>([]);
   const [showProblemCard, setShowProblemCard] = useState(true);
+  const [paneWidth, setPaneWidth] = useState(40);
+  const readingRef = useRef<HTMLDivElement | null>(null);
 
   const editorHostRef = useRef<HTMLDivElement | null>(null);
   const viewRef = useRef<EditorView | null>(null);
@@ -243,7 +256,7 @@ export function CodeStudioView({
       prev.includes(target.id) ? prev : [...prev, target.id],
     );
     setLastResult(null);
-    setShowExplainPopup(false);
+    setShowSolution(false);
     setJudgeResults([]);
   }, [initialFileId]);
 
@@ -277,7 +290,7 @@ export function CodeStudioView({
   function openHand(id: string) {
     closeDemo();
     setShowProblemCard(true);
-    setShowExplainPopup(false);
+    setShowSolution(false);
     hand.selectMode(id, "hand");
     openFile(id);
   }
@@ -349,7 +362,7 @@ int main(void) {
     if (activeFile.id === "ds-dijkstra-cpp")
       graphDrafts.current[activeFile.language] = activeFile.code;
     setLastResult(null);
-    setShowExplainPopup(false);
+    setShowSolution(false);
     setBottomTab("terminal");
     setJudgeResults([]);
     applyDiagnosticsToEditor([]);
@@ -386,7 +399,7 @@ int main(void) {
     setStdinText(defaultInput);
     setBottomTab("terminal");
     setLastResult(null);
-    setShowExplainPopup(false);
+    setShowSolution(false);
     setJudgeResults([]);
   }
 
@@ -401,7 +414,7 @@ int main(void) {
     setInputs((p) => ({ ...p, [orig.id]: orig.defaultStdin }));
     setDirtyIds((prev) => ({ ...prev, [activeFile.id]: false }));
     setLastResult(null);
-    setShowExplainPopup(false);
+    setShowSolution(false);
     setJudgeResults([]);
   };
 
@@ -478,7 +491,7 @@ int main(void) {
       });
       if (viewRef.current !== runView || runView?.state.doc.toString() !== displayedCode) return;
       setLastResult(res);
-      if (codingMode === "guided") setShowExplainPopup(true);
+      if (codingMode === "guided") setShowSolution(true);
       applyDiagnosticsToEditor(res.diagnostics ?? []);
       if (!res.ok && res.diagnostics && res.diagnostics.length > 0) {
         setBottomTab("problems");
@@ -639,7 +652,7 @@ int main(void) {
         EditorView.lineWrapping,
         runKeymap,
         langComp.current.of(cpp()),
-        themeComp.current.of(editorTheme === "dark" ? oneDark : []),
+        themeComp.current.of(editorTheme === "dark" ? oneDark : syntaxHighlighting(classHighlighter)),
         fontComp.current.of(
           EditorView.theme({
             "&": { height: "100%", fontSize: `${fontSize}px` },
@@ -694,7 +707,7 @@ int main(void) {
   useEffect(() => {
     viewRef.current?.dispatch({
       effects: themeComp.current.reconfigure(
-        editorTheme === "dark" ? oneDark : [],
+        editorTheme === "dark" ? oneDark : syntaxHighlighting(classHighlighter),
       ),
     });
   }, [editorTheme]);
@@ -710,10 +723,7 @@ int main(void) {
     });
   }, [fontSize]);
 
-  // Sync default editor theme nicely on initial app dark mode
-  useEffect(() => {
-    if (appTheme === "dark") setEditorTheme("dark");
-  }, [appTheme]);
+  useEffect(() => setEditorTheme(appTheme), [appTheme]);
 
   const activeToolchain = toolchains.find(
     (t) => t.language === language,
@@ -784,7 +794,7 @@ int main(void) {
     setAnswer("");
     setBottomTab("terminal");
     setLastResult(null);
-    setShowExplainPopup(false);
+    setShowSolution(false);
     setJudgeResults([]);
     setStdinText(inputs[inputKey] ?? defaultInput);
   }, [activeFile.id, codingMode, language]);
@@ -809,10 +819,43 @@ int main(void) {
     }
   }
   const diagCount = lastResult?.diagnostics?.length ?? 0;
+  const reading = showProblemCard && demo === null;
+  const courseName = guide[unit[0]?.id]?.[0] ?? activeFile.filename;
+  const topicLabel = task
+    ? ({ "cn-u01": "计算机网络", "co-u03": "计算机组成原理",
+         "os-u14": "操作系统", "os-u15": "操作系统" } as Record<string, string>)[task.id] ?? task.group
+    : activeFile.folder.split(" · ").at(-1);
+
+  useLayoutEffect(() => {
+    readingRef.current?.scrollTo(0, 0);
+  }, [showSolution, inputKey]);
+  useEffect(() => {
+    function closeOthers(event: Event) {
+      for (const el of document.querySelectorAll<HTMLDetailsElement>(".studio-menu[open]")) {
+        if (!(event.target instanceof Node && el.contains(event.target))) el.open = false;
+      }
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      const menu = document.querySelector<HTMLDetailsElement>(".studio-menu[open]");
+      if (menu) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      } else if (!showProblemCard) setShowProblemCard(true);
+      else setShowSolution(false);
+    }
+    document.addEventListener("pointerdown", closeOthers);
+    document.addEventListener("focusin", closeOthers);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", closeOthers);
+      document.removeEventListener("focusin", closeOthers);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [showProblemCard]);
 
   return (
     <>
-      {" "}
       {exam && (
         <ExamRoom
           dark={appTheme === "dark"}
@@ -823,197 +866,43 @@ int main(void) {
           }}
         />
       )}
-      <div className="ide-shell" style={exam ? { display: "none" } : undefined}>
+      <div className="ide-shell studio" style={exam ? { display: "none" } : undefined}
+        data-mode={codingMode} data-reading={reading}>
         <div className="ide-main">
-          <div className="ide-topbar">
-            <select
-              className="practice-picker"
-              aria-label="选择练习"
-              value={unit[0]?.id ?? activeFile.id}
-              onChange={(e) => openFile(e.target.value)}
-            >
-              {groupedFolders.map((folder) => (
-                <optgroup label={folder} key={folder}>
-                  {files
-                    .filter((f) => f.folder === folder && !f.id.includes("::"))
-                    .map((f) => (
-                      <option key={f.id} value={f.id}>
-                        {completed(lessonNumber(f.id)) === 5 ? "✓ " : ""}
-                        {lessonNumber(f.id) ? lessonNumber(f.id) + " · " : ""}
-                        {f.linkedQuestionId ? f.id.slice(0, 4) + " · " : ""}
-                        {guide[f.id]?.[0] ?? f.filename}
-                        {completed(lessonNumber(f.id)) > 0
-                          ? "　" + completed(lessonNumber(f.id)) + "/5"
-                          : ""}
-                        {dirtyIds[f.id] ? " •" : ""}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
-            <HandPicker records={hand.records} open={openHand} disabled={judging || running} />
-            <button className="ex-entry" onClick={() => setExam(true)}>
-              考试 · 125+
-            </button>
-            <button
-              className="chrome-btn"
-              title="新建练习"
-              onClick={createCustomFile}
-            >
-              <FilePlus2 size={15} />
-            </button>
-            <div className="ide-actions">
+          <header className="ide-topbar unit-bar">
+            <label className="studio-choice course-choice" title={courseName}>
+              <LibraryBig size={17} />
+              <span>{number ? `第 ${number} 单元` : "自由练习"}</span>
+              <b>{courseName}</b>
+              <ChevronDown size={14} />
               <select
-                className="chrome-btn"
-                value={language}
-                onChange={(e) =>
-                  task ? hand.selectLanguage(e.target.value as CodeLanguage)
-                    : updateActiveLanguage(e.target.value as CodeLanguage)
-                }
-                disabled={
-                  running ||
-                  judging ||
-                  (!task && orig?.language === "cpp" &&
-                    activeFile.id !== "ds-dijkstra-cpp")
-                }
-                aria-label="编程语言"
-                title={
-                  !task && orig?.language === "cpp" &&
-                  activeFile.id !== "ds-dijkstra-cpp"
-                    ? "本课使用 C++ 标准库"
-                    : activeToolchain?.version
-                }
+                className="practice-picker"
+                aria-label="选择练习"
+                value={unit[0]?.id ?? activeFile.id}
+                onChange={(e) => openFile(e.target.value)}
               >
-                {Object.entries(LANG_LABEL).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
+                {groupedFolders.map((folder) => (
+                  <optgroup label={folder} key={folder}>
+                    {files
+                      .filter((f) => f.folder === folder && !f.id.includes("::"))
+                      .map((f) => (
+                        <option key={f.id} value={f.id}>
+                          {completed(lessonNumber(f.id)) === 5 ? "✓ " : ""}
+                          {lessonNumber(f.id) ? lessonNumber(f.id) + " · " : ""}
+                          {f.linkedQuestionId ? f.id.slice(0, 4) + " · " : ""}
+                          {guide[f.id]?.[0] ?? f.filename}
+                          {completed(lessonNumber(f.id)) > 0
+                            ? "　" + completed(lessonNumber(f.id)) + "/5"
+                            : ""}
+                          {dirtyIds[f.id] ? " •" : ""}
+                        </option>
+                      ))}
+                  </optgroup>
                 ))}
               </select>
-              <button
-                className="chrome-btn"
-                onClick={() => {
-                  if (demo !== null) {
-                    closeDemo();
-                    setShowProblemCard(true);
-                  } else setShowProblemCard((v) => !v);
-                }}
-              >
-                {showProblemCard && demo === null ? "专注写码" : "显示引导"}
-              </button>
-              <details className="practice-settings">
-                <summary aria-label="更多设置">•••</summary>
-                <div>
-                  <button
-                    aria-pressed={help}
-                    onClick={() => setHelp((v) => !v)}
-                  >
-                    教学补全 {help ? "开" : "关"}
-                  </button>
-                  <button
-                    onClick={() => setFontSize((s) => (s >= 19 ? 13 : s + 1))}
-                  >
-                    字号 {fontSize}px
-                  </button>
-                  <button
-                    onClick={() =>
-                      setEditorTheme((t) => (t === "dark" ? "light" : "dark"))
-                    }
-                  >
-                    {editorTheme === "dark" ? "浅色" : "深色"}编辑器
-                  </button>
-                  {hand.topic && scratchDrafts[activeFile.id] != null && codingMode !== "scratch" && (
-                    <button disabled={judging || running} onClick={() => {
-                      closeDemo();
-                      hand.selectMode(activeFile.id, "scratch");
-                    }}>打开旧手写稿</button>
-                  )}
-                  {lesson && codingMode === "guided" && (
-                    <button
-                      onClick={() => {
-                        if (
-                          !dirtyIds[activeFile.id] ||
-                          confirm("恢复示例会覆盖本题修改，继续吗？")
-                        )
-                          resetActiveTemplate();
-                      }}
-                    >
-                      恢复示例
-                    </button>
-                  )}
-                </div>
-              </details>
-              {testCases.length > 0 && (
-                <button
-                  className="btn-secondary"
-                  disabled={judging || running || hand.empty}
-                  title={hand.empty ? "先在函数内写下你的解答" : "评测全部用例"}
-                  onClick={handleRunJudge}
-                >
-                  {judging ? "评测中…" : "评测"}
-                </button>
-              )}
-              <button
-                className="btn-primary"
-                disabled={running || judging || hand.empty}
-                onClick={handleRun}
-                title={hand.empty ? "先在函数内写下你的解答" : "Ctrl + Enter 或 F5"}
-              >
-                <Play size={14} />
-                {running ? "运行中…" : "运行"}
-              </button>
-            </div>
-          </div>
-          {openTabIds.length > 1 && (
-            <div
-              className="ide-tabs"
-              role="tablist"
-              aria-label="已打开代码标签页"
-            >
-              {openTabIds.map((id) => {
-                const f = files.find((item) => item.id === id);
-                if (!f) return null;
-                return (
-                  <div
-                    key={id}
-                    className="ide-tab"
-                    data-active={id === activeFile.id}
-                    onClick={() => openFile(id)}
-                    role="tab"
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") openFile(id);
-                    }}
-                    aria-selected={id === activeFile.id}
-                    tabIndex={0}
-                  >
-                    <Code2 size={13} />
-                    <span className="mono">
-                      {guide[f.id]?.[0] ?? f.filename}
-                    </span>
-                    {dirtyIds[id] && (
-                      <span className="ide-dirty-dot" title="已修改" />
-                    )}
-                    {openTabIds.length > 1 && (
-                      <button
-                        type="button"
-                        className="ide-tab-close"
-                        aria-label={`关闭 ${f.filename}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          closeTab(id);
-                        }}
-                      >
-                        <X size={12} />
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-          <div className="unit-bar">
+            </label>
             {lesson && (
-              <>
+              <div className="unit-switch">
                 <div className="unit-nums" role="group" aria-label="单元练习">
                   {unit.map((f, i) => (
                     <button
@@ -1035,562 +924,593 @@ int main(void) {
                     </button>
                   ))}
                 </div>
-                <strong>{task?.title ?? lesson[0]}</strong>
-                <small>本单元 {completed(number)}/5</small>
-              </>
-            )}
-            {task ? (
-              <div className="hand-actions">
-                <button disabled={running || judging} onClick={restartHand}>重新手写</button>
-                <button disabled={running || judging} onClick={() => {
-                  hand.consult();
-                  hand.selectMode(activeFile.id, "guided");
-                }} title="查看原来的讲解、示例和演示，本轮将计为参考练习">看原课</button>
-                <button className="hand-answer" aria-expanded={showExplainPopup}
-                  title="打开后本轮计为参考练习，保留手写稿"
-                  disabled={judging || running}
-                  onClick={() => {
-                    if (!showExplainPopup) hand.consult();
-                    setShowExplainPopup((v) => !v);
-                  }}>
-                  {showExplainPopup ? "收起参考解" : "看参考解"}
-                </button>
-                <button className="unit-next" disabled={judging || running}
-                  title={hand.next.title} onClick={() => openHand(hand.next.id)}>下一道手写 →</button>
+                <small title="本单元已完成">{completed(number)}/5</small>
               </div>
-            ) : (
-              <>
-                <button
-                  className="unit-demo"
-                  aria-pressed={demo !== null}
-                  title="使用本地调试器运行当前代码，请只演示可信代码"
-                  disabled={judging || running || (tracing && !demo) || codingMode === "scratch"}
-                  onClick={simulate}
-                >
-                  <Play size={14} />
-                  {demo !== null ? "退出演示" : "演示模拟"}
-                </button>
-                <button
-                  type="button"
-                  className="chrome-btn"
-                  aria-pressed={codingMode === "scratch"}
-                  disabled={judging || running}
-                  onClick={() => {
-                    if (hand.topic) return openHand(activeFile.id);
-                    closeDemo();
-                    hand.selectMode(activeFile.id, codingMode === "guided" ? "scratch" : "guided");
-                  }}
-                >
-                  {hand.topic ? "返回常考手写" : codingMode === "scratch" ? "切回演示" : "从零手写"}
-                </button>
-                <button
-                  type="button"
-                  className="chrome-btn"
-                  onClick={() => setShowExplainPopup((v) => !v)}
-                  title="查看本题逐行中文注释与运行原理解析"
-                >
-                  {showExplainPopup ? "收起注释解析" : "代码注释与解析"}
-                </button>
-                {lesson && next && (
-                  <button className="unit-next" disabled={judging || running} onClick={() => openFile(next.id)}>
-                    {pos === 4 ? "下一单元" : "下一题"} →
+            )}
+            <div className="studio-tools">
+              {demo !== null &&
+                <button type="button" className="unit-demo" onClick={closeDemo}>
+                  <X size={15} /> 退出演示
+                </button>}
+              <details className="practice-open studio-menu">
+                <summary aria-label="已打开的练习" title="已打开的练习"><PanelsTopLeft size={17}/></summary>
+                <div>
+                  <strong>已打开的练习</strong>
+                  {openTabIds.map((id) => {
+                    const f = files.find((item) => item.id === id);
+                    if (!f) return null;
+                    return (
+                      <div className="studio-file" key={id}>
+                        <button onClick={(e) => {
+                          openFile(id);
+                          e.currentTarget.closest("details")!.open = false;
+                        }} aria-current={id === activeFile.id}>
+                          <Code2 size={14} />
+                          <span>{guide[id]?.[0] ?? f.filename}</span>
+                          {dirtyIds[id] && <i className="ide-dirty-dot" title="已修改" />}
+                        </button>
+                        {openTabIds.length > 1 &&
+                          <button aria-label={`关闭 ${f.filename}`} onClick={() => closeTab(id)}><X size={14} /></button>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </details>
+              <button className="tool-icon" title="新建练习" aria-label="新建练习" onClick={createCustomFile}>
+                <FilePlus2 size={16} />
+              </button>
+              <label className="studio-choice hand-choice" data-active={!!task}>
+                <PencilLine size={15} /><span>常考手写</span><ChevronDown size={13} />
+                <HandPicker records={hand.records} open={openHand} disabled={judging || running} />
+              </label>
+              <button className="ex-entry" onClick={() => setExam(true)}>
+                <GraduationCap size={17} /> <span>考试</span><b>125+</b>
+              </button>
+            </div>
+          </header>
+
+          {(hand.saveError || storageError) && <div role="alert">本地存储不可用，请复制保存代码和笔记。</div>}
+          <div className="study-desk" style={{ gridTemplateColumns: reading
+              ? `minmax(300px, min(${paneWidth}%, 100% - 390px)) 12px minmax(0, 1fr)`
+              : "minmax(0, 1fr)" }}>
+            <aside className="study-page" hidden={!reading} aria-label="学习材料">
+              <div className="pane-bar page-tools">
+                <div className="reading-modes" role="group" aria-label="阅读内容">
+                  <button aria-pressed={!showSolution} onClick={() => setShowSolution(false)}>
+                    <FileText size={15} /> 题目
+                  </button>
+                  <button className={task ? "hand-answer" : undefined}
+                    aria-pressed={showSolution}
+                    title={task ? "查看后本轮计为参考练习，保留手写稿" : "查看原理和逐行注释"}
+                    disabled={!!task && !showSolution && (judging || running)}
+                    onClick={() => {
+                      if (task && !showSolution) hand.consult();
+                      setShowSolution(true);
+                    }}>
+                    <Lightbulb size={16} /> {task ? "参考解" : "代码解析"}
+                  </button>
+                </div>
+                {task ? (
+                  <button className="open-lesson" disabled={running || judging} onClick={() => {
+                    hand.consult();
+                    hand.selectMode(activeFile.id, "guided");
+                  }} title="查看示例和演示，本轮将计为参考练习">
+                    <BookOpen size={15} /> 看原课
+                  </button>
+                ) : (
+                  <button className="enter-writing" disabled={judging || running}
+                    onClick={() => {
+                      if (hand.topic) return openHand(activeFile.id);
+                      closeDemo();
+                      hand.selectMode(activeFile.id, codingMode === "guided" ? "scratch" : "guided");
+                    }}>
+                    <PencilLine size={15} />
+                    {hand.topic ? "返回常考手写" : codingMode === "scratch" ? "看示例" : "从零手写"}
                   </button>
                 )}
-              </>
-            )}
-          </div>
-          {hand.saveError && <div role="alert">本地空间不足，手写稿未保存，请先复制代码。</div>}
-          {showProblemCard && demo === null && (
-            <section className="learn-strip">
-              {task ? (
-                <HandPrompt key={task.id} task={task} hand={hand} onSample={loadInput} />
-              ) : lesson ? (
-                <>
-                  <div className="learn-steps">
-                    <span
-                      style={{ fontWeight: 600, color: "var(--subj-ds)" }}
-                      title={activeFile.folder}
-                    >
-                      {done.includes(activeFile.id) ? "✓ " : ""}累计{" "}
-                      {done.length}/{exercises.length} 题 · 独立手写{" "}
-                      {doneScratch.length}/{exercises.length}
-                    </span>
-                    {["先猜一猜", "看关键行", "动手验证"].map((label, i) => (
-                      <button
-                        key={label}
-                        aria-pressed={step === i}
-                        onClick={() => go(i)}
-                      >
-                        {i + 1}　{label}
-                      </button>
-                    ))}
-
-                    <details>
-                      <summary>题目要求</summary>
-                      <div>
-                        {activeFile.description}
-                        <br />
-                        {activeFile.id === "ds-dijkstra-cpp" &&
-                        activeFile.language === "c"
-                          ? "邻接矩阵 · 时间 O(V²)，空间 O(V²)"
-                          : activeFile.complexityTarget}
-                      </div>
-                    </details>
-                  </div>
-                  <div className="learn-task">
-                    <strong>
-                      {step === 0
-                        ? lesson[1]
-                        : step === 1
-                          ? lesson[5]
-                          : lesson[6]}
-                    </strong>
-                    {step === 0 ? (
-                      <div className="choices">
-                        {(lesson[0].length % 2
-                          ? [lesson[2], lesson[3]]
-                          : [lesson[3], lesson[2]]
-                        ).map((choice) => (
-                          <button
-                            key={choice}
-                            aria-pressed={answer === choice}
-                            onClick={() => {
-                        setAnswer(choice);
-                        setShowExplainPopup(true);
-                      }}
-                          >
-                            {choice}
-                          </button>
-                        ))}
-                      </div>
-                    ) : step === 1 ? (
-                      <button className="chrome-btn" onClick={() => go(2)}>
-                        试一试 →
-                      </button>
-                    ) : (
-                      <button
-                        className="chrome-btn"
-                        onClick={() => {
-                          if (pos > 0 || activeFile.id === "ds-kmp-nextval") {
-                            const v = activeFile.testCases[1].stdin;
-                            setStdinText(v);
-                            setInputs((p) => ({ ...p, [activeFile.id]: v }));
-                          }
-                          setBottomTab(
-                            activeFile.defaultStdin ? "stdin" : "terminal",
-                          );
-                        }}
-                      >
-                        {pos > 0 || activeFile.id === "ds-kmp-nextval"
-                          ? "填入对比样例"
-                          : activeFile.defaultStdin
-                            ? "修改输入"
-                            : "查看输出"}
-                      </button>
-                    )}
-                  </div>
-                  {step === 0 && answer && (
-                    <div role="status" className="learn-note">
-                      {answer === lesson[2] ? "答对了！" : "再想一想。"}{" "}
-                      {lesson[5]}{" "}
-                      <button onClick={() => go(1)}>定位关键行 →</button>
-                    </div>
-                  )}
-                  {storageError && (
-                    <div role="alert">
-                      本地存储不可用，本次进度只在当前页面保留。
-                    </div>
-                  )}
-                  {step === 2 && (
-                    <div className="learn-note">
-                      {help ? (
-                        <>
-                          空行输入 <code>{words[activeFile.id]}</code>，按 Enter
-                          补齐，Tab 跳到下一处。试写后撤销，再点评测。
-                        </>
-                      ) : (
-                        "可在 ••• 中开启教学补全。"
-                      )}{" "}
-                    </div>
-                  )}
-                  {step === 1 && !activeFile.code.includes(lesson[4]) && (
-                    <div>
-                      代码已改动，原来的关键行是 <code>{lesson[4]}</code>
-                    </div>
-                  )}
-                </>
-              ) : (
-                activeFile.description
-              )}
-            </section>
-          )}
-          <div className="trace-split">
-            <div className="ide-editor-host" ref={editorHostRef} />
-            {demo !== null && (
-              <CodeReplay
-                data={demo}
-                editor={viewRef}
-                code={activeFile.code}
-                anchor={lesson?.[4] || ""}
-                why={dirtyIds[activeFile.id] ? "" : lesson?.[5] || ""}
-                close={closeDemo}
-              />
-            )}
-          </div>
-
-          {/* Bottom Integrated Terminal / Problems / Judge / Stdin */}
-          {showExplainPopup && (
-            <div
-              role="dialog"
-              aria-label={task ? "手写参考解" : "代码逐行注释与原理解析"}
-              style={{
-                margin: "6px 12px 8px",
-                borderRadius: 10,
-                border: "1px solid #2d4263",
-                background: "#0b1324",
-                color: "#e2e8f0",
-                boxShadow: "0 10px 28px rgba(0,0,0,0.35)",
-                overflow: "hidden",
-                maxHeight: "42vh",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 8,
-                  padding: "8px 14px",
-                  background: "#111e36",
-                  borderBottom: "1px solid #1e3150",
-                  fontSize: 13,
-                  fontWeight: 700,
-                }}
-              >
-                <span>{task ? "手写参考解 · " + task.title : "代码逐行注释与原理解析 · " + (lesson?.[0] || activeFile.filename)}</span>
-                <button
-                  type="button"
-                  onClick={() => setShowExplainPopup(false)}
-                  style={{
-                    border: "1px solid #334e75",
-                    background: "#162542",
-                    color: "#cbd5e1",
-                    borderRadius: 6,
-                    padding: "2px 10px",
-                    fontSize: 12,
-                    cursor: "pointer",
-                  }}
-                >
-                  关闭
-                </button>
               </div>
-              <div
-                style={{
-                  padding: "10px 14px",
-                  overflowY: "auto",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 10,
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: 12.5,
-                    lineHeight: 1.7,
-                    color: "#cbd5e1",
-                    background: "#111c32",
-                    padding: "8px 12px",
-                    borderRadius: 8,
-                    border: "1px solid #1e3150",
-                  }}
-                >
-                  <strong style={{ color: "#60a5fa" }}>原理解析：</strong>
-                  {annotate408Terms(
-                    task ? task.explain : [
+              <div className="study-scroll" key={inputKey} ref={readingRef} tabIndex={0} aria-label={showSolution ? "解题讲解" : "练习题目"}>
+                <div className="lesson-heading">
+                  <div className="lesson-context">
+                    <span>{topicLabel}</span>
+                    {task && (hand.attempt?.consulted ? (
+                      <span className="practice-type hand-assist" title="本轮已查看讲解，选择重新手写后可再独立评测">参考练习</span>
+                    ) : <span className="practice-type">独立手写</span>)}
+                    {done.includes(activeFile.id) && <span className="lesson-passed"><CheckCircle2 size={14} /> 已通过</span>}
+                  </div>
+                  <h2>{task?.title ?? lesson?.[0] ?? activeFile.filename}</h2>
+                </div>
+                {showSolution ? (
+                  <SolutionReader
+                    isHand={!!task}
+                    source={task?.solution ?? displayedCode}
+                    sample={task?.id === "cn-u01" ? task.cases[0].stdin : undefined}
+                    explanation={task ? task.explain : [
                       lesson?.[5] || activeFile.description,
-                      lesson?.[2] ? `默认输入预期结果：${lesson[2]}。` : "",
-                      lastResult?.stdout
-                        ? `本次实际输出：${lastResult.stdout.trim()}。`
-                        : "",
-                      activeFile.complexityTarget
-                        ? `复杂度目标：${activeFile.complexityTarget}。`
-                        : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" "),
-                  )}
-                </div>
-                <div className="mono" style={{ fontSize: 12, lineHeight: 1.65 }}>
-                  {annotateCppCode(task?.solution ?? displayedCode).map((row) => (
-                    <div
-                      key={row.no}
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns:
-                          "30px minmax(0, 1.3fr) minmax(180px, 1fr)",
-                        gap: 10,
-                        padding: "2px 8px",
-                        borderRadius: 4,
-                        background: row.highlight
-                          ? "rgba(59,130,246,0.16)"
-                          : "transparent",
-                        borderLeft: row.highlight
-                          ? "3px solid #60a5fa"
-                          : "3px solid transparent",
-                      }}
-                    >
-                      <span style={{ color: "#64748b", textAlign: "right" }}>
-                        {row.no}
-                      </span>
+                      lesson?.[2] ? `默认输入预期结果为 ${lesson[2]}。` : "",
+                      activeFile.complexityTarget,
+                    ].filter(Boolean).join(" ")}
+                  />
+                ) : task ? (
+                  <HandPrompt task={task} hand={hand} onSample={loadInput} />
+                ) : lesson ? (
+                  <section className="learn-strip">
+                    <div className="learn-steps">
                       <span
-                        style={{
-                          color: "#e2e8f0",
-                          whiteSpace: "pre-wrap",
-                          wordBreak: "break-all",
-                        }}
+                        className="guide-progress" title={activeFile.folder}
                       >
-                        {row.code || " "}
+                        累计{" "}
+                        {done.length}/{exercises.length} 题 · 独立手写{" "}
+                        {doneScratch.length}/{exercises.length}
                       </span>
-                      <span
-                        style={{
-                          color: row.highlight ? "#93c5fd" : "#94a3b8",
-                          fontFamily: "var(--font-sans)",
-                        }}
-                      >
-                        {row.comment ? `// ${row.comment}` : ""}
-                      </span>
+                      {["先猜一猜", "看关键行", "动手验证"].map((label, i) => (
+                        <button
+                          key={label}
+                          aria-pressed={step === i}
+                          onClick={() => go(i)}
+                        >
+                          {i + 1}　{label}
+                        </button>
+                      ))}
+
+                      <details>
+                        <summary>题目要求</summary>
+                        <div>
+                          {activeFile.description}
+                          <br />
+                          {activeFile.id === "ds-dijkstra-cpp" &&
+                          activeFile.language === "c"
+                            ? "邻接矩阵 · 时间 O(V²)，空间 O(V²)"
+                            : activeFile.complexityTarget}
+                        </div>
+                      </details>
                     </div>
-                  ))}
+                    <div className="learn-task">
+                      <strong>
+                        {step === 0
+                          ? lesson[1]
+                          : step === 1
+                            ? lesson[5]
+                            : lesson[6]}
+                      </strong>
+                      {step === 0 ? (
+                        <div className="choices">
+                          {(lesson[0].length % 2
+                            ? [lesson[2], lesson[3]]
+                            : [lesson[3], lesson[2]]
+                          ).map((choice) => (
+                            <button
+                              key={choice}
+                              aria-pressed={answer === choice}
+                              onClick={() => setAnswer(choice)}
+                            >
+                              {choice}
+                            </button>
+                          ))}
+                        </div>
+                      ) : step === 1 ? (
+                        <button className="chrome-btn" onClick={() => go(2)}>
+                          试一试 →
+                        </button>
+                      ) : (
+                        <button
+                          className="chrome-btn"
+                          onClick={() => {
+                            if ((pos > 0 || activeFile.id === "ds-kmp-nextval") && activeFile.testCases[1]) {
+                              const v = activeFile.testCases[1].stdin;
+                              setStdinText(v);
+                              setInputs((p) => ({ ...p, [activeFile.id]: v }));
+                            }
+                            setBottomTab(
+                              activeFile.defaultStdin ? "stdin" : "terminal",
+                            );
+                          }}
+                        >
+                          {pos > 0 || activeFile.id === "ds-kmp-nextval"
+                            ? "填入对比样例"
+                            : activeFile.defaultStdin
+                              ? "修改输入"
+                              : "查看输出"}
+                        </button>
+                      )}
+                    </div>
+                    {step === 0 && answer && (
+                      <div role="status" className="learn-note">
+                        {answer === lesson[2] ? "答对了！" : "再想一想。"}{" "}
+                        {lesson[5]}{" "}
+                        <button onClick={() => go(1)}>定位关键行 →</button>
+                      </div>
+                    )}
+                    {step === 2 && (
+                      <div className="learn-note">
+                        {help ? (
+                          <>
+                            空行输入 <code>{words[activeFile.id]}</code>，按 Enter
+                            补齐，Tab 跳到下一处。试写后撤销，再点评测。
+                          </>
+                        ) : (
+                          "可在 ••• 中开启教学补全。"
+                        )}{" "}
+                      </div>
+                    )}
+                    {step === 1 && !activeFile.code.includes(lesson[4]) && (
+                      <div>
+                        代码已改动，原来的关键行是 <code>{lesson[4]}</code>
+                      </div>
+                    )}
+                  </section>
+                ) : (
+                  <p className="study-text">{activeFile.description}</p>
+                )}
+              </div>
+              <footer className="study-foot">
+                {task ? (
+                  <>
+                    <div className="hand-meter">
+                      <span>独立通过 <b>{hand.count} / {hand.total}</b></span>
+                      <progress aria-label="独立通过" value={hand.count} max={hand.total}/>
+                    </div>
+                    <button className="unit-next" disabled={judging || running}
+                      title={hand.next.title} onClick={() => openHand(hand.next.id)}>
+                      下一道手写 <ArrowRight size={15} />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button className="unit-demo" title="使用本地调试器运行当前代码，请只演示可信代码"
+                      disabled={judging || running || tracing || codingMode === "scratch"} onClick={simulate}>
+                      <SquarePlay size={16} /> 演示模拟
+                    </button>
+                    {lesson && next &&
+                      <button className="unit-next" disabled={judging || running} onClick={() => openFile(next.id)}>
+                        {pos === 4 ? "下一单元" : "下一题"} <ArrowRight size={15} />
+                      </button>}
+                  </>
+                )}
+              </footer>
+            </aside>
+            {reading && <PaneDivider width={paneWidth} change={setPaneWidth} />}
+
+            <section className="code-page" aria-label="编程工作区" data-editor={editorTheme}>
+              <div className="pane-bar ide-actions">
+                <label className="studio-choice language-choice">
+                  <Code2 size={17} />
+                  <span>{LANG_LABEL[language]}</span>
+                  <ChevronDown size={13} />
+                  <select
+                    className="chrome-btn"
+                    value={language}
+                    onChange={(e) =>
+                      task ? hand.selectLanguage(e.target.value as CodeLanguage)
+                        : updateActiveLanguage(e.target.value as CodeLanguage)
+                    }
+                    disabled={
+                      running ||
+                      judging ||
+                      (!task && orig?.language === "cpp" &&
+                        activeFile.id !== "ds-dijkstra-cpp")
+                    }
+                    aria-label="编程语言"
+                    title={
+                      !task && orig?.language === "cpp" &&
+                      activeFile.id !== "ds-dijkstra-cpp"
+                        ? "本课使用 C++ 标准库"
+                        : activeToolchain?.version
+                    }
+                  >
+                    {Object.entries(LANG_LABEL).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <span className="editor-hint">{task ? "只写函数，系统负责输入输出" : activeFile.filename}</span>
+                <div className="edit-tools">
+                  {task && <button className="tool-icon restart-hand" title="重新手写" aria-label="重新手写"
+                    disabled={running || judging} onClick={restartHand}><RotateCcw size={16}/></button>}
+                  <button className="tool-icon focus-code" aria-label={reading ? "专注写码" : "显示题目"}
+                    title={reading ? "专注写码" : "显示题目"} onClick={() => {
+                      if (demo !== null) closeDemo();
+                      setShowProblemCard(!reading);
+                    }}>
+                    {reading ? <Maximize2 size={15} /> : <Minimize2 size={15} />}
+                  </button>
+                  <details className="practice-settings studio-menu">
+                    <summary aria-label="更多设置"><Ellipsis size={18} /></summary>
+                    <div>
+                      <button
+                        aria-pressed={help}
+                        onClick={() => setHelp((v) => !v)}
+                      >
+                        教学补全 {help ? "开" : "关"}
+                      </button>
+                      <button
+                        onClick={() => setFontSize((s) => (s >= 19 ? 13 : s + 1))}
+                      >
+                        字号 {fontSize}px
+                      </button>
+                      <button
+                        onClick={() =>
+                          setEditorTheme((t) => (t === "dark" ? "light" : "dark"))
+                        }
+                      >
+                        {editorTheme === "dark" ? "浅色" : "深色"}编辑器
+                      </button>
+                      {hand.topic && scratchDrafts[activeFile.id] != null && codingMode !== "scratch" && (
+                        <button disabled={judging || running} onClick={() => {
+                          closeDemo();
+                          hand.selectMode(activeFile.id, "scratch");
+                        }}>打开旧手写稿</button>
+                      )}
+                      {lesson && codingMode === "guided" && (
+                        <button
+                          onClick={() => {
+                            if (
+                              !dirtyIds[activeFile.id] ||
+                              confirm("恢复示例会覆盖本题修改，继续吗？")
+                            )
+                              resetActiveTemplate();
+                          }}
+                        >
+                          恢复示例
+                        </button>
+                      )}
+                    </div>
+                  </details>
+                </div>
+                <div className="run-tools">
+                  <button className="btn-primary" disabled={running || judging || hand.empty}
+                    onClick={handleRun} title={hand.empty ? "先在函数内写下你的解答" : "Ctrl + Enter 或 F5"}>
+                    <Play size={14} fill="currentColor" />
+                    {running ? "运行中…" : "运行"}
+                  </button>
+                  {testCases.length > 0 &&
+                    <button className="btn-secondary" disabled={judging || running || hand.empty}
+                      title={hand.empty ? "先在函数内写下你的解答" : "评测全部用例"} onClick={handleRunJudge}>
+                      <CheckCheck size={16} />
+                      {judging ? "评测中…" : "评测"}
+                    </button>}
                 </div>
               </div>
-            </div>
-          )}
-          <section
-            className="ide-bottom-panel"
-            aria-label="编译器终端与自动评测"
-          >
-            <div className="ide-bottom-tabs">
-              <button
-                type="button"
-                className="ide-bottom-tab"
-                data-active={bottomTab === "terminal"}
-                onClick={() => setBottomTab("terminal")}
+              <div className="trace-split">
+                <div className="ide-editor-host" ref={editorHostRef} />
+                {demo !== null && (
+                  <CodeReplay
+                    data={demo}
+                    editor={viewRef}
+                    code={activeFile.code}
+                    anchor={lesson?.[4] || ""}
+                    why={dirtyIds[activeFile.id] ? "" : lesson?.[5] || ""}
+                    close={closeDemo}
+                  />
+                )}
+              </div>
+              <section
+                className="ide-bottom-panel" data-folded={folded} data-empty={bottomTab === "terminal" && !lastResult && !running}
+                aria-label="编译器终端与自动评测"
               >
-                <Terminal size={13} /> 输出
-              </button>
-              {diagCount > 0 && (
-                <button
-                  type="button"
-                  className="ide-bottom-tab"
-                  data-active={bottomTab === "problems"}
-                  onClick={() => setBottomTab("problems")}
-                >
-                  <AlertCircle size={13} /> 诊断 ({diagCount})
-                </button>
-              )}
-              {testCases.length > 0 && (
-                <button
-                  type="button"
-                  className="ide-bottom-tab"
-                  data-active={bottomTab === "judge"}
-                  onClick={() => setBottomTab("judge")}
-                >
-                  <TestTube2 size={13} /> 评测 (
-                  {judgeResults.filter((r) => r.passed).length}/
-                  {testCases.length})
-                </button>
-              )}
-              <button
-                type="button"
-                className="ide-bottom-tab"
-                data-active={bottomTab === "stdin"}
-                onClick={() => setBottomTab("stdin")}
-              >
-                输入
-              </button>
+                <div className="ide-bottom-tabs">
+                  <button
+                    type="button"
+                    className="ide-bottom-tab"
+                    data-active={bottomTab === "terminal"}
+                    onClick={() => setBottomTab("terminal")}
+                  >
+                    <Terminal size={13} /> 输出
+                  </button>
+                  {diagCount > 0 && (
+                    <button
+                      type="button"
+                      className="ide-bottom-tab"
+                      data-active={bottomTab === "problems"}
+                      onClick={() => setBottomTab("problems")}
+                    >
+                      <AlertCircle size={13} /> 诊断 ({diagCount})
+                    </button>
+                  )}
+                  {testCases.length > 0 && (
+                    <button
+                      type="button"
+                      className="ide-bottom-tab"
+                      data-active={bottomTab === "judge"}
+                      onClick={() => setBottomTab("judge")}
+                    >
+                      <TestTube2 size={13} /> 评测 (
+                      {judgeResults.filter((r) => r.passed).length}/
+                      {testCases.length})
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="ide-bottom-tab"
+                    data-active={bottomTab === "stdin"}
+                    onClick={() => setBottomTab("stdin")}
+                  >
+                    输入
+                  </button>
 
-              {lastResult && (
-                <div
-                  className="mono"
-                  style={{
-                    marginLeft: "auto",
-                    fontSize: 11.5,
-                    color: "var(--ink-muted)",
-                  }}
-                >
-                  {lastResult.ok
-                    ? "运行成功"
-                    : lastResult.phase === "timeout"
-                      ? "运行超时"
-                      : "运行失败"}{" "}
-                  · {lastResult.durationMs} ms
-                </div>
-              )}
-            </div>
-
-            <div className="ide-bottom-body">
-              {bottomTab === "terminal" && (
-                <div className="ide-terminal-out mono">
-                  {!lastResult ? (
-                    <span style={{ color: "var(--ink-muted)" }}>
-                      按 Ctrl + Enter
-                      运行。使用「输入」修改样例，使用「评测」检查全部用例。
-                    </span>
-                  ) : (
-                    <>
-                      {lastResult.stdout && (
-                        <pre className="ide-pre">{lastResult.stdout}</pre>
-                      )}
-                      {lastResult.stderr && (
-                        <pre
-                          className="ide-pre"
-                          style={{ color: "var(--boundary-signal)" }}
-                        >
-                          {lastResult.stderr}
-                        </pre>
-                      )}
-                      {!lastResult.stdout && !lastResult.stderr && (
-                        <span style={{ color: "var(--ink-muted)" }}>
-                          （程序正常退出，无输出）
-                        </span>
-                      )}
-                    </>
+                  <button className="console-fold tool-icon" aria-label={folded ? "展开控制台" : "收起控制台"} aria-expanded={!folded}
+                    onClick={() => setFolded((v) => !v)}><ChevronDown size={15} /></button>
+                  {lastResult && (
+                    <div
+                      className="mono"
+                      style={{
+                        marginLeft: "auto",
+                        fontSize: 11.5,
+                        color: "var(--ink-muted)",
+                      }}
+                    >
+                      {lastResult.ok
+                        ? "运行成功"
+                        : lastResult.phase === "timeout"
+                          ? "运行超时"
+                          : "运行失败"}{" "}
+                      · {lastResult.durationMs} ms
+                    </div>
                   )}
                 </div>
-              )}
 
-              {bottomTab === "problems" && (
-                <div className="ide-problems-list">
-                  {diagCount === 0 ? (
-                    <div style={{ color: "var(--success)", fontSize: 13 }}>
-                      未发现编译错误或警告。
-                    </div>
-                  ) : (
-                    lastResult?.diagnostics.map((d, idx) => (
-                      <button
-                        key={`${d.line}-${d.col}-${idx}`}
-                        type="button"
-                        className="ide-problem-row"
-                        onClick={() => jumpToDiagnostic(d)}
-                      >
-                        <span
-                          className="status-badge"
-                          data-status={
-                            d.severity === "error" ? "disputed" : "pending"
-                          }
-                        >
-                          {d.severity === "error" ? "错误" : "警告"}
-                        </span>
-                        <span
-                          className="mono"
-                          style={{ color: "var(--ink-muted)" }}
-                        >
-                          行 {d.line}, 列 {d.col}
-                        </span>
-                        <span>{d.message}</span>
-                      </button>
-                    ))
-                  )}
-                </div>
-              )}
-
-              {bottomTab === "judge" && (
-                <div className="ide-judge-list">
-                  {task && judgeResults.length === testCases.length && judgeResults.every((r) => r.passed) && (
-                    <div className="hand-verdict" role="status">
-                      {judgedWithHelp ? "参考练习通过" : "独立手写通过"} · {testCases.length} 组用例全部通过。请自行核对时间和空间复杂度。
-                    </div>
-                  )}
-                  {testCases.length === 0 ? (
-                    <div style={{ color: "var(--ink-muted)", fontSize: 13 }}>
-                      本题没有预设用例，请修改输入后运行。
-                    </div>
-                  ) : judgeResults.length === 0 ? (
-                    <div style={{ color: "var(--ink-muted)", fontSize: 13 }}>
-                      点击「评测」检查所有预设样例。
-                    </div>
-                  ) : (
-                    judgeResults.map((r) => (
-                      <div key={r.name} className="ide-judge-row">
-                        {r.passed ? (
-                          <CheckCircle2 size={16} color="var(--success)" />
-                        ) : (
-                          <XCircle size={16} color="var(--boundary-signal)" />
-                        )}
-                        <div style={{ flex: 1 }}>
-                          <div style={{ fontWeight: 700, fontSize: 13 }}>
-                            {r.name} ·{" "}
-                            <span
-                              style={{
-                                color: r.passed
-                                  ? "var(--success)"
-                                  : "var(--boundary-signal)",
-                              }}
-                            >
-                              {r.passed ? "PASS" : "FAIL"}
-                            </span>
-                            <span
-                              className="mono"
-                              style={{
-                                marginLeft: 8,
-                                fontSize: 11.5,
-                                color: "var(--ink-muted)",
-                              }}
-                            >
-                              {r.durationMs}ms
-                            </span>
-                          </div>
-                          {task && !r.passed && r.input && (
-                            <button type="button" className="hand-retry" onClick={() => loadInput(r.input!)}>
-                              载入失败用例　{r.input.trim()}
-                            </button>
+                <div className="ide-bottom-body" hidden={folded}>
+                  {bottomTab === "terminal" && (
+                    <div className="ide-terminal-out mono">
+                      {!lastResult ? (
+                        <div className="terminal-placeholder">{running ? "正在运行…" : <><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 运行当前输入，点「评测」检查全部用例。</>}</div>
+                      ) : (
+                        <>
+                          {lastResult.stdout && (
+                            <pre className="ide-pre">{lastResult.stdout}</pre>
                           )}
-                          {!r.passed && (
-                            <div
-                              className="mono"
-                              style={{
-                                fontSize: 12,
-                                marginTop: 4,
-                                color: "var(--ink-secondary)",
-                              }}
+                          {lastResult.stderr && (
+                            <pre
+                              className="ide-pre"
+                              style={{ color: "var(--boundary-signal)" }}
                             >
-                              {r.error ? (
+                              {lastResult.stderr}
+                            </pre>
+                          )}
+                          {!lastResult.stdout && !lastResult.stderr && (
+                            <span style={{ color: "var(--ink-muted)" }}>
+                              （程序正常退出，无输出）
+                            </span>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
+
+                  {bottomTab === "problems" && (
+                    <div className="ide-problems-list">
+                      {diagCount === 0 ? (
+                        <div style={{ color: "var(--success)", fontSize: 13 }}>
+                          未发现编译错误或警告。
+                        </div>
+                      ) : (
+                        lastResult?.diagnostics.map((d, idx) => (
+                          <button
+                            key={`${d.line}-${d.col}-${idx}`}
+                            type="button"
+                            className="ide-problem-row"
+                            onClick={() => jumpToDiagnostic(d)}
+                          >
+                            <span
+                              className="status-badge"
+                              data-status={
+                                d.severity === "error" ? "disputed" : "pending"
+                              }
+                            >
+                              {d.severity === "error" ? "错误" : "警告"}
+                            </span>
+                            <span
+                              className="mono"
+                              style={{ color: "var(--ink-muted)" }}
+                            >
+                              行 {d.line}, 列 {d.col}
+                            </span>
+                            <span>{d.message}</span>
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  )}
+
+                  {bottomTab === "judge" && (
+                    <div className="ide-judge-list">
+                      {task && judgeResults.length === testCases.length && judgeResults.every((r) => r.passed) && (
+                        <div className="hand-verdict" role="status">
+                          {judgedWithHelp ? "参考练习通过" : "独立手写通过"} · {testCases.length} 组用例全部通过。请自行核对时间和空间复杂度。
+                        </div>
+                      )}
+                      {testCases.length === 0 ? (
+                        <div style={{ color: "var(--ink-muted)", fontSize: 13 }}>
+                          本题没有预设用例，请修改输入后运行。
+                        </div>
+                      ) : judgeResults.length === 0 ? (
+                        <div style={{ color: "var(--ink-muted)", fontSize: 13 }}>
+                          点击「评测」检查所有预设样例。
+                        </div>
+                      ) : (
+                        judgeResults.map((r) => (
+                          <div key={r.name} className="ide-judge-row">
+                            {r.passed ? (
+                              <CheckCircle2 size={16} color="var(--success)" />
+                            ) : (
+                              <XCircle size={16} color="var(--boundary-signal)" />
+                            )}
+                            <div style={{ flex: 1 }}>
+                              <div style={{ fontWeight: 700, fontSize: 13 }}>
+                                {r.name} ·{" "}
                                 <span
-                                  style={{ color: "var(--boundary-signal)" }}
+                                  style={{
+                                    color: r.passed
+                                      ? "var(--success)"
+                                      : "var(--boundary-signal)",
+                                  }}
                                 >
-                                  {r.error}
+                                  {r.passed ? "PASS" : "FAIL"}
                                 </span>
-                              ) : (
-                                <>
-                                  期望：<code>{r.expected}</code> ｜ 实际：
-                                  <code>{r.actual || "(空)"}</code>
-                                </>
+                                <span
+                                  className="mono"
+                                  style={{
+                                    marginLeft: 8,
+                                    fontSize: 11.5,
+                                    color: "var(--ink-muted)",
+                                  }}
+                                >
+                                  {r.durationMs}ms
+                                </span>
+                              </div>
+                              {task && !r.passed && r.input && (
+                                <button type="button" className="hand-retry" onClick={() => loadInput(r.input!)}>
+                                  载入失败用例　{r.input.trim()}
+                                </button>
+                              )}
+                              {!r.passed && (
+                                <div
+                                  className="mono"
+                                  style={{
+                                    fontSize: 12,
+                                    marginTop: 4,
+                                    color: "var(--ink-secondary)",
+                                  }}
+                                >
+                                  {r.error ? (
+                                    <span
+                                      style={{ color: "var(--boundary-signal)" }}
+                                    >
+                                      {r.error}
+                                    </span>
+                                  ) : (
+                                    <>
+                                      期望：<code>{r.expected}</code> ｜ 实际：
+                                      <code>{r.actual || "(空)"}</code>
+                                    </>
+                                  )}
+                                </div>
                               )}
                             </div>
-                          )}
-                        </div>
-                      </div>
-                    ))
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
+
+                  {bottomTab === "stdin" && (
+                    <textarea
+                      className="ide-stdin-area mono" aria-label="程序输入"
+                      value={stdinText}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setStdinText(v);
+                        setInputs((p) => ({ ...p, [inputKey]: v }));
+                      }}
+                      placeholder="输入给程序标准输入（scanf / cin）的测试数据..."
+                    />
                   )}
                 </div>
-              )}
-
-              {bottomTab === "stdin" && (
-                <textarea
-                  className="ide-stdin-area mono"
-                  value={stdinText}
-                  onChange={(e) => {
-                    const v = e.target.value;
-                    setStdinText(v);
-                    setInputs((p) => ({ ...p, [inputKey]: v }));
-                  }}
-                  placeholder="输入给程序标准输入（scanf / cin）的测试数据..."
-                />
-              )}
-            </div>
-          </section>
+              </section>
+            </section>
+          </div>
         </div>
       </div>
     </>

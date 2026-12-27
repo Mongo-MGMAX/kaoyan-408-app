@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Modern UI Polish Layer — Inspired by shadcn/ui × Linear × Apple HIG
+   Goals: Reduce visual noise, crisp 1px hairline borders, generous reading
+   whitespace, sleek custom scrollbars, focused typography & calm hierarchy.
+   ========================================================================== */
+
+/* 1. Sleek modern scrollbars across all panes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+/* 2. Cleaner, lighter top titlebar */
+.app-titlebar {
+  height: 48px;
+  padding: 0 16px;
+  background: var(--bg-chrome);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-mark {
+  border-radius: 6px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  box-shadow: 0 1px 6px rgba(37, 99, 235, 0.35);
+}
+
+.titlebar-crumb {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.chrome-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chrome-btn:hover {
+  background: var(--bg-surface-subtle);
+  border-color: var(--border-strong);
+}
+
+/* 3. Linear-style Navigation Rail */
+.nav-rail {
+  background: var(--bg-rail);
+  border-right: 1px solid var(--border-subtle);
+  padding: 12px 10px;
+}
+
+.nav-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  padding: 6px 10px 8px;
+}
+
+.nav-item {
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-item[data-active='true'] {
+  background: var(--bg-surface-subtle);
+  border-color: var(--border-subtle);
+  color: var(--ink-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.nav-item-meta {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  color: var(--ink-muted);
+}
+
+.nav-item[data-active='true'] .nav-item-meta {
+  background: var(--bg-active);
+  color: var(--formal-accent);
+}
+
+/* 4. PaperView: Breathable Reading Canvas + Focus Mode */
+.paper-layout[data-focus='true'] {
+  grid-template-columns: 1fr !important;
+}
+
+.paper-layout[data-focus='true'] .memory-sidebar,
+.paper-layout[data-focus='true'] .sheet-sidebar {
+  display: none !important;
+}
+
+.memory-sidebar,
+.sheet-sidebar {
+  background: var(--bg-rail);
+  border-color: var(--border-subtle);
+}
+
+.paper-topbar {
+  background: var(--bg-chrome);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 18px;
+  gap: 8px;
+}
+
+.paper-tab {
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+}
+
+.paper-tab:hover {
+  background: var(--bg-hover);
+  color: var(--ink-primary);
+}
+
+.paper-tab[data-active='true'] {
+  background: var(--formal-soft);
+  border-color: var(--formal-border);
+  color: var(--formal-accent);
+  font-weight: 600;
+}
+
+.question-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.q-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+  margin: 12px 0 14px;
+}
+
+.q-stem {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ink-primary);
+}
+
+/* 5. Cleaner, tactile option buttons */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.option-btn {
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  font-size: 14.5px;
+  line-height: 1.6;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+  transform: translateY(-1px);
+}
+
+.option-btn[data-selected='true'] {
+  border-color: var(--border-focus);
+  background: var(--bg-active);
+}
+
+.option-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* 6. Quiet, refined explanation & interactive demo host */
+.analysis-box {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-stage);
+}
+
+.idemo-root {
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  padding: 16px 18px;
+}
+
+/* Hide noisy internal pack rev strings on question header */
+.q-pack-rev {
+  display: none;
+}
+
+/* 7. Cleaner Memory Panel & Answer Sheet Cards */
+.mem-current {
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.mem-item {
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+.sheet-cell {
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+}

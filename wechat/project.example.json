@@ -1,0 +1,21 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "projectname": "study408-pocket",
+  "description": "408 理科图鉴 · 微信个人练习版",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "uploadWithSourceMap": false,
+    "urlCheck": true,
+    "compileHotReLoad": true
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  }
+}
