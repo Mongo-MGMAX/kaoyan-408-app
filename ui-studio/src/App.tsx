@@ -69,7 +69,15 @@ export function App() {
     return m ? m.mode : 'lab';
   });
   const [bootMark] = useState(() => getManual());
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const saved = localStorage.getItem('408.theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      /* ignore */
+    }
+    return 'dark';
+  });
   const [motion] = useState<MotionMode>('normal');
   const [mainCompact, setMainCompact] = useState(false);
   const [studioCompact, setStudioCompact] = useState(true);
@@ -131,6 +139,11 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('408.theme', theme);
+    } catch {
+      /* ignore */
+    }
   }, [theme]);
 
   useEffect(() => {
